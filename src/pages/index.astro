@@ -57,12 +57,12 @@ const demoHighlights = [
     bodyZh: '底部配置双标准 IP68 M8 金属防水接口与 4-pin Grove 即插即用模式，无需重新画板或焊接即可按需切换 Grove Vision AI V2 视觉舱、百叶箱环境舱（Grove BME280 / SGP40）及其他 Grove 生态传感器，一套底座适配多种研究场景。',
   },
   {
-    axis: 'AXIS 2 · SOLAR & SWAPPABLE POWER',
-    axisZh: 'AXIS 2 · 太阳能前盖与可换电背夹',
+    axis: 'AXIS 2 · SOLAR & BATTERY BACKPACK',
+    axisZh: 'AXIS 2 · 太阳能前盖与电池背夹',
     title: 'Field-Rugged Power & Weatherproof 3D-Printed Enclosure',
-    titleZh: '单晶太阳能 + 4×21700 滑轨电池背夹，专为长期野外而生',
-    body: 'A 3D-printed bezel houses a monocrystalline solar panel over a silicone waterproof gasket, while the rear slide-on battery backpack (4 × 21700 cells) and rugged pole/tree clamps keep deployments running continuously across seasons.',
-    bodyZh: '前盖集成标准单晶硅太阳能板并配整圈硅胶防水密封垫；后置滑轨式 4×21700 可热插拔电池背夹与抱杆/抱树快装支架，即使遭遇连续阴雨与无网环境，设备依然长期稳定运行。',
+    titleZh: '单晶太阳能 + 电池背夹，专为长期野外而生',
+    body: 'A 3D-printed bezel houses a monocrystalline solar panel over a silicone waterproof gasket, while the rear swappable battery backpack and rugged pole/tree clamps keep deployments running continuously across seasons.',
+    bodyZh: '前盖集成标准单晶硅太阳能板并配整圈硅胶防水密封垫；后置可更换电池背夹与抱杆/抱树快装支架，即使遭遇连续阴雨与无网环境，设备依然长期稳定运行。',
   },
 ];
 
@@ -262,7 +262,7 @@ const comingNext = [
             <div class="px-3 sm:px-5 pt-2 pb-4">
               <Picture
                 src={ASSETS['demo-architecture']}
-                alt="Open Datalogger modular hardware exploded diagram featuring Top LoRa LR2021 RF expansion, Rear swappable 4x21700 battery backpack, and Bottom plug-and-play Grove sensor pods"
+                alt="Open Datalogger modular hardware exploded diagram featuring Top LoRa LR2021 RF expansion, Rear battery backpack, and Bottom plug-and-play Grove sensor pods"
                 widths={[640, 1024]}
                 sizes="(min-width: 1024px) 56vw, 100vw"
                 formats={['webp']}
@@ -270,13 +270,8 @@ const comingNext = [
                 class="w-full h-auto block rounded-xl"
               />
             </div>
-            <figcaption class="px-5 py-3.5 bg-surface-card border-t border-line flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <figcaption class="px-5 py-3.5 bg-surface-card border-t border-line text-xs text-muted">
               <span class="font-medium text-ink" data-en="Open Datalogger Three-Axis Modular Exploded Architecture" data-zh="Open Datalogger 三轴模块化硬件拆解图">Open Datalogger 三轴模块化硬件拆解图</span>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full bg-brand-light text-brand-deep font-mono font-semibold">LoRa LR2021</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-brand-light text-brand-deep font-mono font-semibold">Plug &amp; Play Grove</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-surface-dim text-ink font-mono">IP68 · 4×21700</span>
-              </div>
             </figcaption>
           </figure>
         </div>
