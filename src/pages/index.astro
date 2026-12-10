@@ -2,50 +2,40 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PartnerLogo from '../components/PartnerLogo.astro';
+import TechSmithVideo from '../components/TechSmithVideo.astro';
 import { ASSETS } from '../data/images.js';
-import { ORGANIZATIONS, ORG_BY_ID } from '../data/organizations.js';
-import { PROJECTS, PROJECT_BY_ID } from '../data/projects.js';
+import { ORGANIZATIONS } from '../data/organizations.js';
 import { DOMAINS } from '../data/domains.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
 const partners = ORGANIZATIONS.filter(o => o.isPartner);
-const featuredWork = PROJECT_BY_ID['tnc'] || PROJECTS[0];
-const featuredOrg = ORG_BY_ID[featuredWork.orgId];
 
-const workflowSteps = [
+const missionPillars = [
   {
-    num: '01',
-    imgKey: 'case-buzzcam',
-    title: 'Capture Signals',
-    titleZh: '采集信号',
-    desc: 'Connect cameras, stereo microphones, GPS, weather, or water probes to one modular field node.',
-    descZh: '用一个模块化野外节点，按需接入视觉、声学、定位、气象或水质传感器。',
+    tag: '01 · Shared Foundation',
+    tagZh: '01 · 共同的工程底座',
+    title: 'This isn’t a science problem — it’s an engineering problem.',
+    titleZh: '这不是科学问题，而是工程问题。',
+    body: 'Too many field teams are forced to reinvent the wheel: walking hours up mountain paths to retrieve SD cards, battling power-hungry collars, and watching hours of audio sit in isolated piles that never connect. Scientists define the problems — we build the common open-source instruments together.',
+    bodyZh: '太多野外团队都在重复造轮子：花数小时翻山取 SD 卡、应付耗电昂贵的项圈、面对彼此孤立无法对齐的音频与数据堆。科学家把宝贵时间耗在了接线和调设备上。我们的分工很简单：科学家定义问题，我们一起搭好开源硬件底座。',
   },
   {
-    num: '02',
-    imgKey: 'case-crayfish',
-    title: 'On-Device Recognition',
-    titleZh: '设备自己识别',
-    desc: 'Edge AI models filter empty frames and detect species or behaviors directly on the device.',
-    descZh: '端侧 AI 模型在野外本地过滤空拍误触发，自动完成物种识别与行为判定。',
+    tag: '02 · Built for the Field',
+    tagZh: '02 · 为野外而非实验室而生',
+    title: 'A box of open building blocks, working as one pipeline.',
+    titleZh: '一盒面向野外的开源积木，串成一条闭环管线。',
+    body: 'Open Datalogger is not a single-purpose box. Sensors listen, watch, and measure; a small on-device AI decides on the spot what is worth keeping; low-power long-range wireless carries signals out of places with no cell coverage; and cloud AI turns them into reports and alerts — solar-powered and running even offline.',
+    bodyZh: 'Open Datalogger 不是只干一件事的封闭机器，而是一盒可自由组合的开源积木：传感器听、看、感知环境；端侧小模型现场判断只保留关键内容；低功耗远距无线把数据带出无蜂窝信号区；云端生成报告与告警——太阳能供电、断网照常工作。',
   },
   {
-    num: '03',
-    imgKey: 'case-bhutan',
-    title: 'Wireless Backhaul',
-    titleZh: '无线传回',
-    desc: 'Send compact counts and compressed keyframes over LoRa/Mesh or 4G — even without cell towers.',
-    descZh: '通过 LoRa/Mesh 或 4G 仅回传结构化结果与压缩关键帧，无网山区也能稳定送达。',
-  },
-  {
-    num: '04',
-    imgKey: 'case-tnc',
-    title: 'Cloud Analysis',
-    titleZh: '云端分析',
-    desc: 'Track live timelines, receive anomaly alerts, and export open datasets for ecological research.',
-    descZh: '在云端实时查看趋势曲线、触发异常告警，并一键导出标准化科研数据集。',
+    tag: '03 · Living Feedback Loop',
+    tagZh: '03 · 越用越准的模型循环',
+    title: 'Data doesn’t stop at papers — it makes the device smarter.',
+    titleZh: '数据不只留在论文里，而是反哺设备越用越准。',
+    body: 'Collect at low power in the field → scientists annotate what matters → train a new small model → load it back onto the device → spot misses and begin the next round. The model belongs to the scientists themselves, growing sharper for their exact species every season.',
+    bodyZh: '野外低功耗采集 → 科学家标注样本 → 训练新的轻量模型 → 放回设备端侧运行 → 观察漏检与误判进入下一轮迭代。模型完全属于科学家自己，越用越懂他们的研究对象与真实场景。',
   },
 ];
 
@@ -90,7 +80,7 @@ const comingNext = [
 
 <BaseLayout
   title="Seeed · Interspecies — 面向动物与生态研究的开源数据采集平台"
-  description="Open Datalogger for Interspecies: open hardware, edge AI, and wireless sensing turning wildlife research ideas into field-ready systems."
+  description="Open Datalogger for Interspecies: using open hardware and AI to sense real life, not just simulate it."
   activeNav="home"
   contentGroup="home"
 >
@@ -117,11 +107,11 @@ const comingNext = [
         <p class="text-xs font-semibold uppercase tracking-[2.5px] text-brand mb-4" data-en="Open Datalogger for Interspecies" data-zh="Open Datalogger · 跨物种开源硬件平台">
           Open Datalogger · 跨物种开源硬件平台
         </p>
-        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.12] tracking-tight text-white mb-5" data-en="Open hardware that turns wildlife signals into real-time ecological evidence." data-zh="让动物与自然的信号，实时变成可验证的开源研究数据。">
-          让动物与自然的信号，实时变成可验证的开源研究数据。
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.12] tracking-tight text-white mb-5" data-en="Use technology to sense real life — not just simulate it." data-zh="用技术去感知真实的生命，而不只是模拟它。">
+          用技术去感知真实的生命，而不只是模拟它。
         </h1>
-        <p class="text-base sm:text-lg text-white/82 leading-relaxed mb-8 max-w-xl" data-en="A modular, open-source sensing, edge-AI, and wireless backhaul platform built with NGOs, research labs, and Fab Labs worldwide — so field teams stop reinventing hardware from scratch." data-zh="一套开放、模块化的野外感知、端侧 AI 识别与无线回传平台，与全球环保 NGO、科研团队和 Fab Lab 共建，让田野研究不再为每个物种从零造硬件。">
-          一套开放、模块化的野外感知、端侧 AI 识别与无线回传平台，与全球环保 NGO、科研团队和 Fab Lab 共建，让田野研究不再为每个物种从零造硬件。
+        <p class="text-base sm:text-lg text-white/82 leading-relaxed mb-8 max-w-xl" data-en="An open-source sensing, edge-AI, and wireless foundation built with scientists, NGOs, and Fab Labs — turning signals from the living world into knowledge that protects biodiversity." data-zh="与全球科学家、环保 NGO 和 Fab Lab 共建的开源感知、端侧 AI 与无线回传底座——把来自真实自然世界的信号，变成保护生物多样性与服务科学研究的开放知识。">
+          与全球科学家、环保 NGO 和 Fab Lab 共建的开源感知、端侧 AI 与无线回传底座——把来自真实自然世界的信号，变成保护生物多样性与服务科学研究的开放知识。
         </p>
 
         <!-- Email Subscription -->
@@ -193,156 +183,88 @@ const comingNext = [
   </section>
 
   <!-- =========================================================
-       BLOCK 3: 一个实地案例（大实地照片 + 两三分钟视频，点进作品详情）
+       BLOCK 3: OUR MISSION（我们为什么做这件事、为何如此重要 + MakerFaire TechSmith 演讲）
        ========================================================= -->
-  <section class="py-16 sm:py-20 bg-surface">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Featured Field Case" data-zh="实地案例">实地案例</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink m-0" data-en={featuredWork.name} data-zh={featuredWork.nameZh}>{featuredWork.nameZh}</h2>
+  <section id="mission" class="py-16 sm:py-22 bg-surface">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 space-y-14">
+      <!-- Editorial Mission Statement -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start reveal">
+        <div class="lg:col-span-6 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-[2.5px] text-brand-deep m-0" data-en="Our Mission" data-zh="我们的使命 · OUR MISSION">
+            我们的使命 · OUR MISSION
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-[1.2] tracking-tight m-0" data-en="No matter how beautiful an AI-generated image is, it won’t help a real tiger." data-zh="AI 生成的画面再逼真，也帮不了一只真实的老虎。">
+            AI 生成的画面再逼真，也帮不了一只真实的老虎。
+          </h2>
+          <p class="font-serif italic text-lg sm:text-xl text-brand-deep m-0" data-en="The real creatures we care about — their calls, their habitats, their numbers — live outside the screen." data-zh="我们关心的生命、它们的声音、习性、数量和栖息的森林，全都存在于屏幕之外。">
+            我们关心的生命、它们的声音、习性、数量和栖息的森林，全都存在于屏幕之外。
+          </p>
         </div>
-        <a href={href(`/community/works/${featuredWork.id}/`)} class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline no-underline shrink-0">
-          <span data-en="View Full Case in Community" data-zh="进入作品页查看完整案例">进入作品页查看完整案例</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
 
-      <div class="grid lg:grid-cols-12 gap-6 items-stretch reveal">
-        <!-- Large Field Photo (clicks through to full work detail page) -->
-        <a href={href(`/community/works/${featuredWork.id}/`)} class="lg:col-span-7 group block surface-card overflow-hidden no-underline relative min-h-[320px] sm:min-h-[400px]">
-          <Picture
-            src={ASSETS[featuredWork.imgKey]}
-            alt={featuredWork.name}
-            widths={[480, 960]}
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            formats={['webp']}
-            quality={78}
-            class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-0 inset-x-0 p-6 text-white">
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand text-[#141c17]" data-en={featuredWork.status} data-zh={featuredWork.statusZh}>{featuredWork.statusZh}</span>
-              <span class="text-xs text-white/85" data-en={featuredWork.location} data-zh={featuredWork.locationZh}>{featuredWork.locationZh}</span>
-            </div>
-            <p class="text-sm sm:text-base text-white/95 leading-relaxed m-0 max-w-xl" data-en={featuredWork.desc} data-zh={featuredWork.descZh}>
-              {featuredWork.descZh}
-            </p>
-          </div>
-        </a>
-
-        <!-- 2–3 Minute Field Video Card + Story Summary -->
-        <div class="lg:col-span-5 surface-card p-6 flex flex-col justify-between gap-5">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-semibold uppercase tracking-wider text-brand-deep" data-en="Field Film · 2–3 Min" data-zh="实地视频 · 2–3 分钟">实地视频 · 2–3 分钟</span>
-              <span class="text-xs font-mono text-muted">{featuredWork.videoDuration}</span>
-            </div>
-
-            <!-- Interactive Video Preview Box -->
-            <div id="home-case-video" class="relative rounded-xl overflow-hidden bg-[#141d17] aspect-video mb-4 group cursor-pointer">
-              <Picture
-                src={ASSETS['case-mothbox-panama']}
-                alt="Field deployment video preview"
-                widths={[480, 960]}
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                formats={['webp']}
-                quality={78}
-                class="w-full h-full object-cover opacity-70 group-hover:opacity-80 transition-opacity"
-              />
-              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-black/35">
-                <button
-                  type="button"
-                  id="home-video-play-btn"
-                  class="w-14 h-14 rounded-full bg-brand hover:bg-brand-dim text-[#141c17] flex items-center justify-center shadow-lg transition-transform group-hover:scale-105 cursor-pointer border-0"
-                  aria-label="Play field video preview"
-                >
-                  <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </button>
-                <span class="mt-2.5 text-xs text-white/90 font-medium" data-en="Play 02:45 Field Walkthrough" data-zh="播放 02:45 实地纪录短片">播放 02:45 实地纪录短片</span>
-              </div>
-
-              <!-- Simulated active playback overlay -->
-              <div id="home-video-player" class="hidden absolute inset-0 bg-[#101813] p-5 flex flex-col justify-between text-white">
-                <div class="flex items-center justify-between text-xs text-white/75">
-                  <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand"></span> <span data-en="Playing Field Preview" data-zh="正在播放实地短片">正在播放实地短片</span></span>
-                  <button type="button" id="home-video-close-btn" class="text-white/75 hover:text-white bg-transparent border-0 cursor-pointer text-xs" data-en="Close ✕" data-zh="收起 ✕">收起 ✕</button>
-                </div>
-                <div class="my-auto text-center space-y-2">
-                  <div class="text-xs font-mono text-brand">00:42 / {featuredWork.videoDuration}</div>
-                  <p class="text-sm font-medium m-0" data-en={featuredWork.videoCaption} data-zh={featuredWork.videoCaptionZh}>{featuredWork.videoCaptionZh}</p>
-                  <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden mt-3">
-                    <div class="h-full w-1/3 bg-brand rounded-full"></div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between text-[11px] text-white/65">
-                  <span>SenseCAP 4G · S700-C · Water Array</span>
-                  <a href={href(`/community/works/${featuredWork.id}/`)} class="text-brand font-semibold no-underline hover:underline" data-en="Full Case →" data-zh="查看完整作品 →">查看完整作品 →</a>
-                </div>
-              </div>
-            </div>
-
-            <p class="text-sm text-muted leading-relaxed m-0" data-en={featuredWork.videoCaption} data-zh={featuredWork.videoCaptionZh}>
-              {featuredWork.videoCaptionZh}
-            </p>
-          </div>
-
-          <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
-            <div class="text-xs text-muted">
-              <span data-en="Organization:" data-zh="实施机构：">实施机构：</span>
-              <a href={href(`/community/orgs/${featuredOrg.id}/`)} class="font-semibold text-ink hover:text-brand-deep no-underline" data-en={featuredOrg.name} data-zh={featuredOrg.nameZh}>{featuredOrg.nameZh}</a>
-            </div>
-            <a href={href(`/community/works/${featuredWork.id}/`)} class="inline-flex items-center gap-1.5 rounded-full bg-ink hover:bg-brand-deep text-white text-xs font-semibold px-4 py-2 transition-colors no-underline">
-              <span data-en="Open Work" data-zh="看完整案例">看完整案例</span>
-              <span>→</span>
-            </a>
-          </div>
+        <div class="lg:col-span-6 space-y-4 text-sm sm:text-base text-ink/85 leading-[1.8]">
+          <p class="m-0" data-en="We share a simple conviction: artificial intelligence will drive enormous technological breakthroughs — and much of that innovation is hidden in living worlds we have not yet observed or understood. Using AI to gather open knowledge from nature protects biodiversity and gives science new eyes." data-zh="我们深信，人工智能将推动巨大的技术创新，而其中很大一部分创新，正藏在我们尚未观察、尚未理解的真实自然世界里。用 AI 从自然中获取更多开放数据与知识，既能保护地球的生物多样性，也能反哺科学研究、造福人类。">
+            我们深信，人工智能将推动巨大的技术创新，而其中很大一部分创新，正藏在我们尚未观察、尚未理解的真实自然世界里。用 AI 从自然中获取更多开放数据与知识，既能保护地球的生物多样性，也能反哺科学研究、造福人类。
+          </p>
+          <p class="m-0 text-muted" data-en="Interspecies research is no longer a niche curiosity. MIT Media Lab is advancing interspecies interaction, the Internet of Animals and global maker networks are joining forces, and CHI — the premier human-computer interaction conference — now hosts a dedicated interspecies session. One of the most worthwhile things to build in this decade is technology that senses real life, not just simulates it." data-zh="跨物种研究正在从小众构想走向严肃的科学前沿：MIT Media Lab 将跨物种交互列为重要方向，Internet of Animals 与全球创客实验室网络正在参与其中，人机交互顶级会议 CHI 也设立了专门的跨物种专题。在我们看来，这十年里最值得做的事之一，正是用技术去感知真实的生命，而不只是模拟它。">
+            跨物种研究正在从小众构想走向严肃的科学前沿：MIT Media Lab 将跨物种交互列为重要方向，Internet of Animals 与全球创客实验室网络正在参与其中，人机交互顶级会议 CHI 也设立了专门的跨物种专题。在我们看来，这十年里最值得做的事之一，正是用技术去感知真实的生命，而不只是模拟它。
+          </p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- =========================================================
-       BLOCK 4: 平台怎么工作，分四步（采集信号→设备自己识别→无线传回→云端分析）
-       ========================================================= -->
-  <section class="py-16 sm:py-20 bg-white border-y border-line">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="max-w-2xl mb-10 reveal">
-        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="How It Works" data-zh="平台如何工作">平台如何工作</p>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2" data-en="From Wild Signal to Cloud Evidence in Four Steps" data-zh="四步跑通野外数据闭环">四步跑通野外数据闭环</h2>
-        <p class="text-sm text-muted m-0" data-en="One modular middleware connects sensors, on-device AI, low-power backhaul, and open research analytics." data-zh="同一套开源中间件串起感知、端侧识别、低功耗回传与云端分析。">
-          同一套开源中间件串起感知、端侧识别、低功耗回传与云端分析。
-        </p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
-        {workflowSteps.map(step => (
-          <div class="surface-card overflow-hidden flex flex-col">
-            <div class="relative h-40 bg-surface-dim overflow-hidden">
-              <Picture
-                src={ASSETS[step.imgKey]}
-                alt={step.title}
-                widths={[480, 960]}
-                sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
-                formats={['webp']}
-                quality={78}
-                class="w-full h-full object-cover"
-              />
-              <span class="absolute top-3 left-3 text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white/92 text-ink shadow-sm">{step.num}</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <h3 class="font-display font-bold text-base text-ink mb-2" data-en={step.title} data-zh={step.titleZh}>{step.titleZh}</h3>
-              <p class="text-sm text-muted leading-relaxed m-0" data-en={step.desc} data-zh={step.descZh}>{step.descZh}</p>
-            </div>
+      <!-- Three Narrative Pillars (Clean Editorial Columns) -->
+      <div class="grid md:grid-cols-3 gap-6 pt-2 reveal">
+        {missionPillars.map(pillar => (
+          <div class="surface-card p-6 sm:p-7 flex flex-col gap-3">
+            <div class="text-xs font-mono font-semibold text-brand-deep" data-en={pillar.tag} data-zh={pillar.tagZh}>{pillar.tagZh}</div>
+            <h3 class="font-display font-bold text-lg text-ink leading-snug m-0" data-en={pillar.title} data-zh={pillar.titleZh}>{pillar.titleZh}</h3>
+            <p class="text-sm text-muted leading-relaxed m-0" data-en={pillar.body} data-zh={pillar.bodyZh}>{pillar.bodyZh}</p>
           </div>
         ))}
       </div>
+
+      <!-- MakerFaire Offline Guest Keynote Video: TechSmith -->
+      <div class="space-y-4 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1 m-0" data-en="Featured Keynote · MakerFaire" data-zh="MakerFaire 线下特邀演讲">MakerFaire 线下特邀演讲</p>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-ink m-0" data-en="Watch Guest Speaker TechSmith on Our Mission" data-zh="特邀嘉宾「TechSmith」现场演讲视频">特邀嘉宾「TechSmith」现场演讲视频</h3>
+          </div>
+          <a href={href('/events/#keynote-techsmith')} class="text-xs font-semibold text-brand-deep hover:underline no-underline" data-en="Also featured in Events →" data-zh="同步收录于活动页 →">同步收录于活动页 →</a>
+        </div>
+        <TechSmithVideo instanceId="techsmith-home" />
+      </div>
     </div>
   </section>
 
   <!-- =========================================================
-       BLOCK 5: 六个领域，精简版（卡片进领域详情，底部技术标签点进作品页并筛好）
+       SLIM SENSOR STRIP BANNER（扁扁的传感器积木横幅，承接使命与六大领域）
+       ========================================================= -->
+  <section class="bg-white border-y border-line py-5 sm:py-7" aria-label="Open Sensor Building Blocks Banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="rounded-2xl overflow-hidden bg-white">
+        <Picture
+          src={ASSETS['sensor-strip-banner']}
+          alt="Open Datalogger modular sensors: Soil, Touch, Ultrasonic, Color, Gas, Rain, Oximeter"
+          widths={[640, 1280]}
+          sizes="(min-width: 1280px) 1232px, 100vw"
+          formats={['webp']}
+          quality={85}
+          class="w-full h-auto block mx-auto"
+        />
+      </div>
+      <div class="mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted px-1">
+        <span data-en="Open Datalogger — modular sensors that listen, watch, and sense in the wild." data-zh="Open Datalogger 模块化传感积木 —— 面向野外场景自由组合的开源感知层。">
+          Open Datalogger 模块化传感积木 —— 面向野外场景自由组合的开源感知层。
+        </span>
+        <a href={href('/docs/sensors/')} class="font-semibold text-brand-deep hover:underline no-underline shrink-0" data-en="Explore Supported Sensors →" data-zh="查看支持的传感器与接线文档 →">
+          查看支持的传感器与接线文档 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 4: 六个领域，精简版（卡片进领域详情，底部技术标签点进作品页并筛好）
        ========================================================= -->
   <section id="domains" class="py-16 sm:py-20 bg-[#f2f7ec]">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
@@ -411,7 +333,7 @@ const comingNext = [
   </section>
 
   <!-- =========================================================
-       BLOCK 6: 产品进展（现在能用到什么 / 接下来准备做什么）
+       BLOCK 5: 产品进展（现在能用到什么 / 接下来准备做什么）
        ========================================================= -->
   <section class="py-16 sm:py-20 bg-white border-y border-line">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
@@ -427,7 +349,6 @@ const comingNext = [
       </div>
 
       <div class="grid md:grid-cols-2 gap-6 reveal">
-        <!-- Available Now -->
         <div class="surface-card p-6 sm:p-7">
           <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-brand-light text-brand-deep mb-4">
             <span class="w-2 h-2 rounded-full bg-brand"></span>
@@ -443,7 +364,6 @@ const comingNext = [
           </ul>
         </div>
 
-        <!-- Up Next -->
         <div class="surface-card p-6 sm:p-7 bg-[#fafcf8]">
           <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70 mb-4">
             <span class="w-2 h-2 rounded-full bg-amber-500"></span>
@@ -463,7 +383,7 @@ const comingNext = [
   </section>
 
   <!-- =========================================================
-       BLOCK 7: 合作伙伴（沿用四张卡片和介绍，点某一张跳机构页）
+       BLOCK 6: 合作伙伴（沿用四张卡片和介绍，点某一张跳机构页）
        ========================================================= -->
   <section id="partners" class="py-16 sm:py-20 bg-[#f4f8ef]">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
@@ -502,7 +422,6 @@ const comingNext = [
 </BaseLayout>
 
 <script>
-  // Hero email subscription feedback
   const subForm = document.getElementById('hero-subscribe-form');
   const subMsg = document.getElementById('hero-subscribe-msg');
   if (subForm && subMsg) {
@@ -517,20 +436,6 @@ const comingNext = [
         : `已订阅 ${email} — 新套件发布与最新田野进展将第一时间发给你。`;
       subMsg.classList.remove('hidden');
       if (input) input.value = '';
-    });
-  }
-
-  // Featured field video preview toggle
-  const playBtn = document.getElementById('home-video-play-btn');
-  const closeBtn = document.getElementById('home-video-close-btn');
-  const player = document.getElementById('home-video-player');
-  if (playBtn && player) {
-    playBtn.addEventListener('click', () => player.classList.remove('hidden'));
-  }
-  if (closeBtn && player) {
-    closeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      player.classList.add('hidden');
     });
   }
 </script>

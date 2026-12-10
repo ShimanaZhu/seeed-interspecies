@@ -1,11 +1,33 @@
 /**
  * 内容名单 (Content Registry)
  * Unified source for:
- * 1. UPCOMING_EVENTS  — Ongoing / upcoming forums, workshops, field events
- * 2. INTERVIEWS       — Partner interviews (blog), each combining article + landscape video + vertical short video
- * 3. OUR_VIDEOS       — Self-produced product / field / event videos (marked landscape or vertical)
- * 4. EVENT_RECAPS     — Past event recaps (reverse chronological, text + photo set + recap video)
+ * 0. TECHSMITH_KEYNOTE — Featured MakerFaire offline guest keynote ("TechSmith"), shown on Home & Events
+ * 1. UPCOMING_EVENTS   — Ongoing / upcoming forums, workshops, field events
+ * 2. INTERVIEWS        — Partner interviews (blog), each combining article + landscape video + vertical short video
+ * 3. OUR_VIDEOS        — Self-produced product / field / event videos (marked landscape or vertical)
+ * 4. EVENT_RECAPS      — Past event recaps (reverse chronological, text + photo set + recap video)
  */
+
+export const TECHSMITH_KEYNOTE = {
+  id: 'makerfaire-techsmith-keynote',
+  badge: 'MakerFaire Guest Keynote',
+  badgeZh: 'MakerFaire 线下特邀嘉宾演讲',
+  speaker: 'TechSmith',
+  speakerZh: 'TechSmith',
+  eventLabel: 'MakerFaire Offline Stage · Special Guest Talk',
+  eventLabelZh: 'MakerFaire 线下主舞台 · 受邀嘉宾演讲',
+  title: 'TechSmith at MakerFaire: Sensing Real Life, Not Just Simulating It',
+  titleZh: 'MakerFaire 嘉宾演讲「TechSmith」：用技术感知真实生命，而不只是模拟它',
+  summary: 'Recorded live at MakerFaire — our invited guest speaker TechSmith shares why open-source field hardware and on-device AI are unlocking real-world wildlife research beyond the screen.',
+  summaryZh: '受邀来到 MakerFaire 线下舞台的特邀嘉宾演讲「TechSmith」——现场分享开源野外硬件与端侧 AI 如何走出屏幕，真正服务于现实世界中的动物研究与生态保护。',
+  duration: 'Full Keynote · 16:9',
+  durationZh: '完整嘉宾演讲 · 横屏 16:9',
+  // Drop your MP4 into public/videos/techsmith-makerfaire.mp4 (works automatically with zero code edits!)
+  videoPath: '/videos/techsmith-makerfaire.mp4',
+  // Optional: if hosted on YouTube / Bilibili instead of local MP4, paste the iframe embed URL here:
+  embedUrl: '',
+  posterImgKey: 'honeyguide-hero',
+};
 
 export const UPCOMING_EVENTS = [
   {

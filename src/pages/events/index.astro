@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechSmithVideo from '../../components/TechSmithVideo.astro';
 import { ASSETS } from '../../data/images.js';
 import { UPCOMING_EVENTS, INTERVIEWS, OUR_VIDEOS, EVENT_RECAPS } from '../../data/content.js';
 import { ORG_BY_ID } from '../../data/organizations.js';
@@ -204,13 +205,18 @@ const formatBadges = {
   </section>
 
   <!-- =========================================================
-       BLOCK 3: 我们自己做的视频（标明横屏 16:9 或竖屏 9:16）
+       BLOCK 3: MakerFaire 嘉宾演讲「TechSmith」 + 我们自己做的视频（标明横屏 16:9 或竖屏 9:16）
        ========================================================= -->
   <section id="videos" class="py-14 bg-[#f3f7ee]">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="mb-7">
-        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="03 · Original Videos" data-zh="03 · 我们自己做的视频">03 · 我们自己做的视频</p>
-        <h2 class="font-display text-2xl font-bold text-ink m-0" data-en="Product Explainers, Field Shoots & Event Films" data-zh="讲产品的、拍野外的、记录活动的">讲产品的、拍野外的、记录活动的</h2>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 space-y-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="03 · Guest Keynote & Original Videos" data-zh="03 · 嘉宾演讲与自制视频">03 · 嘉宾演讲与自制视频</p>
+        <h2 class="font-display text-2xl font-bold text-ink m-0" data-en="MakerFaire Keynote, Product Explainers & Field Shoots" data-zh="MakerFaire 线下嘉宾演讲、产品讲解与野外实拍">MakerFaire 线下嘉宾演讲、产品讲解与野外实拍</h2>
+      </div>
+
+      <!-- Featured MakerFaire Guest Keynote: TechSmith -->
+      <div id="keynote-techsmith" class="scroll-mt-24">
+        <TechSmithVideo instanceId="techsmith-events" />
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">

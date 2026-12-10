@@ -30,10 +30,12 @@ import whyPigeon from '../assets/images/why-homing-pigeon.png';
 
 import interspeciesLogo from '../assets/logos/interspecies-internet.png';
 import dinaLogo from '../assets/logos/dina-lab.png';
+import sensorStripBanner from '../assets/images/sensor-strip-banner.jpg';
 
 export const ASSETS = {
   'honeyguide-hero': honeyguideHero,
   'lucy': lucyPhoto,
+  'sensor-strip-banner': sensorStripBanner,
 
   'card-1-identification': card1,
   'card-2-population': card2,
