@@ -316,7 +316,8 @@ a.tech-tag:hover, button.tech-tag:hover {
   .community-sidebar {
     position: sticky;
     top: 64px;
-    height: calc(100vh - 64px);
+    align-self: start;
+    max-height: calc(100vh - 64px);
     overflow-y: auto;
   }
 }
