@@ -29,6 +29,8 @@ const interview = project.interviewId ? INTERVIEW_BY_SLUG[project.interviewId] :
   title={`${project.nameZh} — 作品详情 | Seeed · Interspecies`}
   description={project.desc}
   activeSidebar="works"
+  crumbZh={project.nameZh}
+  crumbEn={project.name}
 >
   <div class="space-y-6">
     <!-- Breadcrumb -->

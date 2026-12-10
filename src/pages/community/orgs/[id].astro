@@ -27,6 +27,8 @@ const statusBadge = ORG_STATUS_BADGES[org.status] || ORG_STATUS_BADGES.open;
   title={`${org.nameZh} — 机构主页 | Seeed · Interspecies`}
   description={org.focus}
   activeSidebar="orgs"
+  crumbZh={org.nameZh}
+  crumbEn={org.name}
 >
   <div class="space-y-6">
     <!-- Breadcrumb -->
