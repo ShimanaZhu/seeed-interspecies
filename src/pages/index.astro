@@ -39,6 +39,33 @@ const missionPillars = [
   },
 ];
 
+const demoHighlights = [
+  {
+    axis: 'AXIS 1 · LORA LR2021',
+    axisZh: 'AXIS 1 · LoRa LR2021 远距回传',
+    title: 'Wireless Telemetry That Saves Hours of SD-Card Retrieval',
+    titleZh: '用 LoRa LR2021 无线传输，省去科学家翻山导卡的时间',
+    body: 'Equipped with a LoRa LR2021 transceiver, dual IP68 brass SMA waterproof bulkheads, and a high-gain fiberglass omni mast antenna. Field data flows out of zero-cell-coverage habitats automatically — no more hiking hours just to swap SD cards and manually export files.',
+    bodyZh: '集成 LoRa LR2021 低功耗远距传输模组，搭配顶部双 IP68 黄铜 SMA 防水接头与高增益玻璃钢全向天线。在无蜂窝信号的野外自动回传筛选后的有效数据，让科学家彻底告别翻山越岭拔 SD 卡、手动导出数据的重复劳动。',
+  },
+  {
+    axis: 'AXIS 3 · PLUG & PLAY GROVE',
+    axisZh: 'AXIS 3 · Plug-and-Play 即插即用 Grove 接口',
+    title: 'Snap-In Grove Sensor Pods — Zero Soldering, Any Habitat',
+    titleZh: '配置即插即用模式，灵活连接各类 Grove 传感器',
+    body: 'Bottom dual IP68 M8 waterproof connectors pair with a 4-pin Grove plug-and-play architecture. Effortlessly swap between the Grove Vision AI V2 camera pod, louvered Stevenson-screen pod (Grove BME280 & SGP40), or other Grove sensors on the same core node.',
+    bodyZh: '底部配置双标准 IP68 M8 金属防水接口与 4-pin Grove 即插即用模式，无需重新画板或焊接即可按需切换 Grove Vision AI V2 视觉舱、百叶箱环境舱（Grove BME280 / SGP40）及其他 Grove 生态传感器，一套底座适配多种研究场景。',
+  },
+  {
+    axis: 'AXIS 2 · SOLAR & SWAPPABLE POWER',
+    axisZh: 'AXIS 2 · 太阳能前盖与可换电背夹',
+    title: 'Field-Rugged Power & Weatherproof 3D-Printed Enclosure',
+    titleZh: '单晶太阳能 + 4×21700 滑轨电池背夹，专为长期野外而生',
+    body: 'A 3D-printed bezel houses a monocrystalline solar panel over a silicone waterproof gasket, while the rear slide-on battery backpack (4 × 21700 cells) and rugged pole/tree clamps keep deployments running continuously across seasons.',
+    bodyZh: '前盖集成标准单晶硅太阳能板并配整圈硅胶防水密封垫；后置滑轨式 4×21700 可热插拔电池背夹与抱杆/抱树快装支架，即使遭遇连续阴雨与无网环境，设备依然长期稳定运行。',
+  },
+];
+
 const availableNow = [
   {
     en: 'reCamera Edge-AI Vision Node — runs custom YOLO models locally for species counting & behavior detection.',
@@ -201,23 +228,100 @@ const comingNext = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <!-- MakerFaire Offline Guest Keynote Video: TechSmith -->
-      <div class="space-y-4 reveal">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1 m-0" data-en="Featured Keynote · MakerFaire" data-zh="MakerFaire 线下特邀演讲">MakerFaire 线下特邀演讲</p>
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-ink m-0" data-en="Watch Guest Speaker TechSmith on Our Mission" data-zh="特邀嘉宾「TechSmith」现场演讲视频">特邀嘉宾「TechSmith」现场演讲视频</h3>
-          </div>
-          <a href={href('/events/#keynote-techsmith')} class="text-xs font-semibold text-brand-deep hover:underline no-underline" data-en="Also featured in Events →" data-zh="同步收录于活动页 →">同步收录于活动页 →</a>
+  <!-- =========================================================
+       BLOCK 3: DEMO 解决方案（空白米色纸背景 · Clean Blank Paper）
+       位于 MakerFaire 线下特邀演讲之前
+       ========================================================= -->
+  <section id="demo-solution" class="py-16 sm:py-22 bg-paper-blank border-b border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 space-y-10">
+      <!-- Header -->
+      <div class="grid lg:grid-cols-12 gap-6 items-end reveal">
+        <div class="lg:col-span-7 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[2.5px] text-brand-deep m-0" data-en="Demo Solution · Open Datalogger Hardware" data-zh="Demo 解决方案 · OPEN DATALOGGER 硬件拆解">
+            Demo 解决方案 · OPEN DATALOGGER 硬件拆解
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-[1.18] tracking-tight m-0" data-en="LoRa LR2021 Telemetry Meets Plug-and-Play Grove Sensing" data-zh="用 LoRa LR2021 省去导卡时间，以 Plug-and-Play 畅连各类 Grove 传感器">
+            用 LoRa LR2021 省去导卡时间，以 Plug-and-Play 畅连各类 Grove 传感器
+          </h2>
         </div>
-        <TechSmithVideo instanceId="techsmith-home" />
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-base text-muted leading-relaxed m-0" data-en="Instead of custom wiring every field deployment from scratch, our modular demo pairs long-range LoRa LR2021 backhaul with snap-in Grove sensor pods — so scientists spend time on ecology, not cabling and SD cards." data-zh="为了不再让每个野外科研团队从零焊接、翻山取卡，我们的开源 Demo 用三轴模块化结构把远距回传、户外供电与即插即用传感整合在同一套三防底座里。">
+            为了不再让每个野外科研团队从零焊接、翻山取卡，我们的开源 Demo 用三轴模块化结构把远距回传、户外供电与即插即用传感整合在同一套三防底座里。
+          </p>
+        </div>
+      </div>
+
+      <!-- Exploded Hardware Architecture + 3 Engineering Pillars -->
+      <div class="grid lg:grid-cols-12 gap-7 items-center reveal">
+        <!-- Left 7 cols: Exploded CAD Diagram -->
+        <div class="lg:col-span-7">
+          <figure class="m-0 rounded-2xl border border-line bg-[#f6f7f8] overflow-hidden shadow-[0_6px_24px_rgba(30,35,28,0.05)]">
+            <div class="px-3 sm:px-5 pt-2 pb-4">
+              <Picture
+                src={ASSETS['demo-architecture']}
+                alt="Open Datalogger modular hardware exploded diagram featuring Top LoRa LR2021 RF expansion, Rear swappable 4x21700 battery backpack, and Bottom plug-and-play Grove sensor pods"
+                widths={[640, 1024]}
+                sizes="(min-width: 1024px) 56vw, 100vw"
+                formats={['webp']}
+                quality={88}
+                class="w-full h-auto block rounded-xl"
+              />
+            </div>
+            <figcaption class="px-5 py-3.5 bg-surface-card border-t border-line flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              <span class="font-medium text-ink" data-en="Open Datalogger Three-Axis Modular Exploded Architecture" data-zh="Open Datalogger 三轴模块化硬件拆解图">Open Datalogger 三轴模块化硬件拆解图</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-light text-brand-deep font-mono font-semibold">LoRa LR2021</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-light text-brand-deep font-mono font-semibold">Plug &amp; Play Grove</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-dim text-ink font-mono">IP68 · 4×21700</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Right 5 cols: How It Solves It -->
+        <div class="lg:col-span-5 space-y-4">
+          {demoHighlights.map(item => (
+            <div class="surface-card p-5 space-y-2">
+              <div class="text-[11px] font-mono font-semibold tracking-wider text-brand-deep" data-en={item.axis} data-zh={item.axisZh}>{item.axisZh}</div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-ink leading-snug m-0" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed m-0" data-en={item.body} data-zh={item.bodyZh}>{item.bodyZh}</p>
+            </div>
+          ))}
+
+          <div class="pt-1 flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <a href={href('/docs/hardware/')} class="inline-flex items-center gap-1.5 rounded-full bg-ink hover:bg-brand-deep text-white px-4 py-2 transition-colors no-underline" data-en="Hardware Architecture Docs →" data-zh="查看硬件架构文档 →">
+              查看硬件架构文档 →
+            </a>
+            <a href={href('/docs/sensors/')} class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-card hover:border-brand text-ink px-4 py-2 transition-colors no-underline" data-en="Supported Grove Sensors →" data-zh="查看 Grove 传感器接口文档 →">
+              查看 Grove 传感器接口文档 →
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       BLOCK 3: 六个领域（空白米色纸背景 · Clean Blank Paper）
+       BLOCK 4: MAKERFAIRE 线下特邀演讲（格子背景 · Graph-Paper Grid）
+       ========================================================= -->
+  <section id="keynote" class="py-16 sm:py-20 bg-paper-grid border-b border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 space-y-5 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1 m-0" data-en="Featured Keynote · MakerFaire" data-zh="MakerFaire 线下特邀演讲">MakerFaire 线下特邀演讲</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink m-0" data-en="Watch Guest Speaker TechSmith on Our Mission" data-zh="特邀嘉宾「TechSmith」现场演讲视频">特邀嘉宾「TechSmith」现场演讲视频</h2>
+        </div>
+        <a href={href('/events/#keynote-techsmith')} class="text-xs font-semibold text-brand-deep hover:underline no-underline" data-en="Also featured in Events →" data-zh="同步收录于活动页 →">同步收录于活动页 →</a>
+      </div>
+      <TechSmithVideo instanceId="techsmith-home" />
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 5: 六个领域（空白米色纸背景 · Clean Blank Paper）
        ========================================================= -->
   <section id="domains" class="py-16 sm:py-20 bg-paper-blank border-b border-line">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
