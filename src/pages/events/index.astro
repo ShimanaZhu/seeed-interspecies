@@ -1,0 +1,488 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ASSETS } from '../../data/images.js';
+import { UPCOMING_EVENTS, INTERVIEWS, OUR_VIDEOS, EVENT_RECAPS } from '../../data/content.js';
+import { ORG_BY_ID } from '../../data/organizations.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const featuredEvent = UPCOMING_EVENTS.find(e => e.featured) || UPCOMING_EVENTS[0];
+const otherEvents = UPCOMING_EVENTS.filter(e => e.id !== featuredEvent.id);
+
+const formatBadges = {
+  article: { en: 'Article', zh: '文章' },
+  'landscape-video': { en: '16:9 Video', zh: '横屏视频' },
+  'short-video': { en: '9:16 Short', zh: '竖屏短视频' },
+};
+---
+
+<BaseLayout
+  title="活动与采访 — Seeed · Interspecies"
+  description="Upcoming workshops & field events, partner interviews (articles + videos), original videos, and past event recaps."
+  activeNav="events"
+  contentGroup="events"
+>
+  <!-- Page Header -->
+  <section class="bg-white border-b border-line py-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Events & Stories" data-zh="活动与内容">活动与内容</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink mb-2" data-en="What We’re Building Together & Saying in the Field" data-zh="我们做了什么、和谁在一起、说了什么">
+          我们做了什么、和谁在一起、说了什么
+        </h1>
+        <p class="text-sm text-muted max-w-2xl m-0" data-en="Live workshops, partner interviews (combining articles, full videos & vertical clips), original field films, and past event recaps." data-zh="正在举行的工作坊与论坛、对合作方的深度采访（博客与视频合为一条）、自制产品与野外视频，以及往期活动回顾。">
+          正在举行的工作坊与论坛、对合作方的深度采访（博客与视频合为一条）、自制产品与野外视频，以及往期活动回顾。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <a href="#upcoming" class="px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-brand text-ink no-underline font-medium" data-en="Upcoming" data-zh="正在举行">正在举行</a>
+        <a href="#interviews" class="px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-brand text-ink no-underline font-medium" data-en="Interviews" data-zh="合作方采访">合作方采访</a>
+        <a href="#videos" class="px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-brand text-ink no-underline font-medium" data-en="Our Videos" data-zh="自制视频">自制视频</a>
+        <a href="#recaps" class="px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-brand text-ink no-underline font-medium" data-en="Recaps" data-zh="活动回顾">活动回顾</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 1: 正在举行的活动（最近一场大图置顶 + 其余列表，带报名按钮）
+       ========================================================= -->
+  <section id="upcoming" class="py-14 bg-surface">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="mb-7">
+        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="01 · Ongoing & Upcoming Events" data-zh="01 · 正在举行的活动">01 · 正在举行的活动</p>
+        <h2 class="font-display text-2xl font-bold text-ink m-0" data-en="Forums, Field Workshops & Hackathons" data-zh="论坛、工作坊、展会与田野活动">论坛、工作坊、展会与田野活动</h2>
+      </div>
+
+      <!-- Nearest Event: Large Featured Card -->
+      <div class="surface-card overflow-hidden grid lg:grid-cols-12 mb-6">
+        <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[340px] bg-surface-dim">
+          <Picture
+            src={ASSETS[featuredEvent.imgKey]}
+            alt={featuredEvent.title}
+            widths={[480, 960]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            formats={['webp']}
+            quality={78}
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-4 left-4 flex items-center gap-2">
+            <span class="rounded-full bg-brand text-[#141c17] text-xs font-bold px-3 py-1" data-en="Next Up" data-zh="最近一场">最近一场</span>
+            <span class="rounded-full bg-white/92 text-ink text-xs font-semibold px-3 py-1" data-en={featuredEvent.modeLabel} data-zh={featuredEvent.modeLabelZh}>{featuredEvent.modeLabelZh}</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div>
+            <div class="text-xs font-semibold text-brand-deep uppercase tracking-wider mb-2" data-en={featuredEvent.category} data-zh={featuredEvent.categoryZh}>{featuredEvent.categoryZh}</div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-ink mb-3" data-en={featuredEvent.title} data-zh={featuredEvent.titleZh}>{featuredEvent.titleZh}</h3>
+            <div class="space-y-1.5 text-xs text-muted mb-4">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-ink" data-en="Date:" data-zh="日期：">日期：</span>
+                <span data-en={featuredEvent.date} data-zh={featuredEvent.dateZh}>{featuredEvent.dateZh}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-ink" data-en="Location:" data-zh="地点：">地点：</span>
+                <span data-en={featuredEvent.location} data-zh={featuredEvent.locationZh}>{featuredEvent.locationZh}</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted leading-relaxed m-0" data-en={featuredEvent.summary} data-zh={featuredEvent.summaryZh}>{featuredEvent.summaryZh}</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="register-event-btn inline-flex items-center gap-2 rounded-full bg-brand hover:bg-brand-dim text-white text-sm font-semibold px-6 py-2.5 border-0 cursor-pointer transition-colors"
+              data-event-title={featuredEvent.titleZh}
+              data-event-title-en={featuredEvent.title}
+              data-en="Register Now →"
+              data-zh="立即报名 →"
+            >
+              立即报名 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remaining Upcoming Events -->
+      <div class="grid md:grid-cols-2 gap-5">
+        {otherEvents.map(ev => (
+          <div class="surface-card surface-card-hover p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold text-brand-deep" data-en={ev.category} data-zh={ev.categoryZh}>{ev.categoryZh}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-surface-dim text-ink" data-en={ev.modeLabel} data-zh={ev.modeLabelZh}>{ev.modeLabelZh}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink mb-2" data-en={ev.title} data-zh={ev.titleZh}>{ev.titleZh}</h3>
+              <div class="text-xs text-muted space-y-1 mb-3">
+                <div><span data-en={ev.date} data-zh={ev.dateZh}>{ev.dateZh}</span></div>
+                <div><span data-en={ev.location} data-zh={ev.locationZh}>{ev.locationZh}</span></div>
+              </div>
+              <p class="text-xs text-muted leading-relaxed m-0" data-en={ev.summary} data-zh={ev.summaryZh}>{ev.summaryZh}</p>
+            </div>
+            <div class="pt-3 border-t border-line">
+              <button
+                type="button"
+                class="register-event-btn inline-flex items-center gap-1.5 rounded-full bg-ink hover:bg-brand-deep text-white text-xs font-semibold px-4 py-2 border-0 cursor-pointer transition-colors"
+                data-event-title={ev.titleZh}
+                data-event-title-en={ev.title}
+                data-en="Register →"
+                data-zh="报名参加 →"
+              >
+                报名参加 →
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 2: 采访，也就是博客（一条内容含多种形式：文章/横屏视频/竖屏短视频）
+       ========================================================= -->
+  <section id="interviews" class="py-14 bg-white border-y border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="mb-7">
+        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="02 · Partner Interviews (Blog)" data-zh="02 · 合作方采访（博客）">02 · 合作方采访（博客）</p>
+        <h2 class="font-display text-2xl font-bold text-ink mb-1" data-en="One Interview, Every Format in One Place" data-zh="一次采访，一条内容，集齐文章、横屏与竖屏视频">一次采访，一条内容，集齐文章、横屏与竖屏视频</h2>
+        <p class="text-sm text-muted m-0" data-en="Click any organization name to visit their Community page, or open the interview for full text, video, quotes, and linked works." data-zh="点击机构名直接进入社区页的机构主页；点进采访可一站式查看全文、横屏完整视频、竖屏短视频及引用的作品。">
+          点击机构名直接进入社区页的机构主页；点进采访可一站式查看全文、横屏完整视频、竖屏短视频及引用的作品。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {INTERVIEWS.map(iv => {
+          const org = ORG_BY_ID[iv.orgId];
+          return (
+            <article class="surface-card surface-card-hover overflow-hidden flex flex-col">
+              <a href={href(`/events/interviews/${iv.slug}/`)} class="block h-44 bg-surface-dim overflow-hidden relative no-underline">
+                <Picture
+                  src={ASSETS[iv.coverImgKey]}
+                  alt={iv.title}
+                  widths={[480, 960]}
+                  sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
+                  formats={['webp']}
+                  quality={78}
+                  class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300"
+                />
+                <span class="absolute top-3 left-3 text-[11px] font-mono bg-white/92 text-ink px-2.5 py-0.5 rounded-full shadow-sm">{iv.date}</span>
+              </a>
+              <div class="p-5 flex-1 flex flex-col">
+                <!-- Clickable Org Name -> /community/orgs/<orgId>/ -->
+                <div class="text-xs mb-2 flex flex-wrap items-center gap-1.5">
+                  {org && (
+                    <a href={href(`/community/orgs/${org.id}/`)} class="font-semibold text-brand-deep hover:underline no-underline" data-en={org.name} data-zh={org.nameZh}>
+                      {org.nameZh}
+                    </a>
+                  )}
+                  <span class="text-muted">·</span>
+                  <span class="text-muted" data-en={iv.interviewee} data-zh={iv.intervieweeZh}>{iv.intervieweeZh}</span>
+                </div>
+
+                <a href={href(`/events/interviews/${iv.slug}/`)} class="font-display font-bold text-base text-ink hover:text-brand-deep no-underline mb-2" data-en={iv.title} data-zh={iv.titleZh}>
+                  {iv.titleZh}
+                </a>
+                <p class="text-xs text-muted leading-relaxed mb-4 flex-1" data-en={iv.summary} data-zh={iv.summaryZh}>{iv.summaryZh}</p>
+
+                <!-- Formats present in this interview -->
+                <div class="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    {iv.formats.map(f => (
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-dim text-ink/80" data-en={formatBadges[f].en} data-zh={formatBadges[f].zh}>
+                        {formatBadges[f].zh}
+                      </span>
+                    ))}
+                  </div>
+                  <a href={href(`/events/interviews/${iv.slug}/`)} class="text-xs font-semibold text-brand-deep hover:underline no-underline" data-en="Open →" data-zh="查看采访 →">查看采访 →</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 3: 我们自己做的视频（标明横屏 16:9 或竖屏 9:16）
+       ========================================================= -->
+  <section id="videos" class="py-14 bg-[#f3f7ee]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="mb-7">
+        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="03 · Original Videos" data-zh="03 · 我们自己做的视频">03 · 我们自己做的视频</p>
+        <h2 class="font-display text-2xl font-bold text-ink m-0" data-en="Product Explainers, Field Shoots & Event Films" data-zh="讲产品的、拍野外的、记录活动的">讲产品的、拍野外的、记录活动的</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {OUR_VIDEOS.map(vid => {
+          const isVertical = vid.orientation === 'vertical';
+          return (
+            <div class="surface-card surface-card-hover overflow-hidden flex flex-col">
+              <div
+                class="video-preview-trigger relative h-44 bg-[#141d17] overflow-hidden cursor-pointer group"
+                data-vid-title={vid.titleZh}
+                data-vid-title-en={vid.title}
+                data-vid-desc={vid.descZh}
+                data-vid-desc-en={vid.desc}
+                data-vid-duration={vid.duration}
+                data-vid-orientation={vid.orientation}
+                data-vid-work={href(`/community/works/${vid.relatedProjectId}/`)}
+              >
+                <Picture
+                  src={ASSETS[vid.coverImgKey]}
+                  alt={vid.title}
+                  widths={[480, 960]}
+                  sizes="(min-width: 1024px) 24vw, 50vw"
+                  formats={['webp']}
+                  quality={78}
+                  class="w-full h-full object-cover opacity-80 group-hover:scale-[1.03] transition-transform duration-300"
+                />
+                <div class="absolute inset-0 bg-black/25 flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full bg-brand text-[#141c17] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+                <span class={`absolute top-3 left-3 text-[10px] font-bold px-2.5 py-0.5 rounded-full ${isVertical ? 'bg-amber-400 text-[#1a221c]' : 'bg-white/92 text-ink'}`} data-en={isVertical ? 'Vertical 9:16' : 'Landscape 16:9'} data-zh={isVertical ? '竖屏 9:16' : '横屏 16:9'}>
+                  {isVertical ? '竖屏 9:16' : '横屏 16:9'}
+                </span>
+                <span class="absolute bottom-2.5 right-2.5 text-[11px] font-mono bg-black/75 text-white px-2 py-0.5 rounded">{vid.duration}</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col">
+                <div class="text-[11px] text-brand-deep font-semibold mb-1" data-en={vid.category} data-zh={vid.categoryZh}>{vid.categoryZh} · {vid.date}</div>
+                <h3 class="font-display font-bold text-sm text-ink mb-2" data-en={vid.title} data-zh={vid.titleZh}>{vid.titleZh}</h3>
+                <p class="text-xs text-muted leading-relaxed m-0 flex-1" data-en={vid.desc} data-zh={vid.descZh}>{vid.descZh}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 4: 活动回顾（按时间从近到远：文字 + 一组照片 + 回顾视频）
+       ========================================================= -->
+  <section id="recaps" class="py-14 bg-white border-t border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="mb-8">
+        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="04 · Event Recaps" data-zh="04 · 活动回顾">04 · 活动回顾</p>
+        <h2 class="font-display text-2xl font-bold text-ink m-0" data-en="Archive of Field Sprints & Roundtables" data-zh="按时间从近到远，回顾每一场同行">按时间从近到远，回顾每一场同行</h2>
+      </div>
+
+      <div class="space-y-8">
+        {EVENT_RECAPS.map(recap => (
+          <article id={recap.id} class="surface-card p-6 sm:p-8 space-y-5 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <div class="text-xs text-muted mb-1.5 flex flex-wrap items-center gap-2">
+                  <span class="font-mono font-semibold text-brand-deep" data-en={recap.date} data-zh={recap.dateZh}>{recap.dateZh}</span>
+                  <span>·</span>
+                  <span data-en={recap.location} data-zh={recap.locationZh}>{recap.locationZh}</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-ink m-0" data-en={recap.title} data-zh={recap.titleZh}>{recap.titleZh}</h3>
+              </div>
+              {recap.linkedInterviewSlug && (
+                <a href={href(`/events/interviews/${recap.linkedInterviewSlug}/`)} class="inline-flex items-center gap-1 text-xs font-semibold text-brand-deep hover:underline no-underline shrink-0" data-en="Related Interview →" data-zh="查看现场采访 →">
+                  查看现场采访 →
+                </a>
+              )}
+            </div>
+
+            <p class="text-sm text-ink/85 leading-relaxed m-0 max-w-4xl" data-en={recap.summary} data-zh={recap.summaryZh}>{recap.summaryZh}</p>
+
+            <!-- Photo Set -->
+            <div class="grid sm:grid-cols-3 gap-3.5">
+              {recap.photos.map(photo => (
+                <figure class="m-0 rounded-xl overflow-hidden border border-line bg-surface">
+                  <div class="h-36 overflow-hidden">
+                    <Picture
+                      src={ASSETS[photo.imgKey]}
+                      alt={photo.caption}
+                      widths={[480, 960]}
+                      sizes="(min-width: 640px) 30vw, 100vw"
+                      formats={['webp']}
+                      quality={78}
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <figcaption class="px-3 py-2 text-[11px] text-muted" data-en={photo.caption} data-zh={photo.captionZh}>{photo.captionZh}</figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <!-- Recap Video Strip -->
+            <div class="rounded-xl bg-[#16201a] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <button
+                  type="button"
+                  class="video-preview-trigger w-10 h-10 rounded-full bg-brand text-[#141c17] flex items-center justify-center border-0 cursor-pointer shrink-0"
+                  data-vid-title={recap.videoTitleZh}
+                  data-vid-title-en={recap.videoTitle}
+                  data-vid-desc={recap.summaryZh}
+                  data-vid-desc-en={recap.summary}
+                  data-vid-duration={recap.videoDuration}
+                  data-vid-orientation="landscape"
+                  data-vid-work={recap.linkedInterviewSlug ? href(`/events/interviews/${recap.linkedInterviewSlug}/`) : href('/community/works/')}
+                  aria-label="Play recap video"
+                >
+                  <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <div>
+                  <div class="text-[11px] font-mono text-brand" data-en={`Recap Video · ${recap.videoDuration}`} data-zh={`回顾视频 · ${recap.videoDuration}`}>回顾视频 · {recap.videoDuration}</div>
+                  <div class="text-sm font-medium" data-en={recap.videoTitle} data-zh={recap.videoTitleZh}>{recap.videoTitleZh}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="video-preview-trigger rounded-full border border-white/25 hover:bg-white/10 text-white text-xs font-medium px-4 py-1.5 bg-transparent cursor-pointer shrink-0"
+                data-vid-title={recap.videoTitleZh}
+                data-vid-title-en={recap.videoTitle}
+                data-vid-desc={recap.summaryZh}
+                data-vid-desc-en={recap.summary}
+                data-vid-duration={recap.videoDuration}
+                data-vid-orientation="landscape"
+                data-vid-work={recap.linkedInterviewSlug ? href(`/events/interviews/${recap.linkedInterviewSlug}/`) : href('/community/works/')}
+                data-en="Play Recap"
+                data-zh="播放回顾视频"
+              >
+                播放回顾视频
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Registration Modal -->
+  <div id="event-register-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-line">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <div class="text-xs font-semibold text-brand-deep uppercase tracking-wider" data-en="Event Registration" data-zh="活动报名">活动报名</div>
+          <h3 id="reg-event-name" class="font-display font-bold text-lg text-ink mt-1 m-0"></h3>
+        </div>
+        <button type="button" id="close-reg-modal" class="w-8 h-8 rounded-full bg-surface-dim text-muted border-0 cursor-pointer">✕</button>
+      </div>
+      <form id="event-reg-form" class="space-y-3.5">
+        <input type="text" required class="w-full rounded-xl border border-line px-3.5 py-2.5 text-sm" data-placeholder-en="Your name" data-placeholder-zh="你的姓名" placeholder="你的姓名" />
+        <input type="email" required class="w-full rounded-xl border border-line px-3.5 py-2.5 text-sm" data-placeholder-en="Email address" data-placeholder-zh="联系邮箱" placeholder="联系邮箱" />
+        <input type="text" class="w-full rounded-xl border border-line px-3.5 py-2.5 text-sm" data-placeholder-en="Organization / Lab (optional)" data-placeholder-zh="所属机构 / 实验室（选填）" placeholder="所属机构 / 实验室（选填）" />
+        <button type="submit" class="w-full rounded-full bg-brand hover:bg-brand-dim text-white font-semibold text-sm py-2.5 border-0 cursor-pointer" data-en="Confirm Registration" data-zh="确认报名">确认报名</button>
+      </form>
+      <div id="event-reg-done" class="hidden py-5 text-center space-y-2">
+        <div class="text-brand-deep font-bold text-lg">✓</div>
+        <p class="text-sm font-semibold text-ink m-0" data-en="Registration received! Calendar invite will be emailed shortly." data-zh="报名信息已收到！活动日程与参会方式将发送至你的邮箱。">报名信息已收到！活动日程与参会方式将发送至你的邮箱。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Preview Modal (supports Landscape 16:9 AND Vertical 9:16 Phone Frame) -->
+  <div id="video-player-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-[#131b16] text-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-white/10">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="vp-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand text-[#141c17]"></span>
+          <h3 id="vp-title" class="font-display font-bold text-lg text-white mt-2 m-0"></h3>
+        </div>
+        <button type="button" id="close-vp-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white border-0 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Landscape stage -->
+      <div id="vp-landscape" class="rounded-xl bg-[#0d130f] border border-white/10 aspect-video flex flex-col justify-between p-5 mb-4">
+        <div class="text-xs font-mono text-brand flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand"></span> 16:9 · <span id="vp-dur-l"></span></div>
+        <div class="text-center space-y-2 my-auto">
+          <div class="w-12 h-12 rounded-full bg-brand/20 text-brand flex items-center justify-center mx-auto">▶</div>
+          <p id="vp-desc-l" class="text-sm text-white/85 max-w-md mx-auto m-0"></p>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden"><div class="h-full w-2/5 bg-brand rounded-full"></div></div>
+      </div>
+
+      <!-- Vertical Phone Frame stage -->
+      <div id="vp-vertical" class="hidden py-2 mb-4">
+        <div class="phone-frame">
+          <div class="phone-frame-notch"></div>
+          <div class="phone-frame-screen p-5 flex flex-col justify-between text-white">
+            <div class="pt-5 text-[11px] font-mono text-brand text-center">9:16 SHORT · <span id="vp-dur-v"></span></div>
+            <div class="text-center space-y-3 my-auto">
+              <div class="w-12 h-12 rounded-full bg-brand text-[#141c17] flex items-center justify-center mx-auto font-bold">▶</div>
+              <p id="vp-desc-v" class="text-xs text-white/90 leading-relaxed m-0"></p>
+            </div>
+            <div class="w-full h-1 rounded-full bg-white/20 overflow-hidden"><div class="h-full w-1/2 bg-brand rounded-full"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <a id="vp-work-link" href="#" class="text-xs font-semibold text-brand hover:underline no-underline" data-en="View Related Work / Interview →" data-zh="查看关联作品 / 采访 →">查看关联作品 / 采访 →</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const getLang = () => (window.__i18n && window.__i18n.lang) || 'zh';
+
+  // Registration Modal
+  const regModal = document.getElementById('event-register-modal');
+  const regName = document.getElementById('reg-event-name');
+  const regForm = document.getElementById('event-reg-form');
+  const regDone = document.getElementById('event-reg-done');
+
+  document.querySelectorAll('.register-event-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!regModal) return;
+      if (regName) regName.textContent = getLang() === 'en' ? btn.dataset.eventTitleEn : btn.dataset.eventTitle;
+      regForm?.classList.remove('hidden');
+      regDone?.classList.add('hidden');
+      regModal.classList.add('open');
+    });
+  });
+  document.getElementById('close-reg-modal')?.addEventListener('click', () => regModal?.classList.remove('open'));
+  regModal?.addEventListener('click', (e) => { if (e.target === regModal) regModal.classList.remove('open'); });
+  regForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    regForm.reset();
+    regForm.classList.add('hidden');
+    regDone?.classList.remove('hidden');
+  });
+
+  // Video Preview Modal (16:9 vs 9:16 Phone Frame)
+  const vpModal = document.getElementById('video-player-modal');
+  const vpLandscape = document.getElementById('vp-landscape');
+  const vpVertical = document.getElementById('vp-vertical');
+  const vpTitle = document.getElementById('vp-title');
+  const vpBadge = document.getElementById('vp-badge');
+  const vpWorkLink = document.getElementById('vp-work-link');
+
+  document.querySelectorAll('.video-preview-trigger').forEach(el => {
+    el.addEventListener('click', () => {
+      if (!vpModal) return;
+      const lang = getLang();
+      const isVert = el.dataset.vidOrientation === 'vertical';
+      const title = lang === 'en' ? el.dataset.vidTitleEn : el.dataset.vidTitle;
+      const desc = lang === 'en' ? el.dataset.vidDescEn : el.dataset.vidDesc;
+      const dur = el.dataset.vidDuration || '01:00';
+
+      if (vpTitle) vpTitle.textContent = title || '';
+      if (vpBadge) vpBadge.textContent = isVert ? (lang === 'en' ? 'Vertical 9:16' : '竖屏 9:16') : (lang === 'en' ? 'Landscape 16:9' : '横屏 16:9');
+      if (vpWorkLink) vpWorkLink.href = el.dataset.vidWork || '#';
+
+      if (isVert) {
+        vpLandscape?.classList.add('hidden');
+        vpVertical?.classList.remove('hidden');
+        const dv = document.getElementById('vp-dur-v'); if (dv) dv.textContent = dur;
+        const dsv = document.getElementById('vp-desc-v'); if (dsv) dsv.textContent = desc || '';
+      } else {
+        vpVertical?.classList.add('hidden');
+        vpLandscape?.classList.remove('hidden');
+        const dl = document.getElementById('vp-dur-l'); if (dl) dl.textContent = dur;
+        const dsl = document.getElementById('vp-desc-l'); if (dsl) dsl.textContent = desc || '';
+      }
+      vpModal.classList.add('open');
+    });
+  });
+
+  document.getElementById('close-vp-modal')?.addEventListener('click', () => vpModal?.classList.remove('open'));
+  vpModal?.addEventListener('click', (e) => { if (e.target === vpModal) vpModal.classList.remove('open'); });
+</script>

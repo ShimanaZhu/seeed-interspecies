@@ -1,0 +1,110 @@
+---
+import CommunityLayout from '../../components/CommunityLayout.astro';
+import { PROJECTS, TONE_LABELS } from '../../data/projects.js';
+import { ORG_BY_ID } from '../../data/organizations.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const serialized = PROJECTS.map(p => ({
+  id: p.id,
+  name: p.name,
+  nameZh: p.nameZh,
+  location: p.location,
+  locationZh: p.locationZh,
+  summary: p.summary,
+  summaryZh: p.summaryZh,
+  tone: p.tone,
+  orgId: p.orgId,
+  orgName: ORG_BY_ID[p.orgId]?.name || '',
+  orgNameZh: ORG_BY_ID[p.orgId]?.nameZh || '',
+  interviewId: p.interviewId || '',
+}));
+---
+
+<CommunityLayout
+  title="我的收藏 — 作品社区 | Seeed · Interspecies"
+  description="Your bookmarked wildlife and ecological works."
+  activeSidebar="favorites"
+>
+  <div class="space-y-6">
+    <div>
+      <h1 class="font-display text-2xl font-bold text-ink mb-1" data-en="Saved Works" data-zh="我的收藏">我的收藏</h1>
+      <p class="text-sm text-muted m-0" data-en="Click ☆ on any field work to bookmark it here for quick comparison and replication." data-zh="在全部作品或作品详情页点击 ☆ 收藏后，会同步汇总到这里方便对比和复现。">
+        在全部作品或作品详情页点击 ☆ 收藏后，会同步汇总到这里方便对比和复现。
+      </p>
+    </div>
+
+    <div id="fav-works-grid" class="grid md:grid-cols-2 gap-4"></div>
+
+    <div id="fav-works-empty" class="surface-card p-10 text-center space-y-3">
+      <div class="text-2xl">☆</div>
+      <h2 class="font-display font-bold text-base text-ink m-0" data-en="No saved works yet" data-zh="还没有收藏任何作品">还没有收藏任何作品</h2>
+      <p class="text-sm text-muted m-0" data-en="Explore All Works and star deployments relevant to your research species or habitat." data-zh="去「全部作品」逛逛，收藏与你研究场景相关的实地案例。">
+        去「全部作品」逛逛，收藏与你研究场景相关的实地案例。
+      </p>
+      <div class="pt-2">
+        <a href={href('/community/works/')} class="inline-flex rounded-full bg-brand text-white text-sm font-semibold px-5 py-2 no-underline" data-en="Explore All Works" data-zh="去逛全部作品">去逛全部作品</a>
+      </div>
+    </div>
+  </div>
+</CommunityLayout>
+
+<script type="application/json" id="fav-catalog-data" set:html={JSON.stringify({ items: serialized, base, tones: TONE_LABELS })}></script>
+
+<script>
+  const data = JSON.parse(document.getElementById('fav-catalog-data')?.textContent || '{}');
+  const catalog = data.items || [];
+  const base = data.base || '';
+  const tones = data.tones || {};
+  const grid = document.getElementById('fav-works-grid');
+  const empty = document.getElementById('fav-works-empty');
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+  function renderFavs() {
+    let favIds = [];
+    try { favIds = JSON.parse(localStorage.getItem('interspecies-favorites') || '[]'); } catch (e) {}
+    const items = catalog.filter(p => favIds.includes(p.id));
+    if (!grid || !empty) return;
+    if (!items.length) {
+      grid.innerHTML = '';
+      empty.classList.remove('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+    const lang = (window.__i18n && window.__i18n.lang) || 'zh';
+    grid.innerHTML = items.map(p => {
+      const tone = tones[p.tone] || tones.active;
+      return `
+        <div class="surface-card p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background:${tone.bg};color:${tone.color}">${esc(lang === 'en' ? tone.en : tone.zh)}</span>
+              <button type="button" data-unfav="${esc(p.id)}" class="text-xs text-amber-600 hover:text-muted bg-transparent border-0 cursor-pointer">★ ${lang === 'en' ? 'Remove' : '取消收藏'}</button>
+            </div>
+            <a href="${base}/community/works/${esc(p.id)}/" class="font-display font-bold text-base text-ink hover:text-brand-deep no-underline block mb-1">${esc(lang === 'en' ? p.name : p.nameZh)}</a>
+            <div class="text-xs text-muted mb-2">${esc(lang === 'en' ? p.location : p.locationZh)} · <a href="${base}/community/orgs/${esc(p.orgId)}/" class="text-brand-deep no-underline hover:underline">${esc(lang === 'en' ? p.orgName : p.orgNameZh)}</a></div>
+            <p class="text-xs text-muted leading-relaxed m-0">${esc(lang === 'en' ? p.summary : p.summaryZh)}</p>
+          </div>
+          <div class="pt-3 border-t border-line flex items-center justify-between text-xs">
+            <a href="${base}/community/works/${esc(p.id)}/" class="font-semibold text-ink hover:text-brand-deep no-underline">${lang === 'en' ? 'Open Work →' : '查看详情 →'}</a>
+            ${p.interviewId ? `<a href="${base}/events/interviews/${esc(p.interviewId)}/" class="font-semibold text-brand-deep no-underline">${lang === 'en' ? 'Interview →' : '看采访 →'}</a>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-unfav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = favIds.filter(id => id !== btn.dataset.unfav);
+        localStorage.setItem('interspecies-favorites', JSON.stringify(next));
+        window.dispatchEvent(new CustomEvent('interspecies:favorites-changed'));
+        renderFavs();
+      });
+    });
+  }
+
+  renderFavs();
+  window.addEventListener('interspecies:favorites-changed', renderFavs);
+  document.addEventListener('lang-change', renderFavs);
+</script>

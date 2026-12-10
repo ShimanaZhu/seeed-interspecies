@@ -1,0 +1,237 @@
+---
+import { Picture } from 'astro:assets';
+import CommunityLayout from '../../../components/CommunityLayout.astro';
+import PartnerLogo from '../../../components/PartnerLogo.astro';
+import { ASSETS } from '../../../data/images.js';
+import { PROJECTS, TONE_LABELS } from '../../../data/projects.js';
+import { ORG_BY_ID } from '../../../data/organizations.js';
+import { DOC_BY_SLUG } from '../../../data/docs.js';
+import { INTERVIEW_BY_SLUG } from '../../../data/content.js';
+
+export function getStaticPaths() {
+  return PROJECTS.map(project => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const org = ORG_BY_ID[project.orgId];
+const tone = TONE_LABELS[project.tone];
+const docs = (project.docSlugs || []).map(s => DOC_BY_SLUG[s]).filter(Boolean);
+const interview = project.interviewId ? INTERVIEW_BY_SLUG[project.interviewId] : null;
+---
+
+<CommunityLayout
+  title={`${project.nameZh} — 作品详情 | Seeed · Interspecies`}
+  description={project.desc}
+  activeSidebar="works"
+>
+  <div class="space-y-6">
+    <!-- Breadcrumb -->
+    <nav class="text-xs text-muted flex items-center gap-2" aria-label="Breadcrumb">
+      <a href={href('/community/')} class="text-muted hover:text-brand-deep no-underline" data-en="Community" data-zh="作品社区">作品社区</a>
+      <span>/</span>
+      <a href={href('/community/works/')} class="text-muted hover:text-brand-deep no-underline" data-en="All Works" data-zh="全部作品">全部作品</a>
+      <span>/</span>
+      <span class="text-ink font-medium" data-en={project.name} data-zh={project.nameZh}>{project.nameZh}</span>
+    </nav>
+
+    <!-- 1. 哪个机构做的、在什么地方 + 封面图 + 7. 合作状态 -->
+    <section class="surface-card overflow-hidden">
+      <div class="relative h-64 sm:h-80 bg-surface-dim">
+        <Picture
+          src={ASSETS[project.imgKey]}
+          alt={project.name}
+          widths={[480, 960]}
+          sizes="(min-width: 1024px) 70vw, 100vw"
+          formats={['webp']}
+          quality={78}
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+        <div class="absolute top-4 right-4 flex items-center gap-2">
+          <span class="text-xs font-semibold px-3 py-1 rounded-full shadow-sm" style={`background:${tone.bg};color:${tone.color}`} data-en={tone.en} data-zh={tone.zh}>{tone.zh}</span>
+          <button
+            type="button"
+            id="detail-fav-btn"
+            data-fav-id={project.id}
+            class="rounded-full bg-white/92 hover:bg-white text-ink text-xs font-semibold px-3.5 py-1 border-0 shadow-sm cursor-pointer"
+          >
+            ☆ <span data-en="Save" data-zh="收藏">收藏</span>
+          </button>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-white">
+          <div class="text-xs text-white/85 mb-2 flex flex-wrap items-center gap-2">
+            <span data-en={project.location} data-zh={project.locationZh}>{project.locationZh}</span>
+            <span>·</span>
+            <span>{project.date}</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold m-0 text-white" data-en={project.name} data-zh={project.nameZh}>{project.nameZh}</h1>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-line">
+        {org && (
+          <a href={href(`/community/orgs/${org.id}/`)} class="inline-flex items-center gap-3 no-underline group">
+            <PartnerLogo org={org} size="sm" />
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep" data-en="01 · Organization & Location" data-zh="01 · 实施机构与地点">01 · 实施机构与地点</div>
+              <div class="font-display font-bold text-sm text-ink group-hover:text-brand-deep" data-en={org.name} data-zh={org.nameZh}>{org.nameZh} →</div>
+            </div>
+          </a>
+        )}
+        <div class="flex flex-wrap gap-1.5">
+          {project.filterTags.map(tag => (
+            <a href={href(`/community/works/?tech=${encodeURIComponent(tag)}`)} class="tech-tag">{tag}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 要解决什么问题 -->
+    <section class="surface-card p-6 sm:p-8">
+      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-2" data-en="02 · The Problem" data-zh="02 · 要解决什么问题">02 · 要解决什么问题</div>
+      <p class="text-sm sm:text-base text-ink/90 leading-relaxed m-0" data-en={project.problem} data-zh={project.problemZh}>{project.problemZh}</p>
+    </section>
+
+    <!-- 3. 用了哪些设备 -->
+    <section class="surface-card p-6 sm:p-8">
+      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-4" data-en="03 · Hardware & Devices Used" data-zh="03 · 用了哪些设备">03 · 用了哪些设备</div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {project.devices.map((dev, i) => (
+          <div class="rounded-xl bg-surface border border-line px-4 py-3 text-sm text-ink flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-brand-light text-brand-deep flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">{i + 1}</span>
+            <span data-en={dev} data-zh={project.devicesZh[i]}>{project.devicesZh[i]}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. 做出了什么结果：数据、照片、视频 -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep" data-en="04 · Field Results (Data, Photos & Video)" data-zh="04 · 做出了什么结果（数据、照片与视频）">04 · 做出了什么结果（数据、照片与视频）</div>
+      <p class="text-sm sm:text-base text-ink/90 leading-relaxed m-0" data-en={project.results} data-zh={project.resultsZh}>{project.resultsZh}</p>
+
+      <!-- Key Metrics -->
+      {project.stats && project.stats.length > 0 && (
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {project.stats.map((st, idx) => (
+            <div class="rounded-xl bg-surface border border-line p-4">
+              <div class="font-display font-bold text-xl text-brand-deep" data-en={st.val} data-zh={project.statsZh?.[idx]?.val || st.val}>{project.statsZh?.[idx]?.val || st.val}</div>
+              <div class="text-xs text-muted mt-0.5" data-en={st.lbl} data-zh={project.statsZh?.[idx]?.lbl || st.lbl}>{project.statsZh?.[idx]?.lbl || st.lbl}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <!-- Video preview block if present -->
+      {project.videoDuration && (
+        <div class="rounded-xl bg-[#16201a] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-full bg-brand text-[#141c17] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <div>
+              <div class="text-xs text-brand font-mono">{project.videoDuration} · <span data-en="Field Video" data-zh="实地视频">实地视频</span></div>
+              <div class="text-sm font-medium mt-0.5" data-en={project.videoCaption} data-zh={project.videoCaptionZh}>{project.videoCaptionZh}</div>
+            </div>
+          </div>
+          {interview && (
+            <a href={href(`/events/interviews/${interview.slug}/`)} class="text-xs font-semibold text-brand hover:underline no-underline shrink-0" data-en="Watch in Interview →" data-zh="去采访页观看完整视频 →">
+              去采访页观看完整视频 →
+            </a>
+          )}
+        </div>
+      )}
+
+      {project.link && (
+        <div>
+          <a href={project.link} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline no-underline" data-en={project.linkText || 'External Reference →'} data-zh={project.linkTextZh || '查看外部资料 →'}>
+            {project.linkTextZh || '查看外部资料 →'}
+          </a>
+        </div>
+      )}
+    </section>
+
+    <!-- 5. 是怎么做出来的：链接到文档里对应的章节 -->
+    <section class="surface-card p-6 sm:p-8">
+      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-4" data-en="05 · How It Was Built (Documentation)" data-zh="05 · 是怎么做出来的（对应文档章节）">05 · 是怎么做出来的（对应文档章节）</div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {docs.map(doc => (
+          <a href={href(`/docs/${doc.slug}/`)} class="group block rounded-xl border border-line hover:border-brand/50 bg-surface p-4 no-underline transition-colors">
+            <div class="text-[11px] font-mono text-brand-deep mb-1">CHAPTER {doc.num}</div>
+            <div class="font-display font-bold text-sm text-ink group-hover:text-brand-deep mb-1" data-en={doc.title} data-zh={doc.titleZh}>{doc.titleZh}</div>
+            <div class="text-xs text-muted line-clamp-2" data-en={doc.summary} data-zh={doc.summaryZh}>{doc.summaryZh}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 6. 这个机构的采访：链接到活动页 -->
+    <section class="surface-card p-6 sm:p-8">
+      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-4" data-en="06 · Team Interview" data-zh="06 · 这个机构的采访">06 · 这个机构的采访</div>
+      {interview ? (
+        <a href={href(`/events/interviews/${interview.slug}/`)} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-surface border border-line hover:border-brand/50 p-5 no-underline transition-colors">
+          <div>
+            <div class="text-xs text-muted mb-1">{interview.date} · <span data-en={interview.interviewee} data-zh={interview.intervieweeZh}>{interview.intervieweeZh}</span></div>
+            <div class="font-display font-bold text-base text-ink group-hover:text-brand-deep mb-1" data-en={interview.title} data-zh={interview.titleZh}>{interview.titleZh}</div>
+            <div class="text-xs text-muted" data-en={interview.summary} data-zh={interview.summaryZh}>{interview.summaryZh}</div>
+          </div>
+          <span class="inline-flex items-center rounded-full bg-brand text-white text-xs font-semibold px-4 py-2 shrink-0" data-en="Read Interview →" data-zh="看采访 →">看采访 →</span>
+        </a>
+      ) : (
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-surface border border-line p-4">
+          <span class="text-sm text-muted" data-en="No recorded interview yet — explore other partner stories in Events." data-zh="该团队的专访正在筹备中，先去活动页看看其他合作方的实地采访。">该团队的专访正在筹备中，先去活动页看看其他合作方的实地采访。</span>
+          <a href={href('/events/#interviews')} class="text-xs font-semibold text-brand-deep hover:underline no-underline shrink-0" data-en="All Interviews →" data-zh="浏览全部采访 →">浏览全部采访 →</a>
+        </div>
+      )}
+    </section>
+
+    <!-- 7. 合作状态 -->
+    <section class="rounded-2xl bg-brand-light border border-brand/30 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-1" data-en="07 · Collaboration Status" data-zh="07 · 合作状态">07 · 合作状态</div>
+        <div class="font-display font-bold text-lg text-ink" data-en={`${tone.en} — ${project.status}`} data-zh={`${tone.zh} · ${project.statusZh}`}>{tone.zh} · {project.statusZh}</div>
+        <p class="text-xs text-muted mt-1 m-0" data-en="Want to replicate this deployment in your reserve or co-develop the next phase?" data-zh="想在你的站点复制这套部署，或参与下一阶段共创？欢迎直接与我们联系。">
+          想在你的站点复制这套部署，或参与下一阶段共创？欢迎直接与我们联系。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a href={href('/docs/quick-start/')} class="rounded-full border border-line bg-white hover:border-brand/50 text-ink text-xs font-semibold px-4 py-2.5 no-underline" data-en="Build One Yourself" data-zh="按文档动手复现">按文档动手复现</a>
+        <a href={`mailto:sustainability@seeed.cc?subject=Collaborate%20on%20${encodeURIComponent(project.name)}`} class="rounded-full bg-ink hover:bg-brand-deep text-white text-xs font-semibold px-4 py-2.5 no-underline" data-en="Join Collaboration" data-zh="联系加入合作">联系加入合作</a>
+      </div>
+    </section>
+  </div>
+</CommunityLayout>
+
+<script>
+  const favBtn = document.getElementById('detail-fav-btn');
+  if (favBtn) {
+    const id = favBtn.dataset.favId;
+    function getFavs() {
+      try { return JSON.parse(localStorage.getItem('interspecies-favorites') || '[]'); } catch (e) { return []; }
+    }
+    function syncBtn() {
+      const saved = getFavs().includes(id);
+      const lang = (window.__i18n && window.__i18n.lang) || 'zh';
+      favBtn.innerHTML = saved
+        ? `★ <span>${lang === 'en' ? 'Saved' : '已收藏'}</span>`
+        : `☆ <span>${lang === 'en' ? 'Save' : '收藏'}</span>`;
+      favBtn.style.color = saved ? '#b4690e' : '';
+    }
+    syncBtn();
+    favBtn.addEventListener('click', () => {
+      const favs = new Set(getFavs());
+      if (favs.has(id)) favs.delete(id);
+      else favs.add(id);
+      localStorage.setItem('interspecies-favorites', JSON.stringify([...favs]));
+      syncBtn();
+      window.dispatchEvent(new CustomEvent('interspecies:favorites-changed'));
+    });
+    document.addEventListener('lang-change', syncBtn);
+  }
+</script>

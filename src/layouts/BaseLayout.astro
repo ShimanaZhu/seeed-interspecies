@@ -2,23 +2,32 @@
 import '../styles/global.css';
 import spaceGrotesk from '../assets/fonts/space-grotesk-latin.woff2?url';
 import playfairDisplay from '../assets/fonts/playfair-display-latin.woff2?url';
-const { title, description } = Astro.props;
+import SiteNav from '../components/SiteNav.astro';
+import Footer from '../components/Footer.astro';
+
+const {
+  title = 'Interspecies — Seeed Studio | Open Datalogger Platform',
+  description = 'Open hardware and edge-AI platform for animal behavior, ecological monitoring, and interspecies research.',
+  activeNav = 'home',
+  contentGroup = 'home',
+} = Astro.props;
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content={description}>
   <meta name="theme-color" content="#8FC31F">
-  <meta property="og:title" content="Interspecies — Seeed">
-  <meta property="og:description" content="Open hardware for animal behavior research, environmental sensing.">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
   <meta property="og:url" content={`${Astro.site}`}>
   <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={playfairDisplay} as="font" type="font/woff2" crossorigin>
-  <script is:inline>
+  <script is:inline define:vars={{ contentGroup }}>
+    window.__odlContentGroup = contentGroup;
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -35,11 +44,8 @@ const { title, description } = Astro.props;
         document.head.appendChild(script);
       }
       function schedule() {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadGtag, { timeout: 2000 });
-        } else {
-          setTimeout(loadGtag, 1200);
-        }
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 2000 });
+        else setTimeout(loadGtag, 1200);
       }
       if (document.readyState === 'complete') schedule();
       else window.addEventListener('load', schedule, { once: true });
@@ -47,8 +53,12 @@ const { title, description } = Astro.props;
     })();
   </script>
 </head>
-<body>
-  <slot />
+<body class="min-h-screen flex flex-col bg-surface text-ink">
+  <SiteNav activeNav={activeNav} />
+  <main class="flex-1">
+    <slot />
+  </main>
+  <Footer />
   <script>
     import '../i18n/i18n.js';
   </script>

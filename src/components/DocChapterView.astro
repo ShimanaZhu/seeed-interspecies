@@ -1,0 +1,161 @@
+---
+import { Picture } from 'astro:assets';
+import DocsLayout from './DocsLayout.astro';
+import { DOC_CHAPTERS } from '../data/docs.js';
+import { PROJECTS } from '../data/projects.js';
+import { ORG_BY_ID } from '../data/organizations.js';
+import { ASSETS } from '../data/images.js';
+
+const { chapter } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const idx = DOC_CHAPTERS.findIndex(c => c.slug === chapter.slug);
+const prevChapter = idx > 0 ? DOC_CHAPTERS[idx - 1] : null;
+const nextChapter = idx < DOC_CHAPTERS.length - 1 ? DOC_CHAPTERS[idx + 1] : null;
+
+// "谁这样用了" — match works that reference this doc chapter (or fallback to flagship works for faq/changelog)
+let matchedProjects = PROJECTS.filter(p => (p.docSlugs || []).includes(chapter.slug));
+if (matchedProjects.length === 0) {
+  matchedProjects = PROJECTS.slice(0, 3);
+}
+---
+
+<DocsLayout
+  title={`${chapter.titleZh} — 使用文档 | Seeed · Interspecies`}
+  description={chapter.summary}
+  activeSlug={chapter.slug}
+>
+  <div class="surface-card p-6 sm:p-9 space-y-8">
+    <!-- Header -->
+    <header class="pb-6 border-b border-line">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-muted mb-2">
+        <span class="font-mono font-bold text-brand-deep">CHAPTER {chapter.num}</span>
+        <span>·</span>
+        <span data-en={chapter.readTime} data-zh={chapter.readTimeZh}>{chapter.readTimeZh}</span>
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2" data-en={chapter.title} data-zh={chapter.titleZh}>
+        {chapter.titleZh}
+      </h1>
+      <p class="text-sm sm:text-base text-muted leading-relaxed m-0" data-en={chapter.summary} data-zh={chapter.summaryZh}>
+        {chapter.summaryZh}
+      </p>
+    </header>
+
+    <!-- 1. 这一章要做成什么 -->
+    <section>
+      <h2 class="font-display text-lg font-bold text-ink mb-2.5 flex items-center gap-2">
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-brand-light text-brand-deep">1</span>
+        <span data-en="What You Will Accomplish" data-zh="这一章要做成什么">这一章要做成什么</span>
+      </h2>
+      <p class="text-sm text-ink/85 leading-relaxed m-0" data-en={chapter.goal} data-zh={chapter.goalZh}>{chapter.goalZh}</p>
+    </section>
+
+    <!-- 2. 需要准备什么 -->
+    <section>
+      <h2 class="font-display text-lg font-bold text-ink mb-2.5 flex items-center gap-2">
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-brand-light text-brand-deep">2</span>
+        <span data-en="What You Need" data-zh="需要准备什么">需要准备什么</span>
+      </h2>
+      <ul class="space-y-2 list-none p-0 m-0 bg-surface rounded-xl border border-line p-4">
+        {chapter.prereqs.map((item, i) => (
+          <li class="flex items-start gap-2.5 text-sm text-ink/85">
+            <span class="text-brand-deep font-bold mt-0.5">•</span>
+            <span data-en={item} data-zh={chapter.prereqsZh[i]}>{chapter.prereqsZh[i]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 3. 具体步骤 -->
+    <section>
+      <h2 class="font-display text-lg font-bold text-ink mb-3 flex items-center gap-2">
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-brand-light text-brand-deep">3</span>
+        <span data-en="Step-by-Step Guide" data-zh="具体步骤">具体步骤</span>
+      </h2>
+      <div class="space-y-5">
+        {chapter.steps.map(step => (
+          <div class="rounded-xl border border-line p-5 bg-white">
+            <h3 class="font-display font-bold text-sm sm:text-base text-ink mb-2" data-en={step.title} data-zh={step.titleZh}>{step.titleZh}</h3>
+            <p class="text-sm text-muted leading-relaxed m-0" data-en={step.body} data-zh={step.bodyZh}>{step.bodyZh}</p>
+            {step.code && <pre class="doc-code"><code>{step.code}</code></pre>}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. 做完应该看到什么 -->
+    <section class="rounded-xl bg-brand-light border border-brand/30 p-5">
+      <h2 class="font-display text-base font-bold text-brand-deep mb-2 flex items-center gap-2">
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-white text-brand-deep">4</span>
+        <span data-en="What Success Looks Like" data-zh="做完应该看到什么">做完应该看到什么</span>
+      </h2>
+      <p class="text-sm text-ink/85 leading-relaxed m-0" data-en={chapter.expected} data-zh={chapter.expectedZh}>{chapter.expectedZh}</p>
+    </section>
+
+    <!-- 5. 容易出错的地方 -->
+    <section class="rounded-xl bg-amber-50/75 border border-amber-200/80 p-5">
+      <h2 class="font-display text-base font-bold text-amber-900 mb-2.5 flex items-center gap-2">
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-white text-amber-800">5</span>
+        <span data-en="Common Pitfalls" data-zh="容易出错的地方">容易出错的地方</span>
+      </h2>
+      <ul class="space-y-2 list-none p-0 m-0">
+        {chapter.pitfalls.map((pit, i) => (
+          <li class="flex items-start gap-2.5 text-sm text-amber-950/85 leading-relaxed">
+            <span class="font-bold text-amber-700 mt-0.5">!</span>
+            <span data-en={pit} data-zh={chapter.pitfallsZh[i]}>{chapter.pitfallsZh[i]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 谁这样用了 (Cross-link to Community Works) -->
+    <section class="pt-6 border-t border-line">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 class="font-display text-lg font-bold text-ink m-0" data-en="Who Built With This" data-zh="谁这样用了">谁这样用了</h2>
+        <a href={href('/community/works/')} class="text-xs font-semibold text-brand-deep hover:underline no-underline" data-en="All Community Works →" data-zh="查看全部作品 →">查看全部作品 →</a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {matchedProjects.slice(0, 3).map(p => {
+          const org = ORG_BY_ID[p.orgId];
+          return (
+            <a href={href(`/community/works/${p.id}/`)} class="group block rounded-xl border border-line hover:border-brand/50 overflow-hidden bg-surface transition-all no-underline">
+              <div class="h-28 overflow-hidden bg-surface-dim">
+                <Picture
+                  src={ASSETS[p.imgKey]}
+                  alt={p.name}
+                  widths={[480, 960]}
+                  sizes="(min-width: 1024px) 22vw, 50vw"
+                  formats={['webp']}
+                  quality={78}
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                />
+              </div>
+              <div class="p-3.5">
+                <div class="font-display font-bold text-sm text-ink group-hover:text-brand-deep mb-0.5 line-clamp-1" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</div>
+                {org && <div class="text-xs text-muted line-clamp-1" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</div>}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Prev / Next Navigation -->
+    <nav class="pt-6 border-t border-line flex items-center justify-between gap-4" aria-label="Chapter Pagination">
+      {prevChapter ? (
+        <a href={href(`/docs/${prevChapter.slug}/`)} class="inline-flex flex-col text-left no-underline group">
+          <span class="text-[11px] text-muted" data-en="← Previous" data-zh="← 上一章">← 上一章</span>
+          <span class="text-sm font-semibold text-ink group-hover:text-brand-deep" data-en={prevChapter.title} data-zh={prevChapter.titleZh}>{prevChapter.titleZh}</span>
+        </a>
+      ) : <span />}
+
+      {nextChapter ? (
+        <a href={href(`/docs/${nextChapter.slug}/`)} class="inline-flex flex-col text-right no-underline group">
+          <span class="text-[11px] text-muted" data-en="Next →" data-zh="下一章 →">下一章 →</span>
+          <span class="text-sm font-semibold text-ink group-hover:text-brand-deep" data-en={nextChapter.title} data-zh={nextChapter.titleZh}>{nextChapter.titleZh}</span>
+        </a>
+      ) : <span />}
+    </nav>
+  </div>
+</DocsLayout>

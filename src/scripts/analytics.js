@@ -24,7 +24,8 @@ const SCROLL_STEPS = [25, 50, 75, 100];
 function track(name, params) {
   try {
     if (typeof window.gtag !== 'function') return;
-    window.gtag('event', name, Object.assign({ content_group: 'home' }, params || {}));
+    const group = window.__odlContentGroup || 'home';
+    window.gtag('event', name, Object.assign({ content_group: group }, params || {}));
   } catch (err) {
     /* analytics must never break the page */
   }
@@ -45,11 +46,12 @@ function hostOf(href) {
 /* ---------------------------------------------------------------- page view */
 
 function pageView(contentGroup) {
+  const group = contentGroup || window.__odlContentGroup || 'home';
   track('page_view', {
     page_title: document.title,
     page_location: location.href,
     page_path: location.pathname,
-    content_group: contentGroup || 'home',
+    content_group: group,
   });
 }
 
@@ -58,7 +60,7 @@ function pageView(contentGroup) {
 document.addEventListener('odl:pageview', function (event) {
   pageView(event.detail && event.detail.content_group);
 });
-pageView('home');
+pageView(window.__odlContentGroup || 'home');
 
 /* ------------------------------------------------------------ scroll depth */
 

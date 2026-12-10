@@ -1,24 +1,536 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Why from '../components/Why.astro';
-import What from '../components/What.astro';
-import Cases from '../components/Cases.astro';
-import People from '../components/People.astro';
-import Join from '../components/Join.astro';
-import Footer from '../components/Footer.astro';
+import PartnerLogo from '../components/PartnerLogo.astro';
+import { ASSETS } from '../data/images.js';
+import { ORGANIZATIONS, ORG_BY_ID } from '../data/organizations.js';
+import { PROJECTS, PROJECT_BY_ID } from '../data/projects.js';
+import { DOMAINS } from '../data/domains.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const partners = ORGANIZATIONS.filter(o => o.isPartner);
+const featuredWork = PROJECT_BY_ID['tnc'] || PROJECTS[0];
+const featuredOrg = ORG_BY_ID[featuredWork.orgId];
+
+const workflowSteps = [
+  {
+    num: '01',
+    imgKey: 'case-buzzcam',
+    title: 'Capture Signals',
+    titleZh: '采集信号',
+    desc: 'Connect cameras, stereo microphones, GPS, weather, or water probes to one modular field node.',
+    descZh: '用一个模块化野外节点，按需接入视觉、声学、定位、气象或水质传感器。',
+  },
+  {
+    num: '02',
+    imgKey: 'case-crayfish',
+    title: 'On-Device Recognition',
+    titleZh: '设备自己识别',
+    desc: 'Edge AI models filter empty frames and detect species or behaviors directly on the device.',
+    descZh: '端侧 AI 模型在野外本地过滤空拍误触发，自动完成物种识别与行为判定。',
+  },
+  {
+    num: '03',
+    imgKey: 'case-bhutan',
+    title: 'Wireless Backhaul',
+    titleZh: '无线传回',
+    desc: 'Send compact counts and compressed keyframes over LoRa/Mesh or 4G — even without cell towers.',
+    descZh: '通过 LoRa/Mesh 或 4G 仅回传结构化结果与压缩关键帧，无网山区也能稳定送达。',
+  },
+  {
+    num: '04',
+    imgKey: 'case-tnc',
+    title: 'Cloud Analysis',
+    titleZh: '云端分析',
+    desc: 'Track live timelines, receive anomaly alerts, and export open datasets for ecological research.',
+    descZh: '在云端实时查看趋势曲线、触发异常告警，并一键导出标准化科研数据集。',
+  },
+];
+
+const availableNow = [
+  {
+    en: 'reCamera Edge-AI Vision Node — runs custom YOLO models locally for species counting & behavior detection.',
+    zh: 'reCamera 边缘 AI 视觉节点 — 支持端侧运行自定义 YOLO 模型，实现自动物种计数与行为识别。',
+  },
+  {
+    en: 'SenseCAP 4G Data Logger & S700-C Weather Station — proven 24/7 in Deep Bay tidal wetlands.',
+    zh: 'SenseCAP 4G Data Logger 与 S700-C 七合一气象站 — 已在香港后海湾潮汐湿地 24/7 稳定运行。',
+  },
+  {
+    en: 'Mothbox Open Replication Kit v1.4 — BOM, firmware, and Fab Lab CAD ready for local replication.',
+    zh: 'Mothbox 开源复制套件 v1.4 — 完整 BOM、固件与 Fab Lab 外壳图纸已开放，支持本地复现。',
+  },
+  {
+    en: 'Open JSON Schemas & Step-by-Step Docs — 30-minute quick start from unboxing to first packet.',
+    zh: '通用野外数据规范与分步文档 — 开箱到采集第一条数据半小时跑通。',
+  },
+];
+
+const comingNext = [
+  {
+    en: 'Sub-GHz Keyframe Mesh Backhaul (500m–1km) — 90-second real-time wildlife & anti-poaching alerts.',
+    zh: '低功耗远距关键帧组网（500m–1km）— 实现 90 秒级实时物种与异常事件告警。',
+  },
+  {
+    en: 'CollarID Small-Batch Pilot — MIT open multi-species GPS + Meshtastic collar via Seeed Fusion.',
+    zh: 'CollarID 小批量试产 — 与 MIT 联合推进开源低成本多物种追踪项圈工程化。',
+  },
+  {
+    en: '10 Global Fab Lab Replication Sites — expanding open biodiversity deployments across continents.',
+    zh: '全球 10 个 Fab Lab 复制节点 — 将开源监测套件扩展至秘鲁、黄石、不丹与印度等地。',
+  },
+  {
+    en: 'On-Device Bioacoustic & VLM Pipelines — open stereo audio classification and behavioral summaries.',
+    zh: '端侧声学分类与 VLM 行为摘要 — 覆盖更多濒危传粉昆虫与跨物种声学研究场景。',
+  },
+];
 ---
+
 <BaseLayout
-  title="Interspecies — Seeed Studio | Open Hardware for Animal & Ecological Research"
-  description="Seeed Studio serves as the AI hardware and prototyping partner that turns research ideas into real-world systems for animal behavior, environmental signals."
+  title="Seeed · Interspecies — 面向动物与生态研究的开源数据采集平台"
+  description="Open Datalogger for Interspecies: open hardware, edge AI, and wireless sensing turning wildlife research ideas into field-ready systems."
+  activeNav="home"
+  contentGroup="home"
 >
-  <Nav />
-  <Hero />
-  <Why />
-  <What />
-  <Cases />
-  <People />
-  <Join />
-  <Footer />
+  <!-- =========================================================
+       BLOCK 1: 一句话主张 + 邮箱订阅 + 两个按钮（去 GitHub、看作品）
+       ========================================================= -->
+  <section class="home-hero">
+    <div class="home-hero-bg">
+      <Picture
+        src={ASSETS['honeyguide-hero']}
+        alt="Honeyguide bird in the wild"
+        widths={[480, 960]}
+        sizes="100vw"
+        formats={['webp']}
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="home-hero-veil"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 py-20 sm:py-28 lg:py-32">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[2.5px] text-brand mb-4" data-en="Open Datalogger for Interspecies" data-zh="Open Datalogger · 跨物种开源硬件平台">
+          Open Datalogger · 跨物种开源硬件平台
+        </p>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.12] tracking-tight text-white mb-5" data-en="Open hardware that turns wildlife signals into real-time ecological evidence." data-zh="让动物与自然的信号，实时变成可验证的开源研究数据。">
+          让动物与自然的信号，实时变成可验证的开源研究数据。
+        </h1>
+        <p class="text-base sm:text-lg text-white/82 leading-relaxed mb-8 max-w-xl" data-en="A modular, open-source sensing, edge-AI, and wireless backhaul platform built with NGOs, research labs, and Fab Labs worldwide — so field teams stop reinventing hardware from scratch." data-zh="一套开放、模块化的野外感知、端侧 AI 识别与无线回传平台，与全球环保 NGO、科研团队和 Fab Lab 共建，让田野研究不再为每个物种从零造硬件。">
+          一套开放、模块化的野外感知、端侧 AI 识别与无线回传平台，与全球环保 NGO、科研团队和 Fab Lab 共建，让田野研究不再为每个物种从零造硬件。
+        </p>
+
+        <!-- Email Subscription -->
+        <form id="hero-subscribe-form" class="flex flex-col sm:flex-row gap-2.5 max-w-lg mb-6">
+          <label for="hero-email" class="sr-only" data-en="Email address" data-zh="电子邮箱">电子邮箱</label>
+          <input
+            id="hero-email"
+            type="email"
+            required
+            class="flex-1 rounded-full bg-white/95 text-ink px-5 py-3 text-sm border border-white/20 focus:outline-none focus:ring-2 focus:ring-brand"
+            data-placeholder-en="Enter your email for field updates & kits..."
+            data-placeholder-zh="输入邮箱，订阅新套件发布与田野进展..."
+            placeholder="输入邮箱，订阅新套件发布与田野进展..."
+          />
+          <button
+            type="submit"
+            class="rounded-full bg-brand hover:bg-brand-dim text-[#141c17] font-semibold text-sm px-6 py-3 transition-colors cursor-pointer border-0 shrink-0"
+            data-en="Subscribe"
+            data-zh="邮箱订阅"
+          >
+            邮箱订阅
+          </button>
+        </form>
+        <p id="hero-subscribe-msg" class="hidden text-xs text-brand font-medium mb-5"></p>
+
+        <!-- Two CTA Buttons: 去 GitHub / 看作品 -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
+            target="_blank"
+            rel="noopener"
+            data-odl-cta="home_github"
+            class="inline-flex items-center gap-2 rounded-full bg-white text-ink hover:bg-surface-dim font-semibold text-sm px-5 py-2.5 transition-colors no-underline"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <span data-en="Go to GitHub" data-zh="去 GitHub">去 GitHub</span>
+          </a>
+          <a
+            href={href('/community/works/')}
+            data-odl-cta="home_explore_works"
+            class="inline-flex items-center gap-2 rounded-full border border-white/45 bg-white/10 hover:bg-white/20 text-white font-medium text-sm px-5 py-2.5 backdrop-blur-sm transition-colors no-underline"
+          >
+            <span data-en="Explore Works" data-zh="看作品">看作品</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 2: 合作方标志（只放四个标志，不带文字）
+       ========================================================= -->
+  <section class="bg-white border-b border-line py-8" aria-label="Partner Logos">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-8">
+        {partners.map(org => (
+          <a
+            href={href(`/community/orgs/${org.id}/`)}
+            class="partner-logo-only"
+            aria-label={org.name}
+            title={org.name}
+          >
+            <PartnerLogo org={org} size="md" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 3: 一个实地案例（大实地照片 + 两三分钟视频，点进作品详情）
+       ========================================================= -->
+  <section class="py-16 sm:py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Featured Field Case" data-zh="实地案例">实地案例</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink m-0" data-en={featuredWork.name} data-zh={featuredWork.nameZh}>{featuredWork.nameZh}</h2>
+        </div>
+        <a href={href(`/community/works/${featuredWork.id}/`)} class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:underline no-underline shrink-0">
+          <span data-en="View Full Case in Community" data-zh="进入作品页查看完整案例">进入作品页查看完整案例</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch reveal">
+        <!-- Large Field Photo (clicks through to full work detail page) -->
+        <a href={href(`/community/works/${featuredWork.id}/`)} class="lg:col-span-7 group block surface-card overflow-hidden no-underline relative min-h-[320px] sm:min-h-[400px]">
+          <Picture
+            src={ASSETS[featuredWork.imgKey]}
+            alt={featuredWork.name}
+            widths={[480, 960]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            formats={['webp']}
+            quality={78}
+            class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-6 text-white">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand text-[#141c17]" data-en={featuredWork.status} data-zh={featuredWork.statusZh}>{featuredWork.statusZh}</span>
+              <span class="text-xs text-white/85" data-en={featuredWork.location} data-zh={featuredWork.locationZh}>{featuredWork.locationZh}</span>
+            </div>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed m-0 max-w-xl" data-en={featuredWork.desc} data-zh={featuredWork.descZh}>
+              {featuredWork.descZh}
+            </p>
+          </div>
+        </a>
+
+        <!-- 2–3 Minute Field Video Card + Story Summary -->
+        <div class="lg:col-span-5 surface-card p-6 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand-deep" data-en="Field Film · 2–3 Min" data-zh="实地视频 · 2–3 分钟">实地视频 · 2–3 分钟</span>
+              <span class="text-xs font-mono text-muted">{featuredWork.videoDuration}</span>
+            </div>
+
+            <!-- Interactive Video Preview Box -->
+            <div id="home-case-video" class="relative rounded-xl overflow-hidden bg-[#141d17] aspect-video mb-4 group cursor-pointer">
+              <Picture
+                src={ASSETS['case-mothbox-panama']}
+                alt="Field deployment video preview"
+                widths={[480, 960]}
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                formats={['webp']}
+                quality={78}
+                class="w-full h-full object-cover opacity-70 group-hover:opacity-80 transition-opacity"
+              />
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-black/35">
+                <button
+                  type="button"
+                  id="home-video-play-btn"
+                  class="w-14 h-14 rounded-full bg-brand hover:bg-brand-dim text-[#141c17] flex items-center justify-center shadow-lg transition-transform group-hover:scale-105 cursor-pointer border-0"
+                  aria-label="Play field video preview"
+                >
+                  <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <span class="mt-2.5 text-xs text-white/90 font-medium" data-en="Play 02:45 Field Walkthrough" data-zh="播放 02:45 实地纪录短片">播放 02:45 实地纪录短片</span>
+              </div>
+
+              <!-- Simulated active playback overlay -->
+              <div id="home-video-player" class="hidden absolute inset-0 bg-[#101813] p-5 flex flex-col justify-between text-white">
+                <div class="flex items-center justify-between text-xs text-white/75">
+                  <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand"></span> <span data-en="Playing Field Preview" data-zh="正在播放实地短片">正在播放实地短片</span></span>
+                  <button type="button" id="home-video-close-btn" class="text-white/75 hover:text-white bg-transparent border-0 cursor-pointer text-xs" data-en="Close ✕" data-zh="收起 ✕">收起 ✕</button>
+                </div>
+                <div class="my-auto text-center space-y-2">
+                  <div class="text-xs font-mono text-brand">00:42 / {featuredWork.videoDuration}</div>
+                  <p class="text-sm font-medium m-0" data-en={featuredWork.videoCaption} data-zh={featuredWork.videoCaptionZh}>{featuredWork.videoCaptionZh}</p>
+                  <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden mt-3">
+                    <div class="h-full w-1/3 bg-brand rounded-full"></div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-white/65">
+                  <span>SenseCAP 4G · S700-C · Water Array</span>
+                  <a href={href(`/community/works/${featuredWork.id}/`)} class="text-brand font-semibold no-underline hover:underline" data-en="Full Case →" data-zh="查看完整作品 →">查看完整作品 →</a>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed m-0" data-en={featuredWork.videoCaption} data-zh={featuredWork.videoCaptionZh}>
+              {featuredWork.videoCaptionZh}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+            <div class="text-xs text-muted">
+              <span data-en="Organization:" data-zh="实施机构：">实施机构：</span>
+              <a href={href(`/community/orgs/${featuredOrg.id}/`)} class="font-semibold text-ink hover:text-brand-deep no-underline" data-en={featuredOrg.name} data-zh={featuredOrg.nameZh}>{featuredOrg.nameZh}</a>
+            </div>
+            <a href={href(`/community/works/${featuredWork.id}/`)} class="inline-flex items-center gap-1.5 rounded-full bg-ink hover:bg-brand-deep text-white text-xs font-semibold px-4 py-2 transition-colors no-underline">
+              <span data-en="Open Work" data-zh="看完整案例">看完整案例</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 4: 平台怎么工作，分四步（采集信号→设备自己识别→无线传回→云端分析）
+       ========================================================= -->
+  <section class="py-16 sm:py-20 bg-white border-y border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="max-w-2xl mb-10 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="How It Works" data-zh="平台如何工作">平台如何工作</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2" data-en="From Wild Signal to Cloud Evidence in Four Steps" data-zh="四步跑通野外数据闭环">四步跑通野外数据闭环</h2>
+        <p class="text-sm text-muted m-0" data-en="One modular middleware connects sensors, on-device AI, low-power backhaul, and open research analytics." data-zh="同一套开源中间件串起感知、端侧识别、低功耗回传与云端分析。">
+          同一套开源中间件串起感知、端侧识别、低功耗回传与云端分析。
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+        {workflowSteps.map(step => (
+          <div class="surface-card overflow-hidden flex flex-col">
+            <div class="relative h-40 bg-surface-dim overflow-hidden">
+              <Picture
+                src={ASSETS[step.imgKey]}
+                alt={step.title}
+                widths={[480, 960]}
+                sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
+                formats={['webp']}
+                quality={78}
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white/92 text-ink shadow-sm">{step.num}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-display font-bold text-base text-ink mb-2" data-en={step.title} data-zh={step.titleZh}>{step.titleZh}</h3>
+              <p class="text-sm text-muted leading-relaxed m-0" data-en={step.desc} data-zh={step.descZh}>{step.descZh}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 5: 六个领域，精简版（卡片进领域详情，底部技术标签点进作品页并筛好）
+       ========================================================= -->
+  <section id="domains" class="py-16 sm:py-20 bg-[#f2f7ec]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Six Research Domains" data-zh="六大研究领域">六大研究领域</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2" data-en="Fieldwork to Frontier — Six Domains, One Stack" data-zh="从传统田野到前沿 AI — 六大领域，一套技术栈">从传统田野到前沿 AI — 六大领域，一套技术栈</h2>
+          <p class="text-sm text-muted m-0" data-en="Click any domain for full specifications, or click a tech tag to see matching field works." data-zh="点击卡片查看完整领域详情；点击底部技术标签，直接跳转作品页按该技术筛选。">
+            点击卡片查看完整领域详情；点击底部技术标签，直接跳转作品页按该技术筛选。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+        {DOMAINS.map(domain => (
+          <div class="surface-card surface-card-hover overflow-hidden flex flex-col">
+            <a href={href(`/domains/${domain.slug}/`)} class="block h-44 overflow-hidden bg-surface-dim relative no-underline">
+              <Picture
+                src={ASSETS[domain.imgKey]}
+                alt={domain.title}
+                widths={[480, 960]}
+                sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
+                formats={['webp']}
+                quality={78}
+                class="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-300"
+              />
+            </a>
+            <div class="p-5 flex-1 flex flex-col">
+              <a href={href(`/domains/${domain.slug}/`)} class="no-underline group">
+                <h3 class="font-display font-bold text-base text-ink group-hover:text-brand-deep transition-colors mb-3" data-en={domain.title} data-zh={domain.titleZh}>
+                  {domain.titleZh}
+                </h3>
+              </a>
+
+              <div class="space-y-2 mb-4 flex-1">
+                <div class="rounded-lg bg-amber-50/80 border border-amber-200/70 px-3 py-2">
+                  <div class="text-[11px] font-semibold text-amber-800 mb-0.5" data-en="Before" data-zh="以前怎么做">以前怎么做</div>
+                  <p class="text-xs text-ink/80 m-0 leading-relaxed" data-en={domain.beforeShort} data-zh={domain.beforeShortZh}>{domain.beforeShortZh}</p>
+                </div>
+                <div class="rounded-lg bg-brand-light border border-brand/25 px-3 py-2">
+                  <div class="text-[11px] font-semibold text-brand-deep mb-0.5" data-en="Now with Open Hardware & AI" data-zh="现在怎么做">现在怎么做</div>
+                  <p class="text-xs text-ink/80 m-0 leading-relaxed" data-en={domain.afterShort} data-zh={domain.afterShortZh}>{domain.afterShortZh}</p>
+                </div>
+              </div>
+
+              <!-- Clickable Tech Tags -> /community/works/?tech=<filter> -->
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-line">
+                <div class="flex flex-wrap gap-1.5">
+                  {domain.techTags.map(tag => (
+                    <a
+                      href={href(`/community/works/?tech=${encodeURIComponent(tag.filter)}`)}
+                      class="tech-tag"
+                      title={`Filter works by ${tag.filter}`}
+                    >
+                      {tag.label}
+                    </a>
+                  ))}
+                </div>
+                <a href={href(`/domains/${domain.slug}/`)} class="text-xs font-semibold text-brand-deep hover:underline no-underline shrink-0" data-en="Details →" data-zh="详情 →">详情 →</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 6: 产品进展（现在能用到什么 / 接下来准备做什么）
+       ========================================================= -->
+  <section class="py-16 sm:py-20 bg-white border-y border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Product Progress" data-zh="产品进展">产品进展</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink m-0" data-en="What You Can Use Today — and What’s Next" data-zh="现在能用到什么，接下来准备做什么">现在能用到什么，接下来准备做什么</h2>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <a href={href('/docs/quick-start/')} class="font-semibold text-brand-deep hover:underline no-underline" data-en="Start Building →" data-zh="30 分钟上手文档 →">30 分钟上手文档 →</a>
+          <a href={href('/docs/changelog/')} class="text-muted hover:text-ink no-underline" data-en="Changelog" data-zh="更新记录">更新记录</a>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 reveal">
+        <!-- Available Now -->
+        <div class="surface-card p-6 sm:p-7">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-brand-light text-brand-deep mb-4">
+            <span class="w-2 h-2 rounded-full bg-brand"></span>
+            <span data-en="Available Now" data-zh="现在就能用">现在就能用</span>
+          </div>
+          <ul class="space-y-3.5 list-none p-0 m-0">
+            {availableNow.map(item => (
+              <li class="flex items-start gap-3 text-sm text-ink/90 leading-relaxed">
+                <span class="mt-1 w-5 h-5 rounded-full bg-brand/15 text-brand-deep flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Up Next -->
+        <div class="surface-card p-6 sm:p-7 bg-[#fafcf8]">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70 mb-4">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span data-en="Coming Next" data-zh="接下来准备做">接下来准备做</span>
+          </div>
+          <ul class="space-y-3.5 list-none p-0 m-0">
+            {comingNext.map(item => (
+              <li class="flex items-start gap-3 text-sm text-ink/85 leading-relaxed">
+                <span class="mt-1 w-5 h-5 rounded-full bg-surface-dim text-muted flex items-center justify-center text-xs font-bold shrink-0">→</span>
+                <span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BLOCK 7: 合作伙伴（沿用四张卡片和介绍，点某一张跳机构页）
+       ========================================================= -->
+  <section id="partners" class="py-16 sm:py-20 bg-[#f4f8ef]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Partners" data-zh="合作伙伴">合作伙伴</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink m-0" data-en="Who We Build Alongside" data-zh="与定义了这些问题的研究者与网络同行">与定义了这些问题的研究者与网络同行</h2>
+        </div>
+        <a href={href('/community/orgs/')} class="text-sm font-semibold text-brand-deep hover:underline no-underline" data-en="View All Organizations →" data-zh="查看全部合作机构 →">查看全部合作机构 →</a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+        {partners.map(org => (
+          <a
+            href={href(`/community/orgs/${org.id}/`)}
+            class="partner-card rounded-2xl p-6 text-center flex flex-col items-center no-underline group"
+          >
+            <div class="h-14 flex items-center justify-center mb-4">
+              <PartnerLogo org={org} size="md" />
+            </div>
+            <h3 class="font-display font-bold text-base text-ink group-hover:text-brand-deep transition-colors mb-2" data-en={org.name} data-zh={org.nameZh}>
+              {org.nameZh}
+            </h3>
+            <p class="text-xs text-muted leading-relaxed flex-1 m-0" data-en={org.shortDesc} data-zh={org.shortDescZh}>
+              {org.shortDescZh}
+            </p>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-deep">
+              <span data-en="Organization Profile" data-zh="查看机构页">查看机构页</span>
+              <span>→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  // Hero email subscription feedback
+  const subForm = document.getElementById('hero-subscribe-form');
+  const subMsg = document.getElementById('hero-subscribe-msg');
+  if (subForm && subMsg) {
+    subForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('hero-email');
+      const email = input ? input.value.trim() : '';
+      if (!email) return;
+      const lang = (window.__i18n && window.__i18n.lang) || 'zh';
+      subMsg.textContent = lang === 'en'
+        ? `Subscribed ${email} — we’ll share new kits and field releases.`
+        : `已订阅 ${email} — 新套件发布与最新田野进展将第一时间发给你。`;
+      subMsg.classList.remove('hidden');
+      if (input) input.value = '';
+    });
+  }
+
+  // Featured field video preview toggle
+  const playBtn = document.getElementById('home-video-play-btn');
+  const closeBtn = document.getElementById('home-video-close-btn');
+  const player = document.getElementById('home-video-player');
+  if (playBtn && player) {
+    playBtn.addEventListener('click', () => player.classList.remove('hidden'));
+  }
+  if (closeBtn && player) {
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      player.classList.add('hidden');
+    });
+  }
+</script>

@@ -1,0 +1,172 @@
+---
+import { Picture } from 'astro:assets';
+import CommunityLayout from '../../components/CommunityLayout.astro';
+import PartnerLogo from '../../components/PartnerLogo.astro';
+import { ASSETS } from '../../data/images.js';
+import { ORGANIZATIONS, ORG_BY_ID } from '../../data/organizations.js';
+import { PROJECTS, TONE_LABELS } from '../../data/projects.js';
+import { INTERVIEWS } from '../../data/content.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+// Featured org story (Dina Lab + Mothbox Panama)
+const featuredOrg = ORG_BY_ID['dina-lab'];
+const featuredProject = PROJECTS.find(p => p.id === 'mothbox-panama') || PROJECTS[0];
+const featuredInterview = INTERVIEWS.find(i => i.orgId === featuredOrg.id);
+
+// Latest 3 works
+const latestWorks = PROJECTS.slice(0, 3);
+---
+
+<CommunityLayout
+  title="社区首页 · 作品 — Seeed · Interspecies"
+  description="Discover how NGOs, Fab Labs, and research teams use Open Datalogger in the field."
+  activeSidebar="home"
+>
+  <div class="space-y-8">
+    <!-- =====================================================
+         BLOCK 1: 一个机构的故事（占页面最大的一块 + 看采访按钮）
+         ===================================================== -->
+    <section class="surface-card overflow-hidden">
+      <div class="grid lg:grid-cols-12">
+        <div class="lg:col-span-6 relative min-h-[260px] bg-surface-dim">
+          <Picture
+            src={ASSETS[featuredProject.imgKey]}
+            alt={featuredOrg.name}
+            widths={[480, 960]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            formats={['webp']}
+            quality={78}
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/92 px-3 py-1 text-xs font-semibold text-brand-deep shadow-sm">
+            <span data-en="Featured Organization Story" data-zh="精选机构故事">精选机构故事</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <PartnerLogo org={featuredOrg} size="sm" />
+              <div class="text-xs text-muted" data-en={featuredOrg.region} data-zh={featuredOrg.regionZh}>{featuredOrg.regionZh}</div>
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-3" data-en={`${featuredOrg.name}: Scaling Open Insect Traps Across Continents`} data-zh={`${featuredOrg.nameZh}：把开源昆虫监测相机复制到全球雨林`}>
+              {featuredOrg.nameZh}：把开源昆虫监测相机复制到全球雨林
+            </h1>
+            <p class="text-sm text-muted leading-relaxed mb-4" data-en={featuredOrg.focus} data-zh={featuredOrg.focusZh}>
+              {featuredOrg.focusZh}
+            </p>
+            <div class="rounded-xl bg-brand-light border border-brand/25 p-4 text-sm text-ink/90 leading-relaxed">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-deep mb-1" data-en="Field Result" data-zh="实地结果">实地结果</div>
+              <span data-en={featuredProject.results} data-zh={featuredProject.resultsZh}>{featuredProject.resultsZh}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            {featuredInterview && (
+              <a
+                href={href(`/events/interviews/${featuredInterview.slug}/`)}
+                class="inline-flex items-center gap-2 rounded-full bg-brand hover:bg-brand-dim text-white text-sm font-semibold px-5 py-2.5 transition-colors no-underline"
+              >
+                <span data-en="Read Interview" data-zh="看采访">看采访</span>
+                <span>→</span>
+              </a>
+            )}
+            <a
+              href={href(`/community/orgs/${featuredOrg.id}/`)}
+              class="inline-flex items-center gap-1.5 rounded-full border border-line hover:border-brand/50 bg-white text-ink text-sm font-medium px-4 py-2.5 transition-colors no-underline"
+              data-en="Organization Page"
+              data-zh="机构主页"
+            >
+              机构主页
+            </a>
+            <a
+              href={href(`/community/works/${featuredProject.id}/`)}
+              class="text-sm font-medium text-brand-deep hover:underline no-underline px-2"
+              data-en="View Work Details"
+              data-zh="查看作品详情"
+            >
+              查看作品详情
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BLOCK 2: 最新的作品（三张作品卡片）
+         ===================================================== -->
+    <section>
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 class="font-display text-xl font-bold text-ink m-0" data-en="Latest Works" data-zh="最新的作品">最新的作品</h2>
+        <a href={href('/community/works/')} class="text-sm font-semibold text-brand-deep hover:underline no-underline" data-en="View All Works →" data-zh="查看全部作品 →">查看全部作品 →</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        {latestWorks.map(p => {
+          const org = ORG_BY_ID[p.orgId];
+          const tone = TONE_LABELS[p.tone];
+          return (
+            <div class="surface-card surface-card-hover overflow-hidden flex flex-col">
+              <a href={href(`/community/works/${p.id}/`)} class="block h-40 overflow-hidden bg-surface-dim relative no-underline">
+                <Picture
+                  src={ASSETS[p.imgKey]}
+                  alt={p.name}
+                  widths={[480, 960]}
+                  sizes="(min-width: 768px) 28vw, 100vw"
+                  formats={['webp']}
+                  quality={78}
+                  class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300"
+                />
+                <span class="absolute top-3 right-3 text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm" style={`background:${tone.bg};color:${tone.color}`} data-en={tone.en} data-zh={tone.zh}>{tone.zh}</span>
+              </a>
+              <div class="p-4 flex-1 flex flex-col">
+                <a href={href(`/community/works/${p.id}/`)} class="font-display font-bold text-base text-ink hover:text-brand-deep no-underline mb-1" data-en={p.name} data-zh={p.nameZh}>
+                  {p.nameZh}
+                </a>
+                <div class="text-xs text-muted mb-2" data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</div>
+                {org && (
+                  <a href={href(`/community/orgs/${org.id}/`)} class="text-xs font-medium text-brand-deep hover:underline no-underline mb-3 inline-block" data-en={org.name} data-zh={org.nameZh}>
+                    {org.nameZh}
+                  </a>
+                )}
+                <div class="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-line items-center justify-between">
+                  <div class="flex flex-wrap gap-1">
+                    {p.filterTags.slice(0, 2).map(tag => (
+                      <a href={href(`/community/works/?tech=${encodeURIComponent(tag)}`)} class="tech-tag">{tag}</a>
+                    ))}
+                  </div>
+                  {p.interviewId && (
+                    <a href={href(`/events/interviews/${p.interviewId}/`)} class="text-xs font-semibold text-ink hover:text-brand-deep no-underline" data-en="Interview →" data-zh="看采访 →">看采访 →</a>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BLOCK 3: 机构（一排机构名称，点进去是机构页）
+         ===================================================== -->
+    <section class="surface-card p-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 class="font-display text-lg font-bold text-ink m-0" data-en="Organizations" data-zh="参与机构">参与机构</h2>
+        <a href={href('/community/orgs/')} class="text-xs font-semibold text-brand-deep hover:underline no-underline" data-en="All Organizations →" data-zh="全部机构 →">全部机构 →</a>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        {ORGANIZATIONS.map(org => (
+          <a
+            href={href(`/community/orgs/${org.id}/`)}
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-surface hover:bg-brand-light hover:border-brand/45 px-4 py-2 text-sm font-medium text-ink transition-colors no-underline"
+          >
+            <span class="w-2 h-2 rounded-full bg-brand"></span>
+            <span data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</CommunityLayout>

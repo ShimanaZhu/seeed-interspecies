@@ -1,0 +1,88 @@
+---
+import CommunityLayout from '../../components/CommunityLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+---
+
+<CommunityLayout
+  title="我的作品 — 作品社区 | Seeed · Interspecies"
+  description="Manage field works you have submitted or drafted."
+  activeSidebar="my-works"
+>
+  <div class="space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-display text-2xl font-bold text-ink mb-1" data-en="My Works" data-zh="我的作品">我的作品</h1>
+        <p class="text-sm text-muted m-0" data-en="Works you submit from this browser appear here for review before publishing to GitHub." data-zh="你在本站提交的实地作品草稿会保存在这里，随时可补充完善并提交到全球名录。">
+          你在本站提交的实地作品草稿会保存在这里，随时可补充完善并提交到全球名录。
+        </p>
+      </div>
+      <button type="button" data-open-submit-modal class="inline-flex items-center gap-1.5 rounded-full bg-brand hover:bg-brand-dim text-white text-sm font-semibold px-5 py-2.5 border-0 cursor-pointer">
+        <span>+</span>
+        <span data-en="Submit New Work" data-zh="提交新作品">提交新作品</span>
+      </button>
+    </div>
+
+    <div id="my-works-list" class="grid md:grid-cols-2 gap-4"></div>
+
+    <div id="my-works-empty" class="surface-card p-10 text-center space-y-3">
+      <div class="text-2xl">🌱</div>
+      <h2 class="font-display font-bold text-base text-ink m-0" data-en="No submitted works yet" data-zh="你还没有提交过作品">你还没有提交过作品</h2>
+      <p class="text-sm text-muted max-w-md mx-auto m-0" data-en="Deployed an Open Datalogger kit or running a wildlife pilot? Share your story with the global community." data-zh="如果你已经部署了 Open Datalogger 或正在开展生态监测实验，点击下方按钮立即发布你的案例。">
+        如果你已经部署了 Open Datalogger 或正在开展生态监测实验，点击下方按钮立即发布你的案例。
+      </p>
+      <div class="pt-2 flex items-center justify-center gap-3">
+        <button type="button" data-open-submit-modal class="rounded-full bg-brand hover:bg-brand-dim text-white text-sm font-semibold px-5 py-2 border-0 cursor-pointer" data-en="Submit Work" data-zh="提交作品">提交作品</button>
+        <a href={href('/community/works/')} class="rounded-full border border-line bg-white text-ink text-sm font-medium px-5 py-2 no-underline" data-en="Browse Community Works" data-zh="先看看大家的作品">先看看大家的作品</a>
+      </div>
+    </div>
+  </div>
+</CommunityLayout>
+
+<script>
+  const listEl = document.getElementById('my-works-list');
+  const emptyEl = document.getElementById('my-works-empty');
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+  function renderMyWorks() {
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem('interspecies-my-works') || '[]'); } catch (e) {}
+    if (!listEl || !emptyEl) return;
+    if (!items.length) {
+      listEl.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+    emptyEl.classList.add('hidden');
+    const lang = (window.__i18n && window.__i18n.lang) || 'zh';
+    listEl.innerHTML = items.map(item => `
+      <div class="surface-card p-5 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs text-muted mb-2">
+            <span>${esc(item.createdAt || '')}</span>
+            <button type="button" data-del-work="${esc(item.id)}" class="text-muted hover:text-red-600 bg-transparent border-0 cursor-pointer text-xs">${lang === 'en' ? 'Remove' : '删除'}</button>
+          </div>
+          <h3 class="font-display font-bold text-base text-ink mb-1">${esc(item.title)}</h3>
+          <div class="text-xs text-brand-deep font-medium mb-2">${esc(item.orgName)} · ${esc(item.location)}</div>
+          <p class="text-xs text-muted leading-relaxed m-0">${esc(item.summary)}</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-line">
+          ${(item.tags || []).map(t => `<span class="tech-tag">${esc(t)}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('[data-del-work]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = items.filter(x => x.id !== btn.dataset.delWork);
+        localStorage.setItem('interspecies-my-works', JSON.stringify(next));
+        renderMyWorks();
+      });
+    });
+  }
+
+  renderMyWorks();
+  window.addEventListener('interspecies:my-works-changed', renderMyWorks);
+  document.addEventListener('lang-change', renderMyWorks);
+</script>

@@ -1,18 +1,28 @@
 /**
  * Interspecies i18n — EN/ZH language switcher
- * Elements with data-en and data-zh attributes get swapped automatically.
- * Dynamic content listens to the 'lang-change' event on document.
+ * Swaps [data-en]/[data-zh] text & [data-placeholder-en]/[data-placeholder-zh] placeholders.
+ * Persists preference in localStorage across all multi-page routes.
  */
 const STORAGE_KEY = 'interspecies-lang';
-let currentLang = 'en';
+let currentLang = 'zh';
+
+function detectInitialLang() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'en' || saved === 'zh') return saved;
+  } catch (e) {}
+  return 'zh';
+}
 
 function applyLang(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  localStorage.setItem(STORAGE_KEY, lang);
+  currentLang = lang === 'en' ? 'en' : 'zh';
+  document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+  try {
+    localStorage.setItem(STORAGE_KEY, currentLang);
+  } catch (e) {}
 
   document.querySelectorAll('[data-en]').forEach(el => {
-    const text = el.getAttribute('data-' + lang);
+    const text = el.getAttribute('data-' + currentLang);
     if (text !== null) {
       if (text.includes('<') || text.includes('&')) {
         el.innerHTML = text;
@@ -22,16 +32,20 @@ function applyLang(lang) {
     }
   });
 
-  document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
+  document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+    const ph = el.getAttribute('data-placeholder-' + currentLang);
+    if (ph !== null) el.setAttribute('placeholder', ph);
   });
 
-  document.dispatchEvent(new CustomEvent('lang-change', { detail: { lang } }));
+  document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+  });
+
+  document.dispatchEvent(new CustomEvent('lang-change', { detail: { lang: currentLang } }));
 }
 
 function initLang() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  currentLang = saved || 'en';
+  currentLang = detectInitialLang();
   applyLang(currentLang);
 }
 
@@ -48,15 +62,13 @@ window.__i18n = {
   init: initLang,
 };
 
-// Auto-init
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initLang);
 } else {
   initLang();
 }
 
-// Toggle button click handler (delegated)
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
   const btn = e.target.closest('.lang-toggle-btn');
   if (btn) {
     e.preventDefault();

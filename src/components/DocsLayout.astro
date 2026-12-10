@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DOC_CHAPTERS } from '../data/docs.js';
+
+const {
+  title = '文档 — Seeed · Interspecies',
+  description = 'Step-by-step documentation for Open Datalogger: from 30-minute quick start to networking and edge AI training.',
+  activeSlug = 'quick-start',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+---
+
+<BaseLayout title={title} description={description} activeNav="docs" contentGroup="docs">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 py-8">
+    <div class="sidebar-shell">
+      <!-- Left Docs Directory (ordered from simple to complex) -->
+      <aside class="sidebar-sticky">
+        <div class="surface-card p-4">
+          <div class="px-3 mb-3 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-muted" data-en="Documentation" data-zh="使用顺序目录">使用顺序目录</span>
+            <span class="text-[11px] text-brand-deep font-mono">v1.4</span>
+          </div>
+          <nav class="space-y-1" aria-label="Documentation Chapters">
+            {DOC_CHAPTERS.map(ch => (
+              <a
+                href={href(`/docs/${ch.slug}/`)}
+                class={`sidebar-link ${activeSlug === ch.slug ? 'active' : ''}`}
+              >
+                <span class="text-[11px] font-mono text-muted w-5 shrink-0">{ch.num}</span>
+                <span data-en={ch.title} data-zh={ch.titleZh}>{ch.titleZh}</span>
+              </a>
+            ))}
+          </nav>
+          <div class="mt-4 pt-4 border-t border-line px-2">
+            <a
+              href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
+              target="_blank"
+              rel="noopener"
+              class="text-xs font-medium text-brand-deep hover:underline inline-flex items-center gap-1 no-underline"
+            >
+              <span data-en="Edit docs on GitHub ↗" data-zh="在 GitHub 上贡献文档 ↗">在 GitHub 上贡献文档 ↗</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Chapter Content -->
+      <article class="min-w-0">
+        <slot />
+      </article>
+    </div>
+  </div>
+</BaseLayout>
