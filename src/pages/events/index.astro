@@ -25,8 +25,8 @@ const formatBadges = {
   activeNav="events"
   contentGroup="events"
 >
-  <!-- Page Header -->
-  <section class="bg-white border-b border-line py-10">
+  <!-- Page Header (Blank Paper) -->
+  <section class="bg-paper-blank border-b border-line py-10">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
         <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Events & Stories" data-zh="活动与内容">活动与内容</p>
@@ -38,18 +38,18 @@ const formatBadges = {
         </p>
       </div>
       <div class="flex flex-wrap gap-2 text-xs">
-        <a href="#upcoming" class="px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-brand text-ink no-underline font-medium" data-en="Upcoming" data-zh="正在举行">正在举行</a>
-        <a href="#interviews" class="px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-brand text-ink no-underline font-medium" data-en="Interviews" data-zh="合作方采访">合作方采访</a>
-        <a href="#videos" class="px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-brand text-ink no-underline font-medium" data-en="Our Videos" data-zh="自制视频">自制视频</a>
-        <a href="#recaps" class="px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-brand text-ink no-underline font-medium" data-en="Recaps" data-zh="活动回顾">活动回顾</a>
+        <a href="#upcoming" class="px-3.5 py-1.5 rounded-full bg-surface-card border border-line hover:border-brand text-ink no-underline font-medium" data-en="Upcoming" data-zh="正在举行">正在举行</a>
+        <a href="#interviews" class="px-3.5 py-1.5 rounded-full bg-surface-card border border-line hover:border-brand text-ink no-underline font-medium" data-en="Interviews" data-zh="合作方采访">合作方采访</a>
+        <a href="#videos" class="px-3.5 py-1.5 rounded-full bg-surface-card border border-line hover:border-brand text-ink no-underline font-medium" data-en="Our Videos" data-zh="自制视频">自制视频</a>
+        <a href="#recaps" class="px-3.5 py-1.5 rounded-full bg-surface-card border border-line hover:border-brand text-ink no-underline font-medium" data-en="Recaps" data-zh="活动回顾">活动回顾</a>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       BLOCK 1: 正在举行的活动（最近一场大图置顶 + 其余列表，带报名按钮）
+       BLOCK 1: 正在举行的活动（格子背景）
        ========================================================= -->
-  <section id="upcoming" class="py-14 bg-surface">
+  <section id="upcoming" class="py-14 bg-paper-grid border-b border-line">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="mb-7">
         <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="01 · Ongoing & Upcoming Events" data-zh="01 · 正在举行的活动">01 · 正在举行的活动</p>
@@ -139,9 +139,9 @@ const formatBadges = {
   </section>
 
   <!-- =========================================================
-       BLOCK 2: 采访，也就是博客（一条内容含多种形式：文章/横屏视频/竖屏短视频）
+       BLOCK 2: 采访，也就是博客（空白纸背景）
        ========================================================= -->
-  <section id="interviews" class="py-14 bg-white border-y border-line">
+  <section id="interviews" class="py-14 bg-paper-blank border-b border-line">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="mb-7">
         <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="02 · Partner Interviews (Blog)" data-zh="02 · 合作方采访（博客）">02 · 合作方采访（博客）</p>
@@ -205,9 +205,9 @@ const formatBadges = {
   </section>
 
   <!-- =========================================================
-       BLOCK 3: MakerFaire 嘉宾演讲「TechSmith」 + 我们自己做的视频（标明横屏 16:9 或竖屏 9:16）
+       BLOCK 3: MakerFaire 嘉宾演讲「TechSmith」 + 我们自己做的视频（格子背景）
        ========================================================= -->
-  <section id="videos" class="py-14 bg-[#f3f7ee]">
+  <section id="videos" class="py-14 bg-paper-grid border-b border-line">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 space-y-8">
       <div>
         <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="03 · Guest Keynote & Original Videos" data-zh="03 · 嘉宾演讲与自制视频">03 · 嘉宾演讲与自制视频</p>
@@ -266,9 +266,9 @@ const formatBadges = {
   </section>
 
   <!-- =========================================================
-       BLOCK 4: 活动回顾（按时间从近到远：文字 + 一组照片 + 回顾视频）
+       BLOCK 4: 活动回顾（空白纸背景）
        ========================================================= -->
-  <section id="recaps" class="py-14 bg-white border-t border-line">
+  <section id="recaps" class="py-14 bg-paper-blank">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="mb-8">
         <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-1" data-en="04 · Event Recaps" data-zh="04 · 活动回顾">04 · 活动回顾</p>

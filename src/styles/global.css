@@ -2,23 +2,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface: #f7f8f5;
-  --color-surface-card: #ffffff;
-  --color-surface-dim: #eef2ea;
+  --color-surface: #f5f4ee;
+  --color-surface-card: #faf9f5;
+  --color-surface-dim: #eceae0;
   --color-brand: #8FC31F;
   --color-brand-dim: #6fa816;
   --color-brand-deep: #007f5f;
-  --color-brand-light: #f2f8e6;
-  --color-ink: #1e2620;
-  --color-muted: #5c665f;
-  --color-line: #e2e7df;
+  --color-brand-light: #eff4e3;
+  --color-ink: #1e231c;
+  --color-muted: #5c6258;
+  --color-line: #dedbd0;
 
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-serif: "Playfair Display", Georgia, "Noto Serif SC", "Songti SC", serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
 
-  --shadow-card: 0 2px 10px rgba(24, 38, 28, .05);
-  --shadow-card-hover: 0 10px 28px rgba(24, 38, 28, .09);
+  --shadow-card: 0 2px 10px rgba(30, 35, 28, .04);
+  --shadow-card-hover: 0 10px 26px rgba(30, 35, 28, .08);
 }
 
 html {
@@ -37,24 +37,36 @@ body {
 
 .pill { border-radius: 9999px; }
 
+/* ===== Field-Journal Alternating Surfaces (Blank Paper vs. Fine Graph Grid) ===== */
+.bg-paper-blank {
+  background-color: #f5f4ee;
+}
+.bg-paper-grid {
+  background-color: #f5f4ee;
+  background-image:
+    linear-gradient(to right, rgba(96, 102, 88, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 102, 88, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 /* ===== Global Navigation ===== */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(245, 244, 238, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(30, 38, 32, 0.08);
+  border-bottom: 1px solid rgba(30, 35, 28, 0.09);
   transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 .site-nav.scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 2px 14px rgba(24, 38, 28, 0.06);
+  background: rgba(245, 244, 238, 0.98);
+  box-shadow: 0 2px 14px rgba(30, 35, 28, 0.05);
 }
 .site-nav-link {
   position: relative;
-  color: #465049;
+  color: #464c43;
   font-weight: 500;
   font-size: 0.9rem;
   padding: 0.4rem 0.25rem;
@@ -82,8 +94,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  background: #f1f4ee;
-  border: 1px solid #e2e7df;
+  background: #eae8de;
+  border: 1px solid #dbd8cc;
   border-radius: 9999px;
   padding: 2px;
 }
@@ -93,15 +105,15 @@ body {
   cursor: pointer;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #647068;
+  color: #63695f;
   padding: 0.22rem 0.6rem;
   border-radius: 9999px;
   transition: all 0.18s ease;
 }
 .lang-toggle-btn.active {
-  background: #ffffff;
+  background: #faf9f5;
   color: var(--color-ink);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
 }
 .lang-toggle-btn:hover:not(.active) { color: var(--color-ink); }
 
@@ -118,7 +130,7 @@ body {
 
 /* ===== Cards & Tags ===== */
 .surface-card {
-  background: #ffffff;
+  background: #faf9f5;
   border: 1px solid var(--color-line);
   border-radius: 1rem;
   box-shadow: var(--shadow-card);
@@ -127,7 +139,7 @@ body {
 .surface-card-hover:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
-  border-color: rgba(143, 195, 31, 0.45);
+  border-color: rgba(143, 195, 31, 0.5);
 }
 .tech-tag {
   display: inline-flex;
@@ -137,9 +149,9 @@ body {
   border-radius: 9999px;
   font-weight: 600;
   letter-spacing: 0.2px;
-  background: #eef6df;
+  background: #edf3df;
   color: #2f6848;
-  border: 1px solid rgba(143, 195, 31, 0.28);
+  border: 1px solid rgba(143, 195, 31, 0.3);
   text-decoration: none;
   transition: all 0.18s ease;
 }
@@ -154,9 +166,9 @@ a.tech-tag:hover, button.tech-tag:hover {
   cursor: pointer;
 }
 .filter-btn.active {
-  background: #1e2620;
+  background: #1e231c;
   color: #ffffff;
-  border-color: #1e2620;
+  border-color: #1e231c;
 }
 
 /* ===== Homepage Hero ===== */
@@ -210,8 +222,8 @@ a.tech-tag:hover, button.tech-tag:hover {
 }
 
 .partner-card {
-  background: linear-gradient(145deg, #ffffff 0%, #f5f9ef 100%);
-  border: 1px solid #dfe7da;
+  background: linear-gradient(145deg, #faf9f5 0%, #f1f0e6 100%);
+  border: 1px solid #dedbd0;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .partner-card:hover {
@@ -253,11 +265,13 @@ a.tech-tag:hover, button.tech-tag:hover {
   background: #1c241f;
 }
 
-/* ===== Community & Docs Workspace Layouts (Ref: image.png & image_2.png) ===== */
+/* ===== Community & Docs Workspace Layouts (Warm Field-Journal Paper + Grid) ===== */
 .docs-dot-bg {
-  background-color: #fafbfc;
-  background-image: radial-gradient(#d8dce2 0.85px, transparent 0.85px);
-  background-size: 12px 12px;
+  background-color: #f5f4ee;
+  background-image:
+    linear-gradient(to right, rgba(96, 102, 88, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 102, 88, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 .docs-shell {
   display: grid;
@@ -283,22 +297,22 @@ a.tech-tag:hover, button.tech-tag:hover {
   margin-left: -1px;
   font-size: 0.78rem;
   line-height: 1.45;
-  color: #7c848c;
+  color: #70766b;
   text-decoration: none;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.docs-toc-link:hover { color: #1a1d20; }
+.docs-toc-link:hover { color: #1e231c; }
 .docs-toc-link.active {
-  color: #14171a;
+  color: #1e231c;
   font-weight: 600;
-  border-left-color: #14171a;
+  border-left-color: #1e231c;
 }
 
 .community-workspace {
   display: grid;
   grid-template-columns: 236px minmax(0, 1fr);
   min-height: calc(100vh - 64px);
-  background: #ffffff;
+  background: #f5f4ee;
 }
 @media (max-width: 1023px) {
   .community-workspace {
@@ -306,8 +320,8 @@ a.tech-tag:hover, button.tech-tag:hover {
   }
 }
 .community-sidebar {
-  background: #ffffff;
-  border-right: 1px solid #eceef0;
+  background: #f5f4ee;
+  border-right: 1px solid #dedbd0;
   display: flex;
   flex-direction: column;
   padding: 1.1rem 0.85rem 1rem;
@@ -329,27 +343,27 @@ a.tech-tag:hover, button.tech-tag:hover {
   border-radius: 0.7rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #4b525a;
+  color: #4c5248;
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .community-nav-item:hover {
-  background: #f5f6f8;
-  color: #14171a;
+  background: #eceae0;
+  color: #1e231c;
 }
 .community-nav-item.active {
-  background: #f1f3f5;
-  color: #14171a;
+  background: #e9e7dc;
+  color: #1e231c;
   font-weight: 600;
 }
 
-/* Segmented Pill Filter Bar (Ref: image.png) */
+/* Segmented Pill Filter Bar (Warm Parchment) */
 .segmented-bar {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px;
-  background: #f2f3f5;
+  background: #eae8de;
   padding: 4px;
   border-radius: 12px;
 }
@@ -358,18 +372,18 @@ a.tech-tag:hover, button.tech-tag:hover {
   border-radius: 9px;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #5b626a;
+  color: #5b6156;
   background: transparent;
   border: none;
   cursor: pointer;
   transition: all 0.16s ease;
 }
-.segmented-pill:hover { color: #14171a; }
+.segmented-pill:hover { color: #1e231c; }
 .segmented-pill.active {
-  background: #ffffff;
-  color: #14171a;
+  background: #faf9f5;
+  color: #1e231c;
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(30, 35, 28, 0.08);
 }
 
 .sidebar-link {

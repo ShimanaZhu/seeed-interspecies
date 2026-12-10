@@ -61,17 +61,17 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
 ---
 
 <BaseLayout title={title} description={description} activeNav="docs" contentGroup="docs">
-  <div class="bg-[#f5f6f8] min-h-[calc(100vh-64px)] py-6 px-4 sm:px-6">
+  <div class="bg-paper-blank min-h-[calc(100vh-64px)] py-6 px-4 sm:px-6">
     <div class="max-w-[1380px] mx-auto docs-shell">
-      <!-- Column 1: Left Floating Dotted-Grid Directory (Ref: image_2.png) -->
+      <!-- Column 1: Left Floating Graph-Grid Directory -->
       <aside class="lg:sticky lg:top-20">
-        <div class="docs-dot-bg rounded-2xl border border-[#e5e7eb] p-4 shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
+        <div class="docs-dot-bg rounded-2xl border border-[#dedbd0] p-4 shadow-[0_1px_4px_rgba(30,35,28,0.03)]">
           <!-- Sidebar Header -->
-          <div class="flex items-center gap-2.5 px-2 pb-3.5 mb-3 border-b border-[#e8eaee]">
-            <span class="w-7 h-7 rounded-lg bg-white border border-[#e5e7eb] flex items-center justify-center text-[#1e2620] shadow-xs">
+          <div class="flex items-center gap-2.5 px-2 pb-3.5 mb-3 border-b border-[#e5e2d7]">
+            <span class="w-7 h-7 rounded-lg bg-[#faf9f5] border border-[#dedbd0] flex items-center justify-center text-[#1e231c] shadow-xs">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
-            <span class="font-display font-bold text-sm text-[#14171a]" data-en="Documentation" data-zh="文档">文档</span>
+            <span class="font-display font-bold text-sm text-[#1e231c]" data-en="Documentation" data-zh="文档">文档</span>
           </div>
 
           <!-- Grouped Chapters in Exact Sequential Order -->
@@ -79,7 +79,7 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
             {docGroups.map(group => (
               <div>
                 {group.labelZh && (
-                  <div class="px-2.5 mb-1.5 text-[11px] font-medium text-[#8b929a]" data-en={group.labelEn} data-zh={group.labelZh}>
+                  <div class="px-2.5 mb-1.5 text-[11px] font-medium text-[#7c8276]" data-en={group.labelEn} data-zh={group.labelZh}>
                     {group.labelZh}
                   </div>
                 )}
@@ -101,12 +101,12 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
             ))}
           </nav>
 
-          <div class="mt-5 pt-3.5 border-t border-[#e8eaee] px-2.5">
+          <div class="mt-5 pt-3.5 border-t border-[#e5e2d7] px-2.5">
             <a
               href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
               target="_blank"
               rel="noopener"
-              class="text-xs font-medium text-[#5c665f] hover:text-[#14171a] inline-flex items-center gap-1 no-underline"
+              class="text-xs font-medium text-[#5c6258] hover:text-[#1e231c] inline-flex items-center gap-1 no-underline"
               data-en="Edit on GitHub ↗"
               data-zh="在 GitHub 编辑文档 ↗"
             >
@@ -116,10 +116,10 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
         </div>
       </aside>
 
-      <!-- Column 2 + 3: Main White Rounded Sheet with Top Breadcrumb/Search + Center Prose + Right TOC -->
-      <div class="bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_4px_rgba(0,0,0,0.03)] overflow-x-clip min-w-0">
+      <!-- Column 2 + 3: Main Warm Archival Paper Sheet with Top Breadcrumb/Search + Center Prose + Right TOC -->
+      <div class="bg-[#faf9f5] rounded-2xl border border-[#dedbd0] shadow-[0_1px_4px_rgba(30,35,28,0.03)] overflow-x-clip min-w-0">
         <!-- Top Bar inside Docs Sheet (Breadcrumb + Search ⌘K) -->
-        <div class="px-6 sm:px-8 py-3.5 border-b border-[#eef0f2] flex flex-wrap items-center justify-between gap-3">
+        <div class="px-6 sm:px-8 py-3.5 border-b border-[#e5e2d7] flex flex-wrap items-center justify-between gap-3">
           <nav class="flex items-center gap-2 text-xs text-[#7c848c]" aria-label="Breadcrumb">
             <a href={href('/docs/')} class="text-[#7c848c] hover:text-[#14171a] no-underline" data-en="Docs" data-zh="文档">文档</a>
             <span>&gt;</span>

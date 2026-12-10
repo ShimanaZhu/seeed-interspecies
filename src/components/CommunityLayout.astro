@@ -103,20 +103,20 @@ const mySpaceLinks = [
       </div>
     </aside>
 
-    <!-- Right Workspace Column (Top Utility Bar + Clean Main Feed) -->
-    <div class="min-w-0 flex flex-col bg-[#fcfcfd]">
-      <!-- Top Utility Bar (Ref: image.png — Breadcrumb + Search Pill + "+ 提交作品") -->
-      <div class="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#eceef0] px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+    <!-- Right Workspace Column (Top Utility Bar + Warm Paper Grid Feed) -->
+    <div class="min-w-0 flex flex-col bg-paper-grid">
+      <!-- Top Utility Bar -->
+      <div class="sticky top-16 z-30 bg-[#f5f4ee]/95 backdrop-blur-md border-b border-[#dedbd0] px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
         <div class="flex items-center gap-4 flex-1 min-w-0">
           <!-- Breadcrumb -->
-          <div class="hidden sm:flex items-center gap-1.5 text-xs text-[#8b929a] shrink-0">
-            <a href={href('/community/')} class="text-[#8b929a] hover:text-[#14171a] no-underline" data-en="Community" data-zh="社区">社区</a>
+          <div class="hidden sm:flex items-center gap-1.5 text-xs text-[#70766b] shrink-0">
+            <a href={href('/community/')} class="text-[#70766b] hover:text-[#1e231c] no-underline" data-en="Community" data-zh="社区">社区</a>
             <span>/</span>
-            <span class="text-[#14171a] font-semibold" data-en={crumbEn} data-zh={crumbZh}>{crumbZh}</span>
+            <span class="text-[#1e231c] font-semibold" data-en={crumbEn} data-zh={crumbZh}>{crumbZh}</span>
           </div>
 
-          <!-- Wide Search Pill (Ref: image.png) -->
-          <div class="flex-1 max-w-xl flex items-center gap-2 rounded-full bg-[#f2f3f5] border border-transparent focus-within:border-[#8FC31F] focus-within:bg-white px-4 py-1.5 transition-colors">
+          <!-- Wide Search Pill -->
+          <div class="flex-1 max-w-xl flex items-center gap-2 rounded-full bg-[#eae8de] border border-transparent focus-within:border-[#8FC31F] focus-within:bg-[#faf9f5] px-4 py-1.5 transition-colors">
             <svg class="w-4 h-4 text-[#8b929a] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <input
               id="community-search-input"
