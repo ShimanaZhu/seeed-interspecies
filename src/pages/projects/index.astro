@@ -1,0 +1,341 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProjectMap from '../../components/ProjectMap.astro';
+import DomainTiles from '../../components/DomainTiles.astro';
+import PartnerLogo from '../../components/PartnerLogo.astro';
+import { ASSETS } from '../../data/images.js';
+import { PROJECTS, TONE_LABELS, FILTER_TECHS } from '../../data/projects.js';
+import { ORGANIZATIONS, ORG_BY_ID } from '../../data/organizations.js';
+import { DOMAINS } from '../../data/domains.js';
+import { INTERVIEWS } from '../../data/content.js';
+import { COUNTS, RUNNING_PROJECTS, statusTone, statusBadge } from '../../data/derived.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const INTERVIEW_BY_SLUG = Object.fromEntries(INTERVIEWS.map(i => [i.slug, i]));
+
+// Lead entry: the Dina Lab story. Then the other running projects as full rows.
+const LEAD_ID = 'mothbox-panama';
+const running = [
+  ...RUNNING_PROJECTS.filter(p => p.id === LEAD_ID),
+  ...RUNNING_PROJECTS.filter(p => p.id !== LEAD_ID),
+];
+// At most two pull quotes on this page: the lead story and TNC.
+const QUOTE_FOR = { 'mothbox-panama': 1, 'tnc': 0 };
+
+const compactGroups = [
+  { tone: 'open', items: PROJECTS.filter(p => statusTone(p) === 'open') },
+  { tone: 'planned', items: PROJECTS.filter(p => statusTone(p) === 'planned') },
+];
+
+const rowAttrs = (p) => ({
+  'data-work-id': p.id,
+  'data-org-id': p.orgId,
+  'data-tone': statusTone(p),
+  'data-domains': (p.domainIds || []).join(','),
+  'data-techs': (p.filterTags || []).join(','),
+});
+
+---
+
+<BaseLayout
+  title="项目 — Deployments in the Wild | Seeed · Interspecies"
+  description="Research projects built with Open Datalogger: global map, field results, research domains and the organizations behind them."
+  activeNav="projects"
+  contentGroup="projects"
+  next={{ href: href('/news/'), num: '03', en: 'News — talks, interviews and event recaps', zh: '动态：演讲、访谈与活动回顾', cta: 'next_news' }}
+>
+  <PageHeader
+    eyebrow={{ en: '02 · Projects', zh: '02 · 项目' }}
+    title={{ en: 'Projects scientists have built with Open Datalogger', zh: '科学家用 Open Datalogger 做的项目' }}
+    lead={{
+      en: `${COUNTS.projects} projects with ${COUNTS.orgs} organizations; ${COUNTS.running} are deployed and running in the field.`,
+      zh: `${COUNTS.projects} 个项目，${COUNTS.orgs} 家机构；其中 ${COUNTS.running} 个已在野外部署运行。`,
+    }}
+    actions={[{ href: '#join', en: 'Start a collaboration', zh: '发起合作', primary: true, cta: 'projects_join' }]}
+    photo="case-bhutan"
+  />
+
+  <!-- 1. Domains × map, then the projects -->
+  <section id="projects" class="pt-14 pb-20 sm:pb-24 bg-band-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <ProjectMap id="projects-map" class="lg:col-span-8 project-map-root--compact" />
+        <aside class="lg:col-span-4" aria-live="polite">
+          <div class="domain-caption is-shown" data-caption="all">
+            <p class="font-display font-bold text-lg text-ink m-0" data-en="All projects on the map" data-zh="全部项目与部署地图">全部项目与部署地图</p>
+            <p class="text-base text-ink/80 leading-relaxed mt-2 mb-0" data-en="Every pin on this map is a project location. Filter by technology, domain, status or organization." data-zh="地图上每个标记是一个项目地点。可按技术、领域、状态或机构筛选。">地图上每个标记是一个项目地点。可按技术、领域、状态或机构筛选。</p>
+          </div>
+          {DOMAINS.map(d => (
+            <div class="domain-caption" data-caption={d.slug}>
+              <div class="aspect-[2/1] rounded-2xl overflow-hidden bg-surface-dim">
+                <Picture src={ASSETS[d.imgKey]} alt={d.title} widths={[400, 720]} sizes="(min-width: 1024px) 400px, 100vw" formats={['webp']} quality={74} loading="lazy" class="w-full h-full object-cover" />
+              </div>
+              <p class="font-display font-bold text-lg text-ink mt-2 mb-0" data-en={d.title} data-zh={d.titleZh}>{d.titleZh}</p>
+              <dl class="m-0 mt-1.5 space-y-1.5">
+                <div>
+                  <dt class="text-sm font-semibold text-amber-700" data-en="Before" data-zh="以前怎么做">以前怎么做</dt>
+                  <dd class="m-0 text-base text-muted leading-relaxed" data-en={d.beforeShort} data-zh={d.beforeShortZh}>{d.beforeShortZh}</dd>
+                </div>
+                <div>
+                  <dt class="text-sm font-semibold text-brand-deep" data-en="Now with Open Hardware & AI" data-zh="现在怎么做">现在怎么做</dt>
+                  <dd class="m-0 text-base text-ink leading-relaxed" data-en={d.afterShort} data-zh={d.afterShortZh}>{d.afterShortZh}</dd>
+                </div>
+              </dl>
+              <a href={href(`/domains/${d.slug}/`)} class="link-go go inline-block mt-2 text-base" data-en="Domain details" data-zh="领域详情">领域详情</a>
+            </div>
+          ))}
+        </aside>
+      </div>
+
+      <!-- One classification block for the list: domain (primary), then tech / status / organisation -->
+      <div id="classify" class="classify-bar mt-6 scroll-mt-20" role="search" aria-label="Filter projects">
+        <p class="classify-label" data-en="By domain" data-zh="按领域">按领域</p>
+        <DomainTiles mode="filter" id="domain-tiles" />
+        <p class="classify-label classify-label--gap" data-en="By tech, status, organisation" data-zh="按技术、状态、机构">按技术、状态、机构</p>
+        <div class="flex flex-col xl:flex-row xl:items-end gap-3 xl:gap-5 secondary-filters">
+          <div class="shrink-0">
+            <div class="chip-group" id="tech-filter-bar" role="group" aria-label="Filter by technology">
+              {FILTER_TECHS.map(t => (
+                <button type="button" class="chip" data-tech={t.id} aria-pressed={t.id === 'all' ? 'true' : 'false'} data-en={t.en} data-zh={t.zh}>{t.zh}</button>
+              ))}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 flex-1 max-w-xl">
+            <label class="flex flex-col gap-1 text-sm text-muted">
+              <span data-en="Status" data-zh="状态">状态</span>
+              <select id="status-filter-select" class="select">
+                <option value="all" data-en="All statuses" data-zh="全部状态">全部状态</option>
+                {Object.entries(TONE_LABELS).map(([id, t]) => <option value={id} data-en={t.en} data-zh={t.zh}>{t.zh}</option>)}
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-muted">
+              <span data-en="Organization" data-zh="机构">机构</span>
+              <select id="org-filter-select" class="select">
+                <option value="all" data-en="All organizations" data-zh="全部机构">全部机构</option>
+                {ORGANIZATIONS.map(org => <option value={org.id} data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="works-count-label" class="mt-4 pt-3 border-t border-line text-sm font-medium text-ink" aria-live="polite"></div>
+      </div>
+
+
+      <!-- Running in the field: full rows -->
+      <div class="works-group mt-12" data-group="active">
+        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 pb-2 border-b-2 border-brand" data-en={`${TONE_LABELS.active.en} · running in the field`} data-zh={`${TONE_LABELS.active.zh} · 野外运行中`}>{TONE_LABELS.active.zh} · 野外运行中</h2>
+        {running.map(p => {
+          const org = ORG_BY_ID[p.orgId];
+          const iv = p.interviewId ? INTERVIEW_BY_SLUG[p.interviewId] : null;
+          const qi = QUOTE_FOR[p.id];
+          const quote = iv && qi !== undefined ? iv.quotes?.[qi] : null;
+          const badge = statusBadge(p);
+          return (
+            <article class="work-row project-full" {...rowAttrs(p)}>
+              <a href={href(`/projects/${p.id}/`)} class="media-zoom self-start rounded-2xl bg-surface-dim aspect-[4/3]" tabindex="-1" aria-hidden="true">
+                <Picture src={ASSETS[p.imgKey]} alt={p.name} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 500px, 100vw" formats={['webp']} quality={76} class="w-full h-full object-cover" />
+              </a>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  {p.id === LEAD_ID && <span class="text-sm font-semibold text-brand-deep" data-en="Featured Organization Story" data-zh="精选机构故事">精选机构故事</span>}
+                  <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>
+                </div>
+                <h3 class="font-serif font-bold text-2xl sm:text-[1.75rem] leading-snug m-0 mt-2">
+                  <a href={href(`/projects/${p.id}/`)} class="hover-title" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
+                </h3>
+                <p class="text-base text-muted mt-1 mb-0">
+                  <span data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</span>
+                  {org && <> · <a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a></>}
+                </p>
+                <dl class="project-facts">
+                  <dt data-en="Problem" data-zh="要解决的问题">要解决的问题</dt>
+                  <dd data-en={p.problem} data-zh={p.problemZh}>{p.problemZh}</dd>
+                  <dt data-en="Hardware" data-zh="用到的硬件">用到的硬件</dt>
+                  <dd data-en={p.devices.join(' · ')} data-zh={p.devicesZh.join(' · ')}>{p.devicesZh.join(' · ')}</dd>
+                  <dt data-en="Result" data-zh="结果">结果</dt>
+                  <dd data-en={p.results} data-zh={p.resultsZh}>{p.resultsZh}</dd>
+                </dl>
+                {quote && (
+                  <blockquote class="mt-5 mb-0 pl-4 border-l-4 border-brand font-serif text-lg leading-relaxed text-ink">
+                    <span data-en={quote.en} data-zh={quote.zh}>{quote.zh}</span>
+                    <footer class="mt-1 text-sm font-sans text-muted" data-en={iv.interviewee} data-zh={iv.intervieweeZh}>{iv.intervieweeZh}</footer>
+                  </blockquote>
+                )}
+                <p class="mt-4 mb-0 flex flex-wrap gap-x-6 gap-y-1 text-base">
+                  <a href={href(`/projects/${p.id}/`)} class="link-go go" data-en="Project page" data-zh="项目详情">项目详情</a>
+                  {iv && <a href={href(`/news/interviews/${iv.slug}/`)} class="link-go go" data-en="Read interview" data-zh="看采访">看采访</a>}
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- In progress / open to collaborate: compact rows -->
+      {compactGroups.map(g => (
+        <div class="works-group mt-14" data-group={g.tone}>
+          <h2 class="font-serif text-[1.4rem] sm:text-[1.7rem] font-bold text-ink leading-tight m-0 pb-2 border-b-2" style={`border-color:${TONE_LABELS[g.tone].dot}`} data-en={TONE_LABELS[g.tone].en} data-zh={TONE_LABELS[g.tone].zh}>{TONE_LABELS[g.tone].zh}</h2>
+          {g.items.map(p => {
+            const org = ORG_BY_ID[p.orgId];
+            return (
+              <div class="work-row project-compact" {...rowAttrs(p)}>
+                <a href={href(`/projects/${p.id}/`)} class="hover-title font-display font-bold text-base leading-snug" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
+                <span class="text-base text-muted">
+                  <span data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</span>
+                  {org && <> · <a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a></>}
+                </span>
+                <span class="text-base text-ink/85 leading-relaxed" data-en={p.results} data-zh={p.resultsZh}>{p.resultsZh}</span>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+
+      <div id="works-empty" class="hidden py-12 text-center">
+        <p class="text-base text-muted mb-3" data-en="No projects match the current filters." data-zh="当前筛选条件下没有匹配的项目。">当前筛选条件下没有匹配的项目。</p>
+        <button type="button" id="reset-works-filters" class="btn btn--secondary" data-en="Reset Filters" data-zh="重置筛选">重置筛选</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Organizations: one row -->
+  <section id="orgs" class="py-16 sm:py-20 bg-band-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-6">
+        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0" data-en="Who we build with" data-zh="和我们一起做项目的机构">和我们一起做项目的机构</h2>
+        <a href={href('/projects/orgs/')} class="link-go go text-base" data-en="All Organizations" data-zh="全部机构">全部机构</a>
+      </div>
+      <ul class="list-none p-0 m-0 flex flex-wrap items-center gap-x-8 gap-y-5">
+        {ORGANIZATIONS.map(org => (
+          <li>
+            <a href={href(`/projects/orgs/${org.id}/`)} class="hover-card flex items-center gap-3 min-h-11" title={org.name}>
+              <span class="h-10 flex items-center"><PartnerLogo org={org} size="sm" /></span>
+              <span class="hover-title text-base font-semibold" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const rows = Array.from(document.querySelectorAll('#projects .work-row'));
+  const groups = document.querySelectorAll('#projects .works-group');
+  const total = rows.length;
+  const state = { tech: 'all', domain: 'all', tone: 'all', org: 'all' };
+  const techBtns = document.querySelectorAll('#tech-filter-bar [data-tech]');
+  const domainBtns = document.querySelectorAll('#domain-tiles [data-domain]');
+  const captions = document.querySelectorAll('.domain-caption');
+  const selects = {
+    tone: document.getElementById('status-filter-select'),
+    org: document.getElementById('org-filter-select'),
+  };
+  const paramName = { tech: 'tech', domain: 'domain', tone: 'status', org: 'org' };
+  const emptyEl = document.getElementById('works-empty');
+  const countEl = document.getElementById('works-count-label');
+  const getLang = () => (window.__i18n && window.__i18n.lang) || 'zh';
+  let visibleIds = rows.map(r => r.dataset.workId);
+  let domainIds = null;
+
+  const inDomain = (r) => state.domain === 'all' || (r.dataset.domains || '').split(',').includes(state.domain);
+  const passesOthers = (r) =>
+    (state.tech === 'all' || (r.dataset.techs || '').split(',').includes(state.tech))
+    && (state.tone === 'all' || r.dataset.tone === state.tone)
+    && (state.org === 'all' || r.dataset.orgId === state.org);
+
+  function updateCountText() {
+    if (!countEl) return;
+    countEl.textContent = getLang() === 'en'
+      ? `Showing ${visibleIds.length} of ${total} projects`
+      : `当前显示 ${visibleIds.length} / ${total} 个项目`;
+  }
+
+  function syncMap() {
+    const m = window.__projectMaps?.['projects-map'];
+    if (!m) return;
+    // Tech / status / org remove pins; the domain keeps every pin and dims the others.
+    m.setVisible(rows.filter(passesOthers).map(r => r.dataset.workId));
+    m.setHighlight(domainIds);
+  }
+
+  function applyFilters() {
+    visibleIds = [];
+    rows.forEach(r => {
+      const show = inDomain(r) && passesOthers(r);
+      r.style.display = show ? '' : 'none';
+      if (show) visibleIds.push(r.dataset.workId);
+    });
+    domainIds = state.domain === 'all' ? null : rows.filter(inDomain).map(r => r.dataset.workId);
+    groups.forEach(g => {
+      const any = Array.from(g.querySelectorAll('.work-row')).some(r => r.style.display !== 'none');
+      g.style.display = any ? '' : 'none';
+    });
+    captions.forEach(c => c.classList.toggle('is-shown', c.dataset.caption === state.domain));
+    emptyEl?.classList.toggle('hidden', visibleIds.length > 0);
+    updateCountText();
+    syncMap();
+    const params = new URLSearchParams();
+    Object.keys(state).forEach(k => { if (state[k] !== 'all') params.set(paramName[k], state[k]); });
+    const qs = params.toString();
+    window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+  }
+
+  function syncControls() {
+    techBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.tech === state.tech ? 'true' : 'false'));
+    domainBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.domain === state.domain ? 'true' : 'false'));
+    Object.keys(selects).forEach(k => {
+      if (!selects[k]) return;
+      selects[k].value = state[k];
+      selects[k].classList.toggle('is-set', state[k] !== 'all');
+    });
+  }
+
+  function readParams() {
+    const init = new URLSearchParams(window.location.search);
+    const t = init.get('tech');
+    state.tech = t && Array.from(techBtns).some(b => b.dataset.tech === t) ? t : 'all';
+    const d = init.get('domain');
+    state.domain = d && Array.from(domainBtns).some(b => b.dataset.domain === d) ? d : 'all';
+    Object.keys(selects).forEach(k => {
+      const v = init.get(paramName[k]);
+      state[k] = v && selects[k] && Array.from(selects[k].options).some(o => o.value === v) ? v : 'all';
+    });
+  }
+
+  readParams();
+  syncControls();
+  applyFilters();
+  // Landing via #projects or a filter link: desktop shows map + tile row; mobile lands on the filter block.
+  const q = new URLSearchParams(window.location.search);
+  if (window.location.hash === '#projects' || ['domain', 'tech', 'status', 'org'].some(k => q.has(k))) {
+    const wide = window.matchMedia('(min-width: 1024px)').matches;
+    const target = document.getElementById(wide ? 'projects' : 'classify');
+    requestAnimationFrame(() => target?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+  // Bring the selected tile into view inside the horizontal strip (narrow screens).
+  {
+    const strip = document.getElementById('domain-tiles');
+    const tile = strip?.querySelector('[aria-pressed="true"]');
+    if (strip && tile && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, tile.offsetLeft - strip.offsetLeft - 20);
+  }
+
+  techBtns.forEach(b => b.addEventListener('click', () => { state.tech = b.dataset.tech || 'all'; syncControls(); applyFilters(); }));
+  domainBtns.forEach(b => b.addEventListener('click', () => {
+    state.domain = b.dataset.domain === state.domain && b.dataset.domain !== 'all' ? 'all' : (b.dataset.domain || 'all');
+    syncControls();
+    applyFilters();
+  }));
+  Object.keys(selects).forEach(k => selects[k]?.addEventListener('change', () => { state[k] = selects[k].value; syncControls(); applyFilters(); }));
+  document.getElementById('reset-works-filters')?.addEventListener('click', () => {
+    Object.keys(state).forEach(k => { state[k] = 'all'; });
+    syncControls();
+    applyFilters();
+  });
+  document.addEventListener('lang-change', updateCountText);
+  window.addEventListener('project-map-ready', (e) => { if (e.detail?.id === 'projects-map') syncMap(); });
+</script>

@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { DOC_BY_SLUG } from '../../data/docs.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT } from '../../data/hardware.js';
+import { COUNTS } from '../../data/derived.js';
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../../data/images.js';
+import { PROJECT_BY_ID } from '../../data/projects.js';
+import { DOC_CHAPTERS } from '../../data/docs.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
+
+// Which part of the exploded diagram each design idea refers to (labels as printed on the diagram).
+const IDEA_PARTS = [
+  { en: 'Axis 1 · Top RF expansion', zh: 'Axis 1 · 顶部射频扩展' },
+  { en: 'Axis 3 · Bottom Grove sensor pods', zh: 'Axis 3 · 底部 Grove 传感器仓' },
+  { en: 'Front bezel + Axis 2 · Rear battery', zh: '前盖 + Axis 2 · 背部电池' },
+];
+
+// Numbered callouts on the exploded diagram (percent of the image), matching DEMO_IDEAS 1–3.
+const MARKERS = [
+  { n: 1, x: 54, y: 30 },  // top SMA bulkheads + LoRa mast antenna
+  { n: 2, x: 80, y: 47 },  // Grove sensor pods
+  { n: 3, x: 14, y: 57 },  // solar front bezel
+  { n: 3, x: 52, y: 66 },  // swappable battery backpack
+];
+
+// Split "Name — description" (data text verbatim) into a title and a caption.
+const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
+
+// Available now: each item paired with a photo of that hardware in a project that uses it.
+// The docs item has no photo; it shows the real chapter list instead.
+const AVAILABLE_MEDIA = [
+  { imgKey: 'case-crayfish', projectId: 'crayfish' },
+  { imgKey: 'case-tnc', projectId: 'tnc' },
+  { imgKey: 'case-mothbox-panama', projectId: 'mothbox-panama' },
+  { docs: true },
+];
+const available = AVAILABLE_NOW.map((item, i) => {
+  const [titleEn, capEn] = split(item.en);
+  const [titleZh, capZh] = split(item.zh);
+  const m = AVAILABLE_MEDIA[i] || {};
+  return { title: { en: titleEn, zh: titleZh }, caption: { en: capEn, zh: capZh }, ...m, project: m.projectId ? PROJECT_BY_ID[m.projectId] : null };
+});
+const coming = COMING_NEXT.map(item => {
+  const [titleEn, capEn] = split(item.en);
+  const [titleZh, capZh] = split(item.zh);
+  return { title: { en: titleEn, zh: titleZh }, caption: { en: capEn, zh: capZh } };
+});
+
+const quickStart = DOC_BY_SLUG['quick-start'];
+const hardwareDoc = DOC_BY_SLUG['hardware'];
+const startLinks = [
+  { href: href(`/docs/${quickStart.slug}/`), title: { en: quickStart.title, zh: quickStart.titleZh }, line: { en: quickStart.summary, zh: quickStart.summaryZh }, cta: 'hardware_start_quick' },
+  { href: href(`/docs/${hardwareDoc.slug}/`), title: { en: hardwareDoc.title, zh: hardwareDoc.titleZh }, line: { en: hardwareDoc.summary, zh: hardwareDoc.summaryZh }, cta: 'hardware_start_doc' },
+  { href: GITHUB, title: { en: 'Browse Open Datalogger on GitHub', zh: '在 GitHub 浏览 Open Datalogger' }, line: { en: 'Join an existing open-source challenge. Contribute to a build.', zh: '加入现有开源挑战。贡献构建。' }, cta: 'hardware_start_github', external: true },
+];
+---
+
+<BaseLayout
+  title="硬件 · Open Datalogger — Seeed · Interspecies"
+  description="Open Datalogger: modular open-source field data-collection hardware. What is available now, what is in development, and how to get started."
+  activeNav="hardware"
+  contentGroup="hardware"
+  navOverHero={false}
+  next={{ href: href('/projects/'), num: '02', en: `Projects — ${COUNTS.projects} research projects built with it`, zh: `项目：用它做成的 ${COUNTS.projects} 个研究项目`, cta: 'next_projects' }}
+>
+  <PageHeader
+    variant="split"
+    eyebrow={{ en: '01 · Hardware', zh: '01 · 硬件' }}
+    title={{ en: 'Open Datalogger: open-source data-collection hardware for field research', zh: 'Open Datalogger：给野外科研用的开源数据采集硬件' }}
+    lead={{
+      en: 'Open hardware & edge-AI datalogger platform for wildlife research, conservation, and interspecies understanding.',
+      zh: '面向动物研究、生态保护与跨物种理解的开源硬件与边缘 AI 数据采集平台。',
+    }}
+    actions={[{ href: href('/docs/quick-start/'), en: '30-min quick start', zh: '30 分钟上手', cta: 'hardware_quick_start' }]}
+    photo="demo-architecture"
+    photoAlt="Open Datalogger modular hardware exploded diagram featuring Top LoRa LR2021 RF expansion, Rear battery backpack, and Bottom plug-and-play Grove sensor pods"
+    photoCaption={{ en: 'Open Datalogger Three-Axis Modular Exploded Architecture', zh: 'Open Datalogger 三轴模块化硬件拆解图' }}
+    markers={MARKERS}
+  >
+    <ol slot="notes" id="design" class="callout-list">
+      {DEMO_IDEAS.map((item, i) => (
+        <li>
+          <span class="callout-num" aria-hidden="true">{i + 1}</span>
+          <span>
+            <span class="block text-sm font-semibold text-brand-deep" data-en={IDEA_PARTS[i].en} data-zh={IDEA_PARTS[i].zh}>{IDEA_PARTS[i].zh}</span>
+            <span class="block text-base text-ink leading-snug mt-0.5" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </PageHeader>
+
+  <!-- Available now (photos of the hardware in use) / coming next (roadmap) -->
+  <section id="progress" class="bg-band-green py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-8">
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="What You Can Use Today — and What’s Next" data-zh="现在能用到什么，接下来准备做什么">现在能用到什么，接下来准备做什么</h2>
+        <a href={href('/docs/changelog/')} class="link-go go text-base" data-en="Changelog" data-zh="更新记录">更新记录</a>
+      </div>
+
+      <h3 class="text-base font-bold text-brand-deep m-0 mb-4" data-en="Available Now" data-zh="现在就能用">现在就能用</h3>
+      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {available.map(item => (
+          <li class="hw-tile hover-card card-link">
+            {item.docs ? (
+              <a href={href('/docs/')} class="hw-tile-media hw-doc-preview" tabindex="-1" aria-hidden="true">
+                <span class="hw-doc-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                <ol class="list-none p-0 m-0">
+                  {DOC_CHAPTERS.slice(0, 6).map(d => (
+                    <li><span class="font-mono text-brand-deep">{d.num}</span> <span data-en={d.title} data-zh={d.titleZh}>{d.titleZh}</span></li>
+                  ))}
+                </ol>
+              </a>
+            ) : (
+              <a href={href(`/projects/${item.project.id}/`)} class="hw-tile-media media-zoom" tabindex="-1" aria-hidden="true">
+                <Picture src={ASSETS[item.imgKey]} alt={item.title.en} widths={[400, 640]} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw" formats={['webp']} quality={74} loading="lazy" class="w-full h-full object-cover" />
+              </a>
+            )}
+            <div class="p-4 sm:p-5">
+              <p class="hover-title font-display font-bold text-base leading-snug m-0" data-en={item.title.en} data-zh={item.title.zh}>{item.title.zh}</p>
+              <p class="text-[0.95rem] text-ink/75 leading-relaxed mt-1.5 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
+              {item.project ? (
+                <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go inline-block mt-3 text-sm" data-en={`In use: ${item.project.name}`} data-zh={`在用：${item.project.nameZh}`}>在用：{item.project.nameZh}</a>
+              ) : (
+                <a href={href('/docs/')} class="stretch link-go go inline-block mt-3 text-sm" data-en={`All ${COUNTS.docChapters} chapters`} data-zh={`全部 ${COUNTS.docChapters} 章`}>全部 {COUNTS.docChapters} 章</a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="text-base font-bold text-amber-700 m-0 mt-12 mb-4" data-en="Coming Next" data-zh="接下来准备做">接下来准备做</h3>
+      <ol class="roadmap list-none p-0 m-0">
+        {coming.map((item, i) => (
+          <li class="roadmap-step">
+            <span class="roadmap-icon" aria-hidden="true">
+              {i === 0 && (
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="34" r="4"/><circle cx="38" cy="34" r="4"/><circle cx="24" cy="14" r="4"/><path d="M13 31l8-13M35 31l-8-13M14 34h20"/><path d="M18 8a9 9 0 0 1 12 0M15 5a14 14 0 0 1 18 0" stroke-dasharray="2 3"/></svg>
+              )}
+              {i === 1 && (
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="24" cy="26" rx="16" ry="9"/><rect x="18" y="30" width="12" height="9" rx="2"/><path d="M24 30v-4M30 12a8 8 0 0 0-12 0M33 8a12 12 0 0 0-18 0"/></svg>
+              )}
+              {i === 2 && (
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c6 5 6 27 0 32M24 8c-6 5-6 27 0 32"/><circle cx="14" cy="17" r="2.6" fill="currentColor"/><circle cx="33" cy="20" r="2.6" fill="currentColor"/><circle cx="20" cy="33" r="2.6" fill="currentColor"/><circle cx="31" cy="31" r="2.6" fill="currentColor"/></svg>
+              )}
+              {i === 3 && (
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 24h5l3-9 4 18 4-24 4 30 4-22 4 14 3-7h9"/></svg>
+              )}
+            </span>
+            <p class="font-display font-bold text-base text-ink leading-snug m-0 mt-3" data-en={item.title.en} data-zh={item.title.zh}>{item.title.zh}</p>
+            <p class="text-[0.95rem] text-ink/70 leading-relaxed mt-1 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Start -->
+  <section id="start" class="bg-band-white py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <a href={startLinks[0].href} data-odl-cta="hardware_start_quick_visual" class="lg:col-span-5 hover-card block rounded-2xl overflow-hidden border border-line bg-white p-4" aria-label={startLinks[0].title.en}>
+        <span class="media-zoom"><Picture src={ASSETS['sensor-strip-banner']} alt="Grove sensor modules: soil, touch, ultrasonic, color, gas, rain, gas meter" widths={[640, 1024]} sizes="(min-width: 1024px) 460px, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-auto block" /></span>
+        <span class="block mt-3 text-sm text-muted" data-en={quickStart.prereqs?.[2] || ''} data-zh={quickStart.prereqsZh?.[2] || ''}>{quickStart.prereqsZh?.[2] || ''}</span>
+      </a>
+      <div class="lg:col-span-7">
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0 mb-6" data-en="Build it from the docs" data-zh="按文档动手搭">按文档动手搭</h2>
+        <ul class="list-none p-0 m-0">
+          {startLinks.map(l => (
+            <li class="py-4 border-b border-line first:border-t">
+              <a href={l.href} data-odl-cta={l.cta} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined} class="link-go go text-base break-words" data-en={l.title.en} data-zh={l.title.zh}>{l.title.zh}</a>
+              <span class="block text-base text-muted mt-0.5" data-en={l.line.en} data-zh={l.line.zh}>{l.line.zh}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

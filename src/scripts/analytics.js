@@ -18,7 +18,7 @@
  *   case_filter      {filter_tag}
  */
 
-const SECTION_IDS = ['top', 'why', 'what', 'cases', 'partners', 'join', 'contact'];
+const SECTION_IDS = ['top','why','hardware','projects','news','design','progress','start','orgs','keynote','lead','feed','join','contact'];
 const SCROLL_STEPS = [25, 50, 75, 100];
 
 function track(name, params) {

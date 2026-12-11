@@ -1,0 +1,17 @@
+---
+// /join/ used to be a page; the three ways to take part now live in the join band on every page.
+const target = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/#join`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <title>Join — Seeed · Interspecies</title>
+  </head>
+  <body>
+    <p><a href={target}>参与 / Join →</a></p>
+  </body>
+</html>

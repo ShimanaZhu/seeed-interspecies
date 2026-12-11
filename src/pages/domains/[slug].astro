@@ -1,10 +1,9 @@
 ---
-import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PartnerLogo from '../../components/PartnerLogo.astro';
-import { ASSETS } from '../../data/images.js';
+import PageHeader from '../../components/PageHeader.astro';
 import { DOMAINS } from '../../data/domains.js';
-import { PROJECT_BY_ID, TONE_LABELS } from '../../data/projects.js';
+import { PROJECT_BY_ID } from '../../data/projects.js';
+import { statusBadge } from '../../data/derived.js';
 import { ORG_BY_ID } from '../../data/organizations.js';
 
 export function getStaticPaths() {
@@ -22,173 +21,75 @@ const relatedProjects = domain.relatedProjectIds
   .map(id => PROJECT_BY_ID[id])
   .filter(Boolean);
 
-const relatedOrgIds = [...new Set(relatedProjects.map(p => p.orgId))];
-const relatedOrgs = relatedOrgIds.map(id => ORG_BY_ID[id]).filter(Boolean);
-const otherDomains = DOMAINS.filter(d => d.slug !== domain.slug);
 ---
 
 <BaseLayout
   title={`${domain.titleZh} — 六大研究领域 | Seeed · Interspecies`}
   description={domain.problem}
-  activeNav="home"
+  activeNav="projects"
   contentGroup="domain_detail"
 >
-  <!-- Breadcrumb & Hero Banner (Graph-Paper Grid) -->
-  <section class="bg-paper-grid border-b border-line">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 py-10">
-      <nav class="text-xs text-muted mb-5 flex items-center gap-2" aria-label="Breadcrumb">
-        <a href={href('/')} class="hover:text-brand-deep no-underline text-muted" data-en="Home" data-zh="首页">首页</a>
-        <span>/</span>
-        <a href={href('/#domains')} class="hover:text-brand-deep no-underline text-muted" data-en="Six Domains" data-zh="六大领域">六大领域</a>
-        <span>/</span>
-        <span class="text-ink font-medium" data-en={domain.title} data-zh={domain.titleZh}>{domain.titleZh}</span>
-      </nav>
-
-      <div class="grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-7">
-          <span class="text-xs font-mono font-bold text-brand-deep uppercase tracking-widest">Domain {domain.num}</span>
-          <h1 class="font-display text-2xl sm:text-4xl font-bold text-ink mt-2 mb-4" data-en={domain.title} data-zh={domain.titleZh}>
-            {domain.titleZh}
-          </h1>
-          <div class="flex flex-wrap gap-2">
-            {domain.techTags.map(tag => (
-              <a href={href(`/community/works/?tech=${encodeURIComponent(tag.filter)}`)} class="tech-tag">
-                {tag.label} →
-              </a>
-            ))}
-          </div>
-        </div>
-        <div class="md:col-span-5">
-          <div class="rounded-2xl overflow-hidden border border-line aspect-[16/10] bg-surface-dim">
-            <Picture
-              src={ASSETS[domain.imgKey]}
-              alt={domain.title}
-              widths={[480, 960]}
-              sizes="(min-width: 768px) 40vw, 100vw"
-              formats={['webp']}
-              quality={78}
-              class="w-full h-full object-cover object-top"
-            />
-          </div>
-        </div>
-      </div>
+  <PageHeader
+    variant="detail"
+    crumbs={[
+      { href: href('/projects/'), en: 'Projects', zh: '项目' },
+      { href: href(`/projects/?domain=${domain.slug}#projects`), en: 'Six Domains', zh: '六大领域' },
+      { en: domain.title, zh: domain.titleZh },
+    ]}
+    eyebrow={{ en: `Domain ${domain.num}`, zh: `领域 ${domain.num}` }}
+    title={{ en: domain.title, zh: domain.titleZh }}
+    lead={{ en: domain.afterShort, zh: domain.afterShortZh }}
+    photo={domain.imgKey}
+  >
+    <div class="flex flex-wrap gap-2 mt-6">
+      {domain.techTags.map(tag => (
+        <a href={href(`/projects/?tech=${encodeURIComponent(tag.filter)}#projects`)} class="chip chip--sm go">{tag.label}</a>
+      ))}
     </div>
-  </section>
+  </PageHeader>
 
-  <!-- 6 Required Sections -->
-  <section class="max-w-5xl mx-auto px-5 sm:px-6 py-12 space-y-8">
-    <!-- 1. 研究什么问题 -->
-    <div class="surface-card p-6 sm:p-8">
-      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-2" data-en="01 · Research Problem" data-zh="01 · 研究什么问题">01 · 研究什么问题</div>
-      <p class="text-base text-ink/90 leading-relaxed m-0" data-en={domain.problem} data-zh={domain.problemZh}>{domain.problemZh}</p>
-    </div>
-
-    <!-- 2 & 3. 以前怎么做 vs 现在怎么做 -->
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-6 sm:p-7">
-        <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-2" data-en="02 · How It Was Done Before" data-zh="02 · 以前怎么做">02 · 以前怎么做</div>
-        <p class="text-sm text-ink/85 leading-relaxed m-0" data-en={domain.beforeFull} data-zh={domain.beforeFullZh}>{domain.beforeFullZh}</p>
+  <section class="py-16 sm:py-20 bg-band-white">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 space-y-14">
+      <div>
+        <h2 class="detail-h2" data-en="Research problem" data-zh="研究什么问题">研究什么问题</h2>
+        <p class="font-serif text-xl sm:text-[1.45rem] text-ink leading-[1.6] m-0" data-en={domain.problem} data-zh={domain.problemZh}>{domain.problemZh}</p>
       </div>
-      <div class="rounded-2xl bg-brand-light border border-brand/30 p-6 sm:p-7">
-        <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-2" data-en="03 · How It Works Now" data-zh="03 · 现在怎么做">03 · 现在怎么做</div>
-        <p class="text-sm text-ink/85 leading-relaxed m-0" data-en={domain.afterFull} data-zh={domain.afterFullZh}>{domain.afterFullZh}</p>
-      </div>
-    </div>
 
-    <!-- 4. 需要采集哪些信号 -->
-    <div class="surface-card p-6 sm:p-8">
-      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-4" data-en="04 · Signals to Collect" data-zh="04 · 需要采集哪些信号">04 · 需要采集哪些信号</div>
-      <ul class="space-y-3 list-none p-0 m-0">
-        {domain.signals.map(sig => (
-          <li class="flex items-start gap-3 text-sm text-ink/90 leading-relaxed">
-            <span class="mt-1 w-2 h-2 rounded-full bg-brand shrink-0"></span>
-            <span data-en={sig.en} data-zh={sig.zh}>{sig.zh}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <!-- 5. 用了哪些技术 -->
-    <div class="surface-card p-6 sm:p-8">
-      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-4" data-en="05 · Technologies Used" data-zh="05 · 用了哪些技术">05 · 用了哪些技术</div>
-      <div class="grid sm:grid-cols-2 gap-3 mb-5">
-        {domain.techStack.map((item, idx) => (
-          <div class="rounded-xl bg-surface border border-line px-4 py-3 text-sm font-medium text-ink" data-en={item} data-zh={domain.techStackZh[idx]}>
-            {domain.techStackZh[idx]}
-          </div>
-        ))}
-      </div>
-      <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-line">
-        <span class="text-xs text-muted" data-en="Filter works by tag:" data-zh="按技术查看对应作品：">按技术查看对应作品：</span>
-        {domain.techTags.map(tag => (
-          <a href={href(`/community/works/?tech=${encodeURIComponent(tag.filter)}`)} class="tech-tag">
-            {tag.label}
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <!-- 6. 相关的作品和人物 -->
-    <div class="surface-card p-6 sm:p-8">
-      <div class="text-xs font-semibold uppercase tracking-wider text-brand-deep mb-5" data-en="06 · Related Works & Teams" data-zh="06 · 相关的作品和人物">06 · 相关的作品和人物</div>
+      <dl class="project-facts">
+        <dt data-en="Before" data-zh="以前怎么做">以前怎么做</dt>
+        <dd data-en={domain.beforeFull} data-zh={domain.beforeFullZh}>{domain.beforeFullZh}</dd>
+        <dt data-en="Now" data-zh="现在怎么做">现在怎么做</dt>
+        <dd data-en={domain.afterFull} data-zh={domain.afterFullZh}>{domain.afterFullZh}</dd>
+        <dt data-en="Signals to collect" data-zh="需要采集的信号">需要采集的信号</dt>
+        <dd data-en={domain.signals.map(x => x.en).join(' · ')} data-zh={domain.signals.map(x => x.zh).join(' · ')}>{domain.signals.map(x => x.zh).join(' · ')}</dd>
+        <dt data-en="Technologies" data-zh="用到的技术">用到的技术</dt>
+        <dd data-en={domain.techStack.join(' · ')} data-zh={domain.techStackZh.join(' · ')}>{domain.techStackZh.join(' · ')}</dd>
+      </dl>
 
       {relatedProjects.length > 0 && (
-        <div class="grid sm:grid-cols-2 gap-4 mb-6">
-          {relatedProjects.map(p => {
-            const org = ORG_BY_ID[p.orgId];
-            const tone = TONE_LABELS[p.tone];
-            return (
-              <a href={href(`/community/works/${p.id}/`)} class="group block rounded-xl border border-line hover:border-brand/50 overflow-hidden bg-surface transition-all no-underline">
-                <div class="h-36 overflow-hidden bg-surface-dim">
-                  <Picture
-                    src={ASSETS[p.imgKey]}
-                    alt={p.name}
-                    widths={[480, 960]}
-                    sizes="(min-width: 640px) 45vw, 100vw"
-                    formats={['webp']}
-                    quality={78}
-                    class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  />
-                </div>
-                <div class="p-4">
-                  <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style={`background:${tone.bg};color:${tone.color}`} data-en={tone.en} data-zh={tone.zh}>{tone.zh}</span>
-                    <span class="text-[11px] text-muted" data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</span>
+        <div>
+          <h2 class="detail-h2" data-en="Projects in this domain" data-zh="这个领域里的项目">这个领域里的项目</h2>
+          <ul class="list-none p-0 m-0">
+            {relatedProjects.map(p => {
+              const org = ORG_BY_ID[p.orgId];
+              const b = statusBadge(p);
+              return (
+                <li class="py-4 border-b border-line">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a href={href(`/projects/${p.id}/`)} class="hover-title font-display font-bold text-lg" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
+                    <span class={`badge tone-${b.tone}`} data-en={b.en} data-zh={b.zh}>{b.zh}</span>
                   </div>
-                  <h3 class="font-display font-bold text-sm text-ink group-hover:text-brand-deep mb-1" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</h3>
-                  {org && <div class="text-xs text-muted" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</div>}
-                </div>
-              </a>
-            );
-          })}
+                  <p class="text-sm text-muted mt-1 mb-0">
+                    <span data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</span>
+                    {org && <> · <a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a></>}
+                  </p>
+                  <p class="text-base text-ink/85 leading-relaxed mt-2 mb-0" data-en={p.summary} data-zh={p.summaryZh}>{p.summaryZh}</p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
-
-      {relatedOrgs.length > 0 && (
-        <div class="pt-4 border-t border-line">
-          <div class="text-xs font-semibold text-muted mb-3" data-en="Teams & Organizations in This Domain" data-zh="参与团队与机构">参与团队与机构</div>
-          <div class="flex flex-wrap gap-3">
-            {relatedOrgs.map(org => (
-              <a href={href(`/community/orgs/${org.id}/`)} class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-line hover:border-brand/50 bg-white no-underline transition-colors">
-                <PartnerLogo org={org} size="sm" />
-                <span class="text-xs font-semibold text-ink" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-
-    <!-- Switch to other domains -->
-    <div class="pt-4">
-      <div class="text-xs font-semibold uppercase tracking-wider text-muted mb-3" data-en="Explore Other Domains" data-zh="查看其他研究领域">查看其他研究领域</div>
-      <div class="flex flex-wrap gap-2">
-        {otherDomains.map(d => (
-          <a href={href(`/domains/${d.slug}/`)} class="px-3.5 py-2 rounded-full bg-white border border-line hover:border-brand/50 text-xs font-medium text-ink no-underline transition-colors" data-en={`${d.num} · ${d.title}`} data-zh={`${d.num} · ${d.titleZh}`}>
-            {d.num} · {d.titleZh}
-          </a>
-        ))}
-      </div>
     </div>
   </section>
 </BaseLayout>

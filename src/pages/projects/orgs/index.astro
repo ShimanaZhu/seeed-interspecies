@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import PartnerLogo from '../../../components/PartnerLogo.astro';
+import { ORGANIZATIONS, ORG_STATUS_BADGES } from '../../../data/organizations.js';
+import { PROJECTS } from '../../../data/projects.js';
+import { INTERVIEWS } from '../../../data/content.js';
+import { COUNTS } from '../../../data/derived.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+---
+
+<BaseLayout
+  title="合作机构 — 项目 | Seeed · Interspecies"
+  description="NGOs, universities, and Fab Labs deploying Open Datalogger worldwide."
+  activeNav="projects"
+  contentGroup="orgs"
+>
+  <PageHeader
+    variant="detail"
+    photo="case-olfactory"
+    crumbs={[
+      { href: href('/projects/'), en: 'Projects', zh: '项目' },
+      { en: 'Organizations', zh: '机构' },
+    ]}
+    eyebrow={{ en: 'Organizations', zh: '合作机构' }}
+    title={{ en: 'Organizations & Field Teams', zh: '机构与研究团队' }}
+    lead={{ en: `${COUNTS.orgs} NGOs, university labs, and regional Fab Labs using and co-building Open Datalogger.`, zh: `${COUNTS.orgs} 家正在使用与共建 Open Datalogger 的全球环保 NGO、高校实验室与区域 Fab Lab。` }}
+    actions={[
+      { href: '#join', en: 'Start a collaboration', zh: '发起合作', primary: true, cta: 'orgs_join' },
+    ]}
+  />
+
+  <section class="py-14 sm:py-16 bg-band-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <ul class="list-none p-0 m-0 border-t border-line">
+        {ORGANIZATIONS.map(org => {
+          const worksCount = PROJECTS.filter(p => p.orgId === org.id).length;
+          const orgInterview = INTERVIEWS.find(i => i.orgId === org.id);
+          const badge = ORG_STATUS_BADGES[org.status] || ORG_STATUS_BADGES.open;
+          return (
+            <li class="grid sm:grid-cols-[9rem_minmax(0,1fr)] gap-x-8 gap-y-3 py-6 border-b border-line">
+              <a href={href(`/projects/orgs/${org.id}/`)} class="h-12 flex items-center" tabindex="-1" aria-hidden="true"><PartnerLogo org={org} size="sm" /></a>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <a href={href(`/projects/orgs/${org.id}/`)} class="hover-title font-display font-bold text-lg" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a>
+                  <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>
+                </div>
+                <p class="text-sm text-muted mt-1 mb-0">
+                  <span data-en={org.region} data-zh={org.regionZh}>{org.regionZh}</span> ·
+                  <span data-en={`${worksCount} projects`} data-zh={`${worksCount} 个项目`}>{worksCount} 个项目</span>
+                  {orgInterview && <> · <a href={href(`/news/interviews/${orgInterview.slug}/`)} class="link" data-en="Read Interview" data-zh="看采访">看采访</a></>}
+                </p>
+                <p class="text-base text-ink/85 leading-relaxed mt-2 mb-0" data-en={org.focus} data-zh={org.focusZh}>{org.focusZh}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

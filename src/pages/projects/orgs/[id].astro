@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import PartnerLogo from '../../../components/PartnerLogo.astro';
+import { ORGANIZATIONS, ORG_STATUS_BADGES } from '../../../data/organizations.js';
+import { PROJECTS } from '../../../data/projects.js';
+import { statusBadge as projectBadge } from '../../../data/derived.js';
+import { INTERVIEWS } from '../../../data/content.js';
+
+export function getStaticPaths() {
+  return ORGANIZATIONS.map(org => ({
+    params: { id: org.id },
+    props: { org },
+  }));
+}
+
+const { org } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const orgWorks = PROJECTS.filter(p => p.orgId === org.id);
+const orgInterviews = INTERVIEWS.filter(i => i.orgId === org.id);
+const statusBadge = ORG_STATUS_BADGES[org.status] || ORG_STATUS_BADGES.open;
+const headerPhoto = orgWorks[0]?.imgKey;
+---
+
+<BaseLayout
+  title={`${org.nameZh} — 机构主页 | Seeed · Interspecies`}
+  description={org.focus}
+  activeNav="projects"
+  contentGroup="org_detail"
+>
+  <PageHeader
+    variant="detail"
+    crumbs={[
+      { href: href('/projects/'), en: 'Projects', zh: '项目' },
+      { href: href('/projects/orgs/'), en: 'Organizations', zh: '机构' },
+      { en: org.name, zh: org.nameZh },
+    ]}
+    eyebrow={{ en: org.region, zh: org.regionZh }}
+    title={{ en: org.name, zh: org.nameZh }}
+    lead={{ en: org.shortDesc, zh: org.shortDescZh }}
+    photo={headerPhoto}
+    actions={[
+      { href: `mailto:sustainability@seeed.cc?subject=Collaborate%20with%20${encodeURIComponent(org.name)}`, en: 'Connect With Team', zh: '申请合作交流', primary: true, cta: 'org_contact' },
+    ]}
+  >
+    <div class="flex flex-wrap items-center gap-4 mt-6">
+      <span class="inline-flex items-center rounded-xl bg-white/90 border border-line px-3 py-2"><PartnerLogo org={org} size="sm" /></span>
+      <span class={`badge tone-${statusBadge.tone}`} data-en={statusBadge.en} data-zh={statusBadge.zh}>{statusBadge.zh}</span>
+    </div>
+  </PageHeader>
+
+  <section class="py-16 sm:py-20 bg-band-white">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 space-y-14">
+      <div>
+        <h2 class="detail-h2" data-en="Who they are" data-zh="他们是谁">他们是谁</h2>
+        <p class="font-serif text-xl sm:text-[1.45rem] text-ink leading-[1.6] m-0" data-en={org.focus} data-zh={org.focusZh}>{org.focusZh}</p>
+        <dl class="project-facts mt-6">
+          <dt data-en="Devices Used" data-zh="使用的设备">使用的设备</dt>
+          <dd data-en={org.howTheyUse.devices.join(' · ')} data-zh={org.howTheyUse.devicesZh.join(' · ')}>{org.howTheyUse.devicesZh.join(' · ')}</dd>
+          <dt data-en="Where Deployed" data-zh="部署地点">部署地点</dt>
+          <dd data-en={org.howTheyUse.deployment} data-zh={org.howTheyUse.deploymentZh}>{org.howTheyUse.deploymentZh}</dd>
+          <dt data-en="Data Collected" data-zh="采集哪些数据">采集哪些数据</dt>
+          <dd data-en={org.howTheyUse.dataCollected} data-zh={org.howTheyUse.dataCollectedZh}>{org.howTheyUse.dataCollectedZh}</dd>
+        </dl>
+        {org.website && (
+          <a href={org.website} target="_blank" rel="noopener" class="link-go go inline-block mt-5 text-base" data-en="Official Website" data-zh="官方网站">官方网站</a>
+        )}
+      </div>
+
+      <div>
+        <h2 class="detail-h2" data-en="Their projects" data-zh="他们的项目">他们的项目</h2>
+        {orgWorks.length > 0 ? (
+          <ul class="list-none p-0 m-0">
+            {orgWorks.map(p => {
+              const b = projectBadge(p);
+              return (
+                <li class="py-4 border-b border-line">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a href={href(`/projects/${p.id}/`)} class="hover-title font-display font-bold text-lg" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
+                    <span class={`badge tone-${b.tone}`} data-en={b.en} data-zh={b.zh}>{b.zh}</span>
+                  </div>
+                  <p class="text-sm text-muted mt-1 mb-0" data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</p>
+                  <p class="text-base text-ink/85 leading-relaxed mt-2 mb-0" data-en={p.results} data-zh={p.resultsZh}>{p.resultsZh}</p>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p class="text-base text-muted m-0" data-en="Collaborative frameworks and shared specifications are underway with multiple field partners." data-zh="正在与全球多地研究团队联合推进数据规范与首批示范部署。">正在与全球多地研究团队联合推进数据规范与首批示范部署。</p>
+        )}
+      </div>
+
+      {orgInterviews.length > 0 && (
+        <div>
+          <h2 class="detail-h2" data-en="Interviews" data-zh="采访">采访</h2>
+          <ul class="list-none p-0 m-0">
+            {orgInterviews.map(iv => (
+              <li class="py-4 border-b border-line">
+                <a href={href(`/news/interviews/${iv.slug}/`)} class="hover-card block">
+                  <span class="block text-sm text-muted">{iv.date} · <span data-en={iv.interviewee} data-zh={iv.intervieweeZh}>{iv.intervieweeZh}</span></span>
+                  <span class="hover-title block font-serif font-bold text-lg leading-snug mt-1" data-en={iv.title} data-zh={iv.titleZh}>{iv.titleZh}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

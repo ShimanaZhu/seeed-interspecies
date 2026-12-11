@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import { videoSource } from '../../lib/media.js';
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../../data/images.js';
+import { hardwarePhoto } from '../../data/hardware.js';
+import { PROJECT_BY_ID } from '../../data/projects.js';
+import { PROJECTS } from '../../data/projects.js';
+import { statusBadge } from '../../data/derived.js';
+import { ORG_BY_ID } from '../../data/organizations.js';
+import { DOC_BY_SLUG } from '../../data/docs.js';
+import { INTERVIEW_BY_SLUG, OUR_VIDEOS, EVENT_RECAPS } from '../../data/content.js';
+
+export function getStaticPaths() {
+  return PROJECTS.map(project => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const org = ORG_BY_ID[project.orgId];
+const badge = statusBadge(project);
+const docs = (project.docSlugs || []).map(s => DOC_BY_SLUG[s]).filter(Boolean);
+const interview = project.interviewId ? INTERVIEW_BY_SLUG[project.interviewId] : null;
+const videos = OUR_VIDEOS.filter(v => v.relatedProjectId === project.id);
+
+const recaps = interview ? EVENT_RECAPS.filter(r => r.linkedInterviewSlug === interview.slug || r.id === interview.eventId) : [];
+// Field photos for the result: photos from the related recap(s), minus the header photo.
+const seen = new Set([project.imgKey]);
+const fieldPhotos = [];
+for (const r of recaps) for (const ph of r.photos) {
+  if (seen.has(ph.imgKey) || fieldPhotos.length >= 3) continue;
+  seen.add(ph.imgKey);
+  fieldPhotos.push({ ...ph, recapId: r.id });
+}
+// Device list: a photo of the device in use where one exists (never the header photo).
+const devices = project.devices.map((dev, i) => {
+  const hp = hardwarePhoto(dev);
+  return { en: dev, zh: project.devicesZh[i], photo: hp && hp.imgKey !== project.imgKey ? hp : null };
+});
+const fieldVideo = videoSource(project);
+const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
+// The arrow is drawn by .go (↗ for external links); drop the one typed at the end of data link labels.
+const noArrow = (t) => t.replace(/\s*[→↗]\s*$/, '');
+---
+
+<BaseLayout
+  title={`${project.nameZh} — 项目 | Seeed · Interspecies`}
+  description={project.desc}
+  activeNav="projects"
+  contentGroup="project_detail"
+>
+  <PageHeader
+    variant="detail"
+    crumbs={[
+      { href: href('/projects/'), en: 'Projects', zh: '项目' },
+      { en: project.name, zh: project.nameZh },
+    ]}
+    eyebrow={{ en: `${project.location} · ${project.date}`, zh: `${project.locationZh} · ${project.date}` }}
+    title={{ en: project.name, zh: project.nameZh }}
+    lead={{ en: project.desc, zh: project.descZh }}
+    actions={[
+      { href: `mailto:sustainability@seeed.cc?subject=Collaborate%20on%20${encodeURIComponent(project.name)}`, en: 'Join Collaboration', zh: '联系加入合作', primary: true, cta: 'project_contact' },
+    ]}
+    photo={project.imgKey}
+  >
+    <div class="flex flex-wrap items-center gap-2 mt-5">
+      <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>
+      {project.filterTags.map(tag => (
+        <a href={href(`/projects/?tech=${encodeURIComponent(tag)}#projects`)} class="chip chip--sm">{tag}</a>
+      ))}
+    </div>
+  </PageHeader>
+
+  <section class="py-16 sm:py-20 bg-band-white">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 space-y-14">
+      <div>
+        <h2 class="detail-h2" data-en="The problem" data-zh="要解决的问题">要解决的问题</h2>
+        <p class="font-serif text-xl sm:text-[1.45rem] text-ink leading-[1.6] m-0" data-en={project.problem} data-zh={project.problemZh}>{project.problemZh}</p>
+        {org && (
+          <p class="text-base text-muted mt-4 mb-0">
+            <span data-en="Partner:" data-zh="合作机构：">合作机构：</span>
+            <a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a>
+          </p>
+        )}
+      </div>
+
+      <div>
+        <h2 class="detail-h2" data-en="Hardware used" data-zh="用到的硬件">用到的硬件</h2>
+        <ul class="list-none p-0 m-0 grid sm:grid-cols-2 gap-3">
+          {devices.map(d => (
+            <li class={`device-row ${d.photo ? 'device-row--photo' : ''}`}>
+              {d.photo && (
+                <a href={href(`/projects/${d.photo.projectId}/`)} class="device-thumb media-zoom" tabindex="-1" aria-hidden="true" title={PROJECT_BY_ID[d.photo.projectId]?.name}>
+                  <Picture src={ASSETS[d.photo.imgKey]} alt={d.en} widths={[160, 320]} sizes="112px" formats={['webp']} quality={70} loading="lazy" class="w-full h-full object-cover" />
+                </a>
+              )}
+              <span class="text-base text-ink leading-relaxed">
+                <span data-en={d.en} data-zh={d.zh}>{d.zh}</span>
+                {d.photo && (
+                  <a href={href(`/projects/${d.photo.projectId}/`)} class="link-go go block mt-1 text-sm" data-en={`Photo: ${PROJECT_BY_ID[d.photo.projectId].name}`} data-zh={`照片：${PROJECT_BY_ID[d.photo.projectId].nameZh}`}>照片：{PROJECT_BY_ID[d.photo.projectId].nameZh}</a>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="detail-h2" data-en="Result" data-zh="结果">结果</h2>
+        <p class="text-base sm:text-lg text-ink/90 leading-relaxed m-0" data-en={project.results} data-zh={project.resultsZh}>{project.resultsZh}</p>
+        {fieldPhotos.length > 0 && (
+          <div class={`grid gap-3 mt-6 ${fieldPhotos.length > 1 ? 'grid-cols-2' : ''} ${fieldPhotos.length > 2 ? 'sm:grid-cols-3' : ''}`}>
+            {fieldPhotos.map(ph => (
+              <figure class="m-0">
+                <a href={href(`/news/recaps/${ph.recapId}/`)} class="media-zoom aspect-[4/3] rounded-xl bg-surface-dim">
+                  <Picture src={ASSETS[ph.imgKey]} alt={ph.caption} widths={[320, 560]} sizes="(min-width: 896px) 280px, 50vw" formats={['webp']} quality={72} loading="lazy" class="w-full h-full object-cover" />
+                </a>
+                <figcaption class="mt-1.5 text-sm text-muted" data-en={ph.caption} data-zh={ph.captionZh}>{ph.captionZh}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        {project.stats && project.stats.length > 0 && (
+          <ul class="list-none p-0 mt-6 mb-0 flex flex-wrap gap-x-10 gap-y-4">
+            {project.stats.map((st, idx) => (
+              <li>
+                <span class="block font-display font-bold text-2xl text-brand-deep leading-none" data-en={st.val} data-zh={project.statsZh?.[idx]?.val || st.val}>{project.statsZh?.[idx]?.val || st.val}</span>
+                <span class="block text-sm text-muted mt-1" data-en={st.lbl} data-zh={project.statsZh?.[idx]?.lbl || st.lbl}>{project.statsZh?.[idx]?.lbl || st.lbl}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {fieldVideo && <div class="mt-8"><VideoPlayer source={fieldVideo} title={project.name} /></div>}
+        {(project.videoDuration || videos.length > 0 || project.link || docs.length > 0) && (
+          <ul class="list-none p-0 mt-8 mb-0 border-t border-line">
+            {project.videoDuration && (
+              <li class="py-3 border-b border-line text-base text-ink">
+                <span data-en={project.videoCaption} data-zh={project.videoCaptionZh}>{project.videoCaptionZh}</span>
+                {!fieldVideo && <span class="text-sm label-soon"> · <span data-en={SOON.en} data-zh={SOON.zh}>{SOON.zh}</span></span>}
+              </li>
+            )}
+            {videos.map(v => {
+              const src = videoSource(v);
+              return (
+                <li class="py-3 border-b border-line text-base text-ink">
+                  <span class="text-sm text-muted">{v.date} · </span>
+                  <span data-en={v.title} data-zh={v.titleZh}>{v.titleZh}</span>
+                  {src ? <div class="mt-3"><VideoPlayer source={src} title={v.title} vertical={v.orientation === 'vertical'} /></div>
+                    : <span class="text-sm label-soon"> · <span data-en={SOON.en} data-zh={SOON.zh}>{SOON.zh}</span></span>}
+                </li>
+              );
+            })}
+            {docs.map(doc => (
+              <li class="py-3 border-b border-line text-base">
+                <a href={href(`/docs/${doc.slug}/`)} class="link-go go" data-en={`Docs: ${doc.title}`} data-zh={`文档：${doc.titleZh}`}>文档：{doc.titleZh}</a>
+              </li>
+            ))}
+            {project.link && (
+              <li class="py-3 border-b border-line text-base">
+                <a href={project.link} target="_blank" rel="noopener" class="link-go go" data-en={noArrow(project.linkText || 'External Reference')} data-zh={noArrow(project.linkTextZh || '查看外部资料')}>{noArrow(project.linkTextZh || '查看外部资料')}</a>
+              </li>
+            )}
+          </ul>
+        )}
+      </div>
+
+      {(interview || recaps.length > 0) && (
+        <div>
+          <h2 class="detail-h2" data-en="Interview and event recap" data-zh="相关访谈与活动回顾">相关访谈与活动回顾</h2>
+          <ul class="list-none p-0 m-0 border-t border-line">
+            {interview && (
+              <li class="py-4 border-b border-line">
+                <a href={href(`/news/interviews/${interview.slug}/`)} class="hover-card block">
+                  <span class="block text-sm text-muted">{interview.date} · <span data-en={interview.interviewee} data-zh={interview.intervieweeZh}>{interview.intervieweeZh}</span></span>
+                  <span class="hover-title block font-serif font-bold text-lg leading-snug mt-1" data-en={interview.title} data-zh={interview.titleZh}>{interview.titleZh}</span>
+                </a>
+                {interview.quotes?.[0] && <p class="mt-2 mb-0 pl-4 border-l-4 border-brand text-base text-ink/85 leading-relaxed" data-en={interview.quotes[0].en} data-zh={interview.quotes[0].zh}>{interview.quotes[0].zh}</p>}
+              </li>
+            )}
+            {recaps.map(r => (
+              <li class="py-4 border-b border-line">
+                <a href={href(`/news/recaps/${r.id}/`)} class="hover-card block">
+                  <span class="block text-sm text-muted"><span data-en={r.date} data-zh={r.dateZh || r.date}>{r.dateZh || r.date}</span> · <span data-en={r.location} data-zh={r.locationZh}>{r.locationZh}</span></span>
+                  <span class="hover-title block font-serif font-bold text-lg leading-snug mt-1" data-en={r.title} data-zh={r.titleZh}>{r.titleZh}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
