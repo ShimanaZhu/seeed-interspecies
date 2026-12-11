@@ -245,7 +245,8 @@ export const ORGANIZATIONS = [
 export const ORG_BY_ID = Object.fromEntries(ORGANIZATIONS.map(o => [o.id, o]));
 
 export const ORG_STATUS_BADGES = {
-  completed: { en: 'Completed', zh: '已完成', color: '#00936d', bg: '#e6f5ef' },
-  active:    { en: 'In Progress', zh: '正在进行', color: '#5c8a0e', bg: '#f1f8e4' },
-  open:      { en: 'Open to Collaborate', zh: '欢迎一起做', color: '#b4690e', bg: '#fef5e7' },
+  // tone: the shared status colour (green = done/deployed, amber = in progress, grey = open to collaborate)
+  completed: { en: 'Completed', zh: '已完成', tone: 'active', color: '#00936d', bg: '#e6f5ef' },
+  active:    { en: 'In Progress', zh: '正在进行', tone: 'open', color: '#5c8a0e', bg: '#f1f8e4' },
+  open:      { en: 'Open to Collaborate', zh: '欢迎一起做', tone: 'planned', color: '#b4690e', bg: '#fef5e7' },
 };
