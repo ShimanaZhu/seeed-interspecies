@@ -1,28 +1,31 @@
 /**
- * Interspecies i18n — EN/ZH language switcher
- * Swaps [data-en]/[data-zh] text & [data-placeholder-en]/[data-placeholder-zh] placeholders.
+ * Interspecies i18n — language switcher driven by the list in ./langs.js
+ * Swaps [data-<code>] text & [data-placeholder-<code>] placeholders, falling back to FALLBACK_LANG.
  * Persists preference in localStorage across all multi-page routes.
  */
+import { LANGS, DEFAULT_LANG, FALLBACK_LANG } from './langs.js';
+
 const STORAGE_KEY = 'interspecies-lang';
-let currentLang = 'zh';
+const CODES = LANGS.map(l => l.code);
+let currentLang = DEFAULT_LANG;
 
 function detectInitialLang() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'en' || saved === 'zh') return saved;
+    if (CODES.includes(saved)) return saved;
   } catch (e) {}
-  return 'zh';
+  return DEFAULT_LANG;
 }
 
 function applyLang(lang) {
-  currentLang = lang === 'en' ? 'en' : 'zh';
-  document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+  currentLang = CODES.includes(lang) ? lang : DEFAULT_LANG;
+  document.documentElement.lang = LANGS.find(l => l.code === currentLang).htmlLang;
   try {
     localStorage.setItem(STORAGE_KEY, currentLang);
   } catch (e) {}
 
   document.querySelectorAll('[data-en]').forEach(el => {
-    const text = el.getAttribute('data-' + currentLang);
+    const text = el.getAttribute('data-' + currentLang) ?? el.getAttribute('data-' + FALLBACK_LANG);
     if (text !== null) {
       if (text.includes('<') || text.includes('&')) {
         el.innerHTML = text;
@@ -33,13 +36,11 @@ function applyLang(lang) {
   });
 
   document.querySelectorAll('[data-placeholder-en]').forEach(el => {
-    const ph = el.getAttribute('data-placeholder-' + currentLang);
+    const ph = el.getAttribute('data-placeholder-' + currentLang) ?? el.getAttribute('data-placeholder-' + FALLBACK_LANG);
     if (ph !== null) el.setAttribute('placeholder', ph);
   });
 
-  document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === currentLang);
-  });
+  document.querySelectorAll('.lang-select').forEach(sel => { sel.value = currentLang; });
 
   document.dispatchEvent(new CustomEvent('lang-change', { detail: { lang: currentLang } }));
 }
@@ -68,10 +69,7 @@ if (document.readyState === 'loading') {
   initLang();
 }
 
-document.addEventListener('click', function (e) {
-  const btn = e.target.closest('.lang-toggle-btn');
-  if (btn) {
-    e.preventDefault();
-    toggleLang(btn.dataset.lang);
-  }
+document.addEventListener('change', function (e) {
+  const sel = e.target.closest && e.target.closest('.lang-select');
+  if (sel) toggleLang(sel.value);
 });
