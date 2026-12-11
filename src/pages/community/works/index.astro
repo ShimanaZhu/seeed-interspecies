@@ -362,21 +362,22 @@ const mapThumbMap = Object.fromEntries(
         attributionControl: false,
         worldCopyJump: true,
         minZoom: 2,
-        maxZoom: 15,
+        maxZoom: 16,
         maxBounds: [[-85, -180], [85, 180]],
-      }).setView([18, 10], 2);
+        maxBoundsViscosity: 0.8,
+      }).setView([15, 0], 2);
 
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 15 }).addTo(worldMap);
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 15, className: 'map-ref-labels' }).addTo(worldMap);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(worldMap);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, className: 'map-ref-labels' }).addTo(worldMap);
 
       PROJECTS.forEach(p => {
         const icon = L.divIcon({
           className: '',
-          html: `<div class="pin-marker ${p.tone}"><div class="wave-ring"></div><div class="wave-ring"></div><div class="dot"></div></div>`,
-          iconSize: [36, 36],
-          iconAnchor: [18, 18],
+          html: `<div class="pin-marker ${p.tone}"><div class="wave-ring"></div><div class="wave-ring"></div><div class="wave-ring"></div><div class="dot"></div></div>`,
+          iconSize: [40, 40],
+          iconAnchor: [20, 20],
         });
-        const m = L.marker(p.coords, { icon, title: p.nameZh }).addTo(worldMap);
+        const m = L.marker(p.coords, { icon, title: p.nameZh, riseOnHover: true }).addTo(worldMap);
         markers[p.id] = m;
 
         m.on('mouseover', () => {
