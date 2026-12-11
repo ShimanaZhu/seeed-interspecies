@@ -1,0 +1,178 @@
+---
+/**
+ * Page header shared by every page. Both variants are full-bleed photographs with the
+ * nav floating over them, so secondary pages read as siblings of the home hero.
+ *   variant="hero"   — Home: 100svh, right-aligned serif title (the original single-page hero)
+ *   variant="tab"    — top-level tabs: tall photo header, left-aligned
+ *   variant="detail" — detail pages: shorter photo header with breadcrumb
+ *   variant="split"  — light header with the image on the right, shown whole. `markers` [{ n, x, y }] (percent)
+ *                      overlay numbered callouts on the image; slot "notes" goes under the text (under the image
+ *                      on narrow screens); slot "figure" replaces the image entirely (News: the keynote).
+ * Text props are { en, zh }.
+ *   actions: [{ href, en, zh, primary?, external?, cta? }] (max 2)
+ *   crumbs:  [{ href?, en, zh }]
+ *   stats:   [{ value, en, zh, href? }] (max 3) — values must come from src/data/derived.js
+ *   photo:   ASSETS key
+ */
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../data/images.js';
+
+const {
+  variant = 'tab',
+  eyebrow,
+  title,
+  lead,
+  actions = [],
+  crumbs = [],
+  stats = [],
+  photo,
+  photoPosition = 'center',
+  markers = [],
+} = Astro.props;
+
+const isHero = variant === 'hero';
+const linkAttrs = (a) => (a.external ? { target: '_blank', rel: 'noopener' } : {});
+const img = ASSETS[photo] || ASSETS['honeyguide-hero'];
+const shownStats = stats.slice(0, 3);
+---
+
+{variant === 'split' ? (
+  <section id="top" class="split-head bg-band-white border-b border-line">
+    <div class="split-grid max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+      <div class="split-text">
+        {eyebrow && <p class="eyebrow m-0 mb-4" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
+        <h1 class="font-serif text-[2.1rem] sm:text-[2.9rem] font-bold text-ink leading-[1.15] m-0" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+        {lead && <p class="text-base sm:text-lg text-ink/75 leading-relaxed mt-5 mb-0" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
+        <slot />
+      </div>
+      {Astro.slots.has('figure') ? (
+        <div class="split-fig"><slot name="figure" /></div>
+      ) : (
+        <figure class="split-fig m-0">
+          <div class="relative">
+            <Picture src={img} alt={Astro.props.photoAlt || ''} widths={[800, 1200, 1600]} sizes="(min-width: 1024px) 760px, 100vw" formats={['webp']} quality={88} loading="eager" fetchpriority="high" class="w-full h-auto block" />
+            {markers.map(m => (
+              <span class="fig-marker" style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true">{m.n}</span>
+            ))}
+          </div>
+          {Astro.props.photoCaption && <figcaption class="mt-2 text-sm text-muted" data-en={Astro.props.photoCaption.en} data-zh={Astro.props.photoCaption.zh}>{Astro.props.photoCaption.zh}</figcaption>}
+        </figure>
+      )}
+      <div class="split-notes">
+        <slot name="notes" />
+        {actions.length > 0 && (
+          <div class="flex flex-wrap items-center gap-3 mt-7">
+            {actions.slice(0, 1).map(a => (
+              <a href={a.href} class="btn btn--primary go" data-odl-cta={a.cta} {...linkAttrs(a)}>
+                <span data-en={a.en} data-zh={a.zh}>{a.zh}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+) : isHero ? (
+  <section id="top" class="photo-hero on-photo">
+    <div class="hero-photo">
+      <Picture
+        src={img}
+        alt=""
+        widths={[640, 960, 1280, 1672]}
+        sizes="100vw"
+        formats={['webp']}
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-veil"></div>
+    </div>
+    <div class="hero-inner">
+      {eyebrow && <p class="hero-eyebrow" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
+      <h1 class="hero-serif-title" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+      {lead && <p class="hero-body" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
+      {actions.length > 0 && (
+        <div class="hero-cta-row">
+          {actions.slice(0, 2).map(a => (
+            <a href={a.href} class={`btn go ${a.primary ? 'btn--light' : 'btn--secondary'}`} data-odl-cta={a.cta} {...linkAttrs(a)}>
+              <span data-en={a.en} data-zh={a.zh}>{a.zh}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+    {shownStats.length > 0 && (
+      <ul class="hero-stats" aria-label="Track record">
+        {shownStats.map(s => (
+          <li>
+            <a href={s.href} class="hero-stat" data-odl-cta={s.cta}>
+              <span class="hero-stat-num">{s.value}</span>
+              <span class="hero-stat-label" data-en={s.en} data-zh={s.zh}>{s.zh}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+) : (
+  <section id="top" class={`page-head page-head--${variant} on-photo`}>
+    <div class="page-head-photo">
+      <Picture
+        src={img}
+        alt=""
+        widths={[960, 1440, 1920]}
+        sizes="100vw"
+        formats={['webp']}
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+        style={`object-position:${photoPosition}`}
+      />
+    </div>
+    <div class="page-head-veil"></div>
+    <div class="page-head-inner">
+      {crumbs.length > 0 && (
+        <nav class="page-head-crumbs nav-list" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true" class="opacity-50">/</span>}
+              {c.href ? (
+                <a href={c.href} data-en={c.en} data-zh={c.zh}>{c.zh}</a>
+              ) : (
+                <span class="text-white/90 line-clamp-1" data-en={c.en} data-zh={c.zh}>{c.zh}</span>
+              )}
+            </>
+          ))}
+        </nav>
+      )}
+      <div class="max-w-3xl">
+        {eyebrow && <p class="hero-eyebrow page-head-eyebrow" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
+        <h1 class="page-head-title" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+        {lead && <p class="page-head-lead" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
+        <slot />
+        {actions.length > 0 && (
+          <div class="flex flex-wrap items-center gap-3 mt-7">
+            {actions.slice(0, 1).map(a => (
+              <a href={a.href} class="btn btn--light go" data-odl-cta={a.cta} {...linkAttrs(a)}>
+                <span data-en={a.en} data-zh={a.zh}>{a.zh}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      {shownStats.length > 0 && (
+        <ul class="head-stats" aria-label="Track record">
+          {shownStats.map(s => {
+            const inner = (
+              <>
+                <span class="head-stat-num">{s.value}</span>
+                <span class="head-stat-label" data-en={s.en} data-zh={s.zh}>{s.zh}</span>
+              </>
+            );
+            return <li class="head-stat">{s.href ? <a href={s.href} class="block">{inner}</a> : inner}</li>;
+          })}
+        </ul>
+      )}
+    </div>
+  </section>
+)}

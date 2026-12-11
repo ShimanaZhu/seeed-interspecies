@@ -6,7 +6,7 @@ import { PROJECTS } from '../data/projects.js';
 import { ORG_BY_ID } from '../data/organizations.js';
 import { ASSETS } from '../data/images.js';
 
-const { chapter } = Astro.props;
+const { chapter, isIndex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
@@ -34,12 +34,13 @@ const sectionChips = [
   description={chapter.summary}
   activeSlug={chapter.slug}
   currentChapter={chapter}
+  isIndex={isIndex}
 >
   <div class="space-y-10 max-w-3xl">
     <!-- Hero Editorial Title + Subtitle + Step Chips (Ref: image_2.png) -->
     <header class="space-y-4">
       <div class="flex items-center gap-2.5 text-xs text-[#7c848c]">
-        <span class="font-mono font-semibold text-[#007f5f]">CHAPTER {chapter.num}</span>
+        <span class="font-mono font-semibold text-[#00936d]">CHAPTER {chapter.num}</span>
         <span>·</span>
         <span data-en={chapter.readTime} data-zh={chapter.readTimeZh}>{chapter.readTimeZh}</span>
       </div>
@@ -58,27 +59,26 @@ const sectionChips = [
           href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-2 rounded-xl bg-[#181b1e] hover:bg-[#007f5f] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 transition-colors no-underline"
+          class="btn btn--primary go"
         >
           <span data-en="Open GitHub Firmware & Kits" data-zh="前往获取固件与套件">前往获取固件与套件</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </a>
         <a
-          href={href('/community/works/')}
-          class="inline-flex items-center gap-1.5 rounded-xl border border-[#e5e7eb] hover:border-[#8FC31F] bg-white text-[#14171a] text-xs sm:text-sm font-medium px-4 py-2.5 transition-colors no-underline"
-          data-en="Browse Field Works"
-          data-zh="查看实地作品"
+          href={href('/projects/')}
+          class="btn btn--secondary go"
+          data-en="Browse Projects"
+          data-zh="查看项目"
         >
-          查看实地作品
+          查看项目
         </a>
       </div>
 
       <!-- Horizontal Numbered Step Chips (Ref: image_2.png "01 描述需求与约束" ...) -->
-      <div class="flex flex-wrap gap-2 pt-3">
+      <div class="chip-group pt-3">
         {sectionChips.map(chip => (
           <a
             href={`#${chip.id}`}
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f5f6f8] hover:bg-[#eef2ea] border border-[#eceef0] text-xs text-[#4b525a] hover:text-[#14171a] no-underline transition-colors"
+            class="chip"
           >
             <span class="font-mono text-[11px] text-[#8b929a]">{chip.num}</span>
             <span data-en={chip.en} data-zh={chip.zh}>{chip.zh}</span>
@@ -99,7 +99,7 @@ const sectionChips = [
       <ul class="space-y-2.5 list-none p-5 m-0 rounded-xl bg-[#f8f9fa] border border-[#eceef0]">
         {chapter.prereqs.map((item, i) => (
           <li class="flex items-start gap-2.5 text-sm text-[#3a4047] leading-relaxed">
-            <span class="text-[#007f5f] font-bold mt-0.5">•</span>
+            <span class="text-[#00936d] font-bold mt-0.5">•</span>
             <span data-en={item} data-zh={chapter.prereqsZh[i]}>{chapter.prereqsZh[i]}</span>
           </li>
         ))}
@@ -147,14 +147,14 @@ const sectionChips = [
     <section id="sec-used-by" class="scroll-mt-24 pt-6 border-t border-[#eef0f2]">
       <div class="flex items-center justify-between gap-3 mb-4">
         <h2 class="font-display text-xl font-bold text-[#14171a] m-0" data-en="Who Built With This" data-zh="谁这样用了">谁这样用了</h2>
-        <a href={href('/community/works/')} class="text-xs font-semibold text-[#007f5f] hover:underline no-underline" data-en="All Community Works →" data-zh="查看全部作品 →">查看全部作品 →</a>
+        <a href={href('/projects/')} class="link-go go text-xs" data-en="All projects" data-zh="查看全部项目">查看全部项目</a>
       </div>
       <div class="grid sm:grid-cols-3 gap-4">
         {matchedProjects.slice(0, 3).map(p => {
           const org = ORG_BY_ID[p.orgId];
           return (
-            <a href={href(`/community/works/${p.id}/`)} class="group block rounded-xl border border-[#eceef0] hover:border-[#8FC31F] overflow-hidden bg-[#f8f9fa] transition-all no-underline">
-              <div class="h-28 overflow-hidden bg-[#eef2ea]">
+            <a href={href(`/projects/${p.id}/`)} class="hover-card block rounded-2xl border border-[#eceef0] overflow-hidden bg-[#f8f9fa]">
+              <div class="media-zoom h-28 bg-[#eef2ea]">
                 <Picture
                   src={ASSETS[p.imgKey]}
                   alt={p.name}
@@ -162,11 +162,11 @@ const sectionChips = [
                   sizes="(min-width: 1024px) 22vw, 50vw"
                   formats={['webp']}
                   quality={78}
-                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  class="w-full h-full object-cover"
                 />
               </div>
               <div class="p-3.5">
-                <div class="font-display font-bold text-sm text-[#14171a] group-hover:text-[#007f5f] mb-0.5 line-clamp-1" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</div>
+                <div class="hover-title font-display font-bold text-sm mb-0.5 line-clamp-1" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</div>
                 {org && <div class="text-xs text-[#7c848c] line-clamp-1" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</div>}
               </div>
             </a>
@@ -178,16 +178,16 @@ const sectionChips = [
     <!-- Prev / Next Navigation -->
     <nav class="pt-6 border-t border-[#eef0f2] flex items-center justify-between gap-4" aria-label="Chapter Pagination">
       {prevChapter ? (
-        <a href={href(`/docs/${prevChapter.slug}/`)} class="inline-flex flex-col text-left no-underline group rounded-xl border border-[#eceef0] hover:border-[#8FC31F] px-4 py-3">
+        <a href={href(`/docs/${prevChapter.slug}/`)} class="hover-card inline-flex flex-col text-left rounded-2xl border border-[#eceef0] px-4 py-3">
           <span class="text-[11px] text-[#8b929a]" data-en="← Previous" data-zh="← 上一章">← 上一章</span>
-          <span class="text-sm font-semibold text-[#14171a] group-hover:text-[#007f5f]" data-en={prevChapter.title} data-zh={prevChapter.titleZh}>{prevChapter.titleZh}</span>
+          <span class="hover-title text-sm font-semibold" data-en={prevChapter.title} data-zh={prevChapter.titleZh}>{prevChapter.titleZh}</span>
         </a>
       ) : <span />}
 
       {nextChapter ? (
-        <a href={href(`/docs/${nextChapter.slug}/`)} class="inline-flex flex-col text-right no-underline group rounded-xl border border-[#eceef0] hover:border-[#8FC31F] px-4 py-3">
+        <a href={href(`/docs/${nextChapter.slug}/`)} class="hover-card inline-flex flex-col text-right rounded-2xl border border-[#eceef0] px-4 py-3">
           <span class="text-[11px] text-[#8b929a]" data-en="Next →" data-zh="下一章 →">下一章 →</span>
-          <span class="text-sm font-semibold text-[#14171a] group-hover:text-[#007f5f]" data-en={nextChapter.title} data-zh={nextChapter.titleZh}>{nextChapter.titleZh}</span>
+          <span class="hover-title text-sm font-semibold" data-en={nextChapter.title} data-zh={nextChapter.titleZh}>{nextChapter.titleZh}</span>
         </a>
       ) : <span />}
     </nav>

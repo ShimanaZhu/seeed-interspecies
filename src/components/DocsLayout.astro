@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from './PageHeader.astro';
 import { DOC_CHAPTERS } from '../data/docs.js';
+import { COUNTS } from '../data/derived.js';
 
 const {
   title = '文档 — Seeed · Interspecies',
   description = 'Step-by-step documentation for Open Datalogger: from 30-minute quick start to networking and edge AI training.',
   activeSlug = 'quick-start',
   currentChapter = DOC_CHAPTERS[0],
+  isIndex = false,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -60,18 +63,40 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
 }));
 ---
 
-<BaseLayout title={title} description={description} activeNav="docs" contentGroup="docs">
-  <div class="bg-paper-blank min-h-[calc(100vh-64px)] py-6 px-4 sm:px-6">
+<BaseLayout title={title} description={description} activeNav="hardware" contentGroup="docs">
+  <PageHeader
+    variant="detail"
+    photo="case-collarid"
+    crumbs={isIndex ? [
+      { href: href('/hardware/'), en: 'Hardware', zh: '硬件' },
+      { en: 'Docs', zh: '文档' },
+    ] : [
+      { href: href('/hardware/'), en: 'Hardware', zh: '硬件' },
+      { href: href('/docs/'), en: 'Docs', zh: '文档' },
+      { en: currentChapter.title, zh: currentChapter.titleZh },
+    ]}
+    eyebrow={{ en: 'Docs', zh: '文档' }}
+    title={{ en: 'Open Datalogger documentation', zh: 'Open Datalogger 使用文档' }}
+    lead={{
+      en: `${COUNTS.docChapters} chapters, from a 30-minute quick start to networking, model training and the data platform. Each chapter lists the goal, what you need, the steps, the expected result and common pitfalls.`,
+      zh: `共 ${COUNTS.docChapters} 章，从 30 分钟快速上手到组网、模型训练和数据平台。每章写明目标、准备清单、具体步骤、预期结果和易错点。`,
+    }}
+    actions={[
+      { href: href('/docs/quick-start/'), en: 'Quick start', zh: '快速上手', primary: true, cta: 'docs_quick_start' },
+      { href: 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies', en: 'GitHub', zh: 'GitHub', external: true, cta: 'docs_github' },
+    ]}
+  />
+  <div class="bg-band-light min-h-[calc(100vh-64px)] py-6 px-4 sm:px-6">
     <div class="max-w-[1380px] mx-auto docs-shell">
       <!-- Column 1: Left Floating Clean Directory Bar (No Grid) -->
       <aside class="lg:sticky lg:top-20">
-        <div class="bg-[#faf9f5] rounded-2xl border border-[#dedbd0] p-4 shadow-[0_1px_4px_rgba(30,35,28,0.03)]">
+        <div class="bg-[#ffffff] rounded-2xl border border-[#e3e5e2] p-4 shadow-[0_1px_4px_rgba(30,35,28,0.03)]">
           <!-- Sidebar Header -->
-          <div class="flex items-center gap-2.5 px-2 pb-3.5 mb-3 border-b border-[#e5e2d7]">
-            <span class="w-7 h-7 rounded-lg bg-[#f5f4ee] border border-[#dedbd0] flex items-center justify-center text-[#1e231c]">
+          <div class="flex items-center gap-2.5 px-2 pb-3.5 mb-3 border-b border-[#eceeec]">
+            <span class="w-7 h-7 rounded-lg bg-[#f8f8f8] border border-[#e3e5e2] flex items-center justify-center text-[#32373c]">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
-            <span class="font-display font-bold text-sm text-[#1e231c]" data-en="Documentation" data-zh="文档">文档</span>
+            <span class="font-display font-bold text-sm text-[#32373c]" data-en="Documentation" data-zh="文档">文档</span>
           </div>
 
           <!-- Grouped Chapters in Exact Sequential Order -->
@@ -90,7 +115,8 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
                     return (
                       <a
                         href={href(`/docs/${ch.slug}/`)}
-                        class={`sidebar-link ${activeSlug === ch.slug ? 'active' : ''}`}
+                        class="sidebar-link"
+                        aria-current={activeSlug === ch.slug ? 'page' : undefined}
                       >
                         <span data-en={ch.title} data-zh={ch.titleZh}>{ch.titleZh}</span>
                       </a>
@@ -101,47 +127,46 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
             ))}
           </nav>
 
-          <div class="mt-5 pt-3.5 border-t border-[#e5e2d7] px-2.5">
+          <div class="nav-list mt-5 pt-3.5 border-t border-[#eceeec] px-2.5">
             <a
               href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
               target="_blank"
               rel="noopener"
-              class="text-xs font-medium text-[#5c6258] hover:text-[#1e231c] inline-flex items-center gap-1 no-underline"
-              data-en="Edit on GitHub ↗"
-              data-zh="在 GitHub 编辑文档 ↗"
-            >
-              在 GitHub 编辑文档 ↗
-            </a>
+              class="text-xs font-medium text-[#5c6258] hover:text-brand-deep"
+              data-en="Edit on GitHub"
+              data-zh="在 GitHub 编辑文档"
+            >在 GitHub 编辑文档</a>
           </div>
         </div>
       </aside>
 
       <!-- Column 2 + 3: Main Warm Archival Paper Sheet with Top Breadcrumb/Search + Center Prose + Right TOC -->
-      <div class="bg-[#faf9f5] rounded-2xl border border-[#dedbd0] shadow-[0_1px_4px_rgba(30,35,28,0.03)] overflow-x-clip min-w-0">
+      <div class="bg-[#ffffff] rounded-2xl border border-[#e3e5e2] shadow-[0_1px_4px_rgba(30,35,28,0.03)] overflow-x-clip min-w-0">
         <!-- Top Bar inside Docs Sheet (Breadcrumb + Search ⌘K) -->
-        <div class="px-6 sm:px-8 py-3.5 border-b border-[#e5e2d7] flex flex-wrap items-center justify-between gap-3">
-          <nav class="flex items-center gap-2 text-xs text-[#7c848c]" aria-label="Breadcrumb">
-            <a href={href('/docs/')} class="text-[#7c848c] hover:text-[#14171a] no-underline" data-en="Docs" data-zh="文档">文档</a>
+        <div class="px-6 sm:px-8 py-3.5 border-b border-[#eceeec] flex flex-wrap items-center justify-between gap-3">
+          <nav class="nav-list flex items-center gap-2 text-xs text-[#7c848c]" aria-label="Breadcrumb">
+            <a href={href('/docs/')} class="text-[#7c848c] hover:text-brand-deep" data-en="Docs" data-zh="文档">文档</a>
             <span>&gt;</span>
             <span class="text-[#14171a] font-medium" data-en={currentChapter.title} data-zh={currentChapter.titleZh}>{currentChapter.titleZh}</span>
           </nav>
 
           <!-- Interactive Search Input (⌘ / Ctrl K) -->
           <div class="relative w-full sm:w-64">
-            <div class="flex items-center gap-2 rounded-full bg-[#f0eee5] border border-[#dedbd0] px-3.5 py-1.5 focus-within:border-[#8FC31F] focus-within:bg-[#faf9f5] transition-colors">
+            <div class="field">
               <svg class="w-3.5 h-3.5 text-[#7c8276] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
               <input
                 id="docs-search-input"
                 type="search"
                 autocomplete="off"
-                class="w-full bg-transparent border-0 text-xs text-[#1e231c] focus:outline-none"
+                aria-label="Search docs"
+                class="w-full bg-transparent border-0 text-xs text-[#32373c]"
                 data-placeholder-en="Search docs..."
                 data-placeholder-zh="搜索文档"
                 placeholder="搜索文档"
               />
-              <kbd class="hidden sm:inline-block text-[10px] font-mono text-[#7c8276] bg-[#faf9f5] border border-[#dedbd0] rounded px-1.5 py-0.5 shrink-0">⌘ / Ctrl K</kbd>
+              <kbd class="hidden sm:inline-block text-[10px] font-mono text-[#7c8276] bg-[#ffffff] border border-[#e3e5e2] rounded px-1.5 py-0.5 shrink-0">⌘ / Ctrl K</kbd>
             </div>
-            <div id="docs-search-results" class="hidden absolute right-0 mt-1.5 w-full sm:w-80 bg-[#faf9f5] border border-[#dedbd0] rounded-2xl shadow-lg p-1.5 z-40"></div>
+            <div id="docs-search-results" class="hidden absolute right-0 mt-1.5 w-full sm:w-80 bg-[#ffffff] border border-[#e3e5e2] rounded-2xl shadow-[var(--sh-3)] p-1.5 z-40"></div>
           </div>
         </div>
 
@@ -153,10 +178,10 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
           </article>
 
           <!-- Column 3: Right Sticky On-This-Page TOC -->
-          <aside class="hidden xl:block bg-[#f5f4ee]/65 border-l border-[#e5e2d7] px-6 py-9 self-stretch">
+          <aside class="hidden xl:block bg-[#f8f8f8]/65 border-l border-[#eceeec] px-6 py-9 self-stretch">
             <div class="sticky top-24">
               <div class="text-xs font-medium text-[#7c8276] mb-3.5" data-en="On This Page" data-zh="本页目录">本页目录</div>
-              <nav id="docs-toc" class="border-l border-[#dedbd0] space-y-1" aria-label="On This Page">
+              <nav id="docs-toc" class="border-l border-[#e3e5e2] space-y-1" aria-label="On This Page">
                 {tocItems.map((item, idx) => (
                   <a
                     href={`#${item.id}`}
@@ -213,7 +238,7 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
       resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-[#8b929a]">${lang === 'en' ? 'No matching chapters' : '未找到匹配文档章节'}</div>`;
     } else {
       resultsBox.innerHTML = hits.map(c => `
-        <a href="${base}/docs/${c.slug}/" class="block rounded-lg px-3 py-2 hover:bg-[#f5f6f8] no-underline">
+        <a href="${base}/docs/${c.slug}/" class="search-hit">
           <div class="text-xs font-semibold text-[#14171a]">${c.num} · ${lang === 'en' ? c.title : c.titleZh}</div>
           <div class="text-[11px] text-[#7c848c] line-clamp-1 mt-0.5">${lang === 'en' ? c.summary : c.summaryZh}</div>
         </a>
@@ -238,7 +263,11 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
     const spy = new IntersectionObserver((entries) => {
       const visible = entries.find(e => e.isIntersecting);
       if (visible) {
-        tocLinks.forEach(a => a.classList.toggle('active', a.dataset.tocTarget === visible.target.id));
+        tocLinks.forEach(a => {
+          const on = a.dataset.tocTarget === visible.target.id;
+          a.classList.toggle('active', on);
+          if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
       }
     }, { rootMargin: '-90px 0px -65% 0px', threshold: 0.01 });
     sections.forEach(s => spy.observe(s));

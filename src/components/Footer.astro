@@ -8,7 +8,7 @@ const href = (path) => `${base}${path}`;
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
       <!-- Col 1: Brand -->
       <div>
-        <a href={href('/')} class="flex items-center gap-2.5 text-white font-display font-bold text-lg no-underline mb-4">
+        <a href={href('/')} class="inline-flex items-center gap-2.5 text-white font-display font-bold text-lg no-underline mb-4">
           <span class="w-8 h-8 rounded-full bg-white text-[#1c241e] flex items-center justify-center">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="9"/>
@@ -25,33 +25,35 @@ const href = (path) => `${base}${path}`;
       <!-- Col 2: Site Map -->
       <div>
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Platform" data-zh="站内导航">站内导航</div>
-        <ul class="space-y-2.5 text-sm list-none p-0 m-0">
-          <li><a href={href('/')} class="text-[#95a097] hover:text-white transition-colors no-underline" data-en="Home" data-zh="首页">首页</a></li>
-          <li><a href={href('/events/')} class="text-[#95a097] hover:text-white transition-colors no-underline" data-en="Events & Interviews" data-zh="活动与采访">活动与采访</a></li>
-          <li><a href={href('/docs/')} class="text-[#95a097] hover:text-white transition-colors no-underline" data-en="Documentation" data-zh="使用文档">使用文档</a></li>
-          <li><a href={href('/community/')} class="text-[#95a097] hover:text-white transition-colors no-underline" data-en="Community & Works" data-zh="社区与作品">社区与作品</a></li>
-          <li><a href={href('/community/works/')} class="text-[#95a097] hover:text-white transition-colors no-underline" data-en="All Field Works" data-zh="全部实地作品">全部实地作品</a></li>
-          <li><a href={href('/community/orgs/')} class="text-[#95a097] hover:text-white transition-colors no-underline" data-en="Organizations" data-zh="合作机构">合作机构</a></li>
+        <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
+          <li><a href={href('/')} class="text-[#95a097] hover:text-white" data-en="Home" data-zh="首页">首页</a></li>
+          <li><a href={href('/hardware/')} class="text-[#95a097] hover:text-white" data-en="Hardware" data-zh="硬件">硬件</a></li>
+          <li><a href={href('/projects/')} class="text-[#95a097] hover:text-white" data-en="Projects" data-zh="项目">项目</a></li>
+          <li><a href={href('/projects/orgs/')} class="text-[#95a097] hover:text-white" data-en="Organizations" data-zh="合作机构">合作机构</a></li>
+          <li><a href={href('/news/')} class="text-[#95a097] hover:text-white" data-en="News" data-zh="动态">动态</a></li>
+          <li><a href={href('/docs/')} class="text-[#95a097] hover:text-white" data-en="Documentation" data-zh="使用文档">使用文档</a></li>
+          <li><a href="#join" class="text-[#95a097] hover:text-white" data-en="Join" data-zh="参与">参与</a></li>
         </ul>
       </div>
 
       <!-- Col 3: Resources -->
       <div>
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Resources" data-zh="开源资源">开源资源</div>
-        <ul class="space-y-2.5 text-sm list-none p-0 m-0">
-          <li><a href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white transition-colors no-underline">GitHub — Open Datalogger</a></li>
-          <li><a href={href('/docs/quick-start/')} class="text-[#95a097] hover:text-white transition-colors no-underline" data-en="30-Min Quick Start" data-zh="30 分钟快速上手">30 分钟快速上手</a></li>
-          <li><a href="https://www.seeed.cc" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white transition-colors no-underline">Seeed Studio</a></li>
-          <li><a href="https://www.interspecies.io/" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white transition-colors no-underline">Interspecies Internet</a></li>
+        <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
+          <li><a href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">GitHub — Open Datalogger</a></li>
+          <li><a href={href('/docs/quick-start/')} class="text-[#95a097] hover:text-white" data-en="30-Min Quick Start" data-zh="30 分钟快速上手">30 分钟快速上手</a></li>
+          <li><a href="https://www.seeed.cc" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">Seeed Studio</a></li>
+          <li><a href="https://www.interspecies.io/" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">Interspecies Internet</a></li>
         </ul>
       </div>
 
       <!-- Col 4: Contact -->
       <div>
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Contact" data-zh="联系合作">联系合作</div>
-        <ul class="space-y-2.5 text-sm list-none p-0 m-0">
-          <li><a href="mailto:sustainability@seeed.cc" class="text-[#95a097] hover:text-white transition-colors no-underline">sustainability@seeed.cc</a></li>
-          <li><a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white transition-colors no-underline">Facebook</a></li>
+        <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
+          <li><a href="mailto:sustainability@seeed.cc" class="text-[#95a097] hover:text-white">sustainability@seeed.cc</a></li>
+          <li><a href="mailto:sustainability@seeed.cc?subject=Subscribe" data-odl-cta="footer_subscribe" class="text-[#95a097] hover:text-white" data-en="Subscribe to updates (email)" data-zh="订阅更新（邮件）">订阅更新（邮件）</a></li>
+          <li><a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">Facebook</a></li>
         </ul>
       </div>
     </div>

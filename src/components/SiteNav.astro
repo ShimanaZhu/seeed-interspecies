@@ -1,20 +1,21 @@
 ---
-const { activeNav = 'home' } = Astro.props;
+import { LANGS } from '../i18n/langs.js';
+const { activeNav = 'home', overHero = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
 const navItems = [
   { id: 'home', href: href('/'), en: 'Home', zh: '首页' },
-  { id: 'events', href: href('/events/'), en: 'Events', zh: '活动' },
-  { id: 'docs', href: href('/docs/'), en: 'Docs', zh: '文档' },
-  { id: 'community', href: href('/community/'), en: 'Works', zh: '作品' },
+  { id: 'hardware', href: href('/hardware/'), en: 'Hardware', zh: '硬件' },
+  { id: 'projects', href: href('/projects/'), en: 'Projects', zh: '项目' },
+  { id: 'news', href: href('/news/'), en: 'News', zh: '动态' },
 ];
 ---
 
-<header id="site-nav" class="site-nav">
+<header id="site-nav" class={`site-nav ${overHero ? 'over-hero' : ''}`}>
   <div class="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
     <!-- Left: Brand -->
-    <a href={href('/')} class="flex items-center gap-2.5 text-ink font-display font-bold text-lg tracking-tight no-underline shrink-0">
+    <a href={href('/')} class="brand-text flex items-center gap-2.5 text-ink font-display font-bold text-lg tracking-tight no-underline shrink-0">
       <span class="w-8 h-8 rounded-full bg-brand/15 text-brand-deep flex items-center justify-center">
         <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="9"/>
@@ -24,78 +25,89 @@ const navItems = [
       <span>Seeed<span class="text-brand mx-0.5">·</span>Interspecies</span>
     </a>
 
-    <!-- Center: 4 Main Navigation Items (首页、活动、文档、作品) -->
-    <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
-      {navItems.map(item => (
+    <!-- Center: main navigation (4 tabs) -->
+    <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+      {navItems.map((item, i) => (
         <a
           href={item.href}
           class={`site-nav-link ${activeNav === item.id ? 'active' : ''}`}
-          data-en={item.en}
-          data-zh={item.zh}
+          aria-current={activeNav === item.id ? 'page' : undefined}
         >
-          {item.zh}
+          {i > 0 && <span class="nav-num" aria-hidden="true">{String(i).padStart(2, '0')}</span>}<span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
         </a>
       ))}
     </nav>
 
-    <!-- Right: GitHub + EN/中文 -->
-    <div class="hidden md:flex items-center gap-3 shrink-0">
+    <!-- Right: Join (the join band on this page) + GitHub + EN/中文 -->
+    <div class="hidden lg:flex items-center gap-3 shrink-0">
+      <a href="#join" class="btn btn--primary btn--sm" data-odl-cta="nav_join" data-en="Join" data-zh="参与">参与</a>
       <a
         href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
         target="_blank"
         rel="noopener"
         data-odl-cta="nav_github"
-        class="inline-flex items-center gap-1.5 text-sm font-medium text-ink/80 hover:text-ink border border-line hover:border-ink/30 rounded-full px-3.5 py-1.5 transition-colors no-underline"
+        class="btn btn--secondary btn--sm go"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
         </svg>
         <span>GitHub</span>
       </a>
-      <div class="lang-toggle" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-toggle-btn" data-lang="zh">中文</button>
-        <button type="button" class="lang-toggle-btn" data-lang="en">EN</button>
-      </div>
+      <label class="lang-select-wrap">
+        <span class="sr-only" data-en="Language" data-zh="语言">语言</span>
+        <select class="select select--sm lang-select" autocomplete="off">
+          {LANGS.map(l => <option value={l.code} lang={l.htmlLang}>{l.label}</option>)}
+        </select>
+      </label>
     </div>
 
-    <!-- Mobile toggle -->
+    <!-- Mobile: Join stays visible next to the menu toggle -->
+    <div class="lg:hidden flex items-center gap-2">
+    <a href="#join" class="btn btn--primary btn--sm" data-odl-cta="nav_join_mobile" data-en="Join" data-zh="参与">参与</a>
     <button
       type="button"
       id="mobile-menu-btn"
-      class="md:hidden p-2 rounded-lg text-ink hover:bg-surface-dim"
-      aria-label="Toggle Menu"
+      class="nav-menu-btn"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
     >
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <svg class="icon-open w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
+      <svg class="icon-close w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
     </button>
+    </div>
   </div>
 
   <!-- Mobile Dropdown -->
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-line px-6 py-4 space-y-3">
-    {navItems.map(item => (
+  <div id="mobile-menu" class="mobile-menu hidden lg:hidden bg-white border-t border-line px-6 py-3">
+    {[...navItems, { id: 'docs', href: href('/docs/'), en: 'Docs', zh: '使用文档' }].map(item => (
       <a
         href={item.href}
-        class={`block py-1.5 text-sm font-medium no-underline ${activeNav === item.id ? 'text-brand-deep font-semibold' : 'text-ink'}`}
+        class="mobile-menu-link"
+        aria-current={activeNav === item.id ? 'page' : undefined}
         data-en={item.en}
         data-zh={item.zh}
       >
         {item.zh}
       </a>
     ))}
-    <div class="flex items-center justify-between pt-3 border-t border-line">
+    <div class="flex items-center justify-between gap-3 mt-2 pt-3 border-t border-line">
       <a
         href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
         target="_blank"
         rel="noopener"
-        class="inline-flex items-center gap-1.5 text-sm font-medium text-ink no-underline"
-      >
-        GitHub ↗
-      </a>
-      <div class="lang-toggle">
-        <button type="button" class="lang-toggle-btn" data-lang="zh">中文</button>
-        <button type="button" class="lang-toggle-btn" data-lang="en">EN</button>
-      </div>
+        class="link-go go"
+      >GitHub</a>
+      <label class="lang-select-wrap">
+        <span class="sr-only" data-en="Language" data-zh="语言">语言</span>
+        <select class="select lang-select" autocomplete="off">
+          {LANGS.map(l => <option value={l.code} lang={l.htmlLang}>{l.label}</option>)}
+        </select>
+      </label>
     </div>
   </div>
 </header>
@@ -103,14 +115,37 @@ const navItems = [
 <script>
   const nav = document.getElementById('site-nav');
   if (nav) {
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 12);
-    }, { passive: true });
+    const syncScrolled = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+    window.addEventListener('scroll', syncScrolled, { passive: true });
+    syncScrolled();
   }
+  // Mobile menu: animated open/close, closes on link tap, Escape and resize to desktop;
+  // locks page scroll while open; moves focus into the menu and back to the button.
   const btn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
   if (btn && menu) {
-    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let closeTimer = 0;
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open, { returnFocus = false } = {}) => {
+      clearTimeout(closeTimer);
+      btn.setAttribute('aria-expanded', String(open));
+      nav?.classList.toggle('menu-open', open);
+      document.documentElement.classList.toggle('scroll-lock', open);
+      if (open) {
+        menu.classList.remove('hidden', 'is-closing');
+        menu.querySelector('a, button')?.focus();
+      } else if (!menu.classList.contains('hidden')) {
+        const finish = () => { menu.classList.add('hidden'); menu.classList.remove('is-closing'); };
+        if (reduce.matches) finish();
+        else { menu.classList.add('is-closing'); closeTimer = setTimeout(finish, 150); }
+        if (returnFocus) btn.focus();
+      }
+    };
+    btn.addEventListener('click', () => setOpen(!isOpen()));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false, { returnFocus: true }); });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
   // Reveal observer across all pages
   const revealEls = document.querySelectorAll('.reveal');

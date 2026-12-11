@@ -4,12 +4,16 @@ import spaceGrotesk from '../assets/fonts/space-grotesk-latin.woff2?url';
 import playfairDisplay from '../assets/fonts/playfair-display-latin.woff2?url';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer.astro';
+import JoinBand from '../components/JoinBand.astro';
 
 const {
   title = 'Interspecies — Seeed Studio | Open Datalogger Platform',
   description = 'Open hardware and edge-AI platform for animal behavior, ecological monitoring, and interspecies research.',
   activeNav = 'home',
   contentGroup = 'home',
+  joinBand = 'compact',
+  navOverHero = true,
+  next,
 } = Astro.props;
 ---
 <!DOCTYPE html>
@@ -54,10 +58,24 @@ const {
   </script>
 </head>
 <body class="min-h-screen flex flex-col bg-surface text-ink">
-  <SiteNav activeNav={activeNav} />
-  <main class="flex-1">
+  <a href="#main" class="skip-link btn btn--primary btn--sm" data-en="Skip to content" data-zh="跳到正文">跳到正文</a>
+  <SiteNav activeNav={activeNav} overHero={navOverHero} />
+  <main id="main" class="flex-1" tabindex="-1">
     <slot />
   </main>
+  {next && (
+    <nav class="next-step bg-band-white border-t border-line" aria-label="Next page">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 py-8 flex flex-wrap items-baseline justify-between gap-3">
+        <span class="text-[11px] font-semibold tracking-[2px] uppercase text-muted" data-en="Next" data-zh="下一步">下一步</span>
+        <a href={next.href} data-odl-cta={next.cta} class="hover-card inline-flex items-baseline gap-3">
+          {next.num && <span class="font-display text-sm font-bold text-brand">{next.num}</span>}
+          <span class="hover-title font-serif text-2xl sm:text-3xl font-bold" data-en={next.en} data-zh={next.zh}>{next.zh}</span>
+          <span class="arrow text-xl text-brand-deep" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  )}
+  {joinBand && <JoinBand variant={joinBand === 'full' ? 'full' : 'compact'} />}
   <Footer />
   <script>
     import '../i18n/i18n.js';

@@ -1,0 +1,36 @@
+---
+/**
+ * Lead item of a section: a large photograph with the title set on it.
+ * Text props are { en, zh }. badge: { en, zh, tone } (tone = active | open | planned). Extra content (links, logos) goes in the slot,
+ * rendered under the summary on the photo.
+ */
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../data/images.js';
+
+const { href, imgKey, alt = '', kicker, badge, title, summary, meta, class: cls = '', sizes = '(min-width: 1024px) 58vw, 100vw', attrs = {} } = Astro.props;
+const cover = ASSETS[imgKey];
+---
+
+<article class={`lead-story hover-card on-photo relative overflow-hidden rounded-3xl bg-[#1c241e] min-h-[26rem] flex ${cls}`} {...attrs}>
+  {cover && (
+    <span class="media-zoom absolute inset-0">
+      <Picture src={cover} alt={alt} widths={[640, 960, 1440]} sizes={sizes} formats={['webp']} quality={76} class="w-full h-full object-cover" />
+    </span>
+  )}
+  <div class="absolute inset-0 bg-gradient-to-t from-[rgba(12,18,14,.88)] via-[rgba(12,18,14,.35)] to-transparent"></div>
+  <a href={href} class="absolute inset-0 z-[1]" tabindex="-1" aria-hidden="true"></a>
+  <div class="relative z-10 mt-auto w-full p-6 sm:p-9 text-white pointer-events-none [&_a]:pointer-events-auto">
+    {(kicker || badge) && (
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        {kicker && <span class="text-[11px] font-semibold tracking-[2px] uppercase text-[#b8e06a]" data-en={kicker.en} data-zh={kicker.zh}>{kicker.zh}</span>}
+        {badge && <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>}
+      </div>
+    )}
+    <h3 class="font-serif font-bold text-2xl sm:text-[2rem] leading-[1.2] m-0 max-w-2xl">
+      <a href={href} class="lead-story-title" data-en={title.en} data-zh={title.zh}>{title.zh}</a>
+    </h3>
+    {meta && <p class="text-xs text-white/70 mt-2 mb-0" data-en={meta.en} data-zh={meta.zh}>{meta.zh}</p>}
+    {summary && <p class="text-sm sm:text-[0.95rem] text-white/85 leading-relaxed mt-3 mb-0 max-w-xl" data-en={summary.en} data-zh={summary.zh}>{summary.zh}</p>}
+    <slot />
+  </div>
+</article>
