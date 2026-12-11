@@ -224,6 +224,7 @@ a.tech-tag:hover, button.tech-tag:hover {
 .partner-card {
   background: linear-gradient(145deg, #faf9f5 0%, #f1f0e6 100%);
   border: 1px solid #dedbd0;
+  border-radius: 1rem;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .partner-card:hover {
@@ -265,7 +266,7 @@ a.tech-tag:hover, button.tech-tag:hover {
   background: #1c241f;
 }
 
-/* ===== Community & Docs Workspace Layouts (Warm Field-Journal Paper + Grid) ===== */
+/* ===== Community & Docs Workspace Layouts (Unified Floating Rounded-2xl Sheets) ===== */
 .docs-dot-bg {
   background-color: #f5f4ee;
   background-image:
@@ -275,7 +276,7 @@ a.tech-tag:hover, button.tech-tag:hover {
 }
 .docs-shell {
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-columns: 236px minmax(0, 1fr);
   gap: 1.25rem;
   align-items: start;
 }
@@ -308,53 +309,29 @@ a.tech-tag:hover, button.tech-tag:hover {
   border-left-color: #1e231c;
 }
 
-.community-workspace {
-  display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
-  min-height: calc(100vh - 64px);
-  background: #f5f4ee;
-}
-@media (max-width: 1023px) {
-  .community-workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.community-sidebar {
-  background: #f5f4ee;
-  border-right: 1px solid #dedbd0;
-  display: flex;
-  flex-direction: column;
-  padding: 1.1rem 0.85rem 1rem;
-}
-@media (min-width: 1024px) {
-  .community-sidebar {
-    position: sticky;
-    top: 64px;
-    align-self: start;
-    max-height: calc(100vh - 64px);
-    overflow-y: auto;
-  }
-}
 .community-nav-item {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.58rem 0.8rem;
-  border-radius: 0.7rem;
-  font-size: 0.875rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: #4c5248;
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .community-nav-item:hover {
-  background: #eceae0;
+  background: #f0eee5;
   color: #1e231c;
 }
 .community-nav-item.active {
-  background: #e9e7dc;
+  background: #f0eee5;
   color: #1e231c;
   font-weight: 600;
+  border-color: #dedbd0;
+  box-shadow: 0 1px 2px rgba(30, 35, 28, 0.04);
 }
 
 /* Segmented Pill Filter Bar (Warm Parchment) */
@@ -364,12 +341,13 @@ a.tech-tag:hover, button.tech-tag:hover {
   align-items: center;
   gap: 2px;
   background: #eae8de;
+  border: 1px solid #dedbd0;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: 0.75rem;
 }
 .segmented-pill {
   padding: 0.35rem 0.85rem;
-  border-radius: 9px;
+  border-radius: 0.55rem;
   font-size: 0.8rem;
   font-weight: 500;
   color: #5b6156;
@@ -390,24 +368,25 @@ a.tech-tag:hover, button.tech-tag:hover {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.65rem;
+  padding: 0.52rem 0.78rem;
+  border-radius: 0.75rem;
   font-size: 0.84rem;
   font-weight: 500;
-  color: #555c64;
+  color: #4c5248;
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .sidebar-link:hover {
-  background: rgba(255, 255, 255, 0.8);
-  color: #14171a;
+  background: #f0eee5;
+  color: #1e231c;
 }
 .sidebar-link.active {
-  background: #ffffff;
-  color: #14171a;
+  background: #f0eee5;
+  color: #1e231c;
   font-weight: 600;
-  border: 1px solid #e4e7eb;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-color: #dedbd0;
+  box-shadow: 0 1px 2px rgba(30, 35, 28, 0.04);
 }
 
 /* ===== Leaflet Map (Community Works) ===== */

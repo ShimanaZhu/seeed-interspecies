@@ -63,12 +63,12 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
 <BaseLayout title={title} description={description} activeNav="docs" contentGroup="docs">
   <div class="bg-paper-blank min-h-[calc(100vh-64px)] py-6 px-4 sm:px-6">
     <div class="max-w-[1380px] mx-auto docs-shell">
-      <!-- Column 1: Left Floating Graph-Grid Directory -->
+      <!-- Column 1: Left Floating Clean Directory Bar (No Grid) -->
       <aside class="lg:sticky lg:top-20">
-        <div class="docs-dot-bg rounded-2xl border border-[#dedbd0] p-4 shadow-[0_1px_4px_rgba(30,35,28,0.03)]">
+        <div class="bg-[#faf9f5] rounded-2xl border border-[#dedbd0] p-4 shadow-[0_1px_4px_rgba(30,35,28,0.03)]">
           <!-- Sidebar Header -->
           <div class="flex items-center gap-2.5 px-2 pb-3.5 mb-3 border-b border-[#e5e2d7]">
-            <span class="w-7 h-7 rounded-lg bg-[#faf9f5] border border-[#dedbd0] flex items-center justify-center text-[#1e231c] shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-[#f5f4ee] border border-[#dedbd0] flex items-center justify-center text-[#1e231c]">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
             <span class="font-display font-bold text-sm text-[#1e231c]" data-en="Documentation" data-zh="文档">文档</span>
@@ -128,20 +128,20 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
 
           <!-- Interactive Search Input (⌘ / Ctrl K) -->
           <div class="relative w-full sm:w-64">
-            <div class="flex items-center gap-2 rounded-full bg-[#f5f6f8] border border-[#e5e7eb] px-3.5 py-1.5 focus-within:border-[#8FC31F] focus-within:bg-white transition-colors">
-              <svg class="w-3.5 h-3.5 text-[#8b929a] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <div class="flex items-center gap-2 rounded-full bg-[#f0eee5] border border-[#dedbd0] px-3.5 py-1.5 focus-within:border-[#8FC31F] focus-within:bg-[#faf9f5] transition-colors">
+              <svg class="w-3.5 h-3.5 text-[#7c8276] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
               <input
                 id="docs-search-input"
                 type="search"
                 autocomplete="off"
-                class="w-full bg-transparent border-0 text-xs text-[#14171a] focus:outline-none"
+                class="w-full bg-transparent border-0 text-xs text-[#1e231c] focus:outline-none"
                 data-placeholder-en="Search docs..."
                 data-placeholder-zh="搜索文档"
                 placeholder="搜索文档"
               />
-              <kbd class="hidden sm:inline-block text-[10px] font-mono text-[#8b929a] bg-white border border-[#e5e7eb] rounded px-1.5 py-0.5 shrink-0">⌘ / Ctrl K</kbd>
+              <kbd class="hidden sm:inline-block text-[10px] font-mono text-[#7c8276] bg-[#faf9f5] border border-[#dedbd0] rounded px-1.5 py-0.5 shrink-0">⌘ / Ctrl K</kbd>
             </div>
-            <div id="docs-search-results" class="hidden absolute right-0 mt-1.5 w-full sm:w-80 bg-white border border-[#e5e7eb] rounded-xl shadow-lg p-1.5 z-40"></div>
+            <div id="docs-search-results" class="hidden absolute right-0 mt-1.5 w-full sm:w-80 bg-[#faf9f5] border border-[#dedbd0] rounded-2xl shadow-lg p-1.5 z-40"></div>
           </div>
         </div>
 
@@ -152,11 +152,11 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
             <slot />
           </article>
 
-          <!-- Column 3: Right Sticky On-This-Page TOC (Ref: image_2.png) -->
-          <aside class="hidden xl:block docs-dot-bg border-l border-[#eef0f2] px-6 py-9 self-stretch">
+          <!-- Column 3: Right Sticky On-This-Page TOC -->
+          <aside class="hidden xl:block bg-[#f5f4ee]/65 border-l border-[#e5e2d7] px-6 py-9 self-stretch">
             <div class="sticky top-24">
-              <div class="text-xs font-medium text-[#8b929a] mb-3.5" data-en="On This Page" data-zh="本页目录">本页目录</div>
-              <nav id="docs-toc" class="border-l border-[#e5e7eb] space-y-1" aria-label="On This Page">
+              <div class="text-xs font-medium text-[#7c8276] mb-3.5" data-en="On This Page" data-zh="本页目录">本页目录</div>
+              <nav id="docs-toc" class="border-l border-[#dedbd0] space-y-1" aria-label="On This Page">
                 {tocItems.map((item, idx) => (
                   <a
                     href={`#${item.id}`}
