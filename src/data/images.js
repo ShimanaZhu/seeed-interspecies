@@ -32,12 +32,14 @@ import interspeciesLogo from '../assets/logos/interspecies-internet.png';
 import dinaLogo from '../assets/logos/dina-lab.png';
 import sensorStripBanner from '../assets/images/sensor-strip-banner.jpg';
 import demoArchitecture from '../assets/images/demo-architecture.png';
+import groveSensorsRow from '../assets/images/grove-sensors-row.png';
 
 export const ASSETS = {
   'honeyguide-hero': honeyguideHero,
   'lucy': lucyPhoto,
   'sensor-strip-banner': sensorStripBanner,
   'demo-architecture': demoArchitecture,
+  'grove-sensors-row': groveSensorsRow,
 
   'card-1-identification': card1,
   'card-2-population': card2,

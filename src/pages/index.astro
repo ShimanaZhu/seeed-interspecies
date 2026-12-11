@@ -239,18 +239,14 @@ const comingNext = [
   </section>
 
   <!-- =========================================================
-       BLOCK 4: 六个领域（格子背景 · Graph-Paper Grid）
+       BLOCK 4: AI 科技如何改变传统科研和动物研究（格子背景 · Graph-Paper Grid）
        ========================================================= -->
   <section id="domains" class="py-16 sm:py-20 bg-paper-grid border-b border-line">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Six Research Domains" data-zh="六大研究领域">六大研究领域</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2" data-en="Fieldwork to Frontier — Six Domains, One Stack" data-zh="从传统田野到前沿 AI — 六大领域，一套技术栈">从传统田野到前沿 AI — 六大领域，一套技术栈</h2>
-          <p class="text-sm text-muted m-0" data-en="Click any domain for full specifications, or click a tech tag to see matching field works." data-zh="点击卡片查看完整领域详情；点击底部技术标签，直接跳转作品页按该技术筛选。">
-            点击卡片查看完整领域详情；点击底部技术标签，直接跳转作品页按该技术筛选。
-          </p>
-        </div>
+      <div class="mb-10 reveal">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink m-0" data-en="How AI Technology Transforms Traditional Science &amp; Animal Research" data-zh="AI 科技如何改变传统科研和动物研究">
+          AI 科技如何改变传统科研和动物研究
+        </h2>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
@@ -309,7 +305,7 @@ const comingNext = [
 
   <!-- =========================================================
        BLOCK 5: DEMO 解决方案（空白米色纸背景 · Clean Blank Paper）
-       位于「产品进展」之前：拆解图居中置顶 + 下方 3 条精简 Idea 标题
+       位于「产品进展」之前：拆解图居中置顶 + 下方 3 条精简 Idea 标题 + 7 传感器图
        ========================================================= -->
   <section id="demo-solution" class="py-16 sm:py-22 bg-paper-blank border-b border-line">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 space-y-8">
@@ -362,6 +358,21 @@ const comingNext = [
           </div>
         ))}
       </div>
+
+      <!-- 7 Modular Sensors Showcase (Clean transparent PNG, no stripes) -->
+      <div class="pt-3 reveal">
+        <div class="max-w-5xl mx-auto">
+          <Picture
+            src={ASSETS['grove-sensors-row']}
+            alt="Supported modular Grove sensors: Soil, Touch, Ultrasonic, Color, Gas, Rain, and Oximeter"
+            widths={[640, 942]}
+            sizes="(min-width: 1024px) 942px, 100vw"
+            formats={['webp']}
+            quality={90}
+            class="w-full h-auto block mx-auto"
+          />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -373,7 +384,7 @@ const comingNext = [
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[2px] text-brand-deep mb-2" data-en="Product Progress" data-zh="产品进展">产品进展</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink m-0" data-en="What You Can Use Today — and What’s Next" data-zh="现在能用到什么，接下来准备做什么">现在能用到什么，接下来准备做什么</h2>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink m-0" data-en="What We’re Working On Now — and What’s Next" data-zh="现在在做的，与接下来准备做的">现在在做的，与接下来准备做的</h2>
         </div>
         <div class="flex items-center gap-4 text-sm">
           <a href={href('/docs/quick-start/')} class="font-semibold text-brand-deep hover:underline no-underline" data-en="Start Building →" data-zh="30 分钟上手文档 →">30 分钟上手文档 →</a>
@@ -385,7 +396,7 @@ const comingNext = [
         <div class="surface-card p-6 sm:p-7">
           <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-brand-light text-brand-deep mb-4">
             <span class="w-2 h-2 rounded-full bg-brand"></span>
-            <span data-en="Available Now" data-zh="现在就能用">现在就能用</span>
+            <span data-en="Working On Now" data-zh="现在在做的">现在在做的</span>
           </div>
           <ul class="space-y-3.5 list-none p-0 m-0">
             {availableNow.map(item => (
