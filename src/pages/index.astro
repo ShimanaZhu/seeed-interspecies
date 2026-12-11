@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PartnerLogo from '../components/PartnerLogo.astro';
 import TechSmithVideo from '../components/TechSmithVideo.astro';
+import WhyStory from '../components/WhyStory.astro';
 import { ASSETS } from '../data/images.js';
 import { ORGANIZATIONS } from '../data/organizations.js';
 import { DOMAINS } from '../data/domains.js';
@@ -179,6 +180,12 @@ const comingNext = [
       </div>
     </div>
   </section>
+
+  <!-- =========================================================
+       BLOCK 1.5: WHY NOW 跨物种协作故事（空白米色纸背景 · Clean Blank Paper）
+       位于「我们的使命」之前
+       ========================================================= -->
+  <WhyStory />
 
   <!-- =========================================================
        BLOCK 2: OUR MISSION（格子背景 · Graph-Paper Grid）
