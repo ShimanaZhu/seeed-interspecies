@@ -721,3 +721,7 @@ path.map-connection.pin-dim { opacity: 0.15; }
   .pin-marker .wave-ring { animation: none; opacity: 0; }
   a.media-zoom:hover img, .hover-card:hover .media-zoom img { transform: none; }
 }
+
+/* Headings break into lines of similar length, so a title never leaves one short word on its own line. */
+h1, h2, h3, .hero-serif-title, .page-head-title { text-wrap: balance; }
+.hero-body, .page-head-lead { text-wrap: pretty; }
