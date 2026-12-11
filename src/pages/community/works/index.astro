@@ -112,15 +112,6 @@ const mapThumbMap = Object.fromEntries(
                 <span class="absolute top-3 left-3 text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm" style={`background:${tone.bg};color:${tone.color}`} data-en={tone.en} data-zh={tone.zh}>
                   {tone.zh}
                 </span>
-                <button
-                  type="button"
-                  class="fav-toggle-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-muted hover:text-amber-500 flex items-center justify-center border-0 shadow-sm cursor-pointer transition-colors"
-                  data-fav-id={p.id}
-                  aria-label="Save work"
-                  title="收藏作品"
-                >
-                  ☆
-                </button>
               </div>
 
               <div class="p-5 flex-1 flex flex-col">
@@ -311,33 +302,6 @@ const mapThumbMap = Object.fromEntries(
   document.addEventListener('lang-change', () => {
     const visible = Array.from(cards).filter(c => c.style.display !== 'none').length;
     updateCountText(visible);
-  });
-
-  // Favorites toggle (synced with localStorage & Community sidebar)
-  function getFavs() {
-    try { return JSON.parse(localStorage.getItem('interspecies-favorites') || '[]'); } catch (e) { return []; }
-  }
-  function renderFavButtons() {
-    const favs = new Set(getFavs());
-    document.querySelectorAll('.fav-toggle-btn').forEach(btn => {
-      const saved = favs.has(btn.dataset.favId);
-      btn.textContent = saved ? '★' : '☆';
-      btn.style.color = saved ? '#f59e0b' : '';
-    });
-  }
-  renderFavButtons();
-  document.querySelectorAll('.fav-toggle-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const id = btn.dataset.favId;
-      const favs = new Set(getFavs());
-      if (favs.has(id)) favs.delete(id);
-      else favs.add(id);
-      localStorage.setItem('interspecies-favorites', JSON.stringify([...favs]));
-      renderFavButtons();
-      window.dispatchEvent(new CustomEvent('interspecies:favorites-changed'));
-    });
   });
 
   // Initialize Leaflet World Map

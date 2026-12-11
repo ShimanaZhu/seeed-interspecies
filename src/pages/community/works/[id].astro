@@ -57,14 +57,6 @@ const interview = project.interviewId ? INTERVIEW_BY_SLUG[project.interviewId] :
         <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
         <div class="absolute top-4 right-4 flex items-center gap-2">
           <span class="text-xs font-semibold px-3 py-1 rounded-full shadow-sm" style={`background:${tone.bg};color:${tone.color}`} data-en={tone.en} data-zh={tone.zh}>{tone.zh}</span>
-          <button
-            type="button"
-            id="detail-fav-btn"
-            data-fav-id={project.id}
-            class="rounded-full bg-white/92 hover:bg-white text-ink text-xs font-semibold px-3.5 py-1 border-0 shadow-sm cursor-pointer"
-          >
-            ☆ <span data-en="Save" data-zh="收藏">收藏</span>
-          </button>
         </div>
         <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-white">
           <div class="text-xs text-white/85 mb-2 flex flex-wrap items-center gap-2">
@@ -209,31 +201,3 @@ const interview = project.interviewId ? INTERVIEW_BY_SLUG[project.interviewId] :
     </section>
   </div>
 </CommunityLayout>
-
-<script>
-  const favBtn = document.getElementById('detail-fav-btn');
-  if (favBtn) {
-    const id = favBtn.dataset.favId;
-    function getFavs() {
-      try { return JSON.parse(localStorage.getItem('interspecies-favorites') || '[]'); } catch (e) { return []; }
-    }
-    function syncBtn() {
-      const saved = getFavs().includes(id);
-      const lang = (window.__i18n && window.__i18n.lang) || 'zh';
-      favBtn.innerHTML = saved
-        ? `★ <span>${lang === 'en' ? 'Saved' : '已收藏'}</span>`
-        : `☆ <span>${lang === 'en' ? 'Save' : '收藏'}</span>`;
-      favBtn.style.color = saved ? '#b4690e' : '';
-    }
-    syncBtn();
-    favBtn.addEventListener('click', () => {
-      const favs = new Set(getFavs());
-      if (favs.has(id)) favs.delete(id);
-      else favs.add(id);
-      localStorage.setItem('interspecies-favorites', JSON.stringify([...favs]));
-      syncBtn();
-      window.dispatchEvent(new CustomEvent('interspecies:favorites-changed'));
-    });
-    document.addEventListener('lang-change', syncBtn);
-  }
-</script>
