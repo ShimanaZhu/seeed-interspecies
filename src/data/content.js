@@ -10,22 +10,23 @@
 
 export const TECHSMITH_KEYNOTE = {
   id: 'makerfaire-techsmith-keynote',
-  badge: 'MakerFaire Guest Keynote',
-  badgeZh: 'MakerFaire 线下特邀嘉宾演讲',
-  speaker: 'TechSmith',
-  speakerZh: 'TechSmith',
-  eventLabel: 'MakerFaire Offline Stage · Special Guest Talk',
-  eventLabelZh: 'MakerFaire 线下主舞台 · 受邀嘉宾演讲',
-  title: 'TechSmith at MakerFaire: Sensing Real Life, Not Just Simulating It',
-  titleZh: 'MakerFaire 嘉宾演讲「TechSmith」：用技术感知真实生命，而不只是模拟它',
-  summary: 'Recorded live at MakerFaire — our invited guest speaker TechSmith shares why open-source field hardware and on-device AI are unlocking real-world wildlife research beyond the screen.',
-  summaryZh: '受邀来到 MakerFaire 线下舞台的特邀嘉宾演讲「TechSmith」——现场分享开源野外硬件与端侧 AI 如何走出屏幕，真正服务于现实世界中的动物研究与生态保护。',
-  duration: 'Full Keynote · 16:9',
-  durationZh: '完整嘉宾演讲 · 横屏 16:9',
+  badge: 'MakerFaire Guest Talk · TechSmith',
+  badgeZh: 'MakerFaire 创客节嘉宾 · TechSmith',
+  speaker: 'Danilo (TechSmith)',
+  speakerZh: 'Danilo（TechSmith）',
+  eventLabel: 'MakerFaire Stage · TechSmith Guest Danilo',
+  eventLabelZh: 'MakerFaire 创客节 · TechSmith 嘉宾 Danilo',
+  title: 'Danilo (TechSmith) at MakerFaire: Talking Interspecies',
+  titleZh: 'TechSmith 嘉宾 Danilo 在创客节聊 Interspecies',
+  summary: 'Recorded at MakerFaire — TechSmith guest speaker Danilo talks about Interspecies, sharing how open field hardware and edge AI help us sense real life beyond the screen.',
+  summaryZh: 'TechSmith 嘉宾 Danilo 受邀来到 MakerFaire 创客节现场聊 Interspecies 话题——分享开源野外硬件与端侧 AI 如何走出屏幕，真正服务于现实世界的动物研究与生态保护。',
+  duration: 'Full Talk · 16:9',
+  durationZh: '现场完整视频 · 横屏 16:9',
   // Drop your MP4 into public/videos/techsmith-makerfaire.mp4 (works automatically with zero code edits!)
   videoPath: '/videos/techsmith-makerfaire.mp4',
-  // Optional: if hosted on YouTube / Bilibili instead of local MP4, paste the iframe embed URL here:
-  embedUrl: '',
+  // Hosted YouTube iframe embed URL:
+  embedUrl: 'https://www.youtube.com/embed/u7w2LGbjAVI?rel=0',
+  watchUrl: 'https://youtu.be/u7w2LGbjAVI',
   posterImgKey: 'honeyguide-hero',
 };
 
