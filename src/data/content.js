@@ -92,63 +92,6 @@ export const UPCOMING_EVENTS = [
 
 export const INTERVIEWS = [
   {
-    id: 'andy-dina-lab-mothbox',
-    slug: 'andy-dina-lab-mothbox',
-    orgId: 'dina-lab',
-    projectId: 'mothbox-panama',
-    eventId: 'recap-panama-field-sprint',
-    date: '2026-10-12',
-    title: 'Mothbox × reCamera Pro: What Worked, Where 8MP Fell Short of 64MP, and What Comes Next',
-    titleZh: 'Mothbox × reCamera Pro 试点复盘：端侧 AI 跑通了，为什么 8MP 还不够用？',
-    interviewee: 'Andy Quitmeyer · Director, Dina Lab & Affiliate Professor, UW',
-    intervieweeZh: 'Andy Quitmeyer · Dina Lab 主任 / 华盛顿大学 Affiliate Professor',
-    coverImgKey: 'case-mothbox-panama',
-    formats: ['article', 'landscape-video', 'short-video'],
-    summary: 'An honest engineering deep-dive with Mothbox creator Andy Quitmeyer: on-device 8-class moth AI (mAP50 ≈ 0.72) beat PC post-processing, while 8MP vs 64MP resolution and deep-sleep gaps revealed the blueprint for a sub-$150 insect camera.',
-    summaryZh: '与 Mothbox 发起人 Andy Quitmeyer 的诚实工程复盘：reCamera Pro 端侧 8 类飞蛾模型（mAP50 ≈ 0.72）在算力上反超 PC 后处理，但实测发现 8MP 分辨率与缺少原生深睡唤醒并不匹配 64MP 标本级昆虫科研需求，也由此明确了低于 $150 高分低功耗昆虫相机的新路线。',
-    landscapeVideo: {
-      duration: '14:28',
-      title: 'Engineering Review: Gen-1 Mothbox (Pi 5 + 64MP) vs. reCamera Pro Pilot',
-      titleZh: '工程复盘访谈：原版 Mothbox（Pi 5 + 64MP）与 reCamera Pro 试点对比',
-      chapters: [
-        { time: '00:00', en: 'Gen-1 Mothbox Pro (Pi 5 + 64MP OwlSight) & transparent tree-mounted design', zh: '一代 Mothbox Pro（Pi 5 + 64MP）与「设备长在自然里」的设计理念' },
-        { time: '04:15', en: 'reCamera Pro pilot: 12V LED mod, 8-class RKNN model (mAP50 ≈ 0.72) & auto-crop', zh: 'reCamera Pro 改造：12V 诱蛾灯带、8 类端侧模型（mAP50 ≈ 0.72）与去重裁框' },
-        { time: '09:40', en: 'The 8MP vs 64MP resolution & RTC deep-sleep gaps — pivoting to sub-$150 Mothbox 2.0', zh: '诚实面对 8MP 与深睡短板：迈向低于 $150 的高分低功耗 Mothbox 2.0' },
-      ],
-    },
-    shortVideo: {
-      duration: '00:54',
-      title: '1-Min Clip: Why Insect Taxonomy Demands 64MP (15 px/mm) — Not Just Edge AI',
-      titleZh: '竖屏精选：为什么昆虫科研不仅需要端侧 AI，更离不开 64MP 标本级分辨率',
-      caption: 'Key takeaway from our Mothbox × reCamera Pro engineering benchmark.',
-      captionZh: '提炼自 Mothbox × reCamera Pro 硬件对比实测的关键工程结论。',
-    },
-    quotes: [
-      {
-        en: '“reCamera Pro proved we can move 8-class moth detection right onto the device at 1.5W — but entomologists still need 64MP specimen-grade detail and multi-month deep sleep.”',
-        zh: '“reCamera Pro 证明了 1.5W 功耗就能把 8 类飞蛾识别搬到端侧，但昆虫分类学依然离不开 64MP 标本级清晰度与长周期深睡能力。”',
-      },
-      {
-        en: '“Honest hardware testing saves everyone months: now we know exactly what to combine for a sub-$150 dedicated insect camera.”',
-        zh: '“诚实的硬件验证能替整个社区省下数月弯路——现在我们非常清楚低于 $150 的专用昆虫相机该怎么组合。”',
-      },
-    ],
-    body: [
-      {
-        en: 'Initiated by entomologist Andy Quitmeyer (Director of Dina Lab, Affiliate Professor at the University of Washington), Mothbox was built around a clear design philosophy: transparent weatherproof hardware strapped directly to tree trunks so the device lives naturally in the forest. Its commercial Gen-1 kit (Mothbox Pro, £288 via LabCrafter) pairs a Raspberry Pi 5 with an Arducam 64MP OwlSight camera (15 px/mm specimen-grade resolution) and Pi 5 EEPROM RTC capable of up to 6 months of deep sleep — though species classification still happens offline on a PC.',
-        zh: '由昆虫学家、华盛顿大学 Affiliate Professor Andy Quitmeyer（Dina Lab 主任）发起的 Mothbox，主打「设备长在自然里」的理念：采用透明防水外壳，内部电路清晰可见，直接绑带固定于野外树干。第一代商用版 Mothbox Pro（英国 LabCrafter 售价 £288）采用 Pi 5 + Arducam 64MP OwlSight，具备 15px/mm 标本级清晰度与长达 6 个月的 EEPROM RTC 深睡能力，但物种分类仍需回到 PC 端后处理。',
-      },
-      {
-        en: 'With Andy joining Seeed as a technical advisor, we piloted reCamera Pro (Quad-core A53 + 3 TOPS NPU) to test iterating toward Mothbox 2.0. We wired a front-panel 12V + GPIO 201 controllable LED attractant strip, trained an 8-class moth detector (mAP50 ≈ 0.72 at 20 FPS @ 1.5W), and packaged it into a 4.9 MB RKNN app importable directly via reCamera Pro’s WebUI — complete with +15% bounding-box cropping, 5s global cooldown, 60s same-class IoU>0.5 deduplication, and 2,000-photo / 2GB quota rotation with hot-reload. In overnight outdoor testing, dead specimens passed verification and 1 live yellow moth was captured.',
-        zh: '在 Andy 受聘担任 Seeed 顾问后，我们向团队寄送了两台 reCamera Pro 并开展了第二代迭代试点：完成了前面板 12V 输出 + GPIO 201 控制的夜间诱蛾 LED 灯带加装；在原版仅识别「有虫」基础上训练出 8 类飞蛾识别模型（mAP50 ≈ 0.72，20FPS@1.5W），打包为 4.9MB 的 RKNN 应用包直接导入 WebUI；端侧实现了外扩 15% 裁框存图、全局 5s 冷却、同类 IoU>0.5 60s 去重及 2000 张/2GB 配额轮转热更新，并在整夜户外测试中通过死蛾标本验证、捕获 1 只活体黄蛾。',
-      },
-      {
-        en: 'Yet the pilot also surfaced two decisive gaps that prevented direct deployment as a replacement for Gen-1 Mothbox: first, reCamera Pro’s 8MP (SC850SL, 4K) sensor falls far short of the 64MP (9152×6944, 15 px/mm) specimen-grade resolution entomologists need to distinguish micro-moth species; second, Linux standby (~0.5–1W) lacks native deep-sleep RTC wake. Rather than forcing a mismatch, we are applying these findings directly to a tiered roadmap — Mini Mothbox (schools & balconies) → Mothbox 2.0 (with Dina Lab) → Open Datalogger — focusing next on a sub-$150 dedicated insect camera with high-resolution still capture and external RTC + solar power.',
-        zh: '但实测也诚实暴露了两大关键缺口，使 reCamera Pro 无法直接替代原版落地昆虫科研：第一是分辨率最大缺口——reCamera Pro 为 8MP（SC850SL，4K），远不足以匹配昆虫分类所需的 64MP（9152×6944，15px/mm）标本级清晰度；第二是缺少原生深睡 RTC 唤醒（Linux 常驻待机约 0.5–1W，需外挂 RTC 电源控制器补偿）。正因如此，我们决定不强行落地错配方案，而是把实测结论沉淀进三层产品矩阵（消费级 Mini Mothbox → 联合迭代 Mothbox 2.0 → 专业级 Open Datalogger），下一步重点攻关低于 $150 的「低功耗深睡唤醒 + 高分辨率静态图 + 太阳能」专用昆虫相机路线。',
-      },
-    ],
-  },
-  {
     id: 'mit-buzzcam-patagonia',
     slug: 'mit-buzzcam-patagonia',
     orgId: 'mit-media-lab',
@@ -389,26 +332,6 @@ export const OUR_VIDEOS = [
 ];
 
 export const EVENT_RECAPS = [
-  {
-    id: 'recap-panama-field-sprint',
-    date: '2026-10-10',
-    dateZh: '2026年10月10日',
-    location: 'Shenzhen & Dina Lab (Remote Co-Design)',
-    locationZh: '深圳 · Dina Lab 联合工程试点',
-    title: 'Mothbox × reCamera Pro Pilot & Overnight Field Validation Review',
-    titleZh: 'Mothbox × reCamera Pro 硬件改造与夜间实地验证复盘',
-    summary: 'Completed 12V + GPIO 201 LED strip modification, deployed our 4.9 MB 8-class RKNN moth detector (mAP50 ≈ 0.72) with auto-crop and deduplication, verified dead specimens and captured 1 live yellow moth overnight — while documenting the 8MP vs 64MP resolution and RTC deep-sleep gaps guiding our next sub-$150 high-res insect camera.',
-    summaryZh: '完成 reCamera Pro 前面板 12V + GPIO 201 诱蛾灯带改造与 4.9MB 8 类飞蛾 RKNN 应用包部署（mAP50 ≈ 0.72），通过整夜户外测试（死蛾标本识别通过，捕获 1 只活体黄蛾）；同时客观记录了 8MP 相对 64MP 标本级分辨率及原生深睡 RTC 的缺口，明确了下一步低功耗高分静态图迭代路线。',
-    photos: [
-      { imgKey: 'case-mothbox-panama', caption: 'reCamera Pro LED strip & nocturnal test rig', captionZh: 'reCamera Pro 诱蛾灯带改造与夜间测试装置' },
-      { imgKey: 'case-mothbox-peru', caption: 'Overnight outdoor deployment & moth detection', captionZh: '整夜户外部署与活体飞蛾捕获验证' },
-      { imgKey: 'case-buzzcam', caption: 'Low-power field power & sensor architecture review', captionZh: '低功耗离网供电与高分静态图路线复盘' },
-    ],
-    videoDuration: '',
-    videoTitle: '',
-    videoTitleZh: '',
-    linkedInterviewSlug: 'andy-dina-lab-mothbox',
-  },
   {
     id: 'recap-deep-bay-deployment',
     date: '2026-09-01',
