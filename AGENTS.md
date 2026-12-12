@@ -22,7 +22,7 @@ npm run preview    # 预览构建产物
 
 - `src/pages/` — 路由
   - `index.astro` 首页（主线，见上）；02 步是部署地图（`ProjectMap`，带动画连线）+ 运行中项目列表 + 六个领域小图（`DomainTiles`，链到 `/projects/?domain=<slug>`）
-  - `hardware/` 硬件：拆解图页头（`PageHeader variant="split"`，`markers` 在图上标 1–3，对应的三点设计放在 `notes` 槽）/ 现在能用（每项配一张该硬件在项目里的照片）与接下来（四步路线图，内联 SVG 图标）/ 快速上手配图 + 三个链接
+  - `hardware/` 硬件：拆解图页头（`PageHeader variant="split"`，`markers` 在图上标 1–3，对应的三点设计放在 `notes` 槽）/ 现在在做的（每项配一张该硬件在项目里的照片）与接下来（四步路线图，内联 SVG 图标）/ 快速上手配图 + 三个链接
   - `projects/`：`index` 领域 × 地图（`DomainTiles mode="filter"` 是主筛选：选中领域后 `setHighlight(ids)` 让其他标记变暗、列表只留该领域、右侧显示该领域的「以前 / 现在」和照片；技术、状态、机构是次级筛选，调用 `setVisible(ids)`；`?domain=` `?tech=` `?status=` `?org=` 可直接链接）/ 运行中项目整行（Dina Lab 在第一行）/ 进行中与开放合作的紧凑行 / 机构一行；`[id]` 项目详情（问题 → 硬件 → 结果 → 相关访谈与回顾）；`orgs/` 机构列表与详情（他们是谁 → 他们的项目）
   - `news/`：`index` 页头右侧是 MakerFaire 演讲（`id="keynote"`，无视频时封面上标「视频即将上线」）/ 最新访谈（大图 + 引语）/ 图文动态流（即将举行置顶；每条配图，回顾显示照片组，访谈带引语；相邻两条不重复同一张图，冲突时访谈用引语代替图片；`?type=` 筛选）；`interviews/[slug]`（引语与正文在前，正文中插一张活动照片，章节为纯文本）、`recaps/[id]`（页头用 `photos[0]`，下方照片组从 `photos[1]` 起）
   - `docs/` 使用文档；`domains/[slug]` 研究领域详情（面包屑归在「项目」下）

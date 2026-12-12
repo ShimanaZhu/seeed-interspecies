@@ -1,7 +1,7 @@
 /**
  * Open Datalogger hardware facts (Home + Hardware page).
  * DEMO_IDEAS   — three design ideas shown under the exploded diagram
- * AVAILABLE_NOW — modules and kits usable today
+ * AVAILABLE_NOW — modules and kits being worked on now (shown as "Working On Now")
  * COMING_NEXT  — work in progress
  */
 export const DEMO_IDEAS = [

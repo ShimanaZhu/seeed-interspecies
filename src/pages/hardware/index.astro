@@ -31,7 +31,7 @@ const MARKERS = [
 // Split "Name — description" (data text verbatim) into a title and a caption.
 const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
 
-// Available now: each item paired with a photo of that hardware in a project that uses it.
+// Working on now: each item paired with a photo of that hardware in a project that uses it.
 // The docs item has no photo; it shows the real chapter list instead.
 const AVAILABLE_MEDIA = [
   { imgKey: 'case-crayfish', projectId: 'crayfish' },
@@ -62,7 +62,7 @@ const startLinks = [
 
 <BaseLayout
   title="硬件 · Open Datalogger — Seeed · Interspecies"
-  description="Open Datalogger: modular open-source field data-collection hardware. What is available now, what is in development, and how to get started."
+  description="Open Datalogger: modular open-source field data-collection hardware. What we are working on now, what comes next, and how to get started."
   activeNav="hardware"
   contentGroup="hardware"
   navOverHero={false}
@@ -95,15 +95,15 @@ const startLinks = [
     </ol>
   </PageHeader>
 
-  <!-- Available now (photos of the hardware in use) / coming next (roadmap) -->
+  <!-- Working on now (photos of the hardware in use) / coming next (roadmap) -->
   <section id="progress" class="bg-band-green py-16 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="flex flex-wrap items-baseline justify-between gap-3 mb-8">
-        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="What You Can Use Today — and What’s Next" data-zh="现在能用到什么，接下来准备做什么">现在能用到什么，接下来准备做什么</h2>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="What We’re Working On Now — and What’s Next" data-zh="现在在做的，与接下来准备做的">现在在做的，与接下来准备做的</h2>
         <a href={href('/docs/changelog/')} class="link-go go text-base" data-en="Changelog" data-zh="更新记录">更新记录</a>
       </div>
 
-      <h3 class="text-base font-bold text-brand-deep m-0 mb-4" data-en="Available Now" data-zh="现在就能用">现在就能用</h3>
+      <h3 class="text-base font-bold text-brand-deep m-0 mb-4" data-en="Working On Now" data-zh="现在在做的">现在在做的</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {available.map(item => (
           <li class="hw-tile hover-card card-link">
@@ -164,7 +164,7 @@ const startLinks = [
   <section id="start" class="bg-band-white py-16 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <a href={startLinks[0].href} data-odl-cta="hardware_start_quick_visual" class="lg:col-span-5 hover-card block rounded-2xl overflow-hidden border border-line bg-white p-4" aria-label={startLinks[0].title.en}>
-        <span class="media-zoom"><Picture src={ASSETS['sensor-strip-banner']} alt="Grove sensor modules: soil, touch, ultrasonic, color, gas, rain, gas meter" widths={[640, 1024]} sizes="(min-width: 1024px) 460px, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-auto block" /></span>
+        <span class="media-zoom"><Picture src={ASSETS['grove-sensors-row']} alt="Supported modular Grove sensors: Soil, Touch, Ultrasonic, Color, Gas, Rain, and Oximeter" widths={[640, 1024]} sizes="(min-width: 1024px) 460px, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-auto block" /></span>
         <span class="block mt-3 text-sm text-muted" data-en={quickStart.prereqs?.[2] || ''} data-zh={quickStart.prereqsZh?.[2] || ''}>{quickStart.prereqsZh?.[2] || ''}</span>
       </a>
       <div class="lg:col-span-7">
