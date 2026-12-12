@@ -17,14 +17,14 @@ const href = (path) => `${base}${path}`;
 
 const INTERVIEW_BY_SLUG = Object.fromEntries(INTERVIEWS.map(i => [i.slug, i]));
 
-// Lead entry: the Dina Lab story. Then the other running projects as full rows.
-const LEAD_ID = 'mothbox-panama';
+// Lead entry: TNC Deep Bay Wetland (actively running 24/7). Then the other running projects as full rows.
+const LEAD_ID = 'tnc';
 const running = [
   ...RUNNING_PROJECTS.filter(p => p.id === LEAD_ID),
   ...RUNNING_PROJECTS.filter(p => p.id !== LEAD_ID),
 ];
-// At most two pull quotes on this page: the lead story and TNC.
-const QUOTE_FOR = { 'mothbox-panama': 1, 'tnc': 0 };
+// Pull quote on the lead running project.
+const QUOTE_FOR = { 'tnc': 0 };
 
 const compactGroups = [
   { tone: 'open', items: PROJECTS.filter(p => statusTone(p) === 'open') },

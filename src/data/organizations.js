@@ -109,35 +109,35 @@ export const ORGANIZATIONS = [
   {
     id: 'dina-lab',
     name: 'Dina Lab',
-    nameZh: 'Dina Lab',
+    nameZh: 'Dina Lab（Digital Naturalism Laboratories）',
     isPartner: true,
     logoType: 'asset',
     logoKey: 'dina-lab',
     region: 'Panama City, Panama',
     regionZh: '巴拿马 · 巴拿马城',
-    shortDesc: 'Creator of the Mothbox open-source insect trap cam.',
-    shortDescZh: 'Mothbox 开源昆虫诱捕摄像头创建者。',
-    focus: 'Low-cost, open-source biodiversity hardware for nocturnal insect monitoring and modular Open Datalogger field replication.',
-    focusZh: '面向夜行昆虫生物多样性监测的低成本开源硬件，以及模块化 Open Datalogger 野外复制套件。',
+    shortDesc: 'Founded by entomologist Andy Quitmeyer — creator of the open-source Mothbox insect monitor.',
+    shortDescZh: '由昆虫学家 Andy Quitmeyer 创立，Mothbox 开源蛾类观测设备发起团队。',
+    focus: 'Led by Andy Quitmeyer (Director of Dina Lab, Affiliate Professor at University of Washington), building low-cost, open-source nocturnal moth monitors — from Gen-1 Mothbox Pro (£288 via LabCrafter, Pi 5 + 64MP OwlSight) to co-iterating Mothbox 2.0 and sub-$150 high-resolution insect cameras with Seeed.',
+    focusZh: '由昆虫学家、华盛顿大学 Affiliate Professor Andy Quitmeyer 领导，打造「设备长在自然里」的低成本开源蛾类观测工具——一代 Mothbox Pro（Pi 5 + 64MP OwlSight，英国 LabCrafter 售价 £288）已商用，目前作为 Seeed 技术顾问联合推进 Mothbox 2.0 与低于 $150 高分辨率昆虫相机研发。',
     howTheyUse: {
       devices: [
-        'Mothbox open-source trap camera + reCamera edge AI',
-        'LoRa low-power wireless return modules',
-        'Solar + weatherproof field enclosures'
+        'Gen-1 Mothbox Pro (Raspberry Pi 5 + Arducam 64MP OwlSight, 15 px/mm specimen-grade)',
+        'reCamera Pro pilot (12V + GPIO 201 LED strip + 4.9 MB 8-class RKNN moth detector, mAP50 ≈ 0.72)',
+        'Next-gen exploration: RTC deep-sleep wake + high-res still imaging + solar off-grid power'
       ],
       devicesZh: [
-        'Mothbox 开源昆虫诱捕相机 + reCamera 边缘 AI 模块',
-        'LoRa 低功耗无线数据回传模块',
-        '太阳能供电与防雨防潮野外外壳'
+        '一代 Mothbox Pro（树莓派 5 + Arducam 64MP OwlSight，15px/mm 标本级）',
+        'reCamera Pro 试点改造（12V + GPIO 201 诱蛾灯带 + 4.9MB 8 类飞蛾 RKNN 应用包，mAP50 ≈ 0.72）',
+        '下一代路线：RTC 电源控制器深睡唤醒 + 高分辨率静态图 + 太阳能离网方案'
       ],
-      deployment: 'Tropical forests of Panama, with replication kits expanding to Peru FabLab and Yellowstone.',
-      deploymentZh: '部署于巴拿马热带森林，并正在通过复制包扩展至秘鲁 FabLab 与美国黄石公园。',
-      dataCollected: 'Automated nightly moth & insect photography, on-device species counts, and biodiversity indices.',
-      dataCollectedZh: '夜间自动蛾类与昆虫高清图像、端侧物种识别计数与生物多样性变化指标。'
+      deployment: 'Overnight reCamera Pro pilot completed; planned Mothbox 2.0 replication via Fab Labs across Panama, Peru, and Yellowstone.',
+      deploymentZh: '已完成 reCamera Pro 整夜户外试点验证，后续将通过全球 Fab Lab 向巴拿马、秘鲁与黄石公园推广 Mothbox 2.0。',
+      dataCollected: 'Nocturnal moth imagery, 8-class edge-AI detections (mAP50 ≈ 0.72), and hardware resolution/power benchmarks.',
+      dataCollectedZh: '夜间蛾类观测图像、8 类飞蛾端侧识别结果（mAP50 ≈ 0.72），以及分辨率与深睡功耗硬件对比基线。'
     },
     status: 'active',
-    statusLabel: 'In Progress',
-    statusLabelZh: '正在进行',
+    statusLabel: 'Hardware Pilot · Iterating',
+    statusLabelZh: '试点迭代中',
     website: 'https://mothbox.org/',
   },
   {

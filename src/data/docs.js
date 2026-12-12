@@ -452,8 +452,8 @@ export const DOC_CHAPTERS = [
       {
         title: '2026-10-15 · v1.4.0 — Unified Multi-Modal Schema & Keyframe Uplink',
         titleZh: '2026-10-15 · v1.4.0 — 统一多模态数据规范与低带宽关键帧回传',
-        body: 'Added compressed 45KB keyframe upload pipeline for reCamera over sub-GHz links; published Panama Mothbox replication BOM v1.4; added step-by-step model training chapter.',
-        bodyZh: '新增 reCamera 低带宽关键帧（≤45KB）压缩回传管线；发布巴拿马 Mothbox v1.4 复制包 BOM；补全端侧模型训练完整教程。',
+        body: 'Added compressed 45KB keyframe upload pipeline for reCamera over sub-GHz links; published the 4.9 MB Moth 8-Class Detector RKNN app package (mAP50 ≈ 0.72) and reCamera Pro pilot benchmark; added step-by-step model training chapter.',
+        bodyZh: '新增 reCamera 低带宽关键帧（≤45KB）压缩回传管线；发布 4.9MB「Moth 8-Class Detector」端侧 RKNN 应用包（mAP50 ≈ 0.72）及试点对比复盘；补全端侧模型训练完整教程。',
       },
       {
         title: '2026-09-02 · v1.3.0 — SenseCAP 4G + Corrosion-Resistant Water Probes',
