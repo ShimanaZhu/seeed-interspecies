@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { ASSETS } from '../data/images.js';
+
+const { org, size = 'md' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const heightClass = size === 'sm' ? 'h-8 max-w-[100px]' : size === 'lg' ? 'h-14 max-w-[180px]' : 'h-11 max-w-[140px]';
+---
+
+{org.logoType === 'public' && (
+  <img
+    src={`${base}${org.logoPath}`}
+    alt={`${org.name} logo`}
+    class={`${heightClass} w-auto object-contain`}
+    loading="lazy"
+    decoding="async"
+  />
+)}
+
+{org.logoType === 'asset' && ASSETS[org.logoKey] && (
+  <Image
+    src={ASSETS[org.logoKey]}
+    alt={`${org.name} logo`}
+    width={240}
+    format="webp"
+    quality={88}
+    class={`${heightClass} w-auto object-contain`}
+    loading="lazy"
+    decoding="async"
+  />
+)}
+
+{org.logoType === 'initials' && (
+  <span class="inline-flex items-center justify-center rounded-xl bg-brand-light border border-brand/25 text-brand-deep font-display font-bold tracking-tight px-3 py-1.5 text-sm">
+    {org.initials}
+  </span>
+)}

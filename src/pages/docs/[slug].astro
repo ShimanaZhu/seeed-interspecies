@@ -1,0 +1,15 @@
+---
+import DocChapterView from '../../components/DocChapterView.astro';
+import { DOC_CHAPTERS } from '../../data/docs.js';
+
+export function getStaticPaths() {
+  return DOC_CHAPTERS.map(chapter => ({
+    params: { slug: chapter.slug },
+    props: { chapter },
+  }));
+}
+
+const { chapter } = Astro.props;
+---
+
+<DocChapterView chapter={chapter} />

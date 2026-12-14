@@ -1,0 +1,30 @@
+---
+/**
+ * Compact secondary item next to a lead item: thumbnail + kicker + title (+ meta, badge).
+ * Text props are { en, zh }. badge: { en, zh, tone } (tone = active | open | planned).
+ */
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../data/images.js';
+
+const { href, imgKey, alt = '', kicker, title, meta, badge, external = false } = Astro.props;
+const cover = imgKey ? ASSETS[imgKey] : null;
+const linkProps = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<a href={href} {...linkProps} class={`list-row hover-card grid ${cover ? 'grid-cols-[6.5rem_1fr] sm:grid-cols-[8.5rem_1fr] gap-4 sm:gap-5' : 'grid-cols-1'} items-center py-5 first:pt-0 last:pb-0 border-b border-line last:border-b-0`}>
+  {cover && (
+    <span class="media-zoom aspect-[4/3] rounded-xl bg-surface-dim">
+      <Picture src={cover} alt={alt} widths={[240, 400]} sizes="(min-width: 640px) 136px, 104px" formats={['webp']} quality={74} class="w-full h-full object-cover" />
+    </span>
+  )}
+  <span class="min-w-0 block">
+    {(kicker || badge) && (
+      <span class="flex flex-wrap items-center gap-2 mb-1.5">
+        {kicker && <span class="text-xs font-semibold tracking-wide text-brand-deep" data-en={kicker.en} data-zh={kicker.zh}>{kicker.zh}</span>}
+        {badge && <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>}
+      </span>
+    )}
+    <span class="hover-title block font-display font-bold text-[0.98rem] sm:text-base leading-snug line-clamp-2" data-en={title.en} data-zh={title.zh}>{title.zh}</span>
+    {meta && <span class="block text-sm text-muted mt-1 line-clamp-2" data-en={meta.en} data-zh={meta.zh}>{meta.zh}</span>}
+  </span>
+</a>

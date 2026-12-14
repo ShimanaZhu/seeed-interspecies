@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { DOMAINS } from '../../data/domains.js';
+import { PROJECT_BY_ID } from '../../data/projects.js';
+import { statusBadge } from '../../data/derived.js';
+import { ORG_BY_ID } from '../../data/organizations.js';
+
+export function getStaticPaths() {
+  return DOMAINS.map(domain => ({
+    params: { slug: domain.slug },
+    props: { domain },
+  }));
+}
+
+const { domain } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const relatedProjects = domain.relatedProjectIds
+  .map(id => PROJECT_BY_ID[id])
+  .filter(Boolean);
+
+---
+
+<BaseLayout
+  title={`${domain.titleZh} — 六大研究领域 | Seeed · Interspecies`}
+  description={domain.problem}
+  activeNav="projects"
+  contentGroup="domain_detail"
+>
+  <PageHeader
+    variant="detail"
+    crumbs={[
+      { href: href('/projects/'), en: 'Projects', zh: '项目' },
+      { href: href(`/projects/?domain=${domain.slug}#projects`), en: 'Six Domains', zh: '六大领域' },
+      { en: domain.title, zh: domain.titleZh },
+    ]}
+    eyebrow={{ en: `Domain ${domain.num}`, zh: `领域 ${domain.num}` }}
+    title={{ en: domain.title, zh: domain.titleZh }}
+    lead={{ en: domain.afterShort, zh: domain.afterShortZh }}
+    photo={domain.imgKey}
+  >
+    <div class="flex flex-wrap gap-2 mt-6">
+      {domain.techTags.map(tag => (
+        <a href={href(`/projects/?tech=${encodeURIComponent(tag.filter)}#projects`)} class="chip chip--sm go">{tag.label}</a>
+      ))}
+    </div>
+  </PageHeader>
+
+  <section class="py-16 sm:py-20 bg-band-white">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 space-y-14">
+      <div>
+        <h2 class="detail-h2" data-en="Research problem" data-zh="研究什么问题">研究什么问题</h2>
+        <p class="font-serif text-xl sm:text-[1.45rem] text-ink leading-[1.6] m-0" data-en={domain.problem} data-zh={domain.problemZh}>{domain.problemZh}</p>
+      </div>
+
+      <dl class="project-facts">
+        <dt data-en="Before" data-zh="以前怎么做">以前怎么做</dt>
+        <dd data-en={domain.beforeFull} data-zh={domain.beforeFullZh}>{domain.beforeFullZh}</dd>
+        <dt data-en="Now" data-zh="现在怎么做">现在怎么做</dt>
+        <dd data-en={domain.afterFull} data-zh={domain.afterFullZh}>{domain.afterFullZh}</dd>
+        <dt data-en="Signals to collect" data-zh="需要采集的信号">需要采集的信号</dt>
+        <dd data-en={domain.signals.map(x => x.en).join(' · ')} data-zh={domain.signals.map(x => x.zh).join(' · ')}>{domain.signals.map(x => x.zh).join(' · ')}</dd>
+        <dt data-en="Technologies" data-zh="用到的技术">用到的技术</dt>
+        <dd data-en={domain.techStack.join(' · ')} data-zh={domain.techStackZh.join(' · ')}>{domain.techStackZh.join(' · ')}</dd>
+      </dl>
+
+      {relatedProjects.length > 0 && (
+        <div>
+          <h2 class="detail-h2" data-en="Projects in this domain" data-zh="这个领域里的项目">这个领域里的项目</h2>
+          <ul class="list-none p-0 m-0">
+            {relatedProjects.map(p => {
+              const org = ORG_BY_ID[p.orgId];
+              const b = statusBadge(p);
+              return (
+                <li class="py-4 border-b border-line">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a href={href(`/projects/${p.id}/`)} class="hover-title font-display font-bold text-lg" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
+                    <span class={`badge tone-${b.tone}`} data-en={b.en} data-zh={b.zh}>{b.zh}</span>
+                  </div>
+                  <p class="text-sm text-muted mt-1 mb-0">
+                    <span data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</span>
+                    {org && <> · <a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a></>}
+                  </p>
+                  <p class="text-base text-ink/85 leading-relaxed mt-2 mb-0" data-en={p.summary} data-zh={p.summaryZh}>{p.summaryZh}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

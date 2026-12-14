@@ -1,0 +1,58 @@
+---
+/**
+ * The six research domains as photo tiles (photo-fade look from the original single page).
+ *   mode="filter" — buttons with data-domain (Projects page; first tile is "all")
+ *   mode="link"   — links to /projects/?domain=<slug>#projects (Home step 02)
+ * Below 1024px the row becomes a horizontal scroll-snap strip; its right edge fades while more tiles are off-screen.
+ */
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../data/images.js';
+import { DOMAINS } from '../data/domains.js';
+import { PROJECTS } from '../data/projects.js';
+
+const { mode = 'link', size = 'md', id, class: cls = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const count = (slug) => PROJECTS.filter(p => (p.domainIds || []).includes(slug)).length;
+const isFilter = mode === 'filter';
+const Tag = isFilter ? 'button' : 'a';
+---
+
+<div id={id} class={`domain-strip domain-strip--${size} ${isFilter ? 'domain-strip--filter' : ''} ${cls}`} role={isFilter ? 'group' : undefined} aria-label={isFilter ? 'Filter by research domain' : undefined}>
+  {isFilter && (
+    <button type="button" class="domain-tile domain-tile--all hover-card" data-domain="all" aria-pressed="true">
+      <span class="domain-tile-all-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+      </span>
+      <span class="domain-tile-name" data-en="All domains" data-zh="全部领域">全部领域</span>
+      <span class="domain-tile-count" data-en={`${PROJECTS.length} projects`} data-zh={`${PROJECTS.length} 个项目`}>{PROJECTS.length} 个项目</span>
+    </button>
+  )}
+  {DOMAINS.map(d => {
+    const n = count(d.slug);
+    const attrs = isFilter
+      ? { type: 'button', 'data-domain': d.slug, 'aria-pressed': 'false' }
+      : { href: `${base}/projects/?domain=${d.slug}#projects`, 'data-odl-cta': `home_domain_${d.slug.replace(/-/g, '_')}` };
+    return (
+      <Tag class="domain-tile hover-card" {...attrs}>
+        <span class="domain-tile-photo media-zoom cover-fade-white">
+          <Picture src={ASSETS[d.imgKey]} alt={d.title} widths={[240, 400]} sizes={size === 'sm' ? '(min-width: 1024px) 190px, 150px' : '(min-width: 1024px) 200px, 160px'} formats={['webp']} quality={72} loading="lazy" class="w-full h-full object-cover" />
+        </span>
+        <span class="domain-tile-name" data-en={d.title} data-zh={d.titleZh}>{d.titleZh}</span>
+        <span class="domain-tile-count" data-en={`${n} projects`} data-zh={`${n} 个项目`}>{n} 个项目</span>
+      </Tag>
+    );
+  })}
+</div>
+
+<script>
+  // Scroll cue for the horizontal strip: .is-scrollable while tiles overflow, .is-end at the right end.
+  document.querySelectorAll('.domain-strip').forEach((strip) => {
+    const update = () => {
+      strip.classList.toggle('is-scrollable', strip.scrollWidth > strip.clientWidth + 2);
+      strip.classList.toggle('is-end', strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4);
+    };
+    strip.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

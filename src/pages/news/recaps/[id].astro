@@ -1,0 +1,88 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import VideoPlayer from '../../../components/VideoPlayer.astro';
+import { videoSource } from '../../../lib/media.js';
+import { ASSETS } from '../../../data/images.js';
+import { EVENT_RECAPS, INTERVIEWS, INTERVIEW_BY_SLUG } from '../../../data/content.js';
+
+export function getStaticPaths() {
+  return EVENT_RECAPS.map(recap => ({
+    params: { id: recap.id },
+    props: { recap },
+  }));
+}
+
+const { recap } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+// Interviews recorded at this event (eventId) plus the one the recap links to.
+const related = INTERVIEWS.filter(i => i.eventId === recap.id || i.slug === recap.linkedInterviewSlug);
+// The header shows photos[0]; the set below starts at photos[1] so no photo appears twice.
+const gallery = recap.photos.slice(1);
+const recapVideo = videoSource(recap);
+const linked = recap.linkedInterviewSlug ? INTERVIEW_BY_SLUG[recap.linkedInterviewSlug] : null;
+---
+
+<BaseLayout
+  title={`${recap.titleZh} — 活动回顾 | Seeed · Interspecies`}
+  description={recap.summary}
+  activeNav="news"
+  contentGroup="recap_detail"
+>
+  <PageHeader
+    variant="detail"
+    crumbs={[
+      { href: href('/news/'), en: 'News', zh: '动态' },
+      { href: href('/news/?type=recap#feed'), en: 'Event Recaps', zh: '活动回顾' },
+      { en: recap.title, zh: recap.titleZh },
+    ]}
+    eyebrow={{ en: `${recap.date} · ${recap.location}`, zh: `${recap.dateZh} · ${recap.locationZh}` }}
+    title={{ en: recap.title, zh: recap.titleZh }}
+    lead={{ en: recap.summary, zh: recap.summaryZh }}
+    photo={recap.photos[0]?.imgKey}
+    actions={linked ? [{ href: href(`/news/interviews/${linked.slug}/`), en: 'Related Interview', zh: '查看现场采访', primary: true }] : []}
+  />
+
+  <section class="py-16 sm:py-20 bg-band-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 space-y-12">
+      {gallery.length > 0 && (
+        <div class={`grid gap-5 ${gallery.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+          {gallery.map(photo => (
+            <figure class="m-0">
+              <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-surface-dim">
+                <Picture src={ASSETS[photo.imgKey]} alt={photo.caption} widths={[480, 960]} sizes="(min-width: 640px) 50vw, 100vw" formats={['webp']} quality={78} class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="pt-2 text-sm text-muted" data-en={photo.caption} data-zh={photo.captionZh}>{photo.captionZh}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      <div class="max-w-3xl">
+        <h2 class="detail-h2" data-en="Recap video" data-zh="回顾视频">回顾视频</h2>
+        <p class="font-display font-bold text-lg text-ink m-0" data-en={recap.videoTitle} data-zh={recap.videoTitleZh}>{recap.videoTitleZh}</p>
+        <p class="text-sm text-muted mt-1 mb-0">{recap.videoDuration}{!recapVideo && <> · <span class="label-soon" data-en="Video coming soon" data-zh="视频即将上线">视频即将上线</span></>}</p>
+        {recapVideo && <div class="mt-4"><VideoPlayer source={recapVideo} title={recap.videoTitle} /></div>}
+      </div>
+
+      {related.length > 0 && (
+        <div class="max-w-3xl">
+          <h2 class="detail-h2" data-en="Interviews from this event" data-zh="在这场活动中录制的访谈">在这场活动中录制的访谈</h2>
+          <ul class="list-none p-0 m-0">
+            {related.map(iv => (
+              <li class="py-4 border-b border-line">
+                <a href={href(`/news/interviews/${iv.slug}/`)} class="hover-card block">
+                  <span class="block text-sm text-muted">{iv.date} · <span data-en={iv.interviewee} data-zh={iv.intervieweeZh}>{iv.intervieweeZh}</span></span>
+                  <span class="hover-title block font-serif font-bold text-lg leading-snug mt-1" data-en={iv.title} data-zh={iv.titleZh}>{iv.titleZh}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

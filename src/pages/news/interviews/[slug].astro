@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PartnerLogo from '../../../components/PartnerLogo.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import VideoPlayer from '../../../components/VideoPlayer.astro';
+import { videoSource } from '../../../lib/media.js';
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../../../data/images.js';
+import { INTERVIEWS, EVENT_RECAPS } from '../../../data/content.js';
+import { statusBadge } from '../../../data/derived.js';
+import { ORG_BY_ID } from '../../../data/organizations.js';
+import { PROJECT_BY_ID } from '../../../data/projects.js';
+
+export function getStaticPaths() {
+  return INTERVIEWS.map(interview => ({
+    params: { slug: interview.slug },
+    props: { interview },
+  }));
+}
+
+const { interview } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const org = ORG_BY_ID[interview.orgId];
+const project = PROJECT_BY_ID[interview.projectId];
+const badge = project ? statusBadge(project) : null;
+const sourceEvent = EVENT_RECAPS.find(r => r.id === interview.eventId);
+const landscapeSrc = videoSource(interview.landscapeVideo);
+// Photos from the event the interview was recorded at, minus the header cover:
+// the first goes into the article, the rest sit with the event link.
+const eventPhotos = (sourceEvent?.photos || []).filter(ph => ph.imgKey !== interview.coverImgKey);
+const inlinePhoto = eventPhotos[0];
+const morePhotos = eventPhotos.slice(1, 3);
+const projectPhoto = project && project.imgKey !== interview.coverImgKey && project.imgKey !== inlinePhoto?.imgKey && !morePhotos.some(p => p.imgKey === project.imgKey) ? project.imgKey : null;
+const shortSrc = videoSource(interview.shortVideo);
+const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
+
+---
+
+<BaseLayout
+  title={`${interview.titleZh} — 合作方采访 | Seeed · Interspecies`}
+  description={interview.summary}
+  activeNav="news"
+  contentGroup="interview_detail"
+>
+  <PageHeader
+    variant="detail"
+    crumbs={[
+      { href: href('/news/'), en: 'News', zh: '动态' },
+      { href: href('/news/?type=interview#feed'), en: 'Interviews', zh: '访谈' },
+      { en: interview.title, zh: interview.titleZh },
+    ]}
+    eyebrow={{ en: `Interview · ${interview.date}`, zh: `访谈 · ${interview.date}` }}
+    title={{ en: interview.title, zh: interview.titleZh }}
+    lead={{ en: interview.summary, zh: interview.summaryZh }}
+    photo={interview.coverImgKey}
+  >
+    <div class="flex flex-wrap items-center gap-3 mt-6">
+      {org && (
+        <a href={href(`/projects/orgs/${org.id}/`)} class="hover-card inline-flex items-center gap-2.5 rounded-xl bg-white/90 px-3.5 py-2">
+          <PartnerLogo org={org} size="sm" />
+          <div>
+            <div class="hover-title go text-xs font-bold" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</div>
+            <div class="text-sm text-muted" data-en={interview.interviewee} data-zh={interview.intervieweeZh}>{interview.intervieweeZh}</div>
+          </div>
+        </a>
+      )}
+    </div>
+  </PageHeader>
+
+  <article class="py-16 sm:py-20 bg-band-white">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6">
+      {interview.quotes && interview.quotes.length > 0 && (
+        <div class="flex flex-col gap-8 mb-12">
+          {interview.quotes.map(q => (
+            <blockquote class="m-0 border-l-4 border-brand pl-6">
+              <p class="font-serif text-xl sm:text-2xl text-ink leading-relaxed m-0" data-en={q.en} data-zh={q.zh}>{q.zh}</p>
+              <footer class="mt-2 text-sm text-muted" data-en={`— ${interview.interviewee}`} data-zh={`—— ${interview.intervieweeZh}`}>—— {interview.intervieweeZh}</footer>
+            </blockquote>
+          ))}
+        </div>
+      )}
+
+      <div class="space-y-5">
+        {interview.body.map((para, i) => (
+          <>
+            <p class="text-base sm:text-[1.075rem] text-ink/90 leading-[1.85] m-0" data-en={para.en} data-zh={para.zh}>{para.zh}</p>
+            {i === 0 && inlinePhoto && (
+              <figure class="m-0 py-3">
+                <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-surface-dim">
+                  <Picture src={ASSETS[inlinePhoto.imgKey]} alt={inlinePhoto.caption} widths={[640, 960, 1280]} sizes="(min-width: 768px) 720px, 100vw" formats={['webp']} quality={76} loading="lazy" class="w-full h-full object-cover" />
+                </div>
+                <figcaption class="mt-2 text-sm text-muted"><span data-en={inlinePhoto.caption} data-zh={inlinePhoto.captionZh}>{inlinePhoto.captionZh}</span> · <span data-en={sourceEvent.title} data-zh={sourceEvent.titleZh}>{sourceEvent.titleZh}</span></figcaption>
+              </figure>
+            )}
+          </>
+        ))}
+      </div>
+
+      {(interview.landscapeVideo || interview.shortVideo) && (
+        <div id="full-interview" class="mt-14">
+          <h2 class="detail-h2" data-en="Video" data-zh="视频">视频</h2>
+          {interview.landscapeVideo && (
+            <div class="mb-8">
+              <p class="font-display font-bold text-lg text-ink leading-snug m-0" data-en={interview.landscapeVideo.title} data-zh={interview.landscapeVideo.titleZh}>{interview.landscapeVideo.titleZh}</p>
+              <p class="text-sm text-muted mt-1 mb-0">{interview.landscapeVideo.duration} · 16:9{!landscapeSrc && <> · <span class="label-soon" data-en={SOON.en} data-zh={SOON.zh}>{SOON.zh}</span></>}</p>
+              {landscapeSrc && <div class="mt-4"><VideoPlayer source={landscapeSrc} title={interview.landscapeVideo.title} /></div>}
+              {interview.landscapeVideo.chapters && (
+                <ol class="list-none p-0 mt-4 mb-0">
+                  {interview.landscapeVideo.chapters.map(ch => (
+                    <li class="py-2 border-b border-line text-base text-ink leading-relaxed">
+                      <span class="font-mono text-sm text-brand-deep mr-3">{ch.time}</span>
+                      <span data-en={ch.en} data-zh={ch.zh}>{ch.zh}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
+          {interview.shortVideo && (
+            <div>
+              <p class="font-display font-bold text-lg text-ink leading-snug m-0" data-en={interview.shortVideo.title} data-zh={interview.shortVideo.titleZh}>{interview.shortVideo.titleZh}</p>
+              <p class="text-base text-ink/85 leading-relaxed mt-1 mb-0" data-en={interview.shortVideo.caption} data-zh={interview.shortVideo.captionZh}>{interview.shortVideo.captionZh}</p>
+              <p class="text-sm text-muted mt-1 mb-0">{interview.shortVideo.duration} · 9:16{!shortSrc && <> · <span class="label-soon" data-en={SOON.en} data-zh={SOON.zh}>{SOON.zh}</span></>}</p>
+              {shortSrc && <div class="mt-4"><VideoPlayer source={shortSrc} title={interview.shortVideo.title} vertical /></div>}
+            </div>
+          )}
+        </div>
+      )}
+
+      {(project || sourceEvent) && (
+        <div class="mt-14">
+          <h2 class="detail-h2" data-en="Project and event" data-zh="相关项目与活动">相关项目与活动</h2>
+          <ul class="list-none p-0 m-0">
+            {project && (
+              <li class="py-4 border-b border-line">
+                <a href={href(`/projects/${project.id}/`)} class={`hover-card ${projectPhoto ? 'grid grid-cols-[7rem_1fr] sm:grid-cols-[10rem_1fr] gap-4 items-start' : 'block'}`}>
+                  {projectPhoto && (
+                    <span class="media-zoom aspect-[4/3] rounded-xl bg-surface-dim">
+                      <Picture src={ASSETS[projectPhoto]} alt={project.name} widths={[240, 400]} sizes="160px" formats={['webp']} quality={72} loading="lazy" class="w-full h-full object-cover" />
+                    </span>
+                  )}
+                  <span class="block min-w-0">
+                  <span class="flex flex-wrap items-center gap-2">
+                    <span class="hover-title font-display font-bold text-lg" data-en={project.name} data-zh={project.nameZh}>{project.nameZh}</span>
+                    {badge && <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>}
+                  </span>
+                  <span class="block text-base text-muted leading-relaxed mt-1" data-en={project.desc} data-zh={project.descZh}>{project.descZh}</span>
+                  </span>
+                </a>
+              </li>
+            )}
+            {sourceEvent && (
+              <li class="py-4 border-b border-line">
+                <a href={href(`/news/recaps/${sourceEvent.id}/`)} class="hover-card block">
+                  <span class="block text-sm text-muted"><span data-en={sourceEvent.date} data-zh={sourceEvent.dateZh}>{sourceEvent.dateZh}</span> · <span data-en={sourceEvent.location} data-zh={sourceEvent.locationZh}>{sourceEvent.locationZh}</span></span>
+                  <span class="hover-title block font-display font-bold text-lg mt-1" data-en={sourceEvent.title} data-zh={sourceEvent.titleZh}>{sourceEvent.titleZh}</span>
+                </a>
+                {morePhotos.length > 0 && (
+                  <div class="grid grid-cols-2 gap-3 mt-3">
+                    {morePhotos.map(ph => (
+                      <figure class="m-0">
+                        <a href={href(`/news/recaps/${sourceEvent.id}/`)} class="media-zoom aspect-[4/3] rounded-xl bg-surface-dim" tabindex="-1" aria-hidden="true">
+                          <Picture src={ASSETS[ph.imgKey]} alt={ph.caption} widths={[320, 560]} sizes="(min-width: 768px) 340px, 50vw" formats={['webp']} quality={72} loading="lazy" class="w-full h-full object-cover" />
+                        </a>
+                        <figcaption class="mt-1.5 text-sm text-muted" data-en={ph.caption} data-zh={ph.captionZh}>{ph.captionZh}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
+
+      <p class="mt-12 mb-0 text-base">
+        <a href={href('/news/?type=interview#feed')} class="link-go go" data-en={`All ${INTERVIEWS.length} interviews`} data-zh={`全部 ${INTERVIEWS.length} 篇访谈`}>全部 {INTERVIEWS.length} 篇访谈</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>

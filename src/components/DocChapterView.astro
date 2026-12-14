@@ -1,0 +1,195 @@
+---
+import { Picture } from 'astro:assets';
+import DocsLayout from './DocsLayout.astro';
+import { DOC_CHAPTERS } from '../data/docs.js';
+import { PROJECTS } from '../data/projects.js';
+import { ORG_BY_ID } from '../data/organizations.js';
+import { ASSETS } from '../data/images.js';
+
+const { chapter, isIndex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const href = (path) => `${base}${path}`;
+
+const idx = DOC_CHAPTERS.findIndex(c => c.slug === chapter.slug);
+const prevChapter = idx > 0 ? DOC_CHAPTERS[idx - 1] : null;
+const nextChapter = idx < DOC_CHAPTERS.length - 1 ? DOC_CHAPTERS[idx + 1] : null;
+
+let matchedProjects = PROJECTS.filter(p => (p.docSlugs || []).includes(chapter.slug));
+if (matchedProjects.length === 0) {
+  matchedProjects = PROJECTS.slice(0, 3);
+}
+
+const sectionChips = [
+  { num: '01', id: 'sec-goal', zh: '目标说明', en: 'Goal' },
+  { num: '02', id: 'sec-prereqs', zh: '准备清单', en: 'Prerequisites' },
+  { num: '03', id: 'sec-steps', zh: '具体步骤', en: 'Step-by-Step' },
+  { num: '04', id: 'sec-expected', zh: '预期现象', en: 'Expected Result' },
+  { num: '05', id: 'sec-pitfalls', zh: '易错排查', en: 'Pitfalls' },
+  { num: '06', id: 'sec-used-by', zh: '谁这样用了', en: 'Who Built With This' },
+];
+---
+
+<DocsLayout
+  title={`${chapter.titleZh} — 使用文档 | Seeed · Interspecies`}
+  description={chapter.summary}
+  activeSlug={chapter.slug}
+  currentChapter={chapter}
+  isIndex={isIndex}
+>
+  <div class="space-y-10 max-w-3xl">
+    <!-- Hero Editorial Title + Subtitle + Step Chips (Ref: image_2.png) -->
+    <header class="space-y-4">
+      <div class="flex items-center gap-2.5 text-xs text-[#7c848c]">
+        <span class="font-mono font-semibold text-[#00936d]">CHAPTER {chapter.num}</span>
+        <span>·</span>
+        <span data-en={chapter.readTime} data-zh={chapter.readTimeZh}>{chapter.readTimeZh}</span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-[2.5rem] font-extrabold tracking-tight text-[#14171a] leading-[1.15] m-0" data-en={`${chapter.title} · Open Datalogger`} data-zh={`${chapter.titleZh} Open Datalogger`}>
+        {chapter.titleZh} Open Datalogger
+      </h1>
+
+      <p class="text-base text-[#5b626a] leading-relaxed m-0" data-en={chapter.summary} data-zh={chapter.summaryZh}>
+        {chapter.summaryZh}
+      </p>
+
+      <!-- Dark Pill Primary Action Button (Ref: image_2.png "前往下载桌面端") -->
+      <div class="pt-1 flex flex-wrap items-center gap-3">
+        <a
+          href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
+          target="_blank"
+          rel="noopener"
+          class="btn btn--primary go"
+        >
+          <span data-en="Open GitHub Firmware & Kits" data-zh="前往获取固件与套件">前往获取固件与套件</span>
+        </a>
+        <a
+          href={href('/projects/')}
+          class="btn btn--secondary go"
+          data-en="Browse Projects"
+          data-zh="查看项目"
+        >
+          查看项目
+        </a>
+      </div>
+
+      <!-- Horizontal Numbered Step Chips (Ref: image_2.png "01 描述需求与约束" ...) -->
+      <div class="chip-group pt-3">
+        {sectionChips.map(chip => (
+          <a
+            href={`#${chip.id}`}
+            class="chip"
+          >
+            <span class="font-mono text-[11px] text-[#8b929a]">{chip.num}</span>
+            <span data-en={chip.en} data-zh={chip.zh}>{chip.zh}</span>
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <!-- 1. 这一章要做成什么 -->
+    <section id="sec-goal" class="scroll-mt-24 pt-2 border-t border-[#f0f1f3]">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-3 mt-6" data-en="What You Will Accomplish" data-zh="这一章要做成什么">这一章要做成什么</h2>
+      <p class="text-[15px] text-[#3a4047] leading-[1.8] m-0" data-en={chapter.goal} data-zh={chapter.goalZh}>{chapter.goalZh}</p>
+    </section>
+
+    <!-- 2. 需要准备什么 -->
+    <section id="sec-prereqs" class="scroll-mt-24">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-3" data-en="What You Need" data-zh="需要准备什么">需要准备什么</h2>
+      <ul class="space-y-2.5 list-none p-5 m-0 rounded-xl bg-[#f8f9fa] border border-[#eceef0]">
+        {chapter.prereqs.map((item, i) => (
+          <li class="flex items-start gap-2.5 text-sm text-[#3a4047] leading-relaxed">
+            <span class="text-[#00936d] font-bold mt-0.5">•</span>
+            <span data-en={item} data-zh={chapter.prereqsZh[i]}>{chapter.prereqsZh[i]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 3. 具体步骤 -->
+    <section id="sec-steps" class="scroll-mt-24">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-4" data-en="Step-by-Step Guide" data-zh="具体步骤">具体步骤</h2>
+      <div class="space-y-5">
+        {chapter.steps.map(step => (
+          <div class="rounded-xl border border-[#eceef0] p-5 bg-white">
+            <h3 class="font-display font-bold text-base text-[#14171a] mb-2 mt-0" data-en={step.title} data-zh={step.titleZh}>{step.titleZh}</h3>
+            <p class="text-sm text-[#5b626a] leading-relaxed m-0" data-en={step.body} data-zh={step.bodyZh}>{step.bodyZh}</p>
+            {step.code && <pre class="doc-code"><code>{step.code}</code></pre>}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. 做完应该看到什么 -->
+    <section id="sec-expected" class="scroll-mt-24">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-3" data-en="What Success Looks Like" data-zh="做完应该看到什么">做完应该看到什么</h2>
+      <div class="rounded-xl bg-[#f2f8e6] border border-[#8FC31F]/30 p-5">
+        <p class="text-sm text-[#1e2620] leading-relaxed m-0" data-en={chapter.expected} data-zh={chapter.expectedZh}>{chapter.expectedZh}</p>
+      </div>
+    </section>
+
+    <!-- 5. 容易出错的地方 -->
+    <section id="sec-pitfalls" class="scroll-mt-24">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-3" data-en="Common Pitfalls" data-zh="容易出错的地方">容易出错的地方</h2>
+      <div class="rounded-xl bg-amber-50/75 border border-amber-200/80 p-5">
+        <ul class="space-y-2 list-none p-0 m-0">
+          {chapter.pitfalls.map((pit, i) => (
+            <li class="flex items-start gap-2.5 text-sm text-amber-950/90 leading-relaxed">
+              <span class="font-bold text-amber-700 mt-0.5">!</span>
+              <span data-en={pit} data-zh={chapter.pitfallsZh[i]}>{chapter.pitfallsZh[i]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. 谁这样用了 (Cross-link to Community Works) -->
+    <section id="sec-used-by" class="scroll-mt-24 pt-6 border-t border-[#eef0f2]">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 class="font-display text-xl font-bold text-[#14171a] m-0" data-en="Who Built With This" data-zh="谁这样用了">谁这样用了</h2>
+        <a href={href('/projects/')} class="link-go go text-xs" data-en="All projects" data-zh="查看全部项目">查看全部项目</a>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-4">
+        {matchedProjects.slice(0, 3).map(p => {
+          const org = ORG_BY_ID[p.orgId];
+          return (
+            <a href={href(`/projects/${p.id}/`)} class="hover-card block rounded-2xl border border-[#eceef0] overflow-hidden bg-[#f8f9fa]">
+              <div class="media-zoom h-28 bg-[#eef2ea]">
+                <Picture
+                  src={ASSETS[p.imgKey]}
+                  alt={p.name}
+                  widths={[480, 960]}
+                  sizes="(min-width: 1024px) 22vw, 50vw"
+                  formats={['webp']}
+                  quality={78}
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-3.5">
+                <div class="hover-title font-display font-bold text-sm mb-0.5 line-clamp-1" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</div>
+                {org && <div class="text-xs text-[#7c848c] line-clamp-1" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</div>}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Prev / Next Navigation -->
+    <nav class="pt-6 border-t border-[#eef0f2] flex items-center justify-between gap-4" aria-label="Chapter Pagination">
+      {prevChapter ? (
+        <a href={href(`/docs/${prevChapter.slug}/`)} class="hover-card inline-flex flex-col text-left rounded-2xl border border-[#eceef0] px-4 py-3">
+          <span class="text-[11px] text-[#8b929a]" data-en="← Previous" data-zh="← 上一章">← 上一章</span>
+          <span class="hover-title text-sm font-semibold" data-en={prevChapter.title} data-zh={prevChapter.titleZh}>{prevChapter.titleZh}</span>
+        </a>
+      ) : <span />}
+
+      {nextChapter ? (
+        <a href={href(`/docs/${nextChapter.slug}/`)} class="hover-card inline-flex flex-col text-right rounded-2xl border border-[#eceef0] px-4 py-3">
+          <span class="text-[11px] text-[#8b929a]" data-en="Next →" data-zh="下一章 →">下一章 →</span>
+          <span class="hover-title text-sm font-semibold" data-en={nextChapter.title} data-zh={nextChapter.titleZh}>{nextChapter.titleZh}</span>
+        </a>
+      ) : <span />}
+    </nav>
+  </div>
+</DocsLayout>

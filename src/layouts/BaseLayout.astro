@@ -2,23 +2,36 @@
 import '../styles/global.css';
 import spaceGrotesk from '../assets/fonts/space-grotesk-latin.woff2?url';
 import playfairDisplay from '../assets/fonts/playfair-display-latin.woff2?url';
-const { title, description } = Astro.props;
+import SiteNav from '../components/SiteNav.astro';
+import Footer from '../components/Footer.astro';
+import JoinBand from '../components/JoinBand.astro';
+
+const {
+  title = 'Interspecies — Seeed Studio | Open Datalogger Platform',
+  description = 'Open hardware and edge-AI platform for animal behavior, ecological monitoring, and interspecies research.',
+  activeNav = 'home',
+  contentGroup = 'home',
+  joinBand = 'compact',
+  navOverHero = true,
+  next,
+} = Astro.props;
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content={description}>
   <meta name="theme-color" content="#8FC31F">
-  <meta property="og:title" content="Interspecies — Seeed">
-  <meta property="og:description" content="Open hardware for animal behavior research, environmental sensing.">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
   <meta property="og:url" content={`${Astro.site}`}>
   <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={playfairDisplay} as="font" type="font/woff2" crossorigin>
-  <script is:inline>
+  <script is:inline define:vars={{ contentGroup }}>
+    window.__odlContentGroup = contentGroup;
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -35,11 +48,8 @@ const { title, description } = Astro.props;
         document.head.appendChild(script);
       }
       function schedule() {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadGtag, { timeout: 2000 });
-        } else {
-          setTimeout(loadGtag, 1200);
-        }
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 2000 });
+        else setTimeout(loadGtag, 1200);
       }
       if (document.readyState === 'complete') schedule();
       else window.addEventListener('load', schedule, { once: true });
@@ -47,8 +57,26 @@ const { title, description } = Astro.props;
     })();
   </script>
 </head>
-<body>
-  <slot />
+<body class="min-h-screen flex flex-col bg-surface text-ink">
+  <a href="#main" class="skip-link btn btn--primary btn--sm" data-en="Skip to content" data-zh="跳到正文">跳到正文</a>
+  <SiteNav activeNav={activeNav} overHero={navOverHero} />
+  <main id="main" class="flex-1" tabindex="-1">
+    <slot />
+  </main>
+  {next && (
+    <nav class="next-step bg-band-white border-t border-line" aria-label="Next page">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 py-8 flex flex-wrap items-baseline justify-between gap-3">
+        <span class="text-[11px] font-semibold tracking-[2px] uppercase text-muted" data-en="Next" data-zh="下一步">下一步</span>
+        <a href={next.href} data-odl-cta={next.cta} class="hover-card inline-flex items-baseline gap-3">
+          {next.num && <span class="font-display text-sm font-bold text-brand">{next.num}</span>}
+          <span class="hover-title font-serif text-2xl sm:text-3xl font-bold" data-en={next.en} data-zh={next.zh}>{next.zh}</span>
+          <span class="arrow text-xl text-brand-deep" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  )}
+  {joinBand && <JoinBand variant={joinBand === 'full' ? 'full' : 'compact'} />}
+  <Footer />
   <script>
     import '../i18n/i18n.js';
   </script>
