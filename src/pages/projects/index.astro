@@ -27,9 +27,11 @@ const running = [
 const QUOTE_FOR = { 'tnc': 0 };
 
 const compactGroups = [
-  { tone: 'open', items: PROJECTS.filter(p => statusTone(p) === 'open') },
-  { tone: 'planned', items: PROJECTS.filter(p => statusTone(p) === 'planned') },
-];
+  { tone: 'open', note: 'results' },
+  { tone: 'planned', note: 'results' },
+  // Retrospectives carry a long result text; the list shows the one-sentence summary.
+  { tone: 'review', note: 'summary' },
+].map(g => ({ ...g, items: PROJECTS.filter(p => statusTone(p) === g.tone) })).filter(g => g.items.length);
 
 const rowAttrs = (p) => ({
   'data-work-id': p.id,
@@ -188,7 +190,7 @@ const rowAttrs = (p) => ({
                   <span data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</span>
                   {org && <> · <a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a></>}
                 </span>
-                <span class="text-base text-ink/85 leading-relaxed" data-en={p.results} data-zh={p.resultsZh}>{p.resultsZh}</span>
+                <span class="text-base text-ink/85 leading-relaxed" data-en={p[g.note]} data-zh={p[`${g.note}Zh`]}>{p[`${g.note}Zh`]}</span>
               </div>
             );
           })}

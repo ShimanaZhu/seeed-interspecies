@@ -59,6 +59,7 @@
 .tone-active  { --tone-fg: #5c8a0e; --tone-bg: #f1f8e4; --tone-dot: #8FC31F; }
 .tone-open    { --tone-fg: #b4690e; --tone-bg: #fef5e7; --tone-dot: #ffab00; }
 .tone-planned { --tone-fg: #56645a; --tone-bg: #eef2ef; --tone-dot: #94a398; }
+.tone-review  { --tone-fg: #a2452a; --tone-bg: #fbefea; --tone-dot: #d2694a; }
 
 html {
   scroll-behavior: smooth;
@@ -216,6 +217,19 @@ a.hover-card { text-decoration: none; color: inherit; }
 .badge::before, .legend-item::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: var(--tone-dot, currentColor); flex: none; }
 .badge--soon { --tone-bg: rgba(18, 24, 20, .78); --tone-fg: #fff; --tone-dot: #ffab00; backdrop-filter: blur(4px); }
 .legend-item { display: inline-flex; align-items: center; gap: .45rem; }
+/* Comparison table: columns on wide screens, one stacked block per row on phones */
+.cmp-label { display: none; }
+@media (max-width: 639px) {
+  .cmp-table thead { display: none; }
+  .cmp-table, .cmp-table tbody, .cmp-table tr, .cmp-table th, .cmp-table td { display: block; }
+  .cmp-table tr { padding: .9rem 0; }
+  .cmp-table tbody th, .cmp-table td { padding: .2rem 1.25rem; }
+  .cmp-table tbody th { font-size: 1rem; padding-bottom: .35rem; }
+  .cmp-label { display: block; font-size: .75rem; font-weight: 600; color: var(--color-muted); margin-top: .45rem; }
+}
+/* Verdict cell in comparison tables: tone dot + wrapping text */
+.verdict { display: flex; align-items: baseline; gap: .5rem; color: var(--tone-fg); font-weight: 600; }
+.verdict::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: var(--tone-dot); flex: none; }
 /* Type labels (Interview / Video / Event Recap / Upcoming) are plain text; "upcoming" and "coming soon" are amber */
 .label-soon { color: #8a5a00; font-weight: 600; }
 
@@ -565,6 +579,7 @@ a.hover-card { text-decoration: none; color: inherit; }
 .pin-marker .dot{position:absolute;inset:6px;border-radius:50%;backdrop-filter:blur(2px);border:2.5px solid rgba(255,255,255,.85);transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);z-index:1}
 .pin-marker.active .dot{background:rgba(143,195,31,.6);box-shadow:0 0 20px rgba(143,195,31,.6),inset 0 0 10px rgba(143,195,31,.25)}
 .pin-marker.active .wave-ring{border-color:rgba(143,195,31,.5)}.pin-marker.open .dot{background:rgba(255,171,0,.55);box-shadow:0 0 18px rgba(255,171,0,.5),inset 0 0 8px rgba(255,171,0,.2)}.pin-marker.open .wave-ring{border-color:rgba(255,171,0,.45)}.pin-marker.planned .dot{background:rgba(170,184,171,.45);box-shadow:0 0 14px rgba(170,184,171,.35),inset 0 0 6px rgba(170,184,171,.15)}.pin-marker.planned .wave-ring{border-color:rgba(170,184,171,.35)}
+.pin-marker.review .dot{background:rgba(210,105,74,.6);box-shadow:0 0 18px rgba(210,105,74,.5),inset 0 0 8px rgba(210,105,74,.2)}.pin-marker.review .wave-ring{border-color:rgba(210,105,74,.45)}
 .pin-marker:hover .dot, .leaflet-marker-icon:focus-visible .dot { transform: scale(1.35); }
 .leaflet-marker-icon.is-selected .dot { transform: scale(1.35); border-color: #fff; box-shadow: 0 0 0 3px var(--color-brand-deep), 0 0 22px rgba(0,0,0,.25); }
 .leaflet-marker-icon.pin-focus .dot { transform: scale(1.25); }

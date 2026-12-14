@@ -62,7 +62,7 @@ export const PROJECTS = [
     interviewId: '',
     img: 'images/case-mothbox-panama.png',
     imgKey: 'case-mothbox-panama',
-    tone: 'open',
+    tone: 'review',
     date: '2026-09',
     featuredInCommunity: true,
     name: 'Mothbox × reCamera Pro Attempt — Dina Lab',
@@ -460,6 +460,7 @@ export const TONE_LABELS = {
   active:  { en: 'Deployed', zh: '已部署', color: '#5c8a0e', dot: '#8FC31F', bg: '#f1f8e4' },
   open:    { en: 'In Progress', zh: '进行中', color: '#b4690e', dot: '#ffab00', bg: '#fef5e7' },
   planned: { en: 'Open to Collaborate', zh: '开放合作', color: '#56645a', dot: '#94a398', bg: '#eef2ef' },
+  review:  { en: 'Retrospective', zh: '已复盘', color: '#a2452a', dot: '#d2694a', bg: '#fbefea' },
 };
 
 export const FILTER_TECHS = [

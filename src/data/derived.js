@@ -21,9 +21,10 @@ export const RUNNING_PROJECTS = PROJECTS.filter(isRunning);
  * status filter agree with the running count. Keys index TONE_LABELS:
  *   active  — status is Deployed / Phase 1 Running
  *   planned — open to collaborate (tone 'planned')
+ *   review  — attempt concluded and written up (tone 'review')
  *   open    — everything else (In Progress, Framework Building)
  */
-export const statusTone = (p) => (isRunning(p) ? 'active' : p.tone === 'planned' ? 'planned' : 'open');
+export const statusTone = (p) => (isRunning(p) ? 'active' : ['planned', 'review'].includes(p.tone) ? p.tone : 'open');
 export const statusBadge = (p) => {
   const tone = statusTone(p);
   const t = TONE_LABELS[tone];

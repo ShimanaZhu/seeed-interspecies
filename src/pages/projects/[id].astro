@@ -48,6 +48,10 @@ const fieldVideo = videoSource(project);
 const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
 // The arrow is drawn by .go (↗ for external links); drop the one typed at the end of data link labels.
 const noArrow = (t) => t.replace(/\s*[→↗]\s*$/, '');
+// Comparison table: verdicts show a tone dot (same tones as status badges); leading emoji in the data is dropped.
+const ct = project.comparisonTable;
+const VERDICT_TONE = { active: 'tone-active', gap: 'tone-review' };
+const plain = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
 ---
 
 <BaseLayout
@@ -115,32 +119,37 @@ const noArrow = (t) => t.replace(/\s*[→↗]\s*$/, '');
       <div>
         <h2 class="detail-h2" data-en="Result" data-zh="结果">结果</h2>
         <p class="text-base sm:text-lg text-ink/90 leading-relaxed m-0" data-en={project.results} data-zh={project.resultsZh}>{project.resultsZh}</p>
-        {project.comparisonTable && (
+        {ct && (
           <div class="mt-6 rounded-2xl border border-line bg-surface-card overflow-hidden">
             <div class="px-5 py-3.5 border-b border-line bg-surface-dim/55">
-              <h3 class="font-display font-bold text-base text-ink m-0" data-en={project.comparisonTable.title} data-zh={project.comparisonTable.titleZh}>{project.comparisonTable.titleZh}</h3>
+              <h3 class="font-display font-bold text-base text-ink m-0" data-en={ct.title} data-zh={ct.titleZh}>{ct.titleZh}</h3>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-sm">
-                <thead>
-                  <tr class="border-b border-line bg-surface/60">
-                    {project.comparisonTable.headersZh.map((hZh, idx) => (
-                      <th class="py-3 px-4 font-semibold text-ink text-xs uppercase tracking-wider" data-en={project.comparisonTable.headers[idx]} data-zh={hZh}>{hZh}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {project.comparisonTable.rows.map(row => (
-                    <tr class="border-b border-line last:border-b-0 align-top">
-                      <td class="py-3.5 px-4 font-semibold text-ink whitespace-nowrap" data-en={row.dim} data-zh={row.dimZh}>{row.dimZh}</td>
-                      <td class="py-3.5 px-4 text-ink/85 leading-relaxed" data-en={row.orig} data-zh={row.origZh}>{row.origZh}</td>
-                      <td class="py-3.5 px-4 text-ink/85 leading-relaxed" data-en={row.rec} data-zh={row.recZh}>{row.recZh}</td>
-                      <td class={`py-3.5 px-4 font-medium leading-relaxed ${row.tone === 'gap' ? 'text-red-700' : row.tone === 'active' ? 'text-brand-deep' : 'text-amber-800'}`} data-en={row.verdict} data-zh={row.verdictZh}>{row.verdictZh}</td>
-                    </tr>
+            <table class="cmp-table w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-line bg-surface/60">
+                  {ct.headersZh.map((hZh, idx) => (
+                    <th class="py-3 px-4 font-semibold text-ink text-xs uppercase tracking-wider" data-en={ct.headers[idx]} data-zh={hZh}>{hZh}</th>
                   ))}
-                </tbody>
-              </table>
-            </div>
+                </tr>
+              </thead>
+              <tbody>
+                {ct.rows.map(row => (
+                  <tr class="border-b border-line last:border-b-0 align-top">
+                    <th scope="row" class="py-3.5 px-4 font-semibold text-ink sm:whitespace-nowrap" data-en={row.dim} data-zh={row.dimZh}>{row.dimZh}</th>
+                    {[['orig', 1], ['rec', 2]].map(([k, idx]) => (
+                      <td class="py-3.5 px-4 text-ink/85 leading-relaxed">
+                        <span class="cmp-label" data-en={ct.headers[idx]} data-zh={ct.headersZh[idx]}>{ct.headersZh[idx]}</span>
+                        <span data-en={row[k]} data-zh={row[`${k}Zh`]}>{row[`${k}Zh`]}</span>
+                      </td>
+                    ))}
+                    <td class="py-3.5 px-4 leading-relaxed">
+                      <span class="cmp-label" data-en={ct.headers[3]} data-zh={ct.headersZh[3]}>{ct.headersZh[3]}</span>
+                      <span class={`verdict ${VERDICT_TONE[row.tone] || 'tone-open'}`}><span data-en={plain(row.verdict)} data-zh={plain(row.verdictZh)}>{plain(row.verdictZh)}</span></span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
         {fieldPhotos.length > 0 && (
