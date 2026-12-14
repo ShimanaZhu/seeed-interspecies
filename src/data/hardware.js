@@ -32,8 +32,8 @@ export const AVAILABLE_NOW = [
     zh: 'SenseCAP 4G Data Logger 与 S700-C 七合一气象站 — 已在香港后海湾潮汐湿地 24/7 稳定运行。',
   },
   {
-    en: 'Mothbox Open Replication Kit v1.4 — BOM, firmware, and Fab Lab CAD ready for local replication.',
-    zh: 'Mothbox 开源复制套件 v1.4 — 完整 BOM、固件与 Fab Lab 外壳图纸已开放，支持本地复现。',
+    en: 'Moth 8-Class Detector App Package (4.9 MB) — RKNN edge-AI package for reCamera Pro (mAP50 ≈ 0.72), WebUI local import with auto-crop & dedup.',
+    zh: 'Moth 8-Class Detector 应用包（4.9MB）— 面向 reCamera Pro 的 8 类飞蛾端侧 RKNN 检测包（mAP50 ≈ 0.72），支持 WebUI 本地导入、自动裁框与去重。',
   },
   {
     en: 'Open JSON Schemas & Step-by-Step Docs — 30-minute quick start from unboxing to first packet.',
@@ -51,8 +51,8 @@ export const COMING_NEXT = [
     zh: 'CollarID 小批量试产 — 与 MIT 联合推进开源低成本多物种追踪项圈工程化。',
   },
   {
-    en: '10 Global Fab Lab Replication Sites — expanding open biodiversity deployments across continents.',
-    zh: '全球 10 个 Fab Lab 复制节点 — 将开源监测套件扩展至秘鲁、黄石、不丹与印度等地。',
+    en: 'Sub-$150 High-Res Insect Camera & Mothbox 2.0 — validating RTC deep-sleep wake + high-resolution still imaging + solar power for global Fab Labs.',
+    zh: '低于 $150 专用高分昆虫相机与 Mothbox 2.0 — 验证低功耗深睡唤醒（RTC + 太阳能）与高分辨率静态图路线，面向全球 Fab Lab 推广。',
   },
   {
     en: 'On-Device Bioacoustic & VLM Pipelines — open stereo audio classification and behavioral summaries.',

@@ -10,22 +10,23 @@
 
 export const TECHSMITH_KEYNOTE = {
   id: 'makerfaire-techsmith-keynote',
-  badge: 'MakerFaire Guest Keynote',
-  badgeZh: 'MakerFaire 线下特邀嘉宾演讲',
-  speaker: 'TechSmith',
-  speakerZh: 'TechSmith',
-  eventLabel: 'MakerFaire Offline Stage · Special Guest Talk',
-  eventLabelZh: 'MakerFaire 线下主舞台 · 受邀嘉宾演讲',
-  title: 'TechSmith at MakerFaire: Sensing Real Life, Not Just Simulating It',
-  titleZh: 'MakerFaire 嘉宾演讲「TechSmith」：用技术感知真实生命，而不只是模拟它',
-  summary: 'Recorded live at MakerFaire — our invited guest speaker TechSmith shares why open-source field hardware and on-device AI are unlocking real-world wildlife research beyond the screen.',
-  summaryZh: '受邀来到 MakerFaire 线下舞台的特邀嘉宾演讲「TechSmith」——现场分享开源野外硬件与端侧 AI 如何走出屏幕，真正服务于现实世界中的动物研究与生态保护。',
-  duration: 'Full Keynote · 16:9',
-  durationZh: '完整嘉宾演讲 · 横屏 16:9',
+  badge: 'MakerFaire Guest Talk · TechSmith',
+  badgeZh: 'MakerFaire 创客节嘉宾 · TechSmith',
+  speaker: 'Danilo (TechSmith)',
+  speakerZh: 'Danilo（TechSmith）',
+  eventLabel: 'MakerFaire Stage · TechSmith Guest Danilo',
+  eventLabelZh: 'MakerFaire 创客节 · TechSmith 嘉宾 Danilo',
+  title: 'Danilo (TechSmith) at MakerFaire: Talking Interspecies',
+  titleZh: 'TechSmith 嘉宾 Danilo 在创客节聊 Interspecies',
+  summary: 'Recorded at MakerFaire — TechSmith guest speaker Danilo talks about Interspecies, sharing how open field hardware and edge AI help us sense real life beyond the screen.',
+  summaryZh: 'TechSmith 嘉宾 Danilo 受邀来到 MakerFaire 创客节现场聊 Interspecies 话题——分享开源野外硬件与端侧 AI 如何走出屏幕，真正服务于现实世界的动物研究与生态保护。',
+  duration: 'Full Talk · 16:9',
+  durationZh: '现场完整视频 · 横屏 16:9',
   // Drop your MP4 into public/videos/techsmith-makerfaire.mp4 (works automatically with zero code edits!)
   videoPath: '/videos/techsmith-makerfaire.mp4',
-  // Optional: if hosted on YouTube / Bilibili instead of local MP4, paste the iframe embed URL here:
-  embedUrl: '',
+  // Hosted YouTube iframe embed URL:
+  embedUrl: 'https://www.youtube.com/embed/u7w2LGbjAVI?rel=0',
+  watchUrl: 'https://youtu.be/u7w2LGbjAVI',
   posterImgKey: 'honeyguide-hero',
 };
 
@@ -90,63 +91,6 @@ export const UPCOMING_EVENTS = [
 ];
 
 export const INTERVIEWS = [
-  {
-    id: 'andy-dina-lab-mothbox',
-    slug: 'andy-dina-lab-mothbox',
-    orgId: 'dina-lab',
-    projectId: 'mothbox-panama',
-    eventId: 'recap-panama-field-sprint',
-    date: '2026-10-12',
-    title: 'From a $200 Moth Trap to a Global Open Datalogger',
-    titleZh: '从 200 美元开源诱虫相机，到全球可复制的 Open Datalogger',
-    interviewee: 'Andy Quitmeyer · Founder, Dina Lab (Panama)',
-    intervieweeZh: 'Andy Quitmeyer · Dina Lab 创始人（巴拿马）',
-    coverImgKey: 'case-mothbox-panama',
-    formats: ['article', 'landscape-video', 'short-video'],
-    summary: 'Why nocturnal insect monitoring breaks down with proprietary camera traps — and how open hardware + reCamera edge AI lets any Fab Lab build field-ready biodiversity nodes.',
-    summaryZh: '为什么封闭昂贵的商用相机陷阱难以支撑大规模昆虫多样性监测？Dina Lab 分享如何结合开源设计与 reCamera 边缘 AI，让全球 Fab Lab 都能在本地复制野外监测节点。',
-    landscapeVideo: {
-      duration: '14:28',
-      title: 'Full Interview: Building Open Biodiversity Tools in the Panama Rainforest',
-      titleZh: '完整横屏访谈（14:28）：在巴拿马雨林打造开源生物多样性硬件',
-      chapters: [
-        { time: '00:00', en: 'Why insects are the missing baseline', zh: '为什么昆虫是最缺失的生态基线' },
-        { time: '04:15', en: 'Inside the Mothbox + reCamera hardware stack', zh: '拆解 Mothbox + reCamera 硬件架构' },
-        { time: '09:40', en: 'Designing replication kits for Peru & Yellowstone', zh: '面向秘鲁与黄石的复制包设计经验' },
-      ],
-    },
-    shortVideo: {
-      duration: '00:54',
-      title: '1-Min Clip: How Mothbox Counts 500 Moths Overnight Automatically',
-      titleZh: '竖屏精选（54秒）：Mothbox 如何一夜自动识别统计 500 只蛾类',
-      caption: 'Cut from minute 04:15 of the full interview above.',
-      captionZh: '剪辑自上方完整横屏采访 04:15 处，看完短视频可直接回到上方观看完整版。',
-    },
-    quotes: [
-      {
-        en: '“If a biologist in Panama or Peru cannot repair the camera in a local Fab Lab, it is not truly field-ready.”',
-        zh: '“如果巴拿马或秘鲁的生物学家无法在本地 Fab Lab 修好这台相机，它就不算真正适合野外的工具。”',
-      },
-      {
-        en: '“Moving YOLO classification onto reCamera turned three weeks of manual photo sorting into an overnight LoRa summary.”',
-        zh: '“把 YOLO 识别放到 reCamera 端侧后，原本三周的人工翻图变成了第二天清晨的一条 LoRa 统计摘要。”',
-      },
-    ],
-    body: [
-      {
-        en: 'In tropical rainforests, insects represent the vast majority of animal biodiversity — yet they remain one of the hardest groups to survey continuously. Commercial traps are expensive, difficult to ship across borders, and generate raw image archives that sit unanalyzed on hard drives for months.',
-        zh: '在热带雨林中，昆虫构成了绝大多数动物生物多样性，但它们却是最难被持续调查的群体之一。商用设备价格昂贵、跨国采购困难，而且拍摄的海量原始照片常常在硬盘里躺上数月无人整理。',
-      },
-      {
-        en: 'During our field sprint in Panama, Andy demonstrated how Dina Lab designed Mothbox from day one around open documentation, off-the-shelf optics, and modular enclosures that local Fab Labs can laser-cut and assemble. Pairing that open rig with reCamera edge AI means empty frames are discarded on site and species counts are logged immediately.',
-        zh: '在巴拿马田野测试中，Andy 展示了 Dina Lab 如何从第一天起就围绕开源文档、通用光学器件与可激光切割外壳来设计 Mothbox。接入 reCamera 边缘 AI 后，设备在野外就能直接剔除空帧并输出物种计数。',
-      },
-      {
-        en: 'The next step goes beyond moths: turning the shared wiring, power management, and LoRa telemetry layer into the Open Datalogger middleware so any team can swap optical, acoustic, or environmental sensors without rebuilding from scratch.',
-        zh: '下一步已不再局限于蛾类监测：团队正将供电管理、传感器接口与 LoRa 回传沉淀为通用的 Open Datalogger 中间件，让研究者面对新物种时只需更换传感模块，而无需从零重复造轮子。',
-      },
-    ],
-  },
   {
     id: 'mit-buzzcam-patagonia',
     slug: 'mit-buzzcam-patagonia',
@@ -341,7 +285,7 @@ export const OUR_VIDEOS = [
     desc: 'A complete walkthrough of how reCamera, SenseCAP sensors, and LoRa/4G backhaul work together in the wild.',
     descZh: '完整拆解 reCamera、SenseCAP 传感器与 LoRa/4G 回传如何在无网无电的野外协同工作。',
     coverImgKey: 'honeyguide-hero',
-    relatedProjectId: 'mothbox-panama',
+    relatedProjectId: 'tnc',
   },
   {
     id: 'vid-90s-keyframe-demo',
@@ -388,26 +332,6 @@ export const OUR_VIDEOS = [
 ];
 
 export const EVENT_RECAPS = [
-  {
-    id: 'recap-panama-field-sprint',
-    date: '2026-10-10',
-    dateZh: '2026年10月10日',
-    location: 'Panama City · Panama FabLab',
-    locationZh: '巴拿马城 · 巴拿马 FabLab',
-    title: 'Panama Mothbox & Open Datalogger Co-Design Sprint',
-    titleZh: '巴拿马 Mothbox 与 Open Datalogger 联合田野冲刺',
-    summary: 'Ten days in the field with Dina Lab and Panama FabLab engineers testing reCamera thermal endurance in 95% humidity, benchmarking LoRa range under dense canopy, and finalizing the v1.4 Open Datalogger replication BOM.',
-    summaryZh: '与 Dina Lab 及巴拿马 FabLab 工程师在 95% 高湿雨林连续测试 10 天，实测 reCamera 散热稳定性与密林冠层下的 LoRa 传输距离，最终敲定 v1.4 开源复制包 BOM 清单。',
-    photos: [
-      { imgKey: 'case-mothbox-panama', caption: 'Night trap calibration', captionZh: '夜间诱虫光源与镜头校准' },
-      { imgKey: 'case-mothbox-peru', caption: 'Canopy LoRa node check', captionZh: '林冠层 LoRa 节点信号测试' },
-      { imgKey: 'case-buzzcam', caption: 'Multi-modal acoustic sync', captionZh: '多模态声学同步采集测试' },
-    ],
-    videoDuration: '04:12',
-    videoTitle: 'Recap Film: 10 Days Building in the Panama Canopy',
-    videoTitleZh: '活动回顾视频（04:12）：巴拿马雨林 10 天共创纪实',
-    linkedInterviewSlug: 'andy-dina-lab-mothbox',
-  },
   {
     id: 'recap-deep-bay-deployment',
     date: '2026-09-01',

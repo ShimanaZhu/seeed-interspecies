@@ -7,6 +7,7 @@ import ListRow from '../components/ListRow.astro';
 import ProjectMap from '../components/ProjectMap.astro';
 import PartnerLogo from '../components/PartnerLogo.astro';
 import DomainTiles from '../components/DomainTiles.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
 import { ASSETS } from '../data/images.js';
 import { ORGANIZATIONS } from '../data/organizations.js';
 import { DEMO_IDEAS } from '../data/hardware.js';
@@ -19,16 +20,15 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
 const partners = ORGANIZATIONS.filter(o => o.isPartner);
-// Step 03 leads with the newest interview; the keynote and two more entries are thumbnail rows.
+// Step 03 leads with the playable MakerFaire TechSmith guest video (Danilo),
+// paired with 3 distinct news/interview/recap rows on the right (no duplicate thumbnails).
+const keynoteSource = videoSource(TECHSMITH_KEYNOTE);
 const leadInterview = [...INTERVIEWS].sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-// Two more entries with thumbnails; skip images already shown in this step (lead cover, keynote poster).
-const keynoteSoon = !videoSource(TECHSMITH_KEYNOTE);
-const usedImgs = new Set([leadInterview.coverImgKey, TECHSMITH_KEYNOTE.posterImgKey]);
+const usedImgs = new Set([TECHSMITH_KEYNOTE.posterImgKey]);
 const recapById = Object.fromEntries(EVENT_RECAPS.map(r => [r.id, r]));
 const moreNews = [];
 for (const item of NEWS_FEED) {
-  if (moreNews.length === 2) break;
-  if (item.kind === 'interview' && item.id === leadInterview.id) continue;
+  if (moreNews.length === 3) break;
   const candidates = item.kind === 'recap' ? recapById[item.id].photos.map(ph => ph.imgKey) : [item.imgKey];
   const img = candidates.find(k => k && !usedImgs.has(k));
   if (!img) continue;
@@ -169,25 +169,29 @@ for (const item of NEWS_FEED) {
           <span class="story-node" aria-hidden="true">03</span>
           <p class="eyebrow mb-3 m-0" data-en="03 · News" data-zh="03 · 动态">03 · 动态</p>
           <p class="story-bridge" data-en="We publish talks, partner interviews and event records about this work on the News page." data-zh="围绕这些项目的演讲、合作方访谈和活动记录，发布在动态页。">围绕这些项目的演讲、合作方访谈和活动记录，发布在动态页。</p>
-          <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch mt-8">
-            <LeadStory
-              class="lg:col-span-7 min-h-[24rem]"
-              href={href(`/news/interviews/${leadInterview.slug}/`)}
-              imgKey={leadInterview.coverImgKey}
-              alt={leadInterview.title}
-              kicker={{ en: `${NEWS_KINDS.interview.en} · ${leadInterview.date}`, zh: `${NEWS_KINDS.interview.zh} · ${leadInterview.date}` }}
-              title={{ en: leadInterview.title, zh: leadInterview.titleZh }}
-              meta={{ en: leadInterview.interviewee, zh: leadInterview.intervieweeZh }}
-              summary={leadInterview.quotes?.[0] && { en: leadInterview.quotes[0].en, zh: leadInterview.quotes[0].zh }}
-            />
-            <div class="lg:col-span-5 flex flex-col justify-center">
-              <ListRow
-                href={href('/news/#keynote')}
-                imgKey={TECHSMITH_KEYNOTE.posterImgKey}
-                alt={TECHSMITH_KEYNOTE.title}
-                kicker={keynoteSoon ? { en: `${TECHSMITH_KEYNOTE.badge} · Video coming soon`, zh: `${TECHSMITH_KEYNOTE.badgeZh} · 视频即将上线` } : { en: TECHSMITH_KEYNOTE.badge, zh: TECHSMITH_KEYNOTE.badgeZh }}
-                title={{ en: TECHSMITH_KEYNOTE.title, zh: TECHSMITH_KEYNOTE.titleZh }}
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-8">
+            {keynoteSource ? (
+              <figure id="keynote-home" class="lg:col-span-7 m-0">
+                <VideoPlayer source={keynoteSource} title={TECHSMITH_KEYNOTE.title} />
+                <figcaption class="mt-4">
+                  <span class="block text-sm font-semibold text-brand-deep" data-en={TECHSMITH_KEYNOTE.eventLabel} data-zh={TECHSMITH_KEYNOTE.eventLabelZh}>{TECHSMITH_KEYNOTE.eventLabelZh}</span>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-ink leading-snug mt-1 mb-0" data-en={TECHSMITH_KEYNOTE.title} data-zh={TECHSMITH_KEYNOTE.titleZh}>{TECHSMITH_KEYNOTE.titleZh}</h3>
+                  <p class="text-sm sm:text-base text-ink/75 leading-relaxed mt-2 mb-0" data-en={TECHSMITH_KEYNOTE.summary} data-zh={TECHSMITH_KEYNOTE.summaryZh}>{TECHSMITH_KEYNOTE.summaryZh}</p>
+                </figcaption>
+              </figure>
+            ) : (
+              <LeadStory
+                class="lg:col-span-7 min-h-[24rem]"
+                href={href(`/news/interviews/${leadInterview.slug}/`)}
+                imgKey={leadInterview.coverImgKey}
+                alt={leadInterview.title}
+                kicker={{ en: `${NEWS_KINDS.interview.en} · ${leadInterview.date}`, zh: `${NEWS_KINDS.interview.zh} · ${leadInterview.date}` }}
+                title={{ en: leadInterview.title, zh: leadInterview.titleZh }}
+                meta={{ en: leadInterview.interviewee, zh: leadInterview.intervieweeZh }}
+                summary={leadInterview.quotes?.[0] && { en: leadInterview.quotes[0].en, zh: leadInterview.quotes[0].zh }}
               />
+            )}
+            <div class="lg:col-span-5 flex flex-col justify-center">
               {moreNews.map(item => (
                 <ListRow
                   href={href(item.path)}

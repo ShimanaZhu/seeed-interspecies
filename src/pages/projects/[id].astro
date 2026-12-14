@@ -115,6 +115,34 @@ const noArrow = (t) => t.replace(/\s*[→↗]\s*$/, '');
       <div>
         <h2 class="detail-h2" data-en="Result" data-zh="结果">结果</h2>
         <p class="text-base sm:text-lg text-ink/90 leading-relaxed m-0" data-en={project.results} data-zh={project.resultsZh}>{project.resultsZh}</p>
+        {project.comparisonTable && (
+          <div class="mt-6 rounded-2xl border border-line bg-surface-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-line bg-surface-dim/55">
+              <h3 class="font-display font-bold text-base text-ink m-0" data-en={project.comparisonTable.title} data-zh={project.comparisonTable.titleZh}>{project.comparisonTable.titleZh}</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-line bg-surface/60">
+                    {project.comparisonTable.headersZh.map((hZh, idx) => (
+                      <th class="py-3 px-4 font-semibold text-ink text-xs uppercase tracking-wider" data-en={project.comparisonTable.headers[idx]} data-zh={hZh}>{hZh}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {project.comparisonTable.rows.map(row => (
+                    <tr class="border-b border-line last:border-b-0 align-top">
+                      <td class="py-3.5 px-4 font-semibold text-ink whitespace-nowrap" data-en={row.dim} data-zh={row.dimZh}>{row.dimZh}</td>
+                      <td class="py-3.5 px-4 text-ink/85 leading-relaxed" data-en={row.orig} data-zh={row.origZh}>{row.origZh}</td>
+                      <td class="py-3.5 px-4 text-ink/85 leading-relaxed" data-en={row.rec} data-zh={row.recZh}>{row.recZh}</td>
+                      <td class={`py-3.5 px-4 font-medium leading-relaxed ${row.tone === 'gap' ? 'text-red-700' : row.tone === 'active' ? 'text-brand-deep' : 'text-amber-800'}`} data-en={row.verdict} data-zh={row.verdictZh}>{row.verdictZh}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
         {fieldPhotos.length > 0 && (
           <div class={`grid gap-3 mt-6 ${fieldPhotos.length > 1 ? 'grid-cols-2' : ''} ${fieldPhotos.length > 2 ? 'sm:grid-cols-3' : ''}`}>
             {fieldPhotos.map(ph => (
