@@ -153,7 +153,7 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
             );
           }
           const action = r.kind === 'video'
-            ? { en: 'Related project', zh: '关联项目' }
+            ? (r.projectId ? { en: 'Related project', zh: '关联项目' } : { en: 'View hardware', zh: '查看硬件' })
             : r.kind === 'recap' ? { en: 'Read recap', zh: '查看回顾' } : { en: 'Read interview', zh: '查看访谈' };
           return (
             <li id={r.kind === 'recap' ? r.id : undefined} class={`feed-item media-row scroll-mt-20 ${r.kind === 'recap' ? 'media-row--recap' : ''}`} data-kind={r.kind}>

@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
 import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT } from '../../data/hardware.js';
+import { OUR_VIDEOS } from '../../data/content.js';
+import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../../data/images.js';
@@ -53,6 +56,10 @@ const coming = COMING_NEXT.map(item => {
 
 const quickStart = DOC_BY_SLUG['quick-start'];
 const hardwareDoc = DOC_BY_SLUG['hardware'];
+const missionPackVideos = ['vid-mission-pack-vision-ai', 'vid-mission-pack-acoustic-alert']
+  .map(id => OUR_VIDEOS.find(v => v.id === id))
+  .filter(Boolean)
+  .map(v => ({ ...v, source: videoSource(v) }));
 const startLinks = [
   { href: href(`/docs/${quickStart.slug}/`), title: { en: quickStart.title, zh: quickStart.titleZh }, line: { en: quickStart.summary, zh: quickStart.summaryZh }, cta: 'hardware_start_quick' },
   { href: href(`/docs/${hardwareDoc.slug}/`), title: { en: hardwareDoc.title, zh: hardwareDoc.titleZh }, line: { en: hardwareDoc.summary, zh: hardwareDoc.summaryZh }, cta: 'hardware_start_doc' },
@@ -160,8 +167,36 @@ const startLinks = [
     </div>
   </section>
 
+  <!-- Mission Pack field workflow demos (EP01 Vision AI + EP02 Acoustic Alert) -->
+  <section id="mission-pack" class="bg-band-white py-16 sm:py-20 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep m-0 mb-2" data-en="Mission Pack · Field Workflow" data-zh="Mission Pack · 野外工作流">Mission Pack · 野外工作流</p>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="From handheld survey to closed-loop field AI" data-zh="从手持初访到野外闭环 AI 部署">从手持初访到野外闭环 AI 部署</h2>
+        <p class="text-base text-muted leading-relaxed mt-2.5 mb-0" data-en="Two end-to-end field scenarios built on the same modular kit: vision model iteration with Mission Pack, and zero-cellular bioacoustic alerting over LoRa Mesh." data-zh="基于同一套开源模块化硬件的两种典型野外闭环：Mission Pack 视觉模型迭代与批量更新，以及无蜂窝网络山谷中的端侧声学告警。">基于同一套开源模块化硬件的两种典型野外闭环：Mission Pack 视觉模型迭代与批量更新，以及无蜂窝网络山谷中的端侧声学告警。</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6 lg:gap-8">
+        {missionPackVideos.map(v => (
+          <article class="rounded-2xl border border-line bg-white p-4 sm:p-5 flex flex-col">
+            <VideoPlayer source={v.source} title={v.title} poster={v.posterUrl} />
+            <div class="mt-4 flex-1 flex flex-col">
+              <p class="text-xs font-semibold uppercase tracking-[0.08em] text-brand-deep m-0">
+                <span data-en={v.category} data-zh={v.categoryZh}>{v.categoryZh}</span> · <span>{v.duration}</span>
+              </p>
+              <h3 class="font-display font-bold text-lg text-ink leading-snug m-0 mt-1.5" data-en={v.title} data-zh={v.titleZh}>{v.titleZh}</h3>
+              <p class="text-[0.95rem] text-ink/75 leading-relaxed mt-2 mb-0 flex-1" data-en={v.desc} data-zh={v.descZh}>{v.descZh}</p>
+              {v.hardwareEn && (
+                <p class="text-xs font-mono text-muted mt-3 pt-3 border-t border-line mb-0" data-en={v.hardwareEn} data-zh={v.hardwareZh}>{v.hardwareZh}</p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Start -->
-  <section id="start" class="bg-band-white py-16 sm:py-20">
+  <section id="start" class="bg-band-white py-16 sm:py-20 border-t border-line">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <a href={startLinks[0].href} data-odl-cta="hardware_start_quick_visual" class="lg:col-span-5 hover-card block rounded-2xl overflow-hidden border border-line bg-white p-4" aria-label={startLinks[0].title.en}>
         <span class="media-zoom"><Picture src={ASSETS['grove-sensors-row']} alt="Supported modular Grove sensors: Soil, Touch, Ultrasonic, Color, Gas, Rain, and Oximeter" widths={[640, 1024]} sizes="(min-width: 1024px) 460px, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-auto block" /></span>
