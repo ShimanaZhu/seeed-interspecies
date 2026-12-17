@@ -371,11 +371,11 @@ a.hover-card { text-decoration: none; color: inherit; }
 }
 
 /* ===== Photo hero (original v0.6 hero: full-bleed photo, right-aligned serif title) ===== */
-.photo-hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: #000; margin-top: -4rem; }
+.photo-hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: #13211d; margin-top: -4rem; }
 .photo-hero .hero-photo { position: absolute; inset: 0; z-index: 0; transform: scale(1.02); }
 .photo-hero .hero-photo picture { display: block; width: 100%; height: 100%; }
 .photo-hero .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-.photo-hero .hero-veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.38) 55%, rgba(0,0,0,.5) 100%); pointer-events: none; }
+.photo-hero .hero-veil { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,23,20,.93), transparent 34%, transparent 77%, rgba(12,24,29,.48)), linear-gradient(90deg, rgba(13,24,19,.03) 12%, rgba(13,26,31,.38) 49%, rgba(13,24,29,.62)); pointer-events: none; }
 .photo-hero .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 92%; margin: 0 auto; padding: 6rem 1.25rem 4rem; text-align: center; }
 .hero-eyebrow { font-family: var(--font-display); font-size: .72rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #b8e06a; text-shadow: 0 1px 3px rgba(0,0,0,.4); margin: 0 0 1rem; }
 .photo-hero .hero-serif-title { font-family: var(--font-serif); font-weight: 700; font-size: 2rem; line-height: 1.15; color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.45), 0 1px 4px rgba(0,0,0,.3); letter-spacing: -.5px; margin: 0 0 1rem; }
@@ -397,6 +397,37 @@ a.hover-card { text-decoration: none; color: inherit; }
   .photo-hero .hero-body { font-size: 1.15rem; }
 }
 
+
+.photo-hero .hero-inner { margin-block: auto; padding-block: 7rem 4rem; }
+.photo-hero .hero-serif-title { white-space: pre-line; line-height: 1.26; }
+.photo-hero .hero-body { max-width: 32em; margin-right: 0; }
+:lang(zh) .photo-hero .hero-serif-title { font-size: clamp(1.8rem, 4.25vw, 3.65rem); }
+@media (min-width: 1024px) {
+  .photo-hero .hero-inner { margin-right: max(3%, (100% - 80rem) / 2); }
+}
+@media (max-width: 1023px) {
+  .photo-hero .hero-body { margin-inline: auto; }
+  .photo-hero .hero-photo img { object-position: 26% center; }
+  .photo-hero .hero-veil { background: linear-gradient(0deg, #091714f5 0%, #0d191fd4 28%, #0d1a1f70 62%, #0d1a1f08 78%, #0d1a1f85); }
+  .photo-hero .hero-inner { padding: max(13rem, 32svh) 0 2.2rem; }
+  :lang(zh) .photo-hero .hero-serif-title { font-size: clamp(1.4rem, 7.32vw, 2.6rem); }
+}
+@media (max-width: 600px) {
+  .photo-hero .hero-photo img { object-position: 16% center; }
+  .photo-hero .hero-inner { padding-top: max(14rem, 37svh); }
+  .photo-hero .hero-cta-row { gap: .6rem; margin-top: 1.1rem; }
+  .photo-hero .btn { padding-inline: .88rem; font-size: .84rem; }
+  .photo-hero .hero-body { font-size: .9rem; max-width: 24rem; }
+  .photo-hero .hero-eyebrow { font-size: .65rem; letter-spacing: .12em; margin-bottom: .75rem; }
+}
+@media (max-width: 360px) {
+  .site-nav .btn--sm { padding-inline: .65rem; }
+  .site-nav > div:first-child { padding-inline: .7rem; }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  :lang(en) .site-nav .nav-num { display: none; }
+  :lang(en) .site-nav nav { gap: .4rem; }
+}
 /* ===== Home hero: quiet numbers row at the foot of the photo ===== */
 .hero-stats { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.75rem; margin: 0 auto; padding: 0 1.25rem; list-style: none; display: flex; justify-content: center; gap: 2rem; color: #fff; }
 .hero-stat { display: flex; align-items: baseline; gap: .5rem; color: #fff; text-decoration: none; text-shadow: 0 1px 10px rgba(0,0,0,.45); border-bottom: 1.5px solid transparent; padding-bottom: 2px; transition: border-color var(--dur-1) var(--ease); }

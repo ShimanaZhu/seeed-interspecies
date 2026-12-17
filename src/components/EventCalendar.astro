@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../data/images.js';
+import { UPCOMING_EVENTS } from '../data/content.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const events = [...UPCOMING_EVENTS].sort((a, b) => a.date.localeCompare(b.date));
+
+// The catalogue supplies dates only. A calendar entry reserves the inclusive
+// date range as all-day events, without inventing a start time or time zone.
+const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+const escapeText = (s) => s.replace(/([\\,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
+function calendarFile(event) {
+  const start = event.date.slice(0, 10);
+  const until = new Date(event.date.slice(-10));
+  until.setUTCDate(until.getUTCDate() + 1); // DTEND is exclusive.
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Open Datalogger//Events//EN',
+    'BEGIN:VEVENT', `UID:${event.id}@opendatalogger.tech`, `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${start.replaceAll('-', '')}`,
+    `DTEND;VALUE=DATE:${until.toISOString().slice(0, 10).replaceAll('-', '')}`,
+    `SUMMARY:${escapeText(event.title)}`, `LOCATION:${escapeText(event.location)}`,
+    'END:VEVENT', 'END:VCALENDAR', '',
+  ];
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
+}
+---
+
+<ol class="list-none p-0 m-0" id="schedule">
+  {events.map(ev => (
+    <li id={ev.id} class="feed-item scroll-mt-24 grid gap-5 lg:grid-cols-[15rem_minmax(0,1fr)_14rem] border-t border-line py-7"
+      data-kind="upcoming" data-end-date={ev.date.slice(-10)}>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 items-baseline lg:block">
+        <p class="m-0 font-display font-bold text-base text-ink tabular-nums" data-en={ev.date} data-zh={ev.dateZh}>{ev.dateZh}</p>
+        <span class="text-sm text-brand-deep font-semibold" data-en={ev.category} data-zh={ev.categoryZh}>{ev.categoryZh}</span>
+      </div>
+      <div>
+        <h3 class="media-row-title" data-en={ev.title} data-zh={ev.titleZh}>{ev.titleZh}</h3>
+        <p class="media-row-meta" data-en={ev.location} data-zh={ev.locationZh}>{ev.locationZh}</p>
+        <p class="media-row-summary" data-en={ev.summary} data-zh={ev.summaryZh}>{ev.summaryZh}</p>
+        <div data-registration hidden>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 items-center mt-4">
+            <a href={`${base}/join/?type=event&event=${ev.id}`} class="btn btn--secondary btn--sm go" data-odl-cta="news_event_form" data-en="Registration form" data-zh="填写报名信息">填写报名信息</a>
+            <a href={ev.registerUrl} data-odl-cta="news_register" class="link-go go text-sm" data-en="Register by email" data-zh="邮件报名">邮件报名</a>
+            <a download={`${ev.id}.ics`} href={calendarFile(ev)} class="link text-sm" data-en="Add to calendar (.ics)" data-zh="加入日历 (.ics)">加入日历 (.ics)</a>
+          </div>
+        </div>
+        <p data-ended hidden class="mt-3 text-sm font-medium text-muted" data-en="Event ended · Registration closed" data-zh="活动已结束，报名已关闭">活动已结束，报名已关闭</p>
+      </div>
+      <div class="row-start-2 lg:row-auto rounded-xl aspect-[2/1] lg:aspect-[4/3] overflow-hidden">
+        <Picture src={ASSETS[ev.imgKey]} alt="" widths={[400, 640, 960]} sizes="(min-width: 1024px) 224px, 100vw" formats={['webp']} quality={72} loading="lazy" class="w-full h-full object-cover" />
+      </div>
+    </li>
+  ))}
+</ol>
+<noscript>请启用 JavaScript 查看报名状态。 Enable JavaScript to check registration status.</noscript>

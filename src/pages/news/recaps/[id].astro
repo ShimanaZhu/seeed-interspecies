@@ -6,6 +6,8 @@ import VideoPlayer from '../../../components/VideoPlayer.astro';
 import { videoSource } from '../../../lib/media.js';
 import { ASSETS } from '../../../data/images.js';
 import { EVENT_RECAPS, INTERVIEWS, INTERVIEW_BY_SLUG } from '../../../data/content.js';
+import { PROJECTS } from '../../../data/projects.js';
+import { SOURCES } from '../../../data/network.js';
 
 export function getStaticPaths() {
   return EVENT_RECAPS.map(recap => ({
@@ -20,6 +22,7 @@ const href = (path) => `${base}${path}`;
 
 // Interviews recorded at this event (eventId) plus the one the recap links to.
 const related = INTERVIEWS.filter(i => i.eventId === recap.id || i.slug === recap.linkedInterviewSlug);
+const projects = PROJECTS.filter(p => related.some(i => i.projectId === p.id));
 // The header shows photos[0]; the set below starts at photos[1] so no photo appears twice.
 const gallery = recap.photos.slice(1);
 const recapVideo = videoSource(recap);
@@ -35,7 +38,7 @@ const linked = recap.linkedInterviewSlug ? INTERVIEW_BY_SLUG[recap.linkedIntervi
   <PageHeader
     variant="detail"
     crumbs={[
-      { href: href('/news/'), en: 'News', zh: '动态' },
+      { href: href('/news/'), en: 'Events', zh: '活动' },
       { href: href('/news/?type=recap#feed'), en: 'Event Recaps', zh: '活动回顾' },
       { en: recap.title, zh: recap.titleZh },
     ]}
@@ -67,6 +70,26 @@ const linked = recap.linkedInterviewSlug ? INTERVIEW_BY_SLUG[recap.linkedIntervi
         <p class="text-sm text-muted mt-1 mb-0">{recap.videoDuration}{!recapVideo && <> · <span class="label-soon" data-en="Video coming soon" data-zh="视频即将上线">视频即将上线</span></>}</p>
         {recapVideo && <div class="mt-4"><VideoPlayer source={recapVideo} title={recap.videoTitle} /></div>}
       </div>
+
+      {projects.length > 0 && (
+        <div class="max-w-3xl">
+          <h2 class="detail-h2" data-en="Projects discussed at the event" data-zh="现场交流的项目">现场交流的项目</h2>
+          <ul class="list-none p-0 m-0">
+            {projects.map(p => (
+              <li class="py-4 border-b border-line">
+                <a href={href(`/projects/${p.id}/`)} class="hover-title font-display font-bold text-lg" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
+                <p class="mt-1 mb-2 text-base text-ink/80 leading-relaxed" data-en={p.summary} data-zh={p.summaryZh}>{p.summaryZh}</p>
+                <div class="flex flex-wrap gap-x-6 gap-y-2">
+                  <a href={href(`/projects/${p.id}/#contribute`)} class="link-go go" data-en="Contribute to this project" data-zh="参与项目">参与项目</a>
+                  {SOURCES.some(s => s.projectId === p.id) && (
+                    <a href={href(`/network/?project=${p.id}#directory`)} class="link-go go" data-en="Explore data sources" data-zh="查看相关数据源">查看相关数据源</a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {related.length > 0 && (
         <div class="max-w-3xl">

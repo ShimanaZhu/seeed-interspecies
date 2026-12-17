@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { APPLICATIONS } from '../../data/applications.js';
+import { ASSETS } from '../../data/images.js';
+import { SOURCES } from '../../data/network.js';
+import { PROJECT_BY_ID } from '../../data/projects.js';
+import { SENSOR_CONFIGS } from '../../data/sensors.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const groups = [
+  { id: 'field', en: 'In the field', zh: '已有实践', cases: APPLICATIONS.filter(a => a.project) },
+  { id: 'ideas', en: 'Ideas to test', zh: '待验证的构想', cases: APPLICATIONS.filter(a => !a.project) },
+];
+---
+<BaseLayout title="应用案例 — Open Datalogger" activeNav="applications" contentGroup="applications"
+  description="How field teams use water quality, weather, sound and image data, with proposals for new community applications."
+  next={{ href: `${base}/join/?type=application`, en: 'Propose an application', zh: '提出应用方案', cta: 'next_application' }}>
+  <PageHeader variant="detail" photo="card-2-population"
+    eyebrow={{ en: '04 · Applications', zh: '04 · 应用' }}
+    title={{ en: 'What can field data tell us?', zh: '观测数据能回答哪些问题？' }}
+    lead={{ en: 'See how field teams use observations to assess wetlands, recognise pollinators and study animal behaviour. Then explore ideas you could test with your community.', zh: '看看研究团队如何用观测记录评估湿地、辨认传粉昆虫、研究动物行为，再挑一个适合和社区一起试验的想法。' }}
+    actions={[{ href: '#ideas', en: 'Explore ideas to test', zh: '看看待验证的构想', cta: 'applications_ideas' }]} />
+
+  {groups.map(group => (
+    <section id={group.id} class:list={['py-12 sm:py-16', group.id === 'field' ? 'bg-band-white' : 'bg-band-green']}>
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-8" data-en={group.en} data-zh={group.zh}>{group.zh}</h2>
+        {group.cases.map(item => {
+          const p = PROJECT_BY_ID[item.project];
+          const config = SENSOR_CONFIGS.find(c => c.project === item.project);
+          const sources = SOURCES.filter(s => s.projectId === item.project);
+          return (
+            <article id={item.id} class="grid md:grid-cols-12 gap-6 lg:gap-14 items-center py-9 border-t border-line">
+              <Picture src={ASSETS[p?.imgKey || item.photo]} alt={p?.name || item.category} widths={[480, 800, 1200]} sizes="(min-width: 768px) 40vw, 100vw" formats={['webp']} quality={78} class="w-full aspect-[3/2] object-cover rounded-2xl" pictureAttributes={{ class: 'md:col-span-5' }} />
+              <div class="md:col-span-7">
+                <p class="eyebrow mb-3" data-en={item.category} data-zh={item.categoryZh}>{item.categoryZh}</p>
+                <h3 class="font-serif font-bold text-2xl lg:text-3xl leading-tight" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</h3>
+                <p class="font-medium mt-4" data-en={item.inputs} data-zh={item.inputsZh}>{item.inputsZh}</p>
+                <p class="leading-relaxed mt-2 text-ink/80 max-w-2xl" data-en={item.body} data-zh={item.bodyZh}>{item.bodyZh}</p>
+                {p ? (
+                  <div class="mt-5 space-y-2 text-sm">
+                    <a href={`${base}/hardware/sensors/?type=${config.types[0]}#combinations`} class="link" data-en={config.kit} data-zh={config.kitZh}>{config.kitZh}</a>
+                    <div class="flex flex-wrap gap-x-6 gap-y-3 mt-3">
+                      <a href={`${base}/projects/${p.id}/`} class="link-go go" data-en="Research project" data-zh="研究项目">研究项目</a>
+                      {sources.map(source => (
+                        <a href={`${base}/network/?source=${source.id}#directory`} class="link-go go" data-en={source.name} data-zh={source.nameZh}>{source.nameZh}</a>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <a href={`${base}${item.href}`} class="link-go go inline-block mt-5" data-en={item.action} data-zh={item.actionZh}>{item.actionZh}</a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <section class="bg-band-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 py-14">
+      <h2 class="font-serif text-3xl font-bold" data-en="Using data in your own app" data-zh="把观测数据用在自己的应用里">把观测数据用在自己的应用里</h2>
+      <p class="max-w-3xl mt-4 leading-relaxed" data-en="Choose a source and request permission for your use. Agree on delivery, units and time zones with the provider. Try a small authorised sample in your own tools and flag missing readings before drawing conclusions." data-zh="在目录里选择数据源，说明用途并申请授权。与提供方约定交付方式、单位和时区，再用少量获准的样本测试。比较记录前，先标出缺失值。">在目录里选择数据源，说明用途并申请授权。与提供方约定交付方式、单位和时区，再用少量获准的样本测试。比较记录前，先标出缺失值。</p>
+      <a class="link-go go inline-block mt-4" href={`${base}/network/#directory`} data-en="Browse data sources" data-zh="选择数据源">选择数据源</a>
+    </div>
+  </section>
+</BaseLayout>

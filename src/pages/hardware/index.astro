@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { DOC_BY_SLUG } from '../../data/docs.js';
+import { DOC_BY_SLUG, DOC_CHAPTERS } from '../../data/docs.js';
 import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT } from '../../data/hardware.js';
 import { COUNTS } from '../../data/derived.js';
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../../data/images.js';
 import { PROJECT_BY_ID } from '../../data/projects.js';
-import { DOC_CHAPTERS } from '../../data/docs.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
@@ -36,7 +35,7 @@ const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.s
 const AVAILABLE_MEDIA = [
   { imgKey: 'case-crayfish', projectId: 'crayfish' },
   { imgKey: 'case-tnc', projectId: 'tnc' },
-  { imgKey: 'case-mothbox-panama', projectId: 'mothbox-panama' },
+  { imgKey: 'case-mothbox-panama', projectId: 'mothbox-panama', review: true },
   { docs: true },
 ];
 const available = AVAILABLE_NOW.map((item, i) => {
@@ -56,6 +55,7 @@ const hardwareDoc = DOC_BY_SLUG['hardware'];
 const startLinks = [
   { href: href(`/docs/${quickStart.slug}/`), title: { en: quickStart.title, zh: quickStart.titleZh }, line: { en: quickStart.summary, zh: quickStart.summaryZh }, cta: 'hardware_start_quick' },
   { href: href(`/docs/${hardwareDoc.slug}/`), title: { en: hardwareDoc.title, zh: hardwareDoc.titleZh }, line: { en: hardwareDoc.summary, zh: hardwareDoc.summaryZh }, cta: 'hardware_start_doc' },
+  { href: href('/join/?type=early'), title: { en: 'Apply for early access or hardware sponsorship', zh: '申请早期试用或硬件赞助' }, line: { en: 'Tell us what you want to observe, even if you have not picked a device yet.', zh: '还没选好设备也可以申请，先告诉我们想记录什么。' }, cta: 'hardware_early' },
   { href: GITHUB, title: { en: 'Browse Open Datalogger on GitHub', zh: '在 GitHub 浏览 Open Datalogger' }, line: { en: 'Join an existing open-source challenge. Contribute to a build.', zh: '加入现有开源挑战。贡献构建。' }, cta: 'hardware_start_github', external: true },
 ];
 ---
@@ -71,17 +71,18 @@ const startLinks = [
   <PageHeader
     variant="split"
     eyebrow={{ en: '01 · Hardware', zh: '01 · 硬件' }}
-    title={{ en: 'Open Datalogger: open-source data-collection hardware for field research', zh: 'Open Datalogger：给野外科研用的开源数据采集硬件' }}
+    title={{ en: 'Open Datalogger for field research', zh: 'Open Datalogger 开源野外采集硬件' }}
     lead={{
-      en: 'Open hardware & edge-AI datalogger platform for wildlife research, conservation, and interspecies understanding.',
-      zh: '面向动物研究、生态保护与跨物种理解的开源硬件与边缘 AI 数据采集平台。',
+      en: 'Pair a recorder with sensors and on-device AI to observe wildlife and habitats. You can also bring third-party hardware and check it against the interface guide.',
+      zh: '用记录仪、传感器和端侧 AI 观察动物与栖息地。也可以带上已有的第三方硬件，按接口指南检查兼容性。',
     }}
-    actions={[{ href: href('/docs/quick-start/'), en: '30-min quick start', zh: '30 分钟上手', cta: 'hardware_quick_start' }]}
+    actions={[{ href: href('/hardware/sensors/'), en: 'Explore the sensor library', zh: '去传感器库选方案', cta: 'hardware_sensors' }]}
     photo="demo-architecture"
     photoAlt="Open Datalogger modular hardware exploded diagram featuring Top LoRa LR2021 RF expansion, Rear battery backpack, and Bottom plug-and-play Grove sensor pods"
     photoCaption={{ en: 'Open Datalogger Three-Axis Modular Exploded Architecture', zh: 'Open Datalogger 三轴模块化硬件拆解图' }}
     markers={MARKERS}
   >
+    <a class="link-go go inline-block mt-4" href={href('/docs/quick-start/')} data-odl-cta="hardware_quick_start" data-en="30-minute quick start" data-zh="30 分钟快速上手">30 分钟快速上手</a>
     <ol slot="notes" id="design" class="callout-list">
       {DEMO_IDEAS.map((item, i) => (
         <li>
@@ -125,7 +126,7 @@ const startLinks = [
               <p class="hover-title font-display font-bold text-base leading-snug m-0" data-en={item.title.en} data-zh={item.title.zh}>{item.title.zh}</p>
               <p class="text-[0.95rem] text-ink/75 leading-relaxed mt-1.5 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
               {item.project ? (
-                <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go inline-block mt-3 text-sm" data-en={`In use: ${item.project.name}`} data-zh={`在用：${item.project.nameZh}`}>在用：{item.project.nameZh}</a>
+                <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go inline-block mt-3 text-sm" data-en={item.review ? 'Read the Mothbox trial retrospective' : `In use: ${item.project.name}`} data-zh={item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}>{item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}</a>
               ) : (
                 <a href={href('/docs/')} class="stretch link-go go inline-block mt-3 text-sm" data-en={`All ${COUNTS.docChapters} chapters`} data-zh={`全部 ${COUNTS.docChapters} 章`}>全部 {COUNTS.docChapters} 章</a>
               )}
@@ -164,7 +165,7 @@ const startLinks = [
   <section id="start" class="bg-band-white py-16 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <a href={startLinks[0].href} data-odl-cta="hardware_start_quick_visual" class="lg:col-span-5 hover-card block rounded-2xl overflow-hidden border border-line bg-white p-4" aria-label={startLinks[0].title.en}>
-        <span class="media-zoom"><Picture src={ASSETS['grove-sensors-row']} alt="Supported modular Grove sensors: Soil, Touch, Ultrasonic, Color, Gas, Rain, and Oximeter" widths={[640, 1024]} sizes="(min-width: 1024px) 460px, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-auto block" /></span>
+        <span class="media-zoom"><Picture src={ASSETS['grove-sensors-row']} alt="Example Grove sensors: Soil, Touch, Ultrasonic, Color, Gas, Rain, and Oximeter" widths={[640, 942]} sizes="(min-width: 1024px) 460px, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-auto block" /></span>
         <span class="block mt-3 text-sm text-muted" data-en={quickStart.prereqs?.[2] || ''} data-zh={quickStart.prereqsZh?.[2] || ''}>{quickStart.prereqsZh?.[2] || ''}</span>
       </a>
       <div class="lg:col-span-7">
