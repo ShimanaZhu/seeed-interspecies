@@ -83,6 +83,8 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
     ]}
   >
     <div slot="notes" class="flex flex-wrap gap-x-6 gap-y-2">
+      <a href={href('/network/events/')} class="link-go go" data-en="Community challenges" data-zh="社区挑战">社区挑战</a>
+      <a href={href('/network/forum/?topic=events')} class="link-go go" data-en="Event discussions" data-zh="活动讨论">活动讨论</a>
       <a href={href('/docs/workshop/')} class="link-go go" data-en="Self-guided workshop" data-zh="自学工作坊">自学工作坊</a>
       <a href={href('/join/?type=event&event=host')} class="link-go go" data-odl-cta="news_host" data-en="Host a local event" data-zh="申请主办本地活动">申请主办本地活动</a>
     </div>

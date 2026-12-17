@@ -2,8 +2,8 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StageLinks from '../components/StageLinks.astro';
-import NetworkMap from '../components/NetworkMap.astro';
-import { SOURCES, VERIFIED_NODES } from '../data/network.js';
+import Spotlight from '../components/community/Spotlight.astro';
+import { TOPICS } from '../data/community.js';
 import { APPLICATIONS } from '../data/applications.js';
 import { PROJECT_BY_ID } from '../data/projects.js';
 import PageHeader from '../components/PageHeader.astro';
@@ -189,14 +189,20 @@ for (const item of NEWS_FEED) {
 
         <section id="network" class="story-step">
           <span class="story-node" aria-hidden="true">03</span>
-          <p class="eyebrow mb-3 m-0" data-en="03 · Network" data-zh="03 · 网络">03 · 网络</p>
-          <h2 class="story-bridge" data-en="Find the observations behind a project." data-zh="从研究项目，找到可以申请使用的观测记录。">从研究项目，找到可以申请使用的观测记录。</h2>
+          <p class="eyebrow mb-3 m-0" data-en="03 · Community network" data-zh="03 · 社区网络">03 · 社区网络</p>
+          <h2 class="story-bridge" data-en="What did you notice in the field?" data-zh="野外有什么新发现？来和大家聊聊。">野外有什么新发现？来和大家聊聊。</h2>
           <div class="grid lg:grid-cols-12 gap-8 items-center mt-8">
-            <div class="lg:col-span-8"><NetworkMap /></div>
-            <div class="lg:col-span-4">
-              <p class="text-lg font-semibold" data-en={`${SOURCES.length} sources · ${VERIFIED_NODES.length} verified Alive Nodes`} data-zh={`${SOURCES.length} 条数据源 · ${VERIFIED_NODES.length} 个已核验活跃节点`}>{SOURCES.length} 条数据源 · {VERIFIED_NODES.length} 个已核验活跃节点</p>
-              <p class="leading-relaxed text-ink/80 mt-4" data-en="Deep Bay has records for both water quality and weather. Ask about access to either source or register your own. Only confirmed, continuously reporting nodes with authorised access count as alive." data-zh="后海湾项目同时记录水质和气象。你可以分别申请使用这些数据，也可以登记自己的观测点。只有核实了持续采集和访问权限的节点才计入活跃数。">后海湾项目同时记录水质和气象。你可以分别申请使用这些数据，也可以登记自己的观测点。只有核实了持续采集和访问权限的节点才计入活跃数。</p>
-              <a href={href('/network/')} class="btn btn--primary go story-go" data-odl-cta="home_step_network" data-en="Browse sources" data-zh="查看数据源">查看数据源</a>
+            <div class="lg:col-span-7"><Spotlight /></div>
+            <div class="lg:col-span-5">
+              {TOPICS.slice(0, 3).map(t=>(
+                <a class="hover-card flex items-center justify-between gap-3 py-4 border-b border-line" href={href(`/network/forum/?topic=${t.id}`)}>
+                  <span class="hover-title font-semibold" data-en={t.en} data-zh={t.zh}>{t.zh}</span><span class="go text-brand-deep"></span>
+                </a>
+              ))}
+              <div class="flex items-center flex-wrap gap-x-6 gap-y-4 mt-6">
+                <a href={href('/network/')} class="btn btn--primary go" data-odl-cta="home_step_network" data-en="Visit the community" data-zh="逛逛社区">逛逛社区</a>
+                <a href={href('/network/data/')} class="link-go go" data-en="Data network and map" data-zh="数据网络与地图">数据网络与地图</a>
+              </div>
             </div>
           </div>
         </section>

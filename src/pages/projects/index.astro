@@ -52,7 +52,7 @@ const rowAttrs = (p) => ({
   description="Research projects built with Open Datalogger: global map, field results, research domains and the organizations behind them."
   activeNav="projects"
   contentGroup="projects"
-  next={{ href: href('/network/'), num: '03', en: 'Network · Explore data sources', zh: '网络 · 探索数据源', cta: 'next_network' }}
+  next={{ href: href('/network/'), num: '03', en: 'Community · Share your field notes', zh: '社区 · 分享野外发现', cta: 'next_network' }}
 >
   <PageHeader
     eyebrow={{ en: '02 · Projects', zh: '02 · 项目' }}
@@ -74,7 +74,7 @@ const rowAttrs = (p) => ({
           <div class="domain-caption is-shown" data-caption="all">
             <h2 class="font-display font-bold text-lg text-ink m-0" data-en="Project locations" data-zh="项目分布地图">项目分布地图</h2>
             <p class="text-base text-ink/80 leading-relaxed mt-2 mb-0" data-en="Each pin marks a research location. Choose a species or region below, then select a pin to see the project and how you can contribute." data-zh="每个标记代表一个项目地点。在下方选择物种或地区，点击标记查看项目和参与方式。">每个标记代表一个项目地点。在下方选择物种或地区，点击标记查看项目和参与方式。</p>
-            <a class="link-go go inline-block mt-4" href={href('/network/')} data-en="Explore data sources on the network" data-zh="在网络地图查找数据源">在网络地图查找数据源</a>
+            <a class="link-go go inline-block mt-4" href={href('/network/data/')} data-en="Explore data sources on the network" data-zh="在网络地图查找数据源">在网络地图查找数据源</a>
           </div>
           {DOMAINS.map(d => (
             <div class="domain-caption" data-caption={d.slug}>

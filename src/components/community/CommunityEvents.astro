@@ -1,0 +1,299 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { ASSETS } from '../../data/images.js';
+import { COMMUNITY_EVENTS, EVENT_FILTERS } from '../../data/community-events.js';
+
+const { compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const weekdays = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const daysZh = '一二三四五六日';
+---
+
+<section class:list={['community-events', { compact }]} data-events>
+  <div class="event-layout">
+    <aside class="min-w-0">
+      <div class="bg-white rounded-2xl border border-line px-4 py-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="m-0 flex items-center gap-2 text-base font-bold">
+            <span class="shrink-0 text-brand-deep"><Icon name="events" /></span>
+            <span data-en="Event calendar" data-zh="活动日历">活动日历</span>
+          </h2>
+          {compact ? (
+            <a href={`${base}/network/events/`} class="link-go go text-xs" data-more data-en="View all" data-zh="查看更多">查看更多</a>
+          ) : (
+            <a href={`${base}/news/#calendar`} class="link-go go text-xs" data-en="Full schedule" data-zh="活动详情">活动详情</a>
+          )}
+        </div>
+
+        <div data-picker hidden>
+          <div class="flex items-center mt-1 gap-1">
+            <strong class="grow text-sm font-display tabular-nums" data-month aria-live="polite"></strong>
+            <button type="button" class="btn btn--secondary btn--sm" data-step="-1">
+              <span class="sr-only" data-en="Previous month" data-zh="上个月">上个月</span>
+              <Icon name="prev" size={16} />
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" data-step="0" data-en="Today" data-zh="今天">今天</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-step="1">
+              <span class="sr-only" data-en="Next month" data-zh="下个月">下个月</span>
+              <Icon name="next" size={16} />
+            </button>
+          </div>
+          <div class="day-grid mt-1">
+            {weekdays.map((day, i) => <span aria-hidden="true" class="text-muted text-[11px] font-medium leading-6" data-en={day} data-zh={daysZh[i]}>{daysZh[i]}</span>)}
+            {Array.from({ length: 31 }, (_, i) => (
+              <button type="button" class="chip chip--sm" data-day={i+1} aria-pressed="false">{i+1}</button>
+            ))}
+          </div>
+        </div>
+        {compact && (
+          <div class="mt-2.5 border-t border-line pt-2.5" aria-live="polite">
+            {COMMUNITY_EVENTS.map(ev => (
+              <a class="hover-card flex gap-2.5 items-center" href={`${base}${ev.path}`} data-event data-from={ev.start} data-to={ev.end} hidden={ev.id !== 'challenge'}>
+                <span class="media-zoom size-10 rounded-lg shrink-0">
+                  <Picture src={ASSETS[ev.imgKey]} widths={[64, 96]} sizes="40px" formats={['webp']} alt="" loading="lazy" class="w-full h-full object-cover" />
+                </span>
+                <span class="min-w-0 grow">
+                  <span class="block text-[11px] text-brand-deep font-semibold truncate">
+                    <span data-period data-en="Anytime" data-zh="随时参加">随时参加</span> · <span data-en={ev.category} data-zh={ev.categoryZh}>{ev.categoryZh}</span>
+                  </span>
+                  <span class="hover-title block line-clamp-2 text-sm font-semibold" data-en={ev.title} data-zh={ev.titleZh}>{ev.titleZh}</span>
+                </span>
+                <span class="go text-brand-deep" aria-hidden="true"></span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      {!compact && (
+        <div class="calendar-note px-2">
+          <p class="text-sm text-muted leading-relaxed" data-en="Pick a marked day for details." data-zh="点击带圆点的日期查看活动。">点击带圆点的日期查看活动。</p>
+          <a href={`${base}/join/?type=event&event=host`} class="link-go go text-sm inline-block" data-en="Host an event" data-zh="申请主办活动">申请主办活动</a>
+        </div>
+      )}
+    </aside>
+
+    {!compact && (
+      <div class="event-list bg-white border border-line rounded-2xl px-4 sm:px-5 min-w-0">
+        <div class="chip-group py-4" role="group" aria-label="Filter events">
+          {EVENT_FILTERS.map(f => <button type="button" class="chip" aria-pressed={f.id === 'all' ? 'true' : 'false'} data-filter={f.id} data-en={f.en} data-zh={f.zh}>{f.zh}</button>)}
+        </div>
+        <div data-range hidden>
+          <div class="flex flex-wrap gap-2 justify-between items-center mb-4">
+            <span data-result role="status" class="text-sm font-semibold"></span>
+            <button type="button" class="chip chip--sm" data-clear data-en="Clear date" data-zh="清除日期">清除日期</button>
+          </div>
+        </div>
+        <div data-empty hidden class="border-t border-line py-8">
+          <p class="text-sm text-muted mb-3" data-en="No events match these filters." data-zh="没有符合条件的活动。">没有符合条件的活动。</p>
+          <button type="button" class="btn btn--secondary btn--sm" data-reset data-en="See all events" data-zh="查看全部活动">查看全部活动</button>
+        </div>
+        <ol class="list-none p-0 m-0" data-list>
+          {COMMUNITY_EVENTS.map(ev => (
+            <li class="event-row border-t border-line py-5" data-event data-from={ev.start} data-to={ev.end} data-recap={ev.recap}>
+              <a class="media-zoom event-img rounded-xl bg-surface-dim" tabindex="-1" aria-hidden="true" href={`${base}${ev.path}`}>
+                <Picture src={ASSETS[ev.imgKey]} widths={[240, 440, 720]} sizes="auto, (max-width: 540px) 100vw, 220px" formats={['webp']} quality={80} alt="" loading="lazy" class="w-full h-full object-cover" />
+              </a>
+              <div class="min-w-0">
+                <div class="flex flex-wrap gap-x-3 gap-y-1 items-center text-xs">
+                  <span class="font-semibold text-brand-deep" data-en={ev.category} data-zh={ev.categoryZh}>{ev.categoryZh}</span>
+                  {ev.start ? <span class="text-muted tabular-nums" data-period>{ev.start}</span> : <span class="text-muted" data-en="Anytime" data-zh="随时参加">随时参加</span>}
+                </div>
+                <h3 class="font-display text-lg font-bold leading-snug mt-2 mb-1">
+                  <a href={`${base}${ev.path}`} class="hover-title" data-en={ev.title} data-zh={ev.titleZh}>{ev.titleZh}</a>
+                </h3>
+                <p class="m-0 text-muted text-sm leading-relaxed" data-en={ev.detail} data-zh={ev.detailZh}>{ev.detailZh}</p>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-sm">
+                  <a class="link-go go" href={`${base}${ev.path}`} data-action data-en={ev.action} data-zh={ev.actionZh}>{ev.actionZh}</a>
+                  <a class="link-go go" href={`${base}/network/forum/?topic=${ev.topic}`} data-en="Discuss" data-zh="参与讨论">参与讨论</a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .community-events, .event-list { container-type: inline-size; }
+  .event-layout, .event-row { display: grid; gap: 1rem; align-items: start; }
+  .event-img { aspect-ratio: 2 / 1; }
+  .calendar-note { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .25rem; }
+  .calendar-note a { flex-shrink: 0; }
+  @container (width >= 49rem) {
+    .community-events:not(.compact) > .event-layout { grid-template-columns: minmax(0,1fr) 18.75rem; gap: 1.25rem; }
+    .event-list { grid-column: 1; grid-row: 1; }
+    .calendar-note { margin-top: 1rem; display: grid; }
+  }
+  @container (width >= 25rem) {
+    .event-row { grid-template-columns: 28% minmax(0,1fr); }
+    .event-img { aspect-ratio: 4 / 3; }
+  }
+  @container (width < 25rem) {
+    .chip-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .chip-group .chip { justify-content: center; padding-inline: .375rem; }
+  }
+  @container (19rem <= width < 25rem) {
+    .chip-group { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .25rem; }
+    .chip-group .chip { font-size: .75rem; }
+  }
+  [data-picker] .btn { min-height: 1.875rem; min-width: 1.875rem; padding: .15rem .4rem; font-size: .75rem; border-color: transparent; }
+  [data-picker] .btn:hover { background: var(--sel-bg); }
+  .day-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); text-align: center; gap: 1px; }
+  .day-grid .chip {
+    position: relative; min-height: 1.625rem; padding: 0; justify-content: center;
+    font-variant-numeric: tabular-nums; font-size: .75rem; border-color: transparent;
+  }
+  .day-grid .chip:hover { background-color: var(--sel-bg); }
+  .day-grid .chip[aria-current] { color: var(--sel-text); border-color: var(--sel-border); }
+  .day-grid .chip.has-event { color: var(--sel-text); background: var(--sel-bg); font-weight: 700; }
+  .day-grid .chip.has-event::after {
+    position: absolute; content: ''; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--color-brand-deep); bottom: 1px; left: calc(50% - 2px);
+  }
+  .day-grid .chip[aria-pressed="true"] { background: var(--color-brand); color: var(--on-brand); }
+  .day-grid .chip:focus-visible { z-index: 1; }
+  @media (pointer: coarse) {
+    .day-grid .chip, [data-picker] .btn { min-height: 2.25rem; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-events]').forEach(root => {
+    const compact = root.classList.contains('compact');
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-event]'));
+    const days = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-day]'));
+    const more = root.querySelector<HTMLAnchorElement>('[data-more]');
+    const list = root.querySelector('[data-list]');
+    const filters = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const formatISO = new Intl.DateTimeFormat('sv-SE');
+    const localDate = (d: Date) => formatISO.format(d);
+    const today = () => localDate(new Date());
+    const asDate = (iso: string) => new Date(iso + 'T12:00:00');
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const param = compact ? null : new URLSearchParams(location.search).get('date');
+    const validDate = param && /^\d{4}-\d\d(-\d\d)?$/.test(param) ? param : null;
+    const requested = validDate?.length === 7 ? validDate + '-01' : validDate;
+    const initial = requested && !isNaN(+asDate(requested)) && localDate(asDate(requested)) === requested;
+    let month = (initial ? requested : today()).slice(0, 7);
+    let selected = initial ? validDate : '';
+    let filter = 'all';
+
+    function render() {
+      const en = document.documentElement.lang.startsWith('en');
+      const locale = en ? 'en-US' : 'zh-CN';
+      const now = today();
+      const first = asDate(month + '-01');
+      const period = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', ...(!compact && { year: 'numeric' }) });
+      const monthText = first.toLocaleDateString(locale, { year: 'numeric', month: 'long' });
+      root.querySelector('[data-month]').textContent = monthText;
+      const dated = cards.filter(c => c.dataset.from);
+      const onDate = (card: HTMLElement, date: string) => card.dataset.from <= date && card.dataset.to >= date;
+      const currentMonth = (card: HTMLElement) => card.dataset.from.slice(0, 7) <= month && card.dataset.to.slice(0, 7) >= month;
+      const byDate = (card: HTMLElement) => selected?.length === 10 ? onDate(card, selected) : currentMonth(card);
+      const status = (card: HTMLElement) => !card.dataset.from ? 'anytime' : card.dataset.to >= now ? 'upcoming' : 'past';
+      const lastDay = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      const tabDate = selected.length === 10 ? selected : now.startsWith(month) ? now : month + '-01';
+      days[0].style.gridColumnStart = String(1 + (first.getDay() + 6) % 7);
+      days.forEach((button, i) => {
+        const date = month + '-' + pad(i + 1);
+        const event = dated.find(c => onDate(c, date));
+        const label = event?.querySelector('.hover-title')?.textContent;
+        button.hidden = i >= lastDay;
+        button.tabIndex = date === tabDate ? 0 : -1;
+        button.classList.toggle('has-event', !!event);
+        button.setAttribute('aria-pressed', String(date === selected));
+        if (date === now) button.setAttribute('aria-current', 'date');
+        else button.removeAttribute('aria-current');
+        button.title = label || '';
+        button.setAttribute('aria-label', date + (label ? ' · ' + label : ''));
+      });
+      // A selected date should lead with its matching event, even for a recap.
+      const order = selected ? { upcoming: 0, past: 1, anytime: 2 } : { upcoming: 0, anytime: 1, past: 2 };
+      cards.sort((a, b) => order[status(a)] - order[status(b)] ||
+        (a.dataset.from || '').localeCompare(b.dataset.from || '') * (status(a) === 'past' ? -1 : 1));
+      dated.forEach(card => {
+        const { from, to } = card.dataset;
+        card.querySelector('[data-period]').textContent = period.formatRange(asDate(from), asDate(to));
+        if (!compact && !card.dataset.recap) {
+          card.querySelector('[data-action]').textContent = status(card) === 'past'
+            ? (en ? 'Event ended' : '活动已结束') : (en ? 'Details & registration' : '详情与报名');
+        }
+      });
+      root.querySelector<HTMLElement>('[data-picker]').hidden = false;
+      if (compact) {
+        const focus = cards.find(card => card.dataset.from && byDate(card)) || cards.find(card => !card.dataset.from);
+        cards.forEach(card => { card.hidden = card !== focus; });
+        more.search = selected ? '?date=' + selected : '';
+        return;
+      }
+
+      filters.forEach(b => b.setAttribute('aria-pressed', String(filter === b.dataset.filter)));
+      let matches = 0;
+      cards.forEach(card => {
+        const matchesDate = !selected || !card.dataset.from || byDate(card);
+        card.hidden = !matchesDate || (filter !== 'all' && filter !== status(card));
+        if (!card.hidden && card.dataset.from) matches++;
+        list.append(card);
+      });
+      root.querySelector<HTMLElement>('[data-empty]').hidden = cards.some(card => !card.hidden);
+      root.querySelector<HTMLElement>('[data-range]').hidden = !selected;
+      if (selected) {
+        const label = selected.length === 7 ? monthText : period.format(asDate(selected));
+        const message = matches ? (en ? `${matches} scheduled` : `已排期 ${matches} 场`) : (en ? 'Try an activity anytime' : '暂无安排，可参加常驻活动');
+        root.querySelector('[data-result]').textContent = label + ' · ' + message;
+      }
+    }
+
+    function updateDateLink() {
+      if (compact) return;
+      const url = new URL(location.href);
+      if (selected) url.searchParams.set('date', selected);
+      else url.searchParams.delete('date');
+      history.replaceState(history.state, '', url);
+    }
+
+    function choose(date: string) {
+      selected = date;
+      if (date) month = date.slice(0, 7);
+      filter = 'all';
+      updateDateLink();
+      render();
+    }
+    // One tab stop for the calendar. Arrow keys move by one day or one week.
+    const offsets = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    days.forEach(button => {
+      button.addEventListener('click', () => {
+        const day = month + '-' + pad(+button.dataset.day);
+        choose(selected === day ? month : day);
+      });
+      button.addEventListener('keydown', event => {
+        const step = offsets[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const target = asDate(month + '-01');
+        target.setDate(+button.dataset.day + step);
+        choose(localDate(target));
+        days[target.getDate() - 1].focus();
+      });
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => button.addEventListener('click', () => {
+      const step = +button.dataset.step;
+      const date = asDate(month + '-01');
+      date.setMonth(date.getMonth() + step);
+      choose(step ? localDate(date).slice(0, 7) : today());
+    }));
+    filters.forEach(button => button.addEventListener('click', () => {
+      filter = button.dataset.filter;
+      selected = '';
+      updateDateLink();
+      render();
+    }));
+    root.querySelectorAll('[data-reset],[data-clear]').forEach(button => button.addEventListener('click', () => choose('')));
+    document.addEventListener('lang-change', render);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+    render();
+  });
+</script>

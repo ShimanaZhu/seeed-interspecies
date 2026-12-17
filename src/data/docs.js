@@ -530,7 +530,7 @@ export const LEARNING_PATH = [
     titleZh: '登记数据源',
     task: 'Once you have repeat observations, describe the units, update schedule and access terms. Omit precise locations and submit a request for review.',
     taskZh: '能持续观测后，写清数据单位、更新频率和访问范围。隐去精确位置，再提交登记申请。',
-    link: '/network/', action: 'Explore the network', actionZh: '查看网络与接入方式',
+    link: '/network/data/', action: 'Explore the network', actionZh: '查看网络与接入方式',
   },
   {
     title: 'Try an application',

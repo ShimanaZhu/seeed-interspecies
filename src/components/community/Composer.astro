@@ -1,0 +1,139 @@
+---
+import { TOPICS, CATEGORIES } from '../../data/community.js';
+import { FORUM_REPO } from '../../lib/forum.js';
+import Icon from './Icon.astro';
+---
+<dialog id="composer" aria-labelledby="compose-title" class="m-auto w-[min(94vw,39rem)] max-h-[91dvh] rounded-2xl text-ink p-5 sm:p-7">
+  <div class="flex items-center justify-between gap-3 mb-5">
+    <h2 class="text-xl font-bold" id="compose-title" data-zh="发起讨论" data-en="Start a discussion">发起讨论</h2>
+    <form method="dialog"><button class="chip" aria-label="关闭 / Close"><Icon name="close" size={16}/></button></form>
+  </div>
+  <form id="post-form" class="grid gap-4 text-sm" method="dialog">
+    <div class="grid sm:grid-cols-[9rem_minmax(0,1fr)] gap-3">
+      <label><span data-zh="分区" data-en="Category">分区</span>
+        <select name="kind" class="select">
+          {Object.entries(CATEGORIES).map(([key,c])=><option value={key} data-en={c.en} data-zh={c.zh}>{c.zh}</option>)}
+        </select>
+      </label>
+      <label class="min-w-0"><span data-zh="关联讨论题" data-en="Topic">关联讨论题</span>
+        <select name="topic" class="select truncate">
+          <option value="" data-zh="独立发帖" data-en="New topic">独立发帖</option>
+          {TOPICS.map(t=><option value={t.id} data-zh={t.zh} data-en={t.en}>{t.zh}</option>)}
+        </select>
+      </label>
+    </div>
+    <label><span data-zh="标题" data-en="Title">标题</span>
+      <input autofocus name="title" class="field w-full" required maxlength="95" pattern=".*\S.*" placeholder="写下你的问题或发现" data-placeholder-zh="写下你的问题或发现" data-placeholder-en="Your question or observation" />
+    </label>
+    <label><span data-zh="内容" data-en="Message">内容</span>
+      <textarea rows="6" required maxlength="1000" class="field w-full resize-y" name="body" placeholder="你看到了什么？试过哪些方法？想听听大家的什么建议？" data-placeholder-zh="你看到了什么？试过哪些方法？想听听大家的什么建议？" data-placeholder-en="What did you observe or try? Where would you like some help?"></textarea>
+    </label>
+    <p class="text-muted leading-relaxed">
+      <span data-zh="下一步会把标题和内容带到 GitHub。在那里登录、添加图片并确认后才会公开。请去掉精确位置、个人联系方式和照片定位信息。" data-en="The next step sends this draft to GitHub. Sign in there, add images if needed and confirm to post publicly. Remove exact locations, personal contact details and geotags.">下一步会把标题和内容带到 GitHub。在那里登录、添加图片并确认后才会公开。请去掉精确位置、个人联系方式和照片定位信息。</span>
+      <small class="block mt-1">{FORUM_REPO}</small>
+    </p>
+    <div class="flex items-center flex-wrap gap-3">
+      <button class="btn btn--primary" type="submit" data-zh="去 GitHub 确认发布" data-en="Continue to GitHub">去 GitHub 确认发布</button>
+      <button class="btn btn--secondary" type="button" id="save-draft" data-zh="保存本地草稿" data-en="Save local draft">保存本地草稿</button>
+      <button class="link cursor-pointer min-h-11" id="clear-draft" type="button" hidden data-zh="删除草稿" data-en="Delete draft">删除草稿</button>
+    </div>
+    <p role="status" class="text-sm text-brand-deep"></p>
+  </form>
+</dialog>
+<script>
+  import { preparePost } from '../../lib/forum.js';
+  import { TOPICS } from '../../data/community.js';
+
+  const modal=document.querySelector<HTMLDialogElement>('#composer')!;
+  const form=modal.querySelector<HTMLFormElement>('#post-form')!;
+  const title=form.querySelector<HTMLInputElement>('[name=title]')!;
+  const body=form.querySelector<HTMLTextAreaElement>('[name=body]')!;
+  const topic=form.querySelector<HTMLSelectElement>('[name=topic]')!;
+  const kind=form.querySelector<HTMLSelectElement>('[name=kind]')!;
+  const status=form.querySelector('[role=status]')!;
+  const clear=document.getElementById('clear-draft')!;
+  const save=document.getElementById('save-draft')!;
+  const resume=document.getElementById('resume-draft')!;
+  const lang=(zh:string,en:string)=>document.documentElement.lang==='en'?en:zh;
+  const key='odl:forum-draft:v1';
+  const params=new URLSearchParams(location.search);
+  function readDraft() {
+    try { return JSON.parse(localStorage.getItem(key)||'null'); } catch { return null; }
+  }
+  function indicate() {
+    const empty=!readDraft();
+    clear.hidden=resume.hidden=empty;
+    save.textContent=empty?lang('保存本地草稿','Save local draft'):lang('更新本地草稿','Update local draft');
+  }
+  function open(resumeDraft=false) {
+    const draft=resumeDraft && readDraft();
+    if (draft) {
+      title.value=draft.title; body.value=draft.body;
+      kind.value=draft.kind; topic.value=draft.topic;
+    } else if (!title.value && !body.value) {
+      const context=TOPICS.find(t=>t.id===params.get('topic'));
+      topic.value=context?.id || '';
+      const current=document.querySelector<HTMLButtonElement>('button[data-kind][aria-pressed=true]')?.dataset.kind;
+      kind.value=params.get('compose')==='build'?'build':context?.kind||(current && current!=='all'?current:'help');
+    }
+    status.textContent='';
+    indicate();
+    modal.showModal();
+  }
+  document.querySelectorAll('[data-compose]').forEach(button=>button.addEventListener('click',e=>{
+    if (e instanceof MouseEvent && (e.ctrlKey||e.metaKey||e.shiftKey)) return;
+    e.preventDefault(); open();
+  }));
+  resume.addEventListener('click',()=>open(true));
+  save.addEventListener('click',()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify(Object.fromEntries(new FormData(form))));
+      status.textContent=lang('草稿仅保存在当前浏览器。','Draft saved in this browser only.');
+      indicate();
+    } catch {
+      status.textContent=lang('浏览器存储不可用，草稿未保存。','Storage unavailable. Draft was not saved.');
+    }
+  });
+  clear.addEventListener('click',()=>{
+    try {
+      localStorage.removeItem(key);
+      status.textContent=lang('已删除本地草稿。','Local draft deleted.');
+      indicate();
+    } catch { status.textContent=lang('删除失败。','Could not delete this draft.'); }
+  });
+  form.addEventListener('input',()=>{body.setCustomValidity('');status.textContent='';});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if (!body.value.trim()) {
+      body.setCustomValidity(lang('请填写讨论内容。','Please write a message.'));
+      body.reportValidity();
+      return;
+    }
+    // No draft text in the site's URL, analytics events or link attributes.
+    const url=preparePost({title:title.value,body:body.value,topic:topic.value,kind:kind.value});
+    const next=window.open('about:blank','_blank');
+    if (!next) {
+      status.textContent=lang('浏览器阻止了新窗口，请允许弹窗后重试。','Allow pop-ups and try again.');
+      return;
+    }
+    next.opener=null;
+    next.location.replace(url);
+    status.textContent=lang('请在 GitHub 确认发布，再回到讨论区刷新。','Confirm on GitHub, then refresh the forum here.');
+  });
+  document.addEventListener('lang-change', indicate);
+  indicate();
+  if (params.has('compose')) {
+    open();
+    params.delete('compose');
+    history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
+  }
+</script>
+<style>
+  dialog::backdrop { background:#0d231b80; }
+  label > span { display:block; font-weight:600; margin-bottom:.4rem; }
+  .field,.select { min-height:var(--tap); border-radius:var(--r-sm); }
+  textarea.field { padding:.8rem; line-height:1.6; }
+  .field:focus-visible { outline-offset:1px; }
+  [hidden] { display:none!important; }
+  @media(max-width:600px) { .field,.select { font-size:1rem; } }
+</style>

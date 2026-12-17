@@ -11,8 +11,8 @@ export const STAGES = [
     icon: 'M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z M4 19a2 2 0 0 1 2-2h12M8 8h6m-6 4h4M20.5 6v8',
   },
   {
-    id: 'network', en: 'Network', zh: '网络', num: '03',
-    action: 'Find a data source', actionZh: '查找与连接数据源',
+    id: 'network', en: 'Community', zh: '社区', num: '03',
+    action: 'Share field notes', actionZh: '分享观测与数据',
     icon: 'M15 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M10.6 7.7l-4.2 7.6m7-7.6 4.2 7.6M8 18h8',
   },
   {

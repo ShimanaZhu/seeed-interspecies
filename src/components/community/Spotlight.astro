@@ -1,0 +1,77 @@
+---
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../../data/images.js';
+import { SPOTLIGHTS } from '../../data/community.js';
+import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+---
+<section class="feature on-photo" aria-label="社区精选 / Featured" aria-roledescription="carousel">
+  <div class="slides" aria-live="polite">
+    {SPOTLIGHTS.map((story,i)=>(
+      <article hidden={i!==0}>
+        <Picture src={ASSETS[story.image]} alt="" widths={[480,800,1200,1600]} sizes="(min-width:1024px) 56vw, 100vw" formats={['webp']} loading={i===0?'eager':'lazy'} quality={83} class="absolute inset-0 object-cover w-full h-full" />
+        <div class="scrim"></div>
+        <div class="feature-text">
+          <span class="flag"><Icon name={['challenge','forum','events'][i]} size={18}/><span data-en={story.label} data-zh={story.labelZh}>{story.labelZh}</span></span>
+          <h2 data-en={story.title} data-zh={story.titleZh}>{story.titleZh}</h2>
+          <p data-en={story.text} data-zh={story.textZh}>{story.textZh}</p>
+          <a class="btn btn--light go" href={base+story.path} data-en={story.action} data-zh={story.actionZh}>{story.actionZh}</a>
+        </div>
+        {i===0 && <svg viewBox="0 0 100 100" class="focus-mark" aria-hidden="true" fill="none" stroke="white" stroke-width="1.6"><path d="M1 18V5Q1 1 5 1H18 M82 1H95Q99 1 99 5V18 M99 82V95Q99 99 95 99H82 M18 99H5Q1 99 1 95V82"/></svg>}
+      </article>
+    ))}
+  </div>
+  <div class="slide-actions">
+    <span class="indicator" aria-hidden="true">{SPOTLIGHTS.map((_,i)=><i class:list={{selected:i===0}}></i>)}</span>
+    <button class="btn btn--secondary" data-slide="-1" aria-label="上一张 / Previous"><Icon name="prev"/></button>
+    <button class="btn btn--secondary" data-slide="1" aria-label="下一张 / Next"><Icon name="next"/></button>
+  </div>
+</section>
+<script>
+  for (const block of document.querySelectorAll('.feature')) {
+    const articles = [...block.querySelectorAll('article')];
+    const dots = [...block.querySelectorAll('.indicator i')];
+    let current = 0;
+    function move(step:number) {
+      current=(current+step+articles.length)%articles.length;
+      articles.forEach((a,i)=>{ a.hidden = current!==i; dots[i].classList.toggle('selected',i===current); });
+    }
+    block.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach(btn=>btn.addEventListener('click',()=>move(Number(btn.dataset.slide))));
+    let start: Touch | undefined;
+    block.addEventListener('touchstart', (e:TouchEvent)=>{ start=e.touches[0]; }, {passive:true});
+    block.addEventListener('touchend', (e:TouchEvent)=>{
+      if (!start) return;
+      const dx=e.changedTouches[0].clientX-start.clientX;
+      if (Math.abs(dx)>54 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*2) move(dx<0?1:-1);
+      start=undefined;
+    });
+  }
+</script>
+<style>
+  .feature { position:relative; isolation:isolate; background:#203127; color:white; overflow:hidden; border-radius:var(--r-md); min-height:21rem; display:grid; }
+  .slides { display:grid; }
+  article:not([hidden]) { display:flex; align-items:center; padding:clamp(1.5rem,3vw,2.8rem); }
+  .scrim { position:absolute; inset:0; background:linear-gradient(90deg,rgba(7,26,22,.9),rgba(5,22,18,.58) 46%,rgba(5,14,15,.06) 88%),linear-gradient(0deg,#06111267,transparent 38%); }
+  .feature-text { position:relative; z-index:1; width:75%; }
+  .flag { display:flex; gap:.5rem; align-items:center; color:#d1f58d; font-weight:650; font-size:.9rem; margin-bottom:1.2rem; }
+  h2 { font:700 clamp(1.9rem,3vw,2.85rem)/1.16 var(--font-display); letter-spacing:-.03em; text-wrap:balance; }
+  .feature-text p { font-size:.96rem; color:#fffffff0; line-height:1.75; max-width:22rem; margin:.95rem 0 1.7rem; text-wrap:pretty; }
+  .focus-mark { position:absolute; width:16%; right:7%; top:45%; opacity:.85; }
+  .slide-actions { display:flex; align-items:center; position:absolute; right:1.3rem; bottom:1.25rem; gap:.5rem; z-index:2; }
+  .slide-actions .btn { padding:0; width:var(--ctl); min-height:var(--ctl); }
+  .indicator { margin-right:.55rem; display:flex; gap:.33rem; }
+  i { height:5px; width:5px; background:#ffffff80; border-radius:5px; }
+  i.selected { width:19px; background:white; }
+  @media(pointer:coarse) { .slide-actions .btn { width:var(--tap); min-height:var(--tap); } }
+  @media(max-width:680px) {
+    .feature { min-height:20.5rem; }
+    article:not([hidden]) { align-items:flex-start; padding:1.5rem 1.25rem 4.5rem; }
+    .feature-text { width:100%; }
+    .feature-text p { max-width:88%; font-size:.88rem; margin:.75rem 0 1.1rem; }
+    .flag { margin-bottom:.95rem; }
+    .slide-actions { bottom:1rem; right:1rem; }
+    .focus-mark { display:none; }
+    article:first-child :global(img) { object-position:80% center; }
+    .scrim { background:linear-gradient(105deg,#071e1cc9 5%,#06151388 56%,#06151322 96%); }
+  }
+</style>

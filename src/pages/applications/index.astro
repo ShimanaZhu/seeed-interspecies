@@ -45,7 +45,7 @@ const groups = [
                     <div class="flex flex-wrap gap-x-6 gap-y-3 mt-3">
                       <a href={`${base}/projects/${p.id}/`} class="link-go go" data-en="Research project" data-zh="研究项目">研究项目</a>
                       {sources.map(source => (
-                        <a href={`${base}/network/?source=${source.id}#directory`} class="link-go go" data-en={source.name} data-zh={source.nameZh}>{source.nameZh}</a>
+                        <a href={`${base}/network/data/?source=${source.id}#directory`} class="link-go go" data-en={source.name} data-zh={source.nameZh}>{source.nameZh}</a>
                       ))}
                     </div>
                   </div>
@@ -64,7 +64,7 @@ const groups = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6 py-14">
       <h2 class="font-serif text-3xl font-bold" data-en="Using data in your own app" data-zh="把观测数据用在自己的应用里">把观测数据用在自己的应用里</h2>
       <p class="max-w-3xl mt-4 leading-relaxed" data-en="Choose a source and request permission for your use. Agree on delivery, units and time zones with the provider. Try a small authorised sample in your own tools and flag missing readings before drawing conclusions." data-zh="在目录里选择数据源，说明用途并申请授权。与提供方约定交付方式、单位和时区，再用少量获准的样本测试。比较记录前，先标出缺失值。">在目录里选择数据源，说明用途并申请授权。与提供方约定交付方式、单位和时区，再用少量获准的样本测试。比较记录前，先标出缺失值。</p>
-      <a class="link-go go inline-block mt-4" href={`${base}/network/#directory`} data-en="Browse data sources" data-zh="选择数据源">选择数据源</a>
+      <a class="link-go go inline-block mt-4" href={`${base}/network/data/#directory`} data-en="Browse data sources" data-zh="选择数据源">选择数据源</a>
     </div>
   </section>
 </BaseLayout>

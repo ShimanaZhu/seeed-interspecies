@@ -1,0 +1,123 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/community/Icon.astro';
+import { PROJECTS } from '../data/projects.js';
+import { ORG_BY_ID } from '../data/organizations.js';
+import { TOPICS } from '../data/community.js';
+
+const { tab } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const tabs = [
+  { id:'home', zh:'发现', en:'Discover' },
+  { id:'works', zh:'作品广场', en:'Field projects' },
+  { id:'forum', zh:'讨论区', en:'Forum' },
+  { id:'events', zh:'社区活动', en:'Events' },
+  { id:'creators', zh:'创作者榜', en:'Creators' },
+  { id:'challenge', zh:'野外挑战', en:'Challenge' },
+  { id:'saved', zh:'我的收藏', en:'My collection' },
+  { id:'data', zh:'数据网络', en:'Data network' },
+].map(t=>({...t, path: `${base}/network/${t.id === 'home' ? '' : t.id + '/'}`}));
+const heading = tab==='home' ? {zh:'跨物种社区',en:'Field community'} : tabs.find(t=>t.id===tab);
+const results = [
+  ...tabs.slice(1),
+  ...PROJECTS.map(p=>({ zh:p.nameZh, en:p.name, path: `${base}/projects/${p.id}/`, tags:[ORG_BY_ID[p.orgId].name, ORG_BY_ID[p.orgId].nameZh, p.summaryZh,p.summary].join(' ') })),
+  ...TOPICS.map(t=>({ zh:t.zh, en:t.en, path: `${base}/network/forum/?topic=${t.id}` })),
+];
+---
+<BaseLayout title={`${heading.zh} — Open Datalogger`} activeNav="network" contentGroup="network" navOverHero={false} joinBand="none"
+  description="Meet field researchers and makers, explore their builds, discuss observations, join a challenge and connect to field data.">
+  <div class="community-shell">
+    <nav class="rail" aria-label="社区 / Community">
+      <p class="micro" data-en="Community" data-zh="探索社区">探索社区</p>
+      {tabs.map(item=>(
+        <>
+          {item.id==='challenge' && <p class="micro divider" data-en="Personal" data-zh="我的空间">我的空间</p>}
+          {item.id==='data' && <p class="micro divider" data-en="Resources" data-zh="共享资源">共享资源</p>}
+          <a href={item.path} class="rail-link" aria-current={item.id===tab?'page':undefined}>
+            <Icon name={item.id}/><span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
+          </a>
+        </>
+      ))}
+    </nav>
+    <div class="min-w-0">
+      <div class="community-heading">
+        <h1 class="font-display font-bold tracking-tight text-2xl sm:text-3xl mr-auto" data-en={heading.en} data-zh={heading.zh}>{heading.zh}</h1>
+        <button type="button" class="field search-trigger" aria-haspopup="dialog" id="find">
+          <Icon name="search" size={18}/><span class="max-[690px]:sr-only" data-en="Find projects and topics" data-zh="搜作品、团队、讨论题">搜作品、团队、讨论题</span>
+        </button>
+        <a href={`${base}/network/forum/?compose=1`} class="btn btn--primary shrink-0" data-compose>
+          <Icon name="pen"/><span data-en="Post" data-zh="发帖">发帖</span>
+        </a>
+      </div>
+      <slot />
+    </div>
+  </div>
+  <dialog id="finder" aria-labelledby="find-label" class="m-auto w-[min(92vw,36rem)] max-h-[80dvh] rounded-2xl p-5 text-ink">
+    <div class="flex items-center gap-3">
+      <label class="field grow min-w-0"><Icon name="search"/>
+        <span class="sr-only" id="find-label" data-en="Search community" data-zh="搜索社区">搜索社区</span>
+        <input type="search" autofocus autocomplete="off" class="min-w-0 w-full min-h-11" placeholder="搜作品、团队、讨论题" data-placeholder-zh="搜作品、团队、讨论题" data-placeholder-en="Find projects, teams or prompts"/>
+      </label>
+      <form method="dialog"><button class="chip" aria-label="关闭 / Close"><Icon name="close" size={16}/></button></form>
+    </div>
+    <div class="nav-list mt-4">
+      {results.map(item=>(
+        <a href={item.path} data-match={[item.zh,item.en,item.tags].join(' ').toLowerCase()} class="hover-title block py-3 px-2 border-t border-line w-full text-sm">
+          <span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
+        </a>
+      ))}
+      <p hidden class="text-sm text-muted p-3" data-en="No matches. Try a species or device name." data-zh="没有匹配项，试试物种名或设备名。">没有匹配项，试试物种名或设备名。</p>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const modal = document.querySelector<HTMLDialogElement>('#finder')!;
+  const query = modal.querySelector('input')!;
+  const results = [...modal.querySelectorAll<HTMLElement>('[data-match]')];
+  document.querySelector('#find')!.addEventListener('click', () => { modal.showModal(); query.select(); });
+  query.addEventListener('input', () => {
+    for (const link of results) link.hidden = !link.dataset.match!.includes(query.value.trim().toLowerCase());
+    modal.querySelector('p')!.hidden = results.some(link=>!link.hidden);
+  });
+  modal.addEventListener('click', e=>{if ((e.target as Element).closest('a')) modal.close()});
+  const current = document.querySelector<HTMLElement>('.rail-link[aria-current]')!;
+  const rail = current.parentElement!;
+  if (rail.scrollWidth > rail.clientWidth) rail.scrollLeft = current.offsetLeft - (rail.clientWidth-current.offsetWidth)/2;
+</script>
+
+<style>
+  .community-shell { max-width: 83rem; padding: 1.7rem 1.5rem 5rem; margin: auto; display:grid; grid-template-columns: 10.6rem minmax(0,1fr); gap:2rem; align-items:start; }
+  .rail { position:sticky; top:5.6rem; max-height:calc(100dvh - 6rem); overflow:auto; padding:4px; scrollbar-width: thin; }
+  .micro { font-size:.74rem; font-weight:600; color:var(--color-muted); letter-spacing:.05em; margin: .4rem .9rem .8rem; }
+  .divider { padding-top:1.35rem; border-top:1px solid var(--color-line); margin-top:1.25rem; }
+  .rail-link { display:flex; align-items:center; gap:.85rem; padding:.78rem .9rem; min-height:var(--tap); text-decoration:none; font-size:.94rem; font-weight:500; border-radius:var(--r-sm); margin-bottom:.3rem; transition:background-color var(--dur-1); }
+  .rail-link:hover { background:var(--color-surface-dim); }
+  .rail-link[aria-current] { color:#284804; background:#e6f3cb; font-weight:700; }
+  .community-heading { display:flex; align-items:center; gap:.8rem; margin-bottom:1.4rem; }
+  .search-trigger { cursor:pointer; color:var(--color-muted); font-size:.88rem; width: min(38%, 20rem); min-height:var(--tap); }
+  dialog::backdrop { background:#0d231b6b; }
+  [hidden] { display:none!important; }
+  @media(max-width:1150px) {
+    .community-shell { grid-template-columns:9.8rem minmax(0,1fr); gap:1rem; }
+    .rail-link { padding-inline:.55rem; font-size:.9rem; }
+  }
+  @media(max-width:1023px) {
+    .community-shell { display:block; padding-top:0; }
+    .rail { position:relative; top:0; display:flex; gap: .4rem; margin:0 -1.5rem 1.1rem; padding:.6rem 1.5rem; background:white; scrollbar-width:none; border-bottom:1px solid var(--color-line); }
+    .rail-link { flex:none; gap:.4rem; padding:.55rem .7rem; margin:0; font-size:.86rem; }
+    .rail-link :global(svg) { width:17px; }
+    .micro { display:none; }
+  }
+  @media(max-width:690px) {
+    .community-shell { padding-inline:1rem; }
+    .rail { margin-inline:-1rem; padding:.35rem .75rem; }
+    .rail-link { padding:.4rem .64rem; }
+    .rail-link :global(svg) { display:none; }
+    .community-heading { gap:.5rem; margin-bottom:1rem; }
+    .community-heading h1 { font-size:clamp(1.06rem,5.4vw,1.45rem); line-height:1.1; }
+    .community-heading .btn { padding-inline:.85rem; }
+    .search-trigger { width:var(--tap); justify-content:center; padding:0; flex:none; }
+
+  }
+</style>

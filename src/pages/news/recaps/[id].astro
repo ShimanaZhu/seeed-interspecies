@@ -82,7 +82,7 @@ const linked = recap.linkedInterviewSlug ? INTERVIEW_BY_SLUG[recap.linkedIntervi
                 <div class="flex flex-wrap gap-x-6 gap-y-2">
                   <a href={href(`/projects/${p.id}/#contribute`)} class="link-go go" data-en="Contribute to this project" data-zh="参与项目">参与项目</a>
                   {SOURCES.some(s => s.projectId === p.id) && (
-                    <a href={href(`/network/?project=${p.id}#directory`)} class="link-go go" data-en="Explore data sources" data-zh="查看相关数据源">查看相关数据源</a>
+                    <a href={href(`/network/data/?project=${p.id}#directory`)} class="link-go go" data-en="Explore data sources" data-zh="查看相关数据源">查看相关数据源</a>
                   )}
                 </div>
               </li>

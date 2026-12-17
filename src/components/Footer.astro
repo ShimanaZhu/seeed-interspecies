@@ -30,6 +30,8 @@ const href = (path) => `${base}${path}`;
           {NAV_ITEMS.map(item => (
             <li><a href={href(item.path)} class="text-[#b7c4ba] hover:text-white" data-en={item.en} data-zh={item.zh}>{item.zh}</a></li>
           ))}
+          <li><a href={href('/network/forum/')} class="text-[#b7c4ba] hover:text-white" data-en="Forum" data-zh="讨论区">讨论区</a></li>
+          <li><a href={href('/network/data/')} class="text-[#b7c4ba] hover:text-white" data-en="Data network" data-zh="数据网络">数据网络</a></li>
           <li><a href={href('/projects/orgs/')} class="text-[#b7c4ba] hover:text-white" data-en="Organizations" data-zh="合作机构">合作机构</a></li>
           <li><a href={href('/join/')} class="text-[#b7c4ba] hover:text-white" data-en="Get started" data-zh="参与">参与</a></li>
         </ul>
