@@ -171,18 +171,17 @@ export const SCENES = [
   {
     id: 'cold-forest', imgKey: 'od-scene-cold',
     title: { en: 'Underwater biodiversity study', zh: '水下生物多样性研究' },
-    setup: { en: 'S2100 + Open Datalogger Base', zh: 'S2100 + 基础版' },
+    setup: { en: 'Open Datalogger Base + S2110 power configuration', zh: '基础版 + S2110 电源配置' },
     markers: [
-      { ...at(1040, 120, 160, -40), en: 'External solar panel', zh: '外置太阳能板' },
-      { ...at(580, 380, -170, -50), en: 'SenseCAP S2100', zh: 'SenseCAP S2100' },
-      { ...at(1000, 300, 150, -50), en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
-      { ...at(960, 480, 160, -10), en: 'S2110 power configuration (protocol conversion)', zh: 'S2110 电源配置（协议转换）' },
-      { ...at(421, 970, 169, -110), en: 'Standard water-quality probe', zh: '标准水质探头' },
-      { ...at(1061, 1017, 179, -87), en: 'Non-standard research probe', zh: '非标科研探头' },
-      { ...at(1829, 573, 0, -143), en: 'P1-Pro relay on the far shore', zh: '远岸的 P1-Pro 中继' },
-      { ...at(2005, 1015, -185, -115), en: 'Fish', zh: '鱼群' },
+      { ...at(1040, 90, 160, -30), en: 'External solar panel', zh: '外置太阳能板' },
+      { ...at(830, 250, 180, -50), en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
+      { ...at(790, 450, 200, 50), en: 'S2110 power configuration (protocol conversion)', zh: 'S2110 电源配置（协议转换）' },
+      { ...at(351, 979, 189, -79), en: 'Water-quality probe', zh: '水质探头' },
+      { ...at(1062, 1023, 178, -143), en: 'Research probe', zh: '科研探头' },
+      { ...at(1867, 530, 0, -140), en: 'P1-Pro relay on the far shore', zh: '远岸的 P1-Pro 中继' },
+      { ...at(1740, 1000, 20, -140), en: 'Fish', zh: '鱼群' },
     ],
-    summary: { en: 'Standard water-quality probes connect to the S2100; non-standard research probes reach the Base through the S2110 power configuration.', zh: '标准水质探头接 S2100，非标科研探头经 S2110 电源配置接基础版。' },
+    summary: { en: 'Water-quality and research probes both reach the Base through the S2110 power configuration; data is reported to the relay on shore.', zh: '水质探头和科研探头都经 S2110 电源配置接入基础版，数据上报到岸上的中继。' },
   },
 ];
 
