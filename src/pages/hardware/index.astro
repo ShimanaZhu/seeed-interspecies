@@ -115,10 +115,10 @@ const startLinks = [
   </PageHeader>
 
   <!-- Device family: Open Datalogger base / Pro / S2110 pod + existing Seeed devices -->
-  <section id="family" class="bg-band-light py-10 sm:py-12 scroll-mt-20">
+  <section id="family" class="bg-band-light py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-5" data-en="Two base options, one modular pod, and the Seeed devices around them" data-zh="两种底座、一个多用途扩展舱，加上现有 Seeed 设备">两种底座、一个多用途扩展舱，加上现有 Seeed 设备</h2>
+      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-4" data-en="Two base options, one modular pod, and the Seeed devices around them" data-zh="两种底座、一个多用途扩展舱，加上现有 Seeed 设备">两种底座、一个多用途扩展舱，加上现有 Seeed 设备</h2>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
         {odFamily.map(d => (
           <li class="hw-tile">
@@ -150,10 +150,10 @@ const startLinks = [
   </section>
 
   <!-- Four sensing dimensions + the S2110 pod configurations -->
-  <section id="sensing" class="bg-band-white py-10 sm:py-12 scroll-mt-20">
+  <section id="sensing" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="What it records" data-zh="采集维度">采集维度</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-5" data-en="Four types of field data, screened at the source before transmission" data-zh="四类野外数据，在采集现场先筛后传">四类野外数据，在采集现场先筛后传</h2>
+      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-4" data-en="Four types of field data, screened at the source before transmission" data-zh="四类野外数据，在采集现场先筛后传">四类野外数据，在采集现场先筛后传</h2>
       <div class="grid lg:grid-cols-12 gap-6 items-center">
         <ul class="lg:col-span-7 list-none p-0 m-0 grid sm:grid-cols-2 gap-3">
           {SENSING.map(d => (
@@ -180,18 +180,18 @@ const startLinks = [
   </section>
 
   <!-- Four deployment scenes on 1:1 renders, 2 × 2 -->
-  <section id="scenes" class="bg-band-sky py-10 sm:py-12 scroll-mt-20">
+  <section id="scenes" class="bg-band-sky py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Deployments" data-zh="场景">场景</p>
-      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
+      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
         <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0" data-en="Four typical deployment scenes" data-zh="四类典型布设场景">四类典型布设场景</h2>
         <p class="text-sm text-muted m-0" data-en={RENDER_NOTE.en} data-zh={RENDER_NOTE.zh}>{RENDER_NOTE.zh}</p>
       </div>
-      <div class="grid md:grid-cols-2 gap-x-6 gap-y-6 max-w-4xl">
+      <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
         {SCENES.map(sc => (
           <article id={`scene-${sc.id}`}>
             <div class="od-scene-crop relative rounded-2xl overflow-hidden bg-[#e6e8ea]">
-              <Picture src={ASSETS[sc.imgKey]} alt={`${sc.title.en}: ${sc.markers.map(m => m.en).join('; ')}`} widths={[640, 960]} sizes="(min-width: 1024px) 500px, (min-width: 768px) 50vw, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
+              <Picture src={ASSETS[sc.imgKey]} alt={`${sc.title.en}: ${sc.markers.map(m => m.en).join('; ')}`} widths={[640, 960]} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
               {sc.markers.map((m, k) => (
                 <span class="fig-marker" style={`left:${m.x}%;top:${cropY(m.y)}%`} aria-hidden="true">{k + 1}</span>
               ))}
@@ -209,7 +209,7 @@ const startLinks = [
   </section>
 
   <!-- Transmission links + install-to-data steps -->
-  <section id="link" class="bg-band-white py-10 sm:py-12 scroll-mt-20">
+  <section id="link" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Transmission and upkeep" data-zh="传输与运维">传输与运维</p>
       <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-5" data-en="Alerts travel far, full data is collected up close" data-zh="告警走远距，原始数据近距收">告警走远距，原始数据近距收</h2>
@@ -231,7 +231,7 @@ const startLinks = [
           </tbody>
         </table>
       </div>
-      <h3 class="text-base font-bold text-brand-deep m-0 mt-6 mb-3" data-en="From installation to data" data-zh="从安装到收数">从安装到收数</h3>
+      <h3 class="text-base font-bold text-brand-deep m-0 mt-5 mb-3" data-en="From installation to data" data-zh="从安装到收数">从安装到收数</h3>
       <ol class="od-steps list-none p-0 m-0">
         {STEPS.map((st, k) => (
           <li>

@@ -690,7 +690,7 @@ path.map-connection.pin-dim { opacity: 0.15; }
 }
 
 /* ── Hardware: Open Datalogger family, sensing, scenes, link tables ── */
-.od-media { aspect-ratio: 5 / 2; background: #fff; border-bottom: 1px solid var(--color-line); padding: 0.75rem; overflow: hidden; }
+.od-media { aspect-ratio: 3 / 1; background: #fff; border-bottom: 1px solid var(--color-line); padding: 0.75rem; overflow: hidden; }
 .od-media picture, .od-media img { display: block; width: 100%; height: 100%; }
 .od-card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 1rem; }
 .od-dl { margin: 0.6rem 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.4rem; }
