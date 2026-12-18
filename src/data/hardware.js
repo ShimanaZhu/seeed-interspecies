@@ -49,7 +49,7 @@ export const FAMILY = [
     id: 'base', line: { en: 'Single-point collection that hosts pods; also a handheld or drone collector.', zh: '单点采集主机，挂扩展舱；也可手持或挂无人机收数。' }, kind: 'od', imgKey: 'od-base',
     name: { en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
     desc: { en: 'Single-point collection. Hosts expansion pods. With a directional antenna it becomes a handheld or drone-mounted data collector.', zh: '单点采集；挂扩展舱的主机；换定向天线后手持或挂无人机收数。' },
-    caption: { en: 'Structural design draft', zh: '结构设计示意' },
+    caption: { en: 'Illustrative; connector positions to be finalized', zh: '外形示意，接口位置待定' },
   },
   {
     id: 'pro', line: { en: 'A standalone station with its own solar, battery and GPS.', zh: '自带太阳能、电池和 GPS 的一体站。' }, kind: 'od', imgKey: 'od-pro-tree',
@@ -102,6 +102,7 @@ export const SENSING = [
     title: { en: 'Camera capture', zh: '视觉抓拍' },
     what: { en: 'Mammals and poachers, with infrared fill light for night shots', zh: '哺乳动物、盗猎人员，红外补光夜拍' },
     screen: { en: 'Infrared trigger → WE2 recognition → capture, so frames triggered by wind and moving grass are filtered out', zh: '红外感应 → WE2 识别 → 抓拍，过滤风吹草动造成的空拍' },
+    hw: { en: 'S2110 vision configuration with the Pro; the off-the-shelf Grove Vision AI V2 camera module also works; reCamera is an option where mains power is available', zh: '野外用 S2110 视觉配置 + Pro 版，也可用现货 Grove Vision AI V2 摄像头模块；有市电时可选 reCamera' },
   },
   {
     id: 'weather-water',
@@ -118,8 +119,13 @@ export const POD_CONFIGS = [
   { en: 'Hydroacoustic', zh: '水声配置' },
 ];
 
-// Marker positions: anchor pixels from the Blender render metadata (2400 × 1350) as percentages.
-const at = (x, y) => ({ x: +(x / 24).toFixed(1), y: +(y / 13.5).toFixed(1) });
+// Marker positions on the 2400 × 1350 scene images, as percentages. (x, y) is the anchor on the device or
+// animal (from the image metadata); (dx, dy) offsets the numbered dot so it sits beside the device, joined
+// to the anchor by a short leader line.
+const at = (x, y, dx = 0, dy = 0) => ({
+  x: +(x / 24).toFixed(2), y: +(y / 13.5).toFixed(2),
+  mx: +((x + dx) / 24).toFixed(2), my: +((y + dy) / 13.5).toFixed(2),
+});
 
 export const SCENES = [
   {
@@ -127,12 +133,12 @@ export const SCENES = [
     title: { en: 'Forest wildlife trail', zh: '深山兽道' },
     setup: { en: 'Open Datalogger Pro', zh: 'Pro 版' },
     markers: [
-      { ...at(1907, 353), en: 'Pro unit high on the trunk, solar panel facing the sky', zh: 'Pro 版主机抱在树干高处，太阳能板朝天' },
-      { ...at(1769, 672), en: 'S2110 vision configuration, cabled down to trail height', zh: 'S2110 视觉配置，用线缆放到兽道高度' },
-      { ...at(1990, 672), en: 'S2110 acoustic configuration (optional)', zh: 'S2110 声学配置（可选）' },
-      { ...at(214, 327), en: 'P1-Pro relay on the ridge', zh: '山脊上的 P1-Pro 中继' },
-      { ...at(1585, 312), en: 'Drone collecting images at close range', zh: '无人机近距收走原图' },
-      { ...at(680, 908), en: 'Deer', zh: '鹿' },
+      { ...at(1910, 372, 300, 0), en: 'Pro unit high on the trunk, solar panel facing the sky', zh: 'Pro 版主机抱在树干高处，太阳能板朝天' },
+      { ...at(1347, 1001, -190, 0), en: 'S2110 vision configuration, cabled down to trail height', zh: 'S2110 视觉配置，用线缆放到兽道高度' },
+      { ...at(2027, 1019, 200, -70), en: 'S2110 acoustic configuration (optional)', zh: 'S2110 声学配置（可选）' },
+      { ...at(130, 263, 170, -40), en: 'P1-Pro relay on the ridge', zh: '山脊上的 P1-Pro 中继' },
+      { ...at(1177, 362, 0, -175), en: 'Drone collecting images at close range', zh: '无人机近距收走原图' },
+      { ...at(709, 535, -230, -110), en: 'Deer', zh: '鹿' },
     ],
     summary: { en: 'The Pro runs on its own solar on the trunk; a vision pod watches the trail and a drone collects images.', zh: 'Pro 版抱树自持，视觉舱守兽道，无人机近距收图。' },
   },
@@ -141,12 +147,12 @@ export const SCENES = [
     title: { en: 'Coastal whale and dolphin acoustics', zh: '海岸鲸豚水声' },
     setup: { en: 'Open Datalogger Base + external solar box', zh: '基础版 + 外置太阳能箱' },
     markers: [
-      { ...at(663, 445), en: 'External 24 V solar box', zh: '外置 24 V 太阳能箱' },
-      { ...at(820, 735), en: 'S2110 power configuration', zh: 'S2110 电源配置' },
-      { ...at(1105, 684), en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
-      { ...at(1361, 814), en: 'S2110 hydroacoustic configuration', zh: 'S2110 水声配置' },
-      { ...at(1203, 1200), en: 'Hydrophone', zh: '水听器' },
-      { ...at(1953, 282), en: 'Orcas', zh: '虎鲸' },
+      { ...at(880, 160, 170, 40), en: 'External 24 V solar box', zh: '外置 24 V 太阳能箱' },
+      { ...at(831, 536, -40, -150), en: 'S2110 power configuration', zh: 'S2110 电源配置' },
+      { ...at(1175, 422, -175, -120), en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
+      { ...at(1433, 763, 190, 0), en: 'S2110 hydroacoustic configuration', zh: 'S2110 水声配置' },
+      { ...at(1222, 1271, 170, -30), en: 'Hydrophone', zh: '水听器' },
+      { ...at(1890, 470, -190, -140), en: 'Orcas', zh: '虎鲸' },
     ],
     summary: { en: 'An external solar box powers it; the pod detects cetaceans and a patrol boat collects recordings.', zh: '外置太阳能箱供电，水声舱识别鲸豚，巡逻船近距取录音。' },
   },
@@ -155,12 +161,12 @@ export const SCENES = [
     title: { en: 'Wetlands, aquaculture and zoos', zh: '湿地、水产、动物园' },
     setup: { en: 'Existing Seeed devices', zh: '现有产品组合' },
     markers: [
-      { ...at(655, 445), en: 'Solar power', zh: '太阳能电源' },
-      { ...at(989, 500), en: 'reCamera, continuous video', zh: 'reCamera 连续视频' },
-      { ...at(1115, 739), en: 'reComputer RK3576 base station', zh: 'reComputer RK3576 基站' },
-      { ...at(1383, 820), en: 'SenseCAP S2100', zh: 'SenseCAP S2100' },
-      { ...at(1308, 1218), en: 'Dissolved-oxygen probe', zh: '溶解氧探头' },
-      { ...at(1745, 460), en: 'Egrets', zh: '鹭' },
+      { ...at(250, 240, -80, 140), en: 'Solar power', zh: '太阳能电源' },
+      { ...at(1072, 119, 190, 0), en: 'reCamera, continuous video', zh: 'reCamera 连续视频' },
+      { ...at(1324, 540, 0, -210), en: 'reComputer RK3576 base station', zh: 'reComputer RK3576 基站' },
+      { ...at(1659, 702, 180, -60), en: 'SenseCAP S2100', zh: 'SenseCAP S2100' },
+      { ...at(1673, 1242, 180, -40), en: 'Dissolved-oxygen probe', zh: '溶解氧探头' },
+      { ...at(1810, 384, 150, -185), en: 'Egrets', zh: '鹭' },
     ],
     summary: { en: 'No new base: reCamera analyses video and S2100 reads dissolved oxygen.', zh: '不用新底座：reCamera 看视频，S2100 测溶解氧。' },
   },
@@ -169,14 +175,14 @@ export const SCENES = [
     title: { en: 'Cold forests and university field stations', zh: '极寒林下与高校科研站' },
     setup: { en: 'S2100 + Open Datalogger Base', zh: 'S2100 + 基础版' },
     markers: [
-      { ...at(741, 791), en: 'SenseCAP S2100 on a primary battery', zh: 'SenseCAP S2100，一次性电池' },
-      { ...at(914, 1070), en: 'Soil probe', zh: '土壤探头' },
-      { ...at(1061, 115), en: 'P1-Pro relay on the ridge', zh: '山脊上的 P1-Pro 中继' },
-      { ...at(1684, 453), en: 'External 12/24 V solar box', zh: '外置 12/24 V 太阳能箱' },
-      { ...at(1456, 759), en: 'S2110 power configuration (protocol conversion)', zh: 'S2110 电源配置（协议转换）' },
-      { ...at(1213, 860), en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
-      { ...at(1810, 947), en: 'Non-standard research probe', zh: '非标科研探头' },
-      { ...at(643, 414), en: 'Snow hare', zh: '雪兔' },
+      { ...at(497, 668, -170, -110), en: 'SenseCAP S2100 on a primary battery', zh: 'SenseCAP S2100，一次性电池' },
+      { ...at(460, 1177, -170, 0), en: 'Soil probe', zh: '土壤探头' },
+      { ...at(1119, 133, -170, 15), en: 'P1-Pro relay on the ridge', zh: '山脊上的 P1-Pro 中继' },
+      { ...at(2080, 250, 170, 80), en: 'External 12/24 V solar box', zh: '外置 12/24 V 太阳能箱' },
+      { ...at(1409, 550, 0, -130), en: 'S2110 power configuration (protocol conversion)', zh: 'S2110 电源配置（协议转换）' },
+      { ...at(1045, 736, -185, -115), en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
+      { ...at(1955, 940, 245, -40), en: 'Non-standard research probe', zh: '非标科研探头' },
+      { ...at(591, 418, -160, -90), en: 'Snow hare', zh: '雪兔' },
     ],
     summary: { en: 'S2100 covers shaded, freezing sites; non-standard probes join the Base via the power pod.', zh: '背阴严寒处用 S2100，非标探头经电源配置接基础版。' },
   },
