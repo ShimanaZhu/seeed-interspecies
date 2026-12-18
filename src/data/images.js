@@ -31,7 +31,6 @@ import whyPigeon from '../assets/images/why-homing-pigeon.png';
 import interspeciesLogo from '../assets/logos/interspecies-internet.png';
 import dinaLogo from '../assets/logos/dina-lab.png';
 import sensorStripBanner from '../assets/images/sensor-strip-banner.jpg';
-import demoArchitecture from '../assets/images/demo-architecture.png';
 // Open Datalogger (v28 plan): unlabeled 1:1 renders and product photos
 import odSceneForest from '../assets/images/od-scene-forest.jpg';
 import odSceneCoast from '../assets/images/od-scene-coast.jpg';
@@ -51,7 +50,6 @@ export const ASSETS = {
   'honeyguide-hero': honeyguideHero,
   'lucy': lucyPhoto,
   'sensor-strip-banner': sensorStripBanner,
-  'demo-architecture': demoArchitecture,
   // Open Datalogger hardware page
   'od-scene-forest': odSceneForest,
   'od-scene-coast': odSceneCoast,
