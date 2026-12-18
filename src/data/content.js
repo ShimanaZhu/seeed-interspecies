@@ -286,7 +286,7 @@ export const OUR_VIDEOS = [
     descZh: 'rePhone 手持点选与体长体重估算、太阳能 reCamera Pro + Open Data Logger 树干长期值守、无人机 100 米内 LoRa Mesh 高速取数、SenseCraft AI 自动标注训练，以及 Mission Pack 有线/无线批量下发。',
     videoUrl: 'https://files.seeedstudio.com/Solution/landpage_asset/interspecies-mission-pack/ep01-vision-ai-en-720p-e0f33d26.mp4',
     posterUrl: 'https://files.seeedstudio.com/Solution/landpage_asset/interspecies-mission-pack/ep01-vision-ai-poster-291ac019.jpg',
-    coverImgKey: 'demo-architecture',
+    coverImgKey: 'od-scene-forest',
     path: '/hardware/#mission-pack',
     hardwareEn: 'rePhone · reCamera Pro · Open Data Logger · SenseCraft AI · Mission Pack',
     hardwareZh: 'rePhone · reCamera Pro · Open Data Logger · SenseCraft AI · Mission Pack',
