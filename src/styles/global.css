@@ -690,18 +690,24 @@ path.map-connection.pin-dim { opacity: 0.15; }
 }
 
 /* ── Hardware: Open Datalogger family, sensing, scenes, link tables ── */
-.od-media { aspect-ratio: 4 / 3; background: #fff; border-bottom: 1px solid var(--color-line); padding: 0.75rem; overflow: hidden; }
+.od-media { aspect-ratio: 5 / 2; background: #fff; border-bottom: 1px solid var(--color-line); padding: 0.75rem; overflow: hidden; }
 .od-media picture, .od-media img { display: block; width: 100%; height: 100%; }
-.od-card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 1.25rem; }
-.od-dl { margin: 0.9rem 0 0; }
-.od-dl dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-brand-deep); margin-top: 0.75rem; }
-.od-dl dd { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.55; color: rgba(30, 35, 28, .8); }
+.od-card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 1rem; }
+.od-dl { margin: 0.6rem 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.4rem; }
+.od-dl dt { font-size: 0.75rem; font-weight: 600; color: var(--color-brand-deep); padding-top: 0.15rem; white-space: nowrap; }
+.od-dl dd { margin: 0; font-size: 0.92rem; line-height: 1.45; color: rgba(30, 35, 28, .8); }
 .od-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
 .od-table th { text-align: left; font-size: 0.8rem; font-weight: 600; color: var(--color-muted); padding: 0.6rem 1rem 0.6rem 0; border-bottom: 2px solid var(--color-line); }
-.od-table td { vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); }
+.od-table td { vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); }
 .od-pod-labels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--color-ink); }
-.od-roles > div { padding: 0.8rem 0; border-top: 1px solid var(--color-line); }
-.callout-list--sm li { padding: 0.55rem 0; align-items: center; }
+.od-scene-crop { aspect-ratio: 1500 / 710; }
+.od-scene-crop picture, .od-scene-crop > img { display: block; margin-top: -6%; }
+.od-mini { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; align-items: center; background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 0.6rem 0.75rem; }
+.od-mini-img, .od-mini picture img { width: 4rem; height: 4rem; object-fit: contain; display: block; }
+.od-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.od-steps li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+@media (max-width: 1023px) { .od-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .od-steps { grid-template-columns: 1fr; gap: 0.75rem; } }
 @media (max-width: 639px) { .od-pod-labels { font-size: 0.75rem; } .od-table { font-size: 0.9rem; } }
 
 /* ── News media feed ── */
