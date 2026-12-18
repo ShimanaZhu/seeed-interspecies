@@ -63,7 +63,7 @@ const missionPackVideos = ['vid-mission-pack-vision-ai', 'vid-mission-pack-acous
 const startLinks = [
   { href: href(`/docs/${quickStart.slug}/`), title: { en: quickStart.title, zh: quickStart.titleZh }, line: { en: quickStart.summary, zh: quickStart.summaryZh }, cta: 'hardware_start_quick' },
   { href: href(`/docs/${hardwareDoc.slug}/`), title: { en: hardwareDoc.title, zh: hardwareDoc.titleZh }, line: { en: hardwareDoc.summary, zh: hardwareDoc.summaryZh }, cta: 'hardware_start_doc' },
-  { href: GITHUB, title: { en: 'Browse Open Datalogger on GitHub', zh: '在 GitHub 浏览 Open Datalogger' }, line: { en: 'Join an existing open-source challenge. Contribute to a build.', zh: '加入现有开源挑战。贡献构建。' }, cta: 'hardware_start_github', external: true },
+  { href: GITHUB, title: { en: 'Browse Open Datalogger on GitHub', zh: '在 GitHub 浏览 Open Datalogger' }, line: { en: 'Join an active open-source challenge or contribute hardware and firmware improvements.', zh: '参与现有开源课题，或为硬件与固件提交改进。' }, cta: 'hardware_start_github', external: true },
 ];
 ---
 
@@ -78,19 +78,18 @@ const startLinks = [
   <PageHeader
     variant="split"
     eyebrow={{ en: '01 · Hardware', zh: '01 · 硬件' }}
-    title={{ en: 'Open Datalogger: an open-source field datalogger', zh: 'Open Datalogger：开源野外数据记录器' }}
+    title={{ en: 'Open Datalogger: an open-source field recorder that filters on site', zh: 'Open Datalogger：会挑重点的开源野外记录器' }}
     lead={{
-      en: 'An open-source datalogger base built on the nRF54LM20B microcontroller and the LR2021 radio. Combined with expansion pods and existing Seeed devices, it covers terrestrial acoustics, underwater acoustics, camera capture, and weather and water monitoring.',
-      zh: '开源野外数据记录器底座，主控 nRF54LM20B，无线 LR2021。与扩展舱和现有 Seeed 设备组合，覆盖陆地声学、水下声学、视觉抓拍、气象与水质四类监测。',
+      en: 'An open-source field datalogger base built on the nRF54LM20B microcontroller and the LR2021 radio. With expansion pods and existing Seeed devices it covers terrestrial acoustics, underwater acoustics, camera capture, and weather and water monitoring, screening events on site before sending data back.',
+      zh: '基于 nRF54LM20B 主控与 LR2021 无线的开源野外数据记录底座。配合扩展舱和现有 Seeed 设备，覆盖陆地声学、水下声学、视觉抓拍、气象水质四类监测：在现场先筛出有效事件，再分链路回传。',
     }}
-    actions={[{ href: href('/docs/quick-start/'), en: '30-min quick start', zh: '30 分钟上手', cta: 'hardware_quick_start' }]}
     photo="od-scene-forest"
     photoAlt="1:1 render of a forest wildlife trail: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay on the ridge, and a drone collecting data"
     photoCaption={{ en: `Forest wildlife trail. ${RENDER_NOTE.en}`, zh: `深山兽道场景。${RENDER_NOTE.zh}` }}
     markers={MARKERS}
   >
-    <p class="text-sm text-muted leading-relaxed mt-4 mb-0" data-en="The hardware is in design and has not yet been tested on prototypes." data-zh="硬件处于设计阶段，尚未在样机上实测。">硬件处于设计阶段，尚未在样机上实测。</p>
-    <ol slot="notes" id="design" class="callout-list">
+    <div slot="notes">
+    <ol id="design" class="callout-list">
       {DEMO_IDEAS.map((item, i) => (
         <li>
           <span class="callout-num" aria-hidden="true">{i + 1}</span>
@@ -101,6 +100,12 @@ const startLinks = [
         </li>
       ))}
     </ol>
+    <!-- Primary action rendered here (not via `actions`) so the status notice can sit directly under it -->
+    <div class="flex flex-wrap items-center gap-3 mt-7">
+      <a href={href('/docs/quick-start/')} class="btn btn--primary go" data-odl-cta="hardware_quick_start"><span data-en="30-min quick start" data-zh="30 分钟上手">30 分钟上手</span></a>
+    </div>
+    <p class="mt-4 mb-0 rounded-lg border border-line bg-band-light px-3.5 py-2.5 text-sm text-muted leading-relaxed" role="note" data-en="The hardware is in design and has not yet been tested on prototypes." data-zh="硬件处于设计阶段，尚未在样机上实测。">硬件处于设计阶段，尚未在样机上实测。</p>
+    </div>
   </PageHeader>
 
   <!-- Device family: Open Datalogger base / Pro / S2110 pod + existing Seeed devices -->
@@ -108,7 +113,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="max-w-3xl mb-8">
         <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
-        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Two versions of the base, one expansion pod, and the Seeed devices around them" data-zh="底座两个版本、一个扩展舱，以及围绕它们的现有设备">底座两个版本、一个扩展舱，以及围绕它们的现有设备</h2>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Two base options, one modular pod, and the Seeed devices around them" data-zh="两种底座、一个多用途扩展舱，加上现有 Seeed 设备">两种底座、一个多用途扩展舱，加上现有 Seeed 设备</h2>
       </div>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {FAMILY.map(d => (
@@ -120,7 +125,7 @@ const startLinks = [
               <p class={`text-xs font-semibold m-0 ${d.kind === 'od' ? 'text-brand-deep' : 'text-muted'}`} data-en={KIND_LABEL[d.kind].en} data-zh={KIND_LABEL[d.kind].zh}>{KIND_LABEL[d.kind].zh}</p>
               <p class="font-display font-bold text-base leading-snug m-0 mt-1" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
               <p class="text-[0.95rem] text-ink/75 leading-relaxed mt-1.5 mb-0" data-en={d.desc.en} data-zh={d.desc.zh}>{d.desc.zh}</p>
-              {d.caption && <p class="text-xs text-muted mt-2 mb-0" data-en={`Image: ${d.caption.en}`} data-zh={`图：${d.caption.zh}`}>图：{d.caption.zh}</p>}
+              {d.caption && <p class="text-xs text-muted mt-2 mb-0" data-en={d.caption.en} data-zh={d.caption.zh}>{d.caption.zh}</p>}
             </div>
           </li>
         ))}
@@ -145,7 +150,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="max-w-3xl mb-8">
         <p class="eyebrow m-0 mb-2" data-en="What it records" data-zh="采集维度">采集维度</p>
-        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Four kinds of field data, screened where they are recorded" data-zh="四类野外数据，在采集点就地筛选">四类野外数据，在采集点就地筛选</h2>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Four types of field data, screened at the source before transmission" data-zh="四类野外数据，在采集现场先筛后传">四类野外数据，在采集现场先筛后传</h2>
       </div>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {SENSING.map(d => (
@@ -175,7 +180,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="max-w-3xl mb-10">
         <p class="eyebrow m-0 mb-2" data-en="Deployments" data-zh="场景">场景</p>
-        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Four field scenes" data-zh="四个野外场景">四个野外场景</h2>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Four typical deployment scenes" data-zh="四类典型布设场景">四类典型布设场景</h2>
         <p class="text-base text-muted leading-relaxed mt-2.5 mb-0" data-en={RENDER_NOTE.en} data-zh={RENDER_NOTE.zh}>{RENDER_NOTE.zh}</p>
       </div>
       <div class="space-y-14 lg:space-y-16">

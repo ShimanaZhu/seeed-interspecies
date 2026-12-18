@@ -17,26 +17,26 @@ export const DEMO_IDEAS = [
   {
     tag: 'Idea 1',
     part: { en: 'Low power', zh: '低功耗' },
-    title: 'Microamp-level sleep with three-stage wake-up: a physical trigger, an on-device AI check, then capture and report',
-    titleZh: '微安级休眠，三级唤醒：物理触发 → 端侧 AI 判断 → 抓拍上报',
+    title: 'Microamp-level sleep with three-stage wake-up: a physical trigger, an on-device AI check, then capture and report, so false triggers do not drain the battery',
+    titleZh: '微安级休眠，三级唤醒：物理触发 → 端侧 AI 复核 → 确认后抓拍上报，减少误触发耗电',
   },
   {
     tag: 'Idea 2',
     part: { en: 'On-device screening', zh: '端侧筛选' },
-    title: 'The built-in NPU screens sound and the pod’s WE2 chip screens images, so only valid events are stored and sent',
-    titleZh: '底座内置 NPU 筛声音，扩展舱的 WE2 芯片筛图像，只存只传有效事件',
+    title: 'The built-in NPU filters background noise and the pod’s WE2 chip screens out wind-triggered empty frames, so only valid events are stored and sent',
+    titleZh: '底座内置 NPU 过滤环境杂音，扩展舱的 WE2 芯片筛掉风吹草动造成的空拍，只存只传有效事件',
   },
   {
     tag: 'Idea 3',
     part: { en: 'Long range + fast close range', zh: '远近双速' },
-    title: 'One LR2021 radio: long-range LoRa for alerts, fast 2.4 GHz for images when someone comes close, and direct-to-satellite links',
-    titleZh: '一颗 LR2021：远距 LoRa 传告警，人或无人机靠近时 2.4 GHz 高速收原图，可直连卫星',
+    title: 'One LR2021 radio covers both range and speed: LoRa carries alerts across valleys, a direct satellite link backs up sites without a base station, and 2.4 GHz pulls full images and audio when a person or drone comes close',
+    titleZh: '一颗 LR2021 兼顾远近：跨山谷用 LoRa 传告警，无基站时直连卫星；人或无人机靠近时切到 2.4 GHz 高速取回原图与录音',
   },
   {
     tag: 'Idea 4',
     part: { en: 'Easy field upkeep', zh: '易运维' },
-    title: 'Configure by phone over NFC and Bluetooth without opening the case; collect data by hand or drone; data formats match research databases',
-    titleZh: '手机 NFC + 蓝牙配置，不开盖；手持或无人机收数；数据格式对齐科研数据库',
+    title: 'Upkeep without opening the case: wake by NFC, push sampling plans and models over Bluetooth, collect by hand or drone, and export in formats research databases accept',
+    titleZh: '不开盖运维：手机 NFC 唤醒、蓝牙下发采样计划与模型，手持或无人机近距收数，导出格式对齐科研数据库',
   },
 ];
 
@@ -46,22 +46,22 @@ export const FAMILY = [
     id: 'base', kind: 'od', imgKey: 'od-base',
     name: { en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
     desc: { en: 'Single-point collection. Hosts expansion pods. With a directional antenna it becomes a handheld or drone-mounted data collector.', zh: '单点采集；挂扩展舱的主机；换定向天线后手持或挂无人机收数。' },
-    caption: { en: 'Structural draft', zh: '结构过程稿' },
+    caption: { en: 'Structural design draft', zh: '结构设计示意' },
   },
   {
     id: 'pro', kind: 'od', imgKey: 'od-pro-tree',
     name: { en: 'Open Datalogger Pro', zh: 'Open Datalogger Pro 版' },
     desc: { en: 'The same core with built-in solar power, battery and GPS: a standalone station that needs no external power supply.', zh: '同一核心，自带太阳能、电池和 GPS，不外接电源的一体站。' },
-    caption: { en: '1:1 render, mounted on a tree trunk', zh: '1:1 渲染：装在树干高处' },
+    caption: { en: 'Mounted high on a trunk (1:1 render)', zh: '树干高处布设示意（1:1 渲染）' },
   },
   {
     id: 'pod', kind: 'od', imgKey: 'od-s2110',
     name: { en: 'S2110 expansion pod', zh: 'S2110 扩展舱' },
-    desc: { en: 'One waterproof enclosure in four configurations: vision, acoustic, hydroacoustic and power. When plugged into the base it reports its identity and calibration.', zh: '同一防水外壳，四种配置：视觉、声学、水声、电源。插上底座后自报身份和校准参数。' },
+    desc: { en: 'One waterproof enclosure in four configurations: vision, acoustic, hydroacoustic and power. Plug it into the base and it reports its identity and calibration automatically.', zh: '同一防水外壳支持视觉、声学、水声、电源四种配置；插上底座即自动识别身份并同步校准参数。' },
   },
   {
     id: 'p1pro', kind: 'seeed', imgKey: 'od-p1pro',
-    name: { en: 'SenseCAP P1-Pro relay', zh: 'SenseCAP P1-Pro 中继' },
+    name: { en: 'SenseCAP P1-Pro ridge radio relay', zh: 'SenseCAP P1-Pro 山脊无线中继' },
     desc: { en: 'Off-the-shelf solar node with relay firmware. Placed on a ridge, it listens all day and forwards LoRa signals.', zh: '现货太阳能节点，只刷固件。放在山脊，全天监听并转发 LoRa 信号。' },
   },
   {
@@ -76,7 +76,7 @@ export const FAMILY = [
   },
   {
     id: 'rk3576', kind: 'seeed', imgKey: 'od-rk3576',
-    name: { en: 'reComputer RK3576 base station', zh: 'reComputer RK3576 基站' },
+    name: { en: 'reComputer RK3576 edge base station', zh: 'reComputer RK3576 边缘汇聚基站' },
     desc: { en: 'Aggregates all data, re-checks events with open-source models, and connects to external platforms.', zh: '汇聚数据，运行开源模型复核，对接外部平台。' },
   },
 ];
@@ -143,8 +143,8 @@ export const SCENES = [
       { ...at(586, 514), en: 'Drone collecting images at close range', zh: '无人机近距收走原图' },
     ],
     notes: [
-      { en: 'Solar power and battery keep it running without an external power box.', zh: '太阳能和电池可自持，不拉外置电源箱。' },
-      { en: 'Alerts travel through the ridge relay to the base station; a drone collects the full-resolution images.', zh: '告警经山脊中继送到基站；无人机收走原图。' },
+      { en: 'Built-in solar and battery keep the Pro running with no external power box.', zh: 'Pro 版自带太阳能与电池即可自持，不用外拉电源箱。' },
+      { en: 'Alerts hop through the ridge relay to the base station; a drone collects the full-resolution images up close.', zh: '告警经山脊中继送回基站，完整原图由无人机近距收走。' },
     ],
   },
   {
@@ -159,7 +159,7 @@ export const SCENES = [
       { ...at(959, 698), en: 'Hydrophone', zh: '水听器' },
     ],
     notes: [
-      { en: 'Continuous underwater recording draws more power than the built-in solar of the Pro can supply, so an external 24 V solar box powers it through the S2110 power configuration; 24 V never enters the base.', zh: '连续水声采集超出 Pro 版自带太阳能的承载，由外置 24 V 太阳能箱经 S2110 电源配置供电，24 V 不进底座。' },
+      { en: 'Continuous underwater recording needs more power than the Pro’s built-in solar provides, so an external 24 V solar box feeds it through the S2110 power configuration, which steps the voltage down; 24 V never enters the base.', zh: '连续水声监测功耗较高，改由外置 24 V 太阳能箱经 S2110 电源配置降压供电，24 V 不进底座。' },
       { en: 'If external power fails, the base’s small battery sends a power-loss alert.', zh: '外电中断时，底座小电池发断电告警。' },
       { en: 'Cetacean events go out over LoRa or satellite; a patrol boat collects the raw recordings when it comes close.', zh: '鲸豚事件经 LoRa 或卫星发出；巡逻船靠近时收走原始录音。' },
     ],
@@ -176,7 +176,7 @@ export const SCENES = [
       { ...at(1023, 697), en: 'Dissolved-oxygen probe', zh: '溶解氧探头' },
     ],
     notes: [
-      { en: 'No new base needed. With mains or a large solar supply, reCamera handles round-the-clock video analysis; S2100 reads the dissolved-oxygen probe.', zh: '不用新底座。有市电或大太阳能处，reCamera 承担 24 小时视频分析；S2100 接溶解氧探头。' },
+      { en: 'Where mains or large solar power is available, the existing reCamera runs continuous video analysis and an S2100 reads the dissolved-oxygen probe; no new base is needed.', zh: '有市电或大太阳能时，直接用现有 reCamera 做全天视频分析，S2100 采集溶解氧，不需要新底座。' },
       { en: 'reCamera connects over Ethernet or Wi-Fi and S2100 over LoRa; both feed the RK3576 base station, then EarthRanger or an operations dashboard.', zh: 'reCamera 走网线或 Wi-Fi，S2100 走 LoRa，汇聚到 RK3576 基站，进 EarthRanger 或业务看板。' },
     ],
   },
@@ -194,8 +194,8 @@ export const SCENES = [
       { ...at(1077, 572), en: 'Non-standard research probe', zh: '非标科研探头' },
     ],
     notes: [
-      { en: 'Shaded, sub-zero points use S2100; points with non-standard probes use the Base with an external solar box.', zh: '无光照、零下点位用 S2100；非标探头点位用基础版 + 外置太阳能箱。' },
-      { en: 'University probes connect through the S2110 power configuration, which converts the protocol, so the base firmware stays unchanged.', zh: '高校非标探头经 S2110 电源配置做协议转换后接基础版，底座固件不改。' },
+      { en: 'Shaded, sub-zero sites use primary-battery S2100 nodes.', zh: '背阴和严寒点位用一次性电池供电的 S2100。' },
+      { en: 'Non-standard research probes connect to the Base, powered by an external solar box, through the S2110 power configuration, which converts the protocol; the base firmware stays unchanged.', zh: '非标科研探头接基础版，由外置太阳能箱供电，经 S2110 电源配置完成协议转换，底座固件不用改。' },
       { en: 'Everything reports to the ridge relay, which holds downlink settings for the S2100.', zh: '都上报到山脊的 P1-Pro 中继，中继替 S2100 暂存下行参数。' },
     ],
   },
