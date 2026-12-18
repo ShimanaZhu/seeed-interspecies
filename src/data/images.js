@@ -32,6 +32,19 @@ import interspeciesLogo from '../assets/logos/interspecies-internet.png';
 import dinaLogo from '../assets/logos/dina-lab.png';
 import sensorStripBanner from '../assets/images/sensor-strip-banner.jpg';
 import demoArchitecture from '../assets/images/demo-architecture.png';
+// Open Datalogger (v28 plan): unlabeled 1:1 renders and product photos
+import odSceneForest from '../assets/images/od-scene-forest.jpg';
+import odSceneCoast from '../assets/images/od-scene-coast.jpg';
+import odSceneWetland from '../assets/images/od-scene-wetland.jpg';
+import odSceneCold from '../assets/images/od-scene-cold.jpg';
+import odPodConfigs from '../assets/images/od-pod-configs.jpg';
+import odBase from '../assets/images/od-base.jpg';
+import odProTree from '../assets/images/od-pro-tree.jpg';
+import odS2110 from '../assets/images/od-s2110.jpg';
+import odP1pro from '../assets/images/od-p1pro.jpg';
+import odS2100 from '../assets/images/od-s2100.jpg';
+import odRecamera from '../assets/images/od-recamera.jpg';
+import odRk3576 from '../assets/images/od-rk3576.jpg';
 import groveSensorsRow from '../assets/images/grove-sensors-row.png';
 
 export const ASSETS = {
@@ -39,6 +52,19 @@ export const ASSETS = {
   'lucy': lucyPhoto,
   'sensor-strip-banner': sensorStripBanner,
   'demo-architecture': demoArchitecture,
+  // Open Datalogger hardware page
+  'od-scene-forest': odSceneForest,
+  'od-scene-coast': odSceneCoast,
+  'od-scene-wetland': odSceneWetland,
+  'od-scene-cold': odSceneCold,
+  'od-pod-configs': odPodConfigs,
+  'od-base': odBase,
+  'od-pro-tree': odProTree,
+  'od-s2110': odS2110,
+  'od-p1pro': odP1pro,
+  'od-s2100': odS2100,
+  'od-recamera': odRecamera,
+  'od-rk3576': odRk3576,
   'grove-sensors-row': groveSensorsRow,
 
   'card-1-identification': card1,
