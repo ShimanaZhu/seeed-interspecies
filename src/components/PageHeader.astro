@@ -17,6 +17,7 @@
  */
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../data/images.js';
+import FigMarkers from './FigMarkers.astro';
 
 const {
   variant = 'tab',
@@ -57,9 +58,7 @@ const shownStats = stats.slice(0, 3);
         <figure class="split-fig m-0">
           <div class="relative">
             <Picture src={img} alt={Astro.props.photoAlt || ''} widths={[800, 1200, 1600]} sizes="(min-width: 1024px) 760px, 100vw" formats={['webp']} quality={88} loading="eager" fetchpriority="high" class="w-full h-auto block" />
-            {markers.map(m => (
-              <span class="fig-marker" style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true">{m.n}</span>
-            ))}
+            <FigMarkers markers={markers} />
           </div>
           {Astro.props.photoCaption && <figcaption class="mt-2 text-sm text-muted" data-en={Astro.props.photoCaption.en} data-zh={Astro.props.photoCaption.zh}>{Astro.props.photoCaption.zh}</figcaption>}
         </figure>
