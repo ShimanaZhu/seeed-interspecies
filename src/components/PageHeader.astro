@@ -13,6 +13,7 @@
  *   crumbs:  [{ href?, en, zh }]
  *   stats:   [{ value, en, zh, href? }] (max 3) — values must come from src/data/derived.js
  *   photo:   ASSETS key
+ *   titleHtml: split variant only — title strings contain trusted inline markup (<br>, nowrap spans) for line breaks
  */
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../data/images.js';
@@ -28,6 +29,7 @@ const {
   photo,
   photoPosition = 'center',
   markers = [],
+  titleHtml = false,
 } = Astro.props;
 
 const isHero = variant === 'hero';
@@ -41,7 +43,11 @@ const shownStats = stats.slice(0, 3);
     <div class="split-grid max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
       <div class="split-text">
         {eyebrow && <p class="eyebrow m-0 mb-4" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
-        <h1 class="font-serif text-[2.1rem] sm:text-[2.9rem] font-bold text-ink leading-[1.15] m-0" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+        {titleHtml ? (
+          <h1 class="font-serif text-[2.1rem] sm:text-[2.9rem] font-bold text-ink leading-[1.15] m-0" data-en={title.en} data-zh={title.zh} set:html={title.zh} />
+        ) : (
+          <h1 class="font-serif text-[2.1rem] sm:text-[2.9rem] font-bold text-ink leading-[1.15] m-0" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+        )}
         {lead && <p class="text-base sm:text-lg text-ink/75 leading-relaxed mt-5 mb-0" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
         <slot />
       </div>
