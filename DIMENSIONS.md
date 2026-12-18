@@ -51,6 +51,7 @@
 ## 维护
 
 - 新增转化按钮：在元素上加 `data-odl-cta="唯一id"` 即可，无需改 JS。
+- 硬件页分区顺序：`top` → `design`（页头四点）→ `family`（产品组成）→ `sensing`（采集维度）→ `scenes`（四个场景）→ `link`（传输与运维）→ `progress` → `mission-pack` → `open-source`（开源与数据标准）→ `start`。新增分区没有新增 `cta_id`。
 - 新增分区：给 `<section>` 加 `id`，并把 id 加进 `analytics.js` 的 `SECTION_IDS`（顺序即 `section_index`）。多页版同一个 id 会出现在不同页面（如 `projects` 既是首页第 02 步，也是项目页的地图区），按 `content_group` 区分页面。
 - 看板取数脚本：`fetch_traffic.py`（同一目录的 `traffic-data.json` 供 `index.html` 渲染）。
 

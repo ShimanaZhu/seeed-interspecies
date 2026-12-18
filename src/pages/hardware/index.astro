@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, FAMILY, CHOOSE, SENSING, POD_CONFIGS, SCENES, LINKS, ROLES, STEPS, LINEAGE, DATA_STANDARDS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
@@ -16,20 +16,20 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
-// Which part of the exploded diagram each design idea refers to (labels as printed on the diagram).
-const IDEA_PARTS = [
-  { en: 'Axis 1 · Top RF expansion', zh: 'Axis 1 · 顶部射频扩展' },
-  { en: 'Axis 3 · Bottom Grove sensor pods', zh: 'Axis 3 · 底部 Grove 传感器仓' },
-  { en: 'Front bezel + Axis 2 · Rear battery', zh: '前盖 + Axis 2 · 背部电池' },
+// Numbered callouts on the forest-trail render (percent of the image), matching DEMO_IDEAS 1–4:
+// 1 Pro unit (sleeps, wakes on events) · 2 vision pod (on-device screening) · 3 ridge relay (long range) · 4 drone (close-range collection).
+const MARKERS = [
+  { n: 1, x: 63.5, y: 40.7 },
+  { n: 2, x: 58.9, y: 58.3 },
+  { n: 3, x: 26.7, y: 35.3 },
+  { n: 4, x: 39.1, y: 59.8 },
 ];
 
-// Numbered callouts on the exploded diagram (percent of the image), matching DEMO_IDEAS 1–3.
-const MARKERS = [
-  { n: 1, x: 54, y: 30 },  // top SMA bulkheads + LoRa mast antenna
-  { n: 2, x: 80, y: 47 },  // Grove sensor pods
-  { n: 3, x: 14, y: 57 },  // solar front bezel
-  { n: 3, x: 52, y: 66 },  // swappable battery backpack
-];
+const KIND_LABEL = {
+  od: { en: 'Open Datalogger · in design', zh: 'Open Datalogger · 设计中' },
+  seeed: { en: 'Existing Seeed device', zh: '现有设备' },
+};
+const RENDER_NOTE = { en: 'Rendered 1:1 from real device dimensions.', zh: '按设备真实尺寸 1:1 渲染。' };
 
 // Split "Name — description" (data text verbatim) into a title and a caption.
 const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
@@ -78,29 +78,193 @@ const startLinks = [
   <PageHeader
     variant="split"
     eyebrow={{ en: '01 · Hardware', zh: '01 · 硬件' }}
-    title={{ en: 'Open Datalogger: open-source data-collection hardware for field research', zh: 'Open Datalogger：给野外科研用的开源数据采集硬件' }}
+    title={{ en: 'Open Datalogger: an open-source field datalogger', zh: 'Open Datalogger：开源野外数据记录器' }}
     lead={{
-      en: 'Open hardware & edge-AI datalogger platform for wildlife research, conservation, and interspecies understanding.',
-      zh: '面向动物研究、生态保护与跨物种理解的开源硬件与边缘 AI 数据采集平台。',
+      en: 'An open-source datalogger base built on the nRF54LM20B microcontroller and the LR2021 radio. Combined with expansion pods and existing Seeed devices, it covers terrestrial acoustics, underwater acoustics, camera capture, and weather and water monitoring.',
+      zh: '开源野外数据记录器底座，主控 nRF54LM20B，无线 LR2021。与扩展舱和现有 Seeed 设备组合，覆盖陆地声学、水下声学、视觉抓拍、气象与水质四类监测。',
     }}
     actions={[{ href: href('/docs/quick-start/'), en: '30-min quick start', zh: '30 分钟上手', cta: 'hardware_quick_start' }]}
-    photo="demo-architecture"
-    photoAlt="Open Datalogger modular hardware exploded diagram featuring Top LoRa LR2021 RF expansion, Rear battery backpack, and Bottom plug-and-play Grove sensor pods"
-    photoCaption={{ en: 'Open Datalogger Three-Axis Modular Exploded Architecture', zh: 'Open Datalogger 三轴模块化硬件拆解图' }}
+    photo="od-scene-forest"
+    photoAlt="1:1 render of a forest wildlife trail: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay on the ridge, and a drone collecting data"
+    photoCaption={{ en: `Forest wildlife trail. ${RENDER_NOTE.en}`, zh: `深山兽道场景。${RENDER_NOTE.zh}` }}
     markers={MARKERS}
   >
+    <p class="text-sm text-muted leading-relaxed mt-4 mb-0" data-en="The hardware is in design and has not yet been tested on prototypes." data-zh="硬件处于设计阶段，尚未在样机上实测。">硬件处于设计阶段，尚未在样机上实测。</p>
     <ol slot="notes" id="design" class="callout-list">
       {DEMO_IDEAS.map((item, i) => (
         <li>
           <span class="callout-num" aria-hidden="true">{i + 1}</span>
           <span>
-            <span class="block text-sm font-semibold text-brand-deep" data-en={IDEA_PARTS[i].en} data-zh={IDEA_PARTS[i].zh}>{IDEA_PARTS[i].zh}</span>
+            <span class="block text-sm font-semibold text-brand-deep" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
             <span class="block text-base text-ink leading-snug mt-0.5" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</span>
           </span>
         </li>
       ))}
     </ol>
   </PageHeader>
+
+  <!-- Device family: Open Datalogger base / Pro / S2110 pod + existing Seeed devices -->
+  <section id="family" class="bg-band-light py-16 sm:py-20 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="max-w-3xl mb-8">
+        <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Two versions of the base, one expansion pod, and the Seeed devices around them" data-zh="底座两个版本、一个扩展舱，以及围绕它们的现有设备">底座两个版本、一个扩展舱，以及围绕它们的现有设备</h2>
+      </div>
+      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {FAMILY.map(d => (
+          <li class="hw-tile">
+            <div class="od-media">
+              <Picture src={ASSETS[d.imgKey]} alt={d.caption ? `${d.name.en} (${d.caption.en})` : d.name.en} widths={[400, 640]} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
+            </div>
+            <div class="p-4 sm:p-5">
+              <p class={`text-xs font-semibold m-0 ${d.kind === 'od' ? 'text-brand-deep' : 'text-muted'}`} data-en={KIND_LABEL[d.kind].en} data-zh={KIND_LABEL[d.kind].zh}>{KIND_LABEL[d.kind].zh}</p>
+              <p class="font-display font-bold text-base leading-snug m-0 mt-1" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
+              <p class="text-[0.95rem] text-ink/75 leading-relaxed mt-1.5 mb-0" data-en={d.desc.en} data-zh={d.desc.zh}>{d.desc.zh}</p>
+              {d.caption && <p class="text-xs text-muted mt-2 mb-0" data-en={`Image: ${d.caption.en}`} data-zh={`图：${d.caption.zh}`}>图：{d.caption.zh}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="text-base font-bold text-brand-deep m-0 mt-12 mb-3" data-en="Which device for which site" data-zh="按站点选设备">按站点选设备</h3>
+      <div class="overflow-x-auto">
+        <table class="od-table">
+          <thead><tr><th scope="col" data-en="Site" data-zh="站点">站点</th><th scope="col" data-en="Use" data-zh="选用">选用</th></tr></thead>
+          <tbody>
+            {CHOOSE.map(r => (
+              <tr><td data-en={r.site.en} data-zh={r.site.zh}>{r.site.zh}</td><td class="font-semibold" data-en={r.pick.en} data-zh={r.pick.zh}>{r.pick.zh}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four sensing dimensions + the S2110 pod configurations -->
+  <section id="sensing" class="bg-band-white py-16 sm:py-20 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="max-w-3xl mb-8">
+        <p class="eyebrow m-0 mb-2" data-en="What it records" data-zh="采集维度">采集维度</p>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Four kinds of field data, screened where they are recorded" data-zh="四类野外数据，在采集点就地筛选">四类野外数据，在采集点就地筛选</h2>
+      </div>
+      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {SENSING.map(d => (
+          <li class="od-card">
+            <p class="font-display font-bold text-lg text-ink leading-snug m-0" data-en={d.title.en} data-zh={d.title.zh}>{d.title.zh}</p>
+            <dl class="od-dl">
+              <dt data-en="Records" data-zh="采什么">采什么</dt><dd data-en={d.what.en} data-zh={d.what.zh}>{d.what.zh}</dd>
+              <dt data-en="Screening" data-zh="怎么筛选">怎么筛选</dt><dd data-en={d.screen.en} data-zh={d.screen.zh}>{d.screen.zh}</dd>
+              <dt data-en="Hardware" data-zh="硬件">硬件</dt><dd data-en={d.hw.en} data-zh={d.hw.zh}>{d.hw.zh}</dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
+
+      <figure class="m-0 mt-12 rounded-2xl border border-line bg-[#eef0f1] overflow-hidden">
+        <Picture src={ASSETS['od-pod-configs']} alt="1:1 render of the S2110 expansion pod in four configurations: power, vision, acoustic and hydroacoustic" widths={[800, 1200, 1420]} sizes="(min-width: 1280px) 1200px, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
+        <ol class="od-pod-labels list-none m-0 px-2 pb-3">
+          {POD_CONFIGS.map(c => <li data-en={c.en} data-zh={c.zh}>{c.zh}</li>)}
+        </ol>
+      </figure>
+      <p class="text-sm text-muted mt-2 mb-0" data-en={`S2110 expansion pod in four configurations: the same enclosure with a different lid and sensor head for each use. ${RENDER_NOTE.en}`} data-zh={`S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。${RENDER_NOTE.zh}`}>S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。{RENDER_NOTE.zh}</p>
+    </div>
+  </section>
+
+  <!-- Four deployment scenes on 1:1 renders -->
+  <section id="scenes" class="bg-band-sky py-16 sm:py-20 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="max-w-3xl mb-10">
+        <p class="eyebrow m-0 mb-2" data-en="Deployments" data-zh="场景">场景</p>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Four field scenes" data-zh="四个野外场景">四个野外场景</h2>
+        <p class="text-base text-muted leading-relaxed mt-2.5 mb-0" data-en={RENDER_NOTE.en} data-zh={RENDER_NOTE.zh}>{RENDER_NOTE.zh}</p>
+      </div>
+      <div class="space-y-14 lg:space-y-16">
+        {SCENES.map((sc, i) => (
+          <article id={`scene-${sc.id}`} class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <figure class={`m-0 lg:col-span-7 ${i % 2 ? 'lg:order-2' : ''}`}>
+              <div class="relative rounded-2xl overflow-hidden bg-[#e6e8ea]">
+                <Picture src={ASSETS[sc.imgKey]} alt={`${sc.title.en}: ${sc.markers.map(m => m.en).join('; ')}`} widths={[640, 960, 1500]} sizes="(min-width: 1024px) 720px, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
+                {sc.markers.map((m, k) => (
+                  <span class="fig-marker" style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true">{k + 1}</span>
+                ))}
+              </div>
+            </figure>
+            <div class="lg:col-span-5">
+              <p class="text-xs font-semibold text-brand-deep m-0" data-en={sc.setup.en} data-zh={sc.setup.zh}>{sc.setup.zh}</p>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-ink leading-snug m-0 mt-1" data-en={sc.title.en} data-zh={sc.title.zh}>{sc.title.zh}</h3>
+              <ol class="callout-list callout-list--sm mt-4">
+                {sc.markers.map((m, k) => (
+                  <li>
+                    <span class="callout-num" aria-hidden="true">{k + 1}</span>
+                    <span class="text-[0.95rem] text-ink leading-snug" data-en={m.en} data-zh={m.zh}>{m.zh}</span>
+                  </li>
+                ))}
+              </ol>
+              <div class="mt-4 space-y-2">
+                {sc.notes.map(n => <p class="text-[0.95rem] text-ink/75 leading-relaxed m-0" data-en={n.en} data-zh={n.zh}>{n.zh}</p>)}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Transmission, network roles, install-to-data steps -->
+  <section id="link" class="bg-band-white py-16 sm:py-20 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="max-w-3xl mb-8">
+        <p class="eyebrow m-0 mb-2" data-en="Transmission and upkeep" data-zh="传输与运维">传输与运维</p>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Alerts travel far, full data is collected up close" data-zh="告警走远距，原始数据近距收">告警走远距，原始数据近距收</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="od-table">
+          <thead><tr>
+            <th scope="col" data-en="Link" data-zh="链路">链路</th>
+            <th scope="col" data-en="When it reaches" data-zh="覆盖">覆盖</th>
+            <th scope="col" data-en="What it carries" data-zh="传什么">传什么</th>
+          </tr></thead>
+          <tbody>
+            {LINKS.map(r => (
+              <tr>
+                <td class="font-semibold" data-en={r.link.en} data-zh={r.link.zh}>{r.link.zh}</td>
+                <td data-en={r.reach.en} data-zh={r.reach.zh}>{r.reach.zh}</td>
+                <td data-en={r.carries.en} data-zh={r.carries.zh}>{r.carries.zh}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 mt-12">
+        <div>
+          <h3 class="text-base font-bold text-brand-deep m-0 mb-3" data-en="Network roles" data-zh="组网角色">组网角色</h3>
+          <dl class="od-roles m-0">
+            {ROLES.map(r => (
+              <div>
+                <dt class="font-display font-bold text-ink" data-en={r.name.en} data-zh={r.name.zh}>{r.name.zh}</dt>
+                <dd class="m-0 mt-1 text-[0.95rem] text-ink/75 leading-relaxed" data-en={r.desc.en} data-zh={r.desc.zh}>{r.desc.zh}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-brand-deep m-0 mb-3" data-en="From installation to data" data-zh="从安装到收数">从安装到收数</h3>
+          <ol class="callout-list">
+            {STEPS.map((st, k) => (
+              <li>
+                <span class="callout-num" aria-hidden="true">{k + 1}</span>
+                <span>
+                  <span class="block font-display font-bold text-ink" data-en={st.title.en} data-zh={st.title.zh}>{st.title.zh}</span>
+                  <span class="block text-[0.95rem] text-ink/75 leading-relaxed mt-0.5" data-en={st.desc.en} data-zh={st.desc.zh}>{st.desc.zh}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Working on now (photos of the hardware in use) / coming next (roadmap) -->
   <section id="progress" class="bg-band-green py-16 sm:py-20">
@@ -191,6 +355,27 @@ const startLinks = [
             </div>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Open-source lineage and data standards -->
+  <section id="open-source" class="bg-band-light py-16 sm:py-20 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="max-w-3xl mb-8">
+        <p class="eyebrow m-0 mb-2" data-en="Open source and data standards" data-zh="开源与数据标准">开源与数据标准</p>
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Built on open projects, exported in open formats" data-zh="借鉴开源项目，按开放格式导出">借鉴开源项目，按开放格式导出</h2>
+        <p class="text-base text-muted leading-relaxed mt-2.5 mb-0" data-en={DATA_STANDARDS.en} data-zh={DATA_STANDARDS.zh}>{DATA_STANDARDS.zh}</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="od-table">
+          <thead><tr><th scope="col" data-en="Project" data-zh="项目">项目</th><th scope="col" data-en="What we draw on" data-zh="借鉴的部分">借鉴的部分</th></tr></thead>
+          <tbody>
+            {LINEAGE.map(r => (
+              <tr><td class="font-semibold whitespace-nowrap">{r.name}</td><td data-en={r.learned.en} data-zh={r.learned.zh}>{r.learned.zh}</td></tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
