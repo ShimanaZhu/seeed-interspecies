@@ -1,26 +1,200 @@
 /**
  * Open Datalogger hardware facts (Home + Hardware page).
- * DEMO_IDEAS   — three design ideas shown under the exploded diagram
+ * Source: internal plan "跨物种 Open Datalogger 方案" v28 (2026-12-18). Public copy is qualitative only:
+ * performance figures in that plan are design values not yet measured on prototypes, so none are shown here.
+ * DEMO_IDEAS    — four design points (header callouts on the forest-trail render; home step 01)
+ * FAMILY        — the devices that make up a deployment
+ * SENSING       — four sensing dimensions
+ * POD_CONFIGS   — S2110 expansion pod configurations, left to right on the render
+ * SCENES        — four deployment scenes; markers are % positions on the 1:1 renders
+ * LINKS / STEPS — transmission links, install-to-data steps
+ * OPEN_PROJECTS / DATA_TARGETS — open-source projects we draw on, data standards and platforms
  * AVAILABLE_NOW — modules and kits being worked on now (shown as "Working On Now")
- * COMING_NEXT  — work in progress
+ * COMING_NEXT   — work in progress
  */
 export const DEMO_IDEAS = [
   {
     tag: 'Idea 1',
-    title: 'Wireless telemetry via LoRa LR2021 — saving scientists hours of SD-card retrieval',
-    titleZh: '用 LoRa LR2021 无线传输，省去科学家翻山导卡的时间',
+    short: { en: 'Microamp-level sleep; on-device AI confirms each trigger', zh: '微安级休眠，触发后由端侧 AI 复核' },
+    part: { en: 'Low power', zh: '低功耗' },
+    title: 'Microamp-level sleep with three-stage wake-up: a physical trigger, an on-device AI check, then capture and report, so false triggers do not drain the battery',
+    titleZh: '微安级休眠，三级唤醒：物理触发 → 端侧 AI 复核 → 确认后抓拍上报，减少误触发耗电',
   },
   {
     tag: 'Idea 2',
-    title: 'Plug-and-play Grove interface to connect diverse field sensors effortlessly',
-    titleZh: '配置 Plug-and-Play 模式，自由连接各类 Grove 传感器',
+    short: { en: 'Noise and empty frames filtered on device; only events kept', zh: '端侧滤掉杂音和空拍，只存只传有效事件' },
+    part: { en: 'On-device screening', zh: '端侧筛选' },
+    title: 'The built-in NPU filters background noise and the pod’s WE2 chip screens out wind-triggered empty frames, so only valid events are stored and sent',
+    titleZh: '底座内置 NPU 过滤环境杂音，扩展舱的 WE2 芯片筛掉风吹草动造成的空拍，只存只传有效事件',
   },
   {
     tag: 'Idea 3',
-    title: 'Solar front bezel + swappable battery backpack built for long-term fieldwork',
-    titleZh: '单晶太阳能前盖 + 电池背夹，适配长期野外自治运行',
+    short: { en: 'LoRa sends alerts far; 2.4 GHz pulls full files up close', zh: '远距 LoRa 传告警，近距 2.4 GHz 取原图' },
+    part: { en: 'Long range + fast close range', zh: '远近双速' },
+    title: 'One LR2021 radio covers both range and speed: LoRa carries alerts across valleys, a direct satellite link backs up sites without a base station, and 2.4 GHz pulls full images and audio when a person or drone comes close',
+    titleZh: '一颗 LR2021 兼顾远近：跨山谷用 LoRa 传告警，无基站时直连卫星；人或无人机靠近时切到 2.4 GHz 高速取回原图与录音',
+  },
+  {
+    tag: 'Idea 4',
+    short: { en: 'Set up by phone over NFC and Bluetooth; the case stays closed', zh: '手机 NFC 加蓝牙配置，不开盖运维' },
+    part: { en: 'Easy field upkeep', zh: '易运维' },
+    title: 'Upkeep without opening the case: wake by NFC, push sampling plans and models over Bluetooth, collect by hand or drone, and export in formats research databases accept',
+    titleZh: '不开盖运维：手机 NFC 唤醒、蓝牙下发采样计划与模型，手持或无人机近距收数，导出格式对齐科研数据库',
   },
 ];
+
+// kind: 'od' = Open Datalogger hardware in design; 'seeed' = existing Seeed device it works with.
+export const FAMILY = [
+  {
+    id: 'base', line: { en: 'Single-point collection that hosts pods; also a handheld or drone collector.', zh: '单点采集主机，挂扩展舱；也可手持或挂无人机收数。' }, kind: 'od', imgKey: 'od-base',
+    name: { en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
+    desc: { en: 'Single-point collection. Hosts expansion pods. With a directional antenna it becomes a handheld or drone-mounted data collector.', zh: '单点采集；挂扩展舱的主机；换定向天线后手持或挂无人机收数。' },
+    caption: { en: 'Structural design draft', zh: '结构设计示意' },
+  },
+  {
+    id: 'pro', line: { en: 'A standalone station with its own solar, battery and GPS.', zh: '自带太阳能、电池和 GPS 的一体站。' }, kind: 'od', imgKey: 'od-pro-tree',
+    name: { en: 'Open Datalogger Pro', zh: 'Open Datalogger Pro 版' },
+    desc: { en: 'The same core with built-in solar power, battery and GPS: a standalone station that needs no external power supply.', zh: '同一核心，自带太阳能、电池和 GPS，不外接电源的一体站。' },
+    caption: { en: 'Mounted high on a trunk (1:1 render)', zh: '树干高处布设示意（1:1 渲染）' },
+  },
+  {
+    id: 'pod', line: { en: 'One waterproof enclosure, four configurations, identified on plug-in.', zh: '一个防水外壳，四种配置，插上即识别。' }, kind: 'od', imgKey: 'od-s2110',
+    name: { en: 'S2110 expansion pod', zh: 'S2110 扩展舱' },
+    desc: { en: 'One waterproof enclosure in four configurations: vision, acoustic, hydroacoustic and power. Plug it into the base and it reports its identity and calibration automatically.', zh: '同一防水外壳支持视觉、声学、水声、电源四种配置；插上底座即自动识别身份并同步校准参数。' },
+  },
+  {
+    id: 'p1pro', line: { en: 'Forwards LoRa signals from a sunny ridge.', zh: '在向阳山脊转发 LoRa 信号。' }, kind: 'seeed', imgKey: 'od-p1pro',
+    name: { en: 'SenseCAP P1-Pro ridge radio relay', zh: 'SenseCAP P1-Pro 山脊无线中继' },
+    desc: { en: 'Off-the-shelf solar node with relay firmware. Placed on a ridge, it listens all day and forwards LoRa signals.', zh: '现货太阳能节点，只刷固件。放在山脊，全天监听并转发 LoRa 信号。' },
+  },
+  {
+    id: 's2100', line: { en: 'Primary battery, for shaded and freezing sites.', zh: '一次性电池，用于背阴和严寒点位。' }, kind: 'seeed', imgKey: 'od-s2100',
+    name: { en: 'SenseCAP S2100 data logger', zh: 'SenseCAP S2100 数据记录器' },
+    desc: { en: 'Runs on a primary battery and connects industrial probes. For sites with no sunlight or extreme cold.', zh: '一次性电池供电，接工业探头。用于无光照和极寒点位。' },
+  },
+  {
+    id: 'recamera', line: { en: 'Round-the-clock video AI where power is available.', zh: '有市电或大太阳能处做全天视频 AI。' }, kind: 'seeed', imgKey: 'od-recamera',
+    name: { en: 'reCamera', zh: 'reCamera' },
+    desc: { en: 'Round-the-clock video AI where mains power or a large solar supply is available.', zh: '有市电或大太阳能处，做 24 小时视频 AI。' },
+  },
+  {
+    id: 'rk3576', line: { en: 'Aggregates data and connects external platforms.', zh: '汇聚数据，对接外部平台。' }, kind: 'seeed', imgKey: 'od-rk3576',
+    name: { en: 'reComputer RK3576 edge base station', zh: 'reComputer RK3576 边缘汇聚基站' },
+    desc: { en: 'Aggregates all data, re-checks events with open-source models, and connects to external platforms.', zh: '汇聚数据，运行开源模型复核，对接外部平台。' },
+  },
+];
+
+export const SENSING = [
+  {
+    id: 'land-acoustic',
+    title: { en: 'Terrestrial acoustics', zh: '陆地声学' },
+    what: { en: 'Calls of birds, frogs and bats, including bat ultrasound', zh: '鸟、蛙、蝙蝠的叫声，包括蝙蝠超声' },
+    screen: { en: 'The base’s NPU recognises target calls, keeps only valid clips and sends species events', zh: '底座 NPU 识别目标叫声，只存有效片段，只发物种事件' },
+  },
+  {
+    id: 'hydroacoustic',
+    title: { en: 'Underwater acoustics and ultrasound', zh: '水下声学与超声' },
+    what: { en: 'Orca and dolphin calls, whistles and echolocation', zh: '虎鲸、海豚的叫声、哨音和回声定位' },
+    screen: { en: 'The signal is digitised in a waterproof pod next to the hydrophone; the pod’s WE2 chip recognises cetacean events', zh: '信号在水听器旁的防水舱内数字化，扩展舱的 WE2 芯片识别鲸豚事件' },
+  },
+  {
+    id: 'vision',
+    title: { en: 'Camera capture', zh: '视觉抓拍' },
+    what: { en: 'Mammals and poachers, with infrared fill light for night shots', zh: '哺乳动物、盗猎人员，红外补光夜拍' },
+    screen: { en: 'Infrared trigger → WE2 recognition → capture, so frames triggered by wind and moving grass are filtered out', zh: '红外感应 → WE2 识别 → 抓拍，过滤风吹草动造成的空拍' },
+  },
+  {
+    id: 'weather-water',
+    title: { en: 'Weather and water quality', zh: '气象与水质' },
+    what: { en: 'Weather, soil and water quality (dissolved oxygen, pH, salinity) on a schedule', zh: '气象、土壤、水质（溶解氧、pH、盐度），定时采集' },
+    screen: { en: 'No AI needed; readings are reported directly', zh: '无需 AI，直接上报' },
+  },
+];
+
+export const POD_CONFIGS = [
+  { en: 'Power', zh: '电源配置' },
+  { en: 'Vision', zh: '视觉配置' },
+  { en: 'Acoustic', zh: '声学配置' },
+  { en: 'Hydroacoustic', zh: '水声配置' },
+];
+
+// Marker positions: anchor pixels from the Blender render metadata (1500 × 860) as percentages.
+const at = (x, y) => ({ x: +(x / 15).toFixed(1), y: +(y / 8.6).toFixed(1) });
+
+export const SCENES = [
+  {
+    id: 'forest-trail', imgKey: 'od-scene-forest',
+    title: { en: 'Forest wildlife trail', zh: '深山兽道' },
+    setup: { en: 'Open Datalogger Pro', zh: 'Pro 版' },
+    markers: [
+      { ...at(953, 350), en: 'Pro unit high on the trunk, solar panel facing the sky', zh: 'Pro 版主机抱在树干高处，太阳能板朝天' },
+      { ...at(883, 501), en: 'S2110 vision configuration, cabled down to trail height', zh: 'S2110 视觉配置，用线缆放到兽道高度' },
+      { ...at(1038, 580), en: 'S2110 acoustic configuration (optional)', zh: 'S2110 声学配置（可选）' },
+      { ...at(400, 304), en: 'P1-Pro relay on the ridge', zh: '山脊上的 P1-Pro 中继' },
+      { ...at(586, 514), en: 'Drone collecting images at close range', zh: '无人机近距收走原图' },
+    ],
+    summary: { en: 'The Pro runs on its own solar on the trunk; a vision pod watches the trail and a drone collects images.', zh: 'Pro 版抱树自持，视觉舱守兽道，无人机近距收图。' },
+  },
+  {
+    id: 'coastal-hydro', imgKey: 'od-scene-coast',
+    title: { en: 'Coastal whale and dolphin acoustics', zh: '海岸鲸豚水声' },
+    setup: { en: 'Open Datalogger Base + external solar box', zh: '基础版 + 外置太阳能箱' },
+    markers: [
+      { ...at(491, 209), en: 'External 24 V solar box', zh: '外置 24 V 太阳能箱' },
+      { ...at(669, 407), en: 'S2110 power configuration', zh: 'S2110 电源配置' },
+      { ...at(840, 362), en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
+      { ...at(1026, 435), en: 'S2110 hydroacoustic configuration', zh: 'S2110 水声配置' },
+      { ...at(959, 698), en: 'Hydrophone', zh: '水听器' },
+    ],
+    summary: { en: 'An external solar box powers it; the pod detects cetaceans and a patrol boat collects recordings.', zh: '外置太阳能箱供电，水声舱识别鲸豚，巡逻船近距取录音。' },
+  },
+  {
+    id: 'wetland', imgKey: 'od-scene-wetland',
+    title: { en: 'Wetlands, aquaculture and zoos', zh: '湿地、水产、动物园' },
+    setup: { en: 'Existing Seeed devices', zh: '现有产品组合' },
+    markers: [
+      { ...at(485, 209), en: 'Solar power', zh: '太阳能电源' },
+      { ...at(700, 405), en: 'reCamera, continuous video', zh: 'reCamera 连续视频' },
+      { ...at(839, 399), en: 'reComputer RK3576 base station', zh: 'reComputer RK3576 基站' },
+      { ...at(1037, 439), en: 'SenseCAP S2100', zh: 'SenseCAP S2100' },
+      { ...at(1023, 697), en: 'Dissolved-oxygen probe', zh: '溶解氧探头' },
+    ],
+    summary: { en: 'No new base: reCamera analyses video and S2100 reads dissolved oxygen.', zh: '不用新底座：reCamera 看视频，S2100 测溶解氧。' },
+  },
+  {
+    id: 'cold-forest', imgKey: 'od-scene-cold',
+    title: { en: 'Cold forests and university field stations', zh: '极寒林下与高校科研站' },
+    setup: { en: 'S2100 + Open Datalogger Base', zh: 'S2100 + 基础版' },
+    markers: [
+      { ...at(416, 520), en: 'SenseCAP S2100 on a primary battery', zh: 'SenseCAP S2100，一次性电池' },
+      { ...at(577, 686), en: 'Soil probe', zh: '土壤探头' },
+      { ...at(628, 302), en: 'P1-Pro relay on the ridge', zh: '山脊上的 P1-Pro 中继' },
+      { ...at(988, 235), en: 'External 12/24 V solar box', zh: '外置 12/24 V 太阳能箱' },
+      { ...at(859, 470), en: 'S2110 power configuration (protocol conversion)', zh: 'S2110 电源配置（协议转换）' },
+      { ...at(714, 544), en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
+      { ...at(1077, 572), en: 'Non-standard research probe', zh: '非标科研探头' },
+    ],
+    summary: { en: 'S2100 covers shaded, freezing sites; non-standard probes join the Base via the power pod.', zh: '背阴严寒处用 S2100，非标探头经电源配置接基础版。' },
+  },
+];
+
+export const LINKS = [
+  { link: { en: 'Long-range LoRa', zh: '远距 LoRa' }, reach: { en: 'Across valleys', zh: '跨山谷' }, carries: { en: 'Alerts, recognition results, sensor readings', zh: '告警、识别结果、传感器数值' } },
+  { link: { en: 'Close-range high speed (2.4 GHz FLRC)', zh: '近距高速（2.4 GHz FLRC）' }, reach: { en: 'When a person or drone comes close', zh: '人或无人机靠近时' }, carries: { en: 'Full-resolution images, recordings, firmware and AI models', zh: '原图、录音、固件和 AI 模型' } },
+  { link: { en: 'Direct to satellite', zh: '卫星直连' }, reach: { en: 'No ground base station needed', zh: '无需地面基站' }, carries: { en: 'Heartbeats and critical alerts', zh: '生存心跳与关键告警' } },
+];
+
+export const STEPS = [
+  { title: { en: 'Configure', zh: '配置' }, desc: { en: 'Wake by NFC, set up over Bluetooth', zh: 'NFC 唤醒，蓝牙配置' } },
+  { title: { en: 'Deploy', zh: '布设' }, desc: { en: 'Relay on the ridge, base at the site', zh: '中继上山脊，底座守点位' } },
+  { title: { en: 'Run', zh: '运行' }, desc: { en: 'Sleep until an event occurs', zh: '休眠，有事件才唤醒' } },
+  { title: { en: 'Send back', zh: '回传' }, desc: { en: 'Alerts over LoRa, files up close', zh: '告警走 LoRa，原图近距取' } },
+  { title: { en: 'Archive', zh: '入库' }, desc: { en: 'Export as Darwin Core', zh: '导出 Darwin Core' } },
+];
+
+// Open-source projects we draw on or connect to, and the data standards / platforms we export to.
+export const OPEN_PROJECTS = ['AudioMoth / HydroMoth', 'FieldKit', 'Mothbox', 'Microsoft SPARROW', 'MegaDetector', 'OpenSoundscape', 'BirdNET', 'Perch', 'MeshCore'];
+export const DATA_TARGETS = ['Darwin Core for Biologging', 'GBIF', 'OBIS', 'Movebank', 'EarthRanger', 'SMART'];
 
 export const AVAILABLE_NOW = [
   {
@@ -43,8 +217,8 @@ export const AVAILABLE_NOW = [
 
 export const COMING_NEXT = [
   {
-    en: 'Sub-GHz Keyframe Mesh Backhaul (500m–1km) — 90-second real-time wildlife & anti-poaching alerts.',
-    zh: '低功耗远距关键帧组网（500m–1km）— 实现 90 秒级实时物种与异常事件告警。',
+    en: 'Long-range alerts + close-range high-speed retrieval — LoRa carries wildlife and anti-poaching alerts across valleys; images and recordings are collected at close range by hand or drone.',
+    zh: '远距告警与近距高速收数 — LoRa 跨山谷传物种与异常事件告警，原图和录音由手持或无人机近距收走。',
   },
   {
     en: 'CollarID Small-Batch Pilot — MIT open multi-species GPS + Meshtastic collar via Seeed Fusion.',

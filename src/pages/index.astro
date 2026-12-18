@@ -122,8 +122,8 @@ for (const item of NEWS_FEED) {
           <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-8">
             <figure class="lg:col-span-6 m-0 rounded-3xl bg-[#f4f5f3] px-4 sm:px-6 py-3 sm:py-4">
               <Picture
-                src={ASSETS['demo-architecture']}
-                alt="Open Datalogger modular hardware exploded diagram featuring Top LoRa LR2021 RF expansion, Rear battery backpack, and Bottom plug-and-play Grove sensor pods"
+                src={ASSETS['od-scene-forest']}
+                alt="1:1 render of a forest wildlife trail: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay on the ridge, and a drone collecting data"
                 widths={[640, 1024, 1400]}
                 sizes="(min-width: 1024px) 640px, 100vw"
                 formats={['webp']}
@@ -132,19 +132,16 @@ for (const item of NEWS_FEED) {
               />
             </figure>
             <div class="lg:col-span-6">
-              <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-[1.2] m-0" data-en="From a first reading to a field dataset" data-zh="从第一次读数到野外数据集">从第一次读数到野外数据集</h2>
+              <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-[1.2] m-0" data-en="Sleep in the field, screen events on device, send alerts far, and collect full files up close" data-zh="平时休眠，触发后在端侧筛出有效事件；告警远传，原图与录音近距取回">平时休眠，触发后在端侧筛出有效事件；告警远传，原图与录音近距取回</h2>
               <ol class="list-none p-0 mt-7 mb-0 space-y-3">
-                {[...DEMO_IDEAS, {
-                  tag: 'Idea 4',
-                  title: 'Pair samples with time and field notes to prepare labelled training data for TinyML.',
-                  titleZh: '给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。',
-                }].map(item => (
+                {DEMO_IDEAS.map(item => (
                   <li class="grid grid-cols-[4.25rem_1fr] gap-3 items-baseline border-t border-line pt-3">
                     <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-deep">{item.tag}</span>
                     <span class="text-[0.95rem] text-ink leading-relaxed" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</span>
                   </li>
                 ))}
               </ol>
+              <p class="text-sm text-muted mt-4 mb-0" data-en="Pair samples with time and field notes to prepare labelled training data for TinyML." data-zh="给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。">给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。</p>
               <a href={href('/hardware/')} data-odl-cta="home_step_hardware" class="btn btn--primary go story-go" data-en="Go to Hardware" data-zh="前往「硬件」">前往「硬件」</a>
               <a href={href('/hardware/sensors/')} class="link-go go inline-block mt-4 ml-5" data-en="Sensor library" data-zh="传感器库">传感器库</a>
             </div>

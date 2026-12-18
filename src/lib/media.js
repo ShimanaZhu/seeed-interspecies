@@ -20,9 +20,9 @@ import { join } from 'node:path';
 export function videoSource(item) {
   if (!item) return null;
   if (item.embedUrl) return { kind: 'embed', src: item.embedUrl };
-  if (item.videoUrl) return { kind: 'file', src: item.videoUrl };
+  if (item.videoUrl) return { kind: 'file', src: item.videoUrl, ...(item.posterUrl ? { poster: item.posterUrl } : {}) };
   if (item.videoPath && existsSync(join(process.cwd(), 'public', item.videoPath))) {
-    return { kind: 'file', src: `${import.meta.env.BASE_URL.replace(/\/+$/, '')}${item.videoPath}` };
+    return { kind: 'file', src: `${import.meta.env.BASE_URL.replace(/\/+$/, '')}${item.videoPath}`, ...(item.posterUrl ? { poster: item.posterUrl } : {}) };
   }
   return null;
 }
