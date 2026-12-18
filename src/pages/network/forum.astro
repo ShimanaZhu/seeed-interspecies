@@ -2,6 +2,8 @@
 import { Picture } from 'astro:assets';
 import CommunityLayout from '../../layouts/CommunityLayout.astro';
 import Composer from '../../components/community/Composer.astro';
+import { THEMES, themeForScene } from '../../data/themes.js';
+import FollowButton from '../../components/community/FollowButton.astro';
 import Icon from '../../components/community/Icon.astro';
 import { TOPICS, CATEGORIES } from '../../data/community.js';
 import { PROJECT_BY_ID } from '../../data/projects.js';
@@ -12,6 +14,13 @@ const forum = base+'/network/forum/';
 ---
 <CommunityLayout tab="forum">
   <div id="forum" data-path={forum}>
+    {THEMES.map(theme=>(
+      <div data-theme-scope={theme.id} hidden class="flex flex-wrap gap-4 items-center mb-5">
+        <a class="link-go" href={`${base}/network/topics/${theme.id}/`} data-en={theme.en} data-zh={theme.zh}>{theme.zh}</a>
+        <FollowButton theme={theme.id} />
+        <a class="link-go go text-sm" href={`${base}/network/write/?type=scene&theme=${theme.id}`} data-en="Add a scene" data-zh="新建场景">新建场景</a>
+      </div>
+    ))}
     <div class="flex gap-3 flex-wrap items-center justify-between mb-5" id="filters">
       <div class="chip-group">
         {Object.entries({all:{zh:'全部',en:'All'},...CATEGORIES}).map(([id,c])=>(
@@ -26,11 +35,12 @@ const forum = base+'/network/forum/';
     <div class="forum-columns">
       <div class="min-w-0">
         <button type="button" id="resume-draft" class="btn btn--secondary mb-4" hidden data-en="Resume local draft" data-zh="继续编辑本地草稿">继续编辑本地草稿</button>
+        <div id="community-scene" hidden class="rounded-2xl p-5 bg-white border border-line mb-5"></div>
         <div id="starters">
           {TOPICS.map(t=>(
-            <article data-prompt={t.id} data-zone={t.kind} class="bg-white border border-line rounded-2xl p-4 sm:p-5 mb-3">
+            <article data-prompt={t.id} data-zone={t.kind} data-group={themeForScene(t.id).id} class="bg-white border border-line rounded-2xl p-4 sm:p-5 mb-3">
               <div class="prompt-content">
-                <a class="media-zoom rounded-xl" href={forum+'?topic='+t.id} tabindex="-1" aria-hidden="true">
+                <a class="media-zoom rounded-xl" href={`${base}/network/topics/${themeForScene(t.id).id}/${t.id}/`} tabindex="-1" aria-hidden="true">
                   <Picture src={ASSETS[t.image||PROJECT_BY_ID[t.id].imgKey]} alt="" widths={[200,360,580]} sizes="(max-width:580px) 28vw, 170px" formats={['webp']} loading="lazy" class="size-full object-cover" />
                 </a>
                 <div>
@@ -38,11 +48,13 @@ const forum = base+'/network/forum/';
                     <span data-zh={CATEGORIES[t.kind].zh} data-en={CATEGORIES[t.kind].en}>{CATEGORIES[t.kind].zh}</span>
                     <span class="text-muted font-normal" data-zh="· 讨论题" data-en="· Prompt">· 讨论题</span>
                   </p>
-                  <h2 class="text-lg font-bold mt-2 leading-snug"><a class="hover-title" href={forum+'?topic='+t.id} data-zh={t.zh} data-en={t.en}>{t.zh}</a></h2>
+                  <h2 class="text-lg font-bold mt-2 leading-snug"><a class="hover-title" href={`${base}/network/topics/${themeForScene(t.id).id}/${t.id}/`} data-zh={t.zh} data-en={t.en}>{t.zh}</a></h2>
                   <p class="mt-2 text-sm text-ink/75 leading-relaxed hint" data-zh={t.hintZh} data-en={t.hint}>{t.hintZh}</p>
                 </div>
               </div>
               <div class="mt-4 flex flex-wrap items-center gap-4" hidden data-prompt-actions>
+                <FollowButton theme={themeForScene(t.id).id} scene={t.id} />
+                <a class="link-go go text-sm" href={`${base}/network/topics/${themeForScene(t.id).id}/${t.id}/`} data-zh="查看场景任务" data-en="View scene brief">查看场景任务</a>
                 <button class="btn btn--primary" data-compose data-zh="写下我的想法" data-en="Share my thoughts">写下我的想法</button>
                 <a class="link-go go text-sm" href={base+(t.path||`/projects/${t.id}/`)} data-zh={t.path?'查看活动':'查看项目'} data-en={t.path?'See activity':'See project'}>{t.path?'查看活动':'查看项目'}</a>
               </div>
@@ -61,6 +73,10 @@ const forum = base+'/network/forum/';
             </label>
             <button class="chip" type="button" id="refresh" data-en="Refresh" data-zh="刷新">刷新</button>
           </div>
+          <p class="text-sm text-muted leading-relaxed mb-3">
+            <span data-zh="仅展示最近同步的至多 100 条公开 Discussions 中的匹配结果。" data-en="Matching posts from up to 100 recently synced public discussions.">仅展示最近同步的至多 100 条公开 Discussions 中的匹配结果。</span>
+            <a href={FORUM_URL} class="link" target="_blank" rel="noopener noreferrer" data-en="Full history" data-zh="查看完整记录">查看完整记录</a>
+          </p>
           <div role="status" class="text-sm text-muted leading-relaxed" id="forum-status"></div>
           <div id="threads"></div>
         </section>
@@ -71,7 +87,7 @@ const forum = base+'/network/forum/';
           <h2 class="text-lg font-bold" data-zh="带一个问题来" data-en="Bring a question">带一个问题来</h2>
           <p class="my-3 text-sm leading-relaxed" data-zh="分享你的第一段录音，晒一件改装作品，或聊聊没做成的实验。请尊重原作者，也给野生动物留一点隐私。" data-en="Share a first recording, a modified build or an experiment that failed. Credit the original maker and protect wildlife locations.">分享你的第一段录音，晒一件改装作品，或聊聊没做成的实验。请尊重原作者，也给野生动物留一点隐私。</p>
           <button type="button" data-compose class="btn btn--primary w-full" data-en="Start a discussion" data-zh="发起讨论">发起讨论</button>
-          <p class="my-4 pt-4 border-t border-line text-sm text-muted leading-relaxed" data-zh="用 GitHub 账号确认发帖与回复。这里展示最近更新的 100 条公开记录中的社区帖，讨论题由本站整理。" data-en="Confirm posts and replies with GitHub. This board shows community posts among the last 100 updated public records. Prompts are curated by the site.">用 GitHub 账号确认发帖与回复。这里展示最近更新的 100 条公开记录中的社区帖，讨论题由本站整理。</p>
+          <p class="my-4 pt-4 border-t border-line text-sm text-muted leading-relaxed" data-zh="发帖和回复由本人在 GitHub Discussions 确认。新内容同步后会显示在相应主题和场景里。" data-en="Confirm posts and replies on GitHub Discussions. Posts appear in their theme or scene after the next sync.">发帖和回复由本人在 GitHub Discussions 确认。新内容同步后会显示在相应主题和场景里。</p>
           <div class="flex flex-col gap-3 items-start text-sm">
             <a href={FORUM_URL} class="link-go go" target="_blank" rel="noopener noreferrer" data-en="Open GitHub" data-zh="在 GitHub 查看">在 GitHub 查看</a>
             <a href={`${base}/network/creators/#authors`} class="link-go go" data-en="Forum authors" data-zh="社区作者榜">社区作者榜</a>

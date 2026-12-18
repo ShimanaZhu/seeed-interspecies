@@ -1,61 +1,137 @@
-// Public, anonymous reads only. GitHub handles authentication, submission,
-// moderation and account deletion. Untrusted content stays plain text.
+import { CATEGORIES } from '../data/community.js';
+import { THEMES, themeForScene } from '../data/themes.js';
+import { validScene, validateContribution, contentFields } from './contributions.js';
+
+// The mirror and all public handoffs use the same repository. No credentials in the site.
 export const FORUM_REPO = 'ShimanaZhu/seeed-interspecies';
-export const FORUM_URL = `https://github.com/${FORUM_REPO}/issues`;
-const endpoint = `https://api.github.com/repos/${FORUM_REPO}/issues`;
-const marker = /^<!-- odl:(help|field|build|event):([a-z0-9-]*) -->\s*/;
+export const FORUM_URL = `https://github.com/${FORUM_REPO}/discussions`;
+const categories = { help:'q-a', field:'general', event:'general', build:'show-and-tell', scene:'ideas', blog:'show-and-tell' };
+const marker = /^<!-- odl:v2:(help|field|event|build|scene|blog):([a-z-]+):([a-z0-9-]*) -->\s*/;
+const isText = value => typeof value === 'string';
+const date = value => isText(value) && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : '';
+const username = actor => isText(actor?.login) && actor.login.trim() ? actor.login : 'ghost';
 
-async function fetchPublic(path, refresh = false) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8500);
-  try {
-    const response = await fetch(endpoint + path, {
-      cache: refresh ? 'reload' : 'default',
-      signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
-      headers: { Accept: 'application/vnd.github+json' },
-    });
-    if (response.status === 429 || response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0') {
-      throw new Error('rate-limit');
-    }
-    if (!response.ok) throw new Error(`Forum returned ${response.status}`);
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
-  }
+export function validateDraft(value, published = [], complete = false) {
+  return !!value && isText(value.kind) && Object.hasOwn(CATEGORIES, value.kind)
+    && isText(value.topic) && validScene(value.theme, value.topic, published)
+    && isText(value.title) && value.title.length <= 95
+    && isText(value.body) && value.body.length <= 1000
+    && (!complete || !!(value.title.trim() && value.body.trim()));
 }
 
-function thread(issue) {
-  if (issue.pull_request || !Number.isSafeInteger(issue.number)) return null;
-  const body = issue.body || '';
-  const meta = body.match(marker);
-  if (!meta) return null;
-  return {
-    number: issue.number, author: issue.user?.login || 'ghost', title: issue.title,
-    replies: issue.comments, url: `${FORUM_URL}/${issue.number}`,
-    updated: issue.updated_at, kind: meta[1], topic: meta[2], body: body.slice(meta[0].length),
-    locked: !!issue.locked,
-  };
-}
-
-export async function loadThreads(refresh = false) {
-  const data = await fetchPublic('?state=all&per_page=100&sort=updated&direction=desc', refresh);
-  return data.map(thread).filter(Boolean);
-}
-
-export async function loadThread(number, refresh = false) {
-  return thread(await fetchPublic('/' + number, refresh));
-}
-
-export async function loadReplies(number, refresh = false) {
-  const comments = await fetchPublic(`/${number}/comments?per_page=100`, refresh);
-  return comments.map(comment=>({
-    author: comment.user?.login || 'ghost', body: comment.body || '', date: comment.created_at,
-  }));
-}
-
-export function preparePost({ title, body, kind, topic }) {
+function handoff(title, message, kind, theme, topic) {
+  const body = `<!-- odl:v2:${kind}:${theme}:${topic} -->\n\n${message}`;
   const url = new URL(FORUM_URL + '/new');
-  url.searchParams.set('title', title.trim());
-  url.searchParams.set('body', `<!-- odl:${kind}:${topic} -->\n\n${body.trim()}`);
-  return url.href;
+  url.searchParams.set('category', categories[kind]);
+  url.searchParams.set('title', title);
+  const shortURL = url.href;
+  url.searchParams.set('body', body);
+  return { title, body, url: url.href.length <= 7500 ? url.href : shortURL };
+}
+
+export function preparePost(draft, published = []) {
+  if (!validateDraft(draft, published, true)) throw new Error('invalid');
+  return handoff(draft.title.trim(), draft.body.trim(), draft.kind, draft.theme, draft.topic);
+}
+
+const fields = ['author', 'summary', 'equipment', 'method', 'results', 'link'];
+export function prepareContribution(entry, lang = 'zh') {
+  const headings = lang === 'en'
+    ? ['Byline', 'Summary', 'Equipment', 'Method', entry.type === 'scene' ? 'Contributions wanted' : 'Results', 'References']
+    : ['公开署名', '摘要', '设备与材料', '方法', entry.type === 'scene' ? '需要的贡献' : '试用结果', '参考资料'];
+  const text = fields.map((key, i) =>
+    `<!-- field:${key} -->\n### ${headings[i]}\n\n${entry[key] || ''}`).join('\n\n');
+  return handoff(entry.title, text, entry.type, entry.theme, entry.scene);
+}
+
+function readArticle(post, type) {
+  const parts = post.body.split(/<!-- field:(\w+) -->\r?\n### [^\n]*\n/);
+  if (parts.length !== fields.length * 2 + 1) return null;
+  const article = { type, theme: post.theme, scene: post.topic, title: post.title, consent: true };
+  for (let i=0; i<fields.length; i++) {
+    if (parts[2*i+1] !== fields[i]) return null;
+    article[fields[i]] = parts[2*i+2].trim();
+  }
+  // A parent scene can be older than the most recent 100 discussions.
+  const reference = [{ type:'scene', id:post.topic, theme:post.theme }];
+  if (!validateContribution(article, reference)) return null;
+  return { ...contentFields(article), id: type + '-' + post.number, url: post.url,
+    publishedAt: post.created || post.updated };
+}
+
+function comments(nodes, nested = false) {
+  if (!Array.isArray(nodes)) return [];
+  return nodes.flatMap(comment => {
+    if (!isText(comment?.body) || comment.isMinimized) return [];
+    const item = { author:username(comment.author), body:comment.body, date:date(comment.createdAt), nested };
+    return nested ? [item] : [item, ...comments(comment.replies?.nodes, true)];
+  });
+}
+
+export function normalizeThreads(nodes) {
+  if (!Array.isArray(nodes)) throw new Error('unavailable');
+  return nodes.slice(0,100).flatMap(row => {
+    if (!Number.isSafeInteger(row?.number) || row.number < 1 ||
+        !isText(row.title) || !row.title.trim() || !isText(row.body)) return [];
+    const meta = row.body.match(marker);
+    if (!meta || !THEMES.some(t => t.id === meta[2])) return [];
+    const [,kind,theme,topic] = meta;
+    if (topic && themeForScene(topic)?.id !== theme && !/^scene-[1-9]\d*$/.test(topic)) return [];
+    const responses = comments(row.comments?.nodes);
+    const count = row.comments?.totalCount;
+    const post = {
+      number: row.number, author: username(row.author), title: row.title,
+      url: `${FORUM_URL}/${row.number}`, created: date(row.createdAt), updated:date(row.updatedAt),
+      locked: row.locked === true, theme, topic, kind, body: row.body.slice(meta[0].length),
+      responses, replies: Number.isSafeInteger(count) && count >= 0 ? count : responses.length,
+    };
+    if (kind === 'scene' || kind === 'blog') {
+      const article = readArticle(post, kind);
+      if (!article) return [];
+      post.article = article;
+      post.kind = 'build';
+      post.body = article.summary;
+      if (kind === 'scene') post.topic = article.id;
+    }
+    return [post];
+  });
+}
+
+export function retryDelay(headers) {
+  const after = headers.get('retry-after');
+  if (!after) return null;
+  const seconds = /^\d+$/.test(after) ? Number(after) : (Date.parse(after) - Date.now())/1000;
+  return Number.isFinite(seconds) ? Math.max(1,Math.ceil(seconds)) : null;
+}
+
+let pending;
+export function loadThreads(refresh = false) {
+  if (pending && !refresh) return pending;
+  pending = readSnapshot(refresh).catch(error => { pending=undefined; throw error; });
+  return pending;
+}
+
+async function readSnapshot(refresh) {
+  const base = (import.meta.env?.BASE_URL || '/').replace(/\/+$/, '');
+  const response = await fetch(base + '/community/discussions.json', {
+    credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(10000),
+    cache:refresh ? 'reload' : 'default',
+  });
+  if (!response.ok) {
+    const delay = retryDelay(response.headers);
+    if (response.status === 429 || (response.status === 403 &&
+      (delay !== null || response.headers.get('x-ratelimit-remaining') === '0'))) {
+      throw Object.assign(new Error('rate-limit'),{retryAfter:delay});
+    }
+    throw new Error('unavailable');
+  }
+  const snapshot = await response.json();
+  if (snapshot?.repo !== FORUM_REPO) throw new Error('unavailable');
+  return normalizeThreads(snapshot.nodes);
+}
+
+export function filterKind(params) {
+  if (params.get('topic') || params.get('thread')) return 'all';
+  const kind=params.get('kind');
+  return Object.hasOwn(CATEGORIES,kind) ? kind : 'all';
 }

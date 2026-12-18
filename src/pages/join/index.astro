@@ -30,6 +30,13 @@ const requests = Object.entries(JOIN_REQUESTS);
 
   <section id="join" class="bg-band-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 py-10 sm:py-14 lg:py-16">
+      <aside class="flex items-center justify-between flex-wrap gap-4 bg-brand-light rounded-2xl p-5 sm:p-6 mb-8">
+        <div>
+          <h2 class="text-lg font-bold" data-zh="已经收到 Demo 设备？" data-en="Already have a demo kit?">已经收到 Demo 设备？</h2>
+          <p class="text-sm mt-1" data-zh="写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。" data-en="Share your setup and results. Your blog will appear under its topic after editorial approval.">写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。</p>
+        </div>
+        <a href={`${base}/network/write/`} class="btn btn--secondary go" data-en="Write a demo blog" data-zh="写试用博客">写试用博客</a>
+      </aside>
       <div id="join-options" class="grid lg:grid-cols-12 gap-6 lg:gap-16" hidden>
         <aside class="lg:col-span-4">
           <label for="join-type" class="eyebrow block mb-3 lg:mb-6" data-en="Choose how to take part" data-zh="选择参与方式">选择参与方式</label>
@@ -66,7 +73,7 @@ const requests = Object.entries(JOIN_REQUESTS);
                 data-zh={request.zh} data-en={request.en}>{request.zh}</legend>
               <p class="mt-3 mb-7 text-ink/80 leading-relaxed" data-en={request.lead.en} data-zh={request.lead.zh}>{request.lead.zh}</p>
               {type === 'event' && (
-                <p id="join-ended" class="mb-5 text-sm font-medium" hidden
+                <p id="join-ended" class="mb-5 text-sm font-medium" role="status" hidden
                   data-en="Registration for that event has closed. Please choose another option."
                   data-zh="这场活动已结束，请选择其他活动或参与方式。">这场活动已结束，请选择其他活动或参与方式。</p>
               )}
@@ -156,13 +163,6 @@ const requests = Object.entries(JOIN_REQUESTS);
     }
   }
 
-  // A shared registration link may outlive the event on a static site.
-  const today = new Intl.DateTimeFormat('sv-SE').format(new Date());
-  for (const option of form.querySelectorAll<HTMLOptionElement>('option[data-end-date]')) {
-    if (option.dataset.endDate! >= today) continue;
-    if (option.value === params.get('event')) document.querySelector<HTMLElement>('#join-ended')!.hidden = false;
-    option.remove();
-  }
   for (const select of form.querySelectorAll('select')) {
     const id = params.get(select.dataset.param || '');
     if (id && select.dataset.param && Array.from(select.options).some(option => option.value === id)) {
@@ -173,6 +173,27 @@ const requests = Object.entries(JOIN_REQUESTS);
     update();
   }
   choose(params.get('type') || 'early', true);
+  // Both shared links and an open tab may outlive a registration window.
+  const eventPicker = form.querySelector<HTMLSelectElement>('select[data-param="event"]')!;
+  const ended = document.querySelector<HTMLElement>('#join-ended')!;
+  function refreshEvents() {
+    const today = new Intl.DateTimeFormat('sv-SE').format(new Date());
+    for (const option of Array.from(eventPicker.options)) {
+      if (!option.dataset.endDate || option.dataset.endDate >= today) continue;
+      if (option.selected) {
+        eventPicker.value = '';
+        eventPicker.classList.remove('is-set');
+        ended.hidden = false;
+        if (picker.value === 'event') clearPreview();
+      }
+      option.remove();
+    }
+    return picker.value !== 'event' || !!eventPicker.value;
+  }
+  refreshEvents();
+  eventPicker.addEventListener('change', () => { ended.hidden = true; });
+  window.addEventListener('pageshow', refreshEvents);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshEvents(); });
   picker.addEventListener('change', () => choose(picker.value));
   buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.type!)));
   options.hidden = false;
@@ -181,6 +202,10 @@ const requests = Object.entries(JOIN_REQUESTS);
   const answers = () => form.querySelectorAll<Answer>('[data-answer]:enabled');
 
   function preparePreview() {
+    if (!refreshEvents()) {
+      eventPicker.reportValidity();
+      return false;
+    }
     const lines = [];
     const topic = picker.selectedOptions[0].textContent;
     for (const field of answers()) {
@@ -195,6 +220,7 @@ const requests = Object.entries(JOIN_REQUESTS);
     body.value = [topic, ...lines].join('\n\n');
     preview.hidden = false;
     status.textContent = '';
+    return true;
   }
 
   form.addEventListener('input', event => {
@@ -210,7 +236,7 @@ const requests = Object.entries(JOIN_REQUESTS);
         return;
       }
     }
-    preparePreview();
+    if (!preparePreview()) return;
     body.focus({ preventScroll: true });
     preview.scrollIntoView({ block: 'start' });
   });
@@ -219,6 +245,7 @@ const requests = Object.entries(JOIN_REQUESTS);
   });
 
   async function copyDraft(openEmail: boolean) {
+    if (!refreshEvents()) return;
     try {
       await navigator.clipboard.writeText(body.value);
     } catch {

@@ -141,6 +141,7 @@ const daysZh = '一二三四五六日';
   }
   [data-picker] .btn { min-height: 1.875rem; min-width: 1.875rem; padding: .15rem .4rem; font-size: .75rem; border-color: transparent; }
   [data-picker] .btn:hover { background: var(--sel-bg); }
+  [data-picker] .btn:disabled { opacity: .4; cursor: not-allowed; }
   .day-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); text-align: center; gap: 1px; }
   .day-grid .chip {
     position: relative; min-height: 1.625rem; padding: 0; justify-content: center;
@@ -161,6 +162,8 @@ const daysZh = '一二三四五六日';
 </style>
 
 <script>
+  import { moveCalendarDate } from '../../lib/calendar.js';
+
   document.querySelectorAll<HTMLElement>('[data-events]').forEach(root => {
     const compact = root.classList.contains('compact');
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-event]'));
@@ -168,17 +171,14 @@ const daysZh = '一二三四五六日';
     const more = root.querySelector<HTMLAnchorElement>('[data-more]');
     const list = root.querySelector('[data-list]');
     const filters = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const steps = root.querySelectorAll<HTMLButtonElement>('[data-step]');
     const formatISO = new Intl.DateTimeFormat('sv-SE');
-    const localDate = (d: Date) => formatISO.format(d);
-    const today = () => localDate(new Date());
+    const today = () => formatISO.format(new Date());
     const asDate = (iso: string) => new Date(iso + 'T12:00:00');
     const pad = (n: number) => String(n).padStart(2, '0');
     const param = compact ? null : new URLSearchParams(location.search).get('date');
-    const validDate = param && /^\d{4}-\d\d(-\d\d)?$/.test(param) ? param : null;
-    const requested = validDate?.length === 7 ? validDate + '-01' : validDate;
-    const initial = requested && !isNaN(+asDate(requested)) && localDate(asDate(requested)) === requested;
-    let month = (initial ? requested : today()).slice(0, 7);
-    let selected = initial ? validDate : '';
+    let selected = moveCalendarDate(param) ?? '';
+    let month = (selected || today()).slice(0, 7);
     let filter = 'all';
 
     function render() {
@@ -194,7 +194,11 @@ const daysZh = '一二三四五六日';
       const currentMonth = (card: HTMLElement) => card.dataset.from.slice(0, 7) <= month && card.dataset.to.slice(0, 7) >= month;
       const byDate = (card: HTMLElement) => selected?.length === 10 ? onDate(card, selected) : currentMonth(card);
       const status = (card: HTMLElement) => !card.dataset.from ? 'anytime' : card.dataset.to >= now ? 'upcoming' : 'past';
-      const lastDay = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      steps.forEach(button => { button.disabled = !moveCalendarDate(month, Number(button.dataset.step)); });
+      // The numeric Date constructor treats years 1–99 as 1901–1999.
+      const end = new Date(first);
+      end.setMonth(first.getMonth() + 1, 0);
+      const lastDay = end.getDate();
       const tabDate = selected.length === 10 ? selected : now.startsWith(month) ? now : month + '-01';
       days[0].style.gridColumnStart = String(1 + (first.getDay() + 6) % 7);
       days.forEach((button, i) => {
@@ -273,17 +277,16 @@ const daysZh = '一二三四五六日';
         const step = offsets[event.key];
         if (!step) return;
         event.preventDefault();
-        const target = asDate(month + '-01');
-        target.setDate(+button.dataset.day + step);
-        choose(localDate(target));
-        days[target.getDate() - 1].focus();
+        const target = moveCalendarDate(month + '-' + pad(Number(button.dataset.day)), step);
+        if (!target) return;
+        choose(target);
+        days[Number(target.slice(-2)) - 1].focus();
       });
     });
-    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => button.addEventListener('click', () => {
+    steps.forEach(button => button.addEventListener('click', () => {
       const step = +button.dataset.step;
-      const date = asDate(month + '-01');
-      date.setMonth(date.getMonth() + step);
-      choose(step ? localDate(date).slice(0, 7) : today());
+      const target = step ? moveCalendarDate(month, step) : today();
+      if (target) choose(target);
     }));
     filters.forEach(button => button.addEventListener('click', () => {
       filter = button.dataset.filter;

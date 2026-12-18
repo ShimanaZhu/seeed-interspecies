@@ -1,7 +1,7 @@
 ---
 /**
  * Closing call-to-action at the end of every page (id="join", legacy anchor).
- * Holds the three ways to take part, follow / subscribe links and the SDG row.
+ * Holds the three ways to take part, topic and blog links and the SDG row.
  */
 const { variant = 'full' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -29,7 +29,7 @@ const paths = [
     },
     links: [
       { href: href('/join/?type=early'), en: 'Early access & sponsorship', zh: '试用与赞助申请', cta: 'join_band_early' },
-      { href: GITHUB, en: 'GitHub', zh: 'GitHub', external: true, cta: 'join_browse_github' },
+      { href: href('/network/write/'), en: 'Write a demo blog', zh: '撰写试用博客', cta: 'join_demo_blog' },
     ],
   },
   {
@@ -85,7 +85,7 @@ const paths = [
         <div class="flex flex-wrap gap-3 mt-5 text-sm">
           <a href={href('/join/')} class="btn btn--primary go" data-en="All ways to participate" data-zh="全部参与方式">全部参与方式</a>
           <a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener" data-odl-cta="join_follow_facebook" class="btn btn--secondary go" data-en="Follow on Facebook" data-zh="在 Facebook 关注">在 Facebook 关注</a>
-          <a href="mailto:sustainability@seeed.cc?subject=Subscribe" data-odl-cta="join_band_subscribe" class="btn btn--secondary go" data-en="Subscribe to updates (email)" data-zh="订阅更新（邮件）">订阅更新（邮件）</a>
+          <a href={href('/network/topics/')} data-odl-cta="join_band_topics" class="btn btn--secondary go" data-en="Follow a topic" data-zh="关注感兴趣的主题">关注感兴趣的主题</a>
         </div>
       </div>
 

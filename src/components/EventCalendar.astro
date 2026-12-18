@@ -1,29 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../data/images.js';
+import { calendarFile } from '../lib/calendar.js';
 import { UPCOMING_EVENTS } from '../data/content.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const events = [...UPCOMING_EVENTS].sort((a, b) => a.date.localeCompare(b.date));
-
-// The catalogue supplies dates only. A calendar entry reserves the inclusive
-// date range as all-day events, without inventing a start time or time zone.
-const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-const escapeText = (s) => s.replace(/([\\,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
-function calendarFile(event) {
-  const start = event.date.slice(0, 10);
-  const until = new Date(event.date.slice(-10));
-  until.setUTCDate(until.getUTCDate() + 1); // DTEND is exclusive.
-  const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Open Datalogger//Events//EN',
-    'BEGIN:VEVENT', `UID:${event.id}@opendatalogger.tech`, `DTSTAMP:${stamp}`,
-    `DTSTART;VALUE=DATE:${start.replaceAll('-', '')}`,
-    `DTEND;VALUE=DATE:${until.toISOString().slice(0, 10).replaceAll('-', '')}`,
-    `SUMMARY:${escapeText(event.title)}`, `LOCATION:${escapeText(event.location)}`,
-    'END:VEVENT', 'END:VCALENDAR', '',
-  ];
-  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
-}
 ---
 
 <ol class="list-none p-0 m-0" id="schedule">

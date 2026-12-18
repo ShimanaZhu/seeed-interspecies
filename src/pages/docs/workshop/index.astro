@@ -56,7 +56,7 @@ const href = (path) => `${base}${path}`;
             </label>
             <label class="block">
               <span class="block mb-2 font-semibold text-sm" data-en="Most birds visible at once in five minutes" data-zh="五分钟内同时看到的最多鸟数（只）">五分钟内同时看到的最多鸟数（只）</span>
-              <span class="field"><input id="obs-count" type="number" inputmode="numeric" min="0" step="1" required class="w-full min-w-0 py-2" /></span>
+              <span class="field"><input id="obs-count" type="number" inputmode="numeric" min="0" max={Number.MAX_SAFE_INTEGER} step="1" required class="w-full min-w-0 py-2" /></span>
             </label>
             <button type="submit" class="btn btn--primary" data-en="Download CSV" data-zh="下载 CSV">下载 CSV</button>
             <div id="csv-result" hidden role="status" class="text-sm text-ink/80">
@@ -77,11 +77,19 @@ const href = (path) => `${base}${path}`;
   const count = document.querySelector<HTMLInputElement>('#obs-count')!;
   const result = document.querySelector<HTMLElement>('#csv-result')!;
 
-  form.addEventListener('input', () => { result.hidden = true; });
+  form.addEventListener('input', () => { result.hidden = true; count.setCustomValidity(''); });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    const peak = count.valueAsNumber;
+    if (!Number.isSafeInteger(peak) || !/^\d+$/.test(count.value)) {
+      count.setCustomValidity(document.documentElement.lang.startsWith('en')
+        ? 'Enter a whole number from 0 to 9007199254740991.'
+        : '请填写 0 至 9007199254740991 之间的整数。');
+      count.reportValidity();
+      return;
+    }
     const timestamp = new Date(start.value).toISOString();
-    const row = `A,${timestamp},5,birds,${count.valueAsNumber},private`;
+    const row = `A,${timestamp},5,birds,${peak},private`;
     const csv = `site,start_utc,duration_min,subject,peak_count,access\r\n${row}\r\n`;
     const file = document.createElement('a');
     file.download = 'bird-observation.csv';

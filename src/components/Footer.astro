@@ -53,7 +53,7 @@ const href = (path) => `${base}${path}`;
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Contact" data-zh="联系合作">联系合作</div>
         <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
           <li><a href="mailto:sustainability@seeed.cc" class="text-[#95a097] hover:text-white">sustainability@seeed.cc</a></li>
-          <li><a href="mailto:sustainability@seeed.cc?subject=Subscribe" data-odl-cta="footer_subscribe" class="text-[#95a097] hover:text-white" data-en="Subscribe to updates (email)" data-zh="订阅更新（邮件）">订阅更新（邮件）</a></li>
+          <li><a href={href('/network/topics/')} data-odl-cta="footer_topics" class="text-[#95a097] hover:text-white" data-en="Follow a topic and contribute" data-zh="关注主题与贡献内容">关注主题与贡献内容</a></li>
           <li><a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">Facebook</a></li>
         </ul>
       </div>

@@ -63,6 +63,10 @@ const counts = [
         <button id="clear-sources" type="button" class="link cursor-pointer text-sm min-h-11" data-en="Show all" data-zh="显示全部">显示全部</button>
         <span id="match-count" class="text-sm text-muted ml-auto" role="status"></span>
       </div>
+      <div id="invalid-sources" hidden class="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-950" role="status">
+        <span data-en="Some filters in this link are no longer valid. Only valid filters are applied." data-zh="链接中有已失效的筛选条件，当前只应用有效条件。">链接中有已失效的筛选条件，当前只应用有效条件。</span>
+        <button type="button" class="link cursor-pointer min-h-11" data-en="Clear invalid filters" data-zh="清除失效条件">清除失效条件</button>
+      </div>
       <p class="text-sm mb-6 text-muted" data-en="Access and subscriptions are reviewed by the data provider. Latest sample times are shown only when confirmed." data-zh="访问和订阅由数据提供方审核。最近采样时间以提供方确认为准。">访问和订阅由数据提供方审核。最近采样时间以提供方确认为准。</p>
       {SOURCES.map(source => {
         const project = PROJECT_BY_ID[source.projectId];
@@ -112,15 +116,20 @@ const counts = [
 </CommunityLayout>
 
 <script>
+  import { invalidSourceKeys, SOURCE_LINK_KEYS } from '../../lib/network.js';
+
   const controls = [...document.querySelectorAll<HTMLSelectElement>('[data-filter]')];
   const rows = [...document.querySelectorAll<HTMLElement>('[data-source]')];
   const pins = [...document.querySelectorAll<HTMLAnchorElement>('.site-pin')];
   const count = document.querySelector('#match-count')!;
   const params = new URLSearchParams(location.search);
-  const extra = ['site', 'project', 'source'];
+  const warning = document.getElementById('invalid-sources')!;
+  const invalid = invalidSourceKeys(params, rows.map(row => row.dataset));
+  invalid.forEach(key => params.delete(key));
+  warning.hidden = !invalid.length;
   function render() {
+    const keys = [...controls.map(s => s.dataset.filter!), ...SOURCE_LINK_KEYS];
     const visible = rows.filter(row => {
-      const keys = [...controls.map(s => s.dataset.filter!), ...extra];
       row.hidden = keys.some(key => params.get(key) && !row.dataset[key]?.split(',').includes(params.get(key)!));
       return !row.hidden;
     });
@@ -138,19 +147,21 @@ const counts = [
     select.value = params.get(key) || '';
     if (!select.value) { select.value = ''; params.delete(key); }
     select.addEventListener('change', () => {
-      extra.forEach(name => params.delete(name));
+      SOURCE_LINK_KEYS.forEach(name => params.delete(name));
       if (select.value) params.set(key, select.value);
       else params.delete(key);
       update();
     });
   }
   function update() {
+    warning.hidden = true;
     history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + '#directory');
     render();
   }
+  warning.querySelector('button')!.addEventListener('click', update);
   document.getElementById('clear-sources')!.addEventListener('click', () => {
     controls.forEach(s => { s.value = ''; params.delete(s.dataset.filter!); });
-    extra.forEach(key => params.delete(key));
+    SOURCE_LINK_KEYS.forEach(key => params.delete(key));
     update();
   });
   document.addEventListener('lang-change', render);

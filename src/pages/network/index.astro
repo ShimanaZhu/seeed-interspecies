@@ -1,24 +1,28 @@
 ---
 import CommunityLayout from '../../layouts/CommunityLayout.astro';
 import Spotlight from '../../components/community/Spotlight.astro';
+import ThemeStrip from '../../components/community/ThemeStrip.astro';
 import TopicStrip from '../../components/community/TopicStrip.astro';
 import WorkGallery from '../../components/community/WorkGallery.astro';
 import CommunityEvents from '../../components/community/CommunityEvents.astro';
 import CreatorBoard from '../../components/community/CreatorBoard.astro';
 import { SOURCES } from '../../data/network.js';
+import { mapBookmarks } from '../../lib/network.js';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const oldHashes=['#directory', ...SOURCES.map(s=>'#'+s.id)];
+const bookmarks = mapBookmarks(base, SOURCES);
 ---
 <CommunityLayout tab="home">
-  <script is:inline define:vars={{base,oldHashes}}>
+  <script is:inline define:vars={{bookmarks}}>
     // Keep older map bookmarks, including filters and individual source anchors.
-    if (oldHashes.includes(location.hash) || ['site','source','region','project','species','kind'].some(k=>new URLSearchParams(location.search).has(k))) {
-      location.replace(base + '/network/data/' + location.search + location.hash);
+    const params = new URLSearchParams(location.search);
+    if (bookmarks.hashes.includes(location.hash) || bookmarks.keys.some(key => params.has(key))) {
+      location.replace(bookmarks.path + location.search + location.hash);
     }
   </script>
   <div class="discovery">
     <Spotlight />
     <div class="calendar"><CommunityEvents compact /></div>
+    <div class="themes"><ThemeStrip /></div>
     <div class="questions"><TopicStrip /></div>
     <div class="leaders"><CreatorBoard compact /></div>
     <div class="projects"><WorkGallery compact /></div>
@@ -37,6 +41,7 @@ const oldHashes=['#directory', ...SOURCES.map(s=>'#'+s.id)];
   .discovery > :global(.feature) { align-self:stretch; min-height:19rem; }
   .questions :global(.topics) { height:100%; }
   .questions :global(.hover-card) { min-height:3.62rem; }
+  .themes { grid-column:1/-1; min-width:0; }
   .leaders,.resources { grid-column:2; }
   .questions,.projects { grid-column:1; min-width:0; }
   .resources { background:#eaf2e1; border-radius:var(--r-md); padding:1.3rem; }
@@ -44,8 +49,9 @@ const oldHashes=['#directory', ...SOURCES.map(s=>'#'+s.id)];
   @media(max-width:910px) {
     .discovery { grid-template-columns:minmax(0,1fr); }
     .calendar,.leaders,.resources,.questions,.projects { grid-column:1; }
-    .questions { grid-row:2; }
-    .calendar { grid-row:3; }
-    .projects { grid-row:5; }
+    .themes { grid-row:2; }
+    .questions { grid-row:3; }
+    .calendar { grid-row:4; }
+    .projects { grid-row:6; }
   }
 </style>

@@ -79,7 +79,7 @@ export const SPOTLIGHTS = [
     action: 'Play now', actionZh: '开始挑战',
   },
   {
-    image: 'case-mothbox-panama', path: '/network/forum/?topic=mothbox-panama', label: 'Build notes', labelZh: '实验复盘',
+    image: 'case-mothbox-panama', path: '/network/topics/insects/mothbox-panama/', label: 'Build notes', labelZh: '实验复盘',
     title: 'Look closer at moth wings', titleZh: '看清一只蛾，有多难？',
     text: 'Explore a camera trial with Dina Lab and suggest a better way to capture wing patterns.', textZh: 'Dina Lab 的相机拍到了飞蛾，翅纹却不够清晰。你会怎么改装？',
     action: 'Join the discussion', actionZh: '一起想办法',

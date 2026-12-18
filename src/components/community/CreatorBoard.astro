@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { ASSETS } from '../../data/images.js';
 import { TEAM_CREATORS, INDIVIDUAL_CREATORS, HARDWARE_REPO, CONTRIBUTORS_API, SNAPSHOT_DATE } from '../../data/creators.js';
+import { FORUM_URL } from '../../lib/forum.js';
 
 const { compact = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -161,16 +162,19 @@ const tally = (n, individual = false) => ({
     })}
     <section id="authors" hidden>
       <h2 class="sr-only" data-en="Forum authors" data-zh="社区作者">社区作者</h2>
-      <p class="text-sm text-ink/75 leading-relaxed mb-5"
-        data-en="Ranked by discussions started in the latest set of up to 100 updated threads. Ties share a rank. Replies received are shown separately."
-        data-zh="统计本次读取的最近更新讨论，最多 100 条。按作者发起的讨论数排名，数量相同并列。收到的回复单独列出。">统计本次读取的最近更新讨论，最多 100 条。按作者发起的讨论数排名，数量相同并列。收到的回复单独列出。</p>
+      <div class="text-sm text-ink/75 leading-relaxed mb-5">
+        <p data-en="This board counts matching posts from the latest sync of up to 100 public GitHub Discussions. Authors with the same post count share a rank. Replies are shown separately. Bots and unidentified authors are excluded."
+          data-zh="仅统计最近同步的至多 100 条公开 GitHub Discussions 中与本站匹配的帖子。按发帖数排名，同数并列，收到的回复单独列出。机器人和无法识别的作者不参与排名。">仅统计最近同步的至多 100 条公开 GitHub Discussions 中与本站匹配的帖子。按发帖数排名，同数并列，收到的回复单独列出。机器人和无法识别的作者不参与排名。</p>
+        <a href={FORUM_URL} class="link-go go inline-block mt-2" target="_blank" rel="noopener noreferrer"
+          data-en="View all discussions on GitHub" data-zh="在 GitHub 查看全部讨论">在 GitHub 查看全部讨论</a>
+      </div>
       <div class="bg-white border border-line rounded-2xl px-4 sm:px-6">
         <div role="status" class="py-6" id="author-status">
           <p id="author-loading" data-en="Loading public discussions…" data-zh="正在读取公开讨论…">正在读取公开讨论…</p>
-          <p id="author-empty" hidden data-en="No authors to show yet. Start a discussion with a question or a field observation."
-            data-zh="暂时还没有上榜作者。可以从一个问题或一次野外观察开始，发起第一场讨论。">暂时还没有上榜作者。可以从一个问题或一次野外观察开始，发起第一场讨论。</p>
-          <p id="author-error" hidden data-en="We couldn’t load the public discussions. Visit the forum to read or start a thread."
-            data-zh="暂时无法读取公开讨论。你可以前往讨论区查看帖子或发起讨论。">暂时无法读取公开讨论。你可以前往讨论区查看帖子或发起讨论。</p>
+          <p id="author-empty" hidden data-en="No eligible authors matched in the latest sync of up to 100 public GitHub Discussions."
+            data-zh="最近同步的至多 100 条公开 GitHub Discussions 中，没有匹配到符合条件的作者。">最近同步的至多 100 条公开 GitHub Discussions 中，没有匹配到符合条件的作者。</p>
+          <p id="author-error" hidden data-en="We couldn’t load the synced records. You can still read all discussions on GitHub."
+            data-zh="暂时无法读取同步记录，你仍可在 GitHub 查看全部讨论。">暂时无法读取同步记录，你仍可在 GitHub 查看全部讨论。</p>
           <a id="author-forum" class="btn btn--primary go mt-4" href={`${base}/network/forum/`} hidden
             data-en="Go to forum" data-zh="前往讨论区发帖">前往讨论区发帖</a>
         </div>
@@ -276,9 +280,9 @@ const tally = (n, individual = false) => ({
     try {
       const threads = await loadThreads();
       const authors = new Map<string, typeof threads>();
-      for (const thread of threads.slice(0, 100)) {
-        const login = thread.author.toLowerCase();
-        if (login === 'ghost' || login.endsWith('[bot]')) continue;
+      for (const thread of threads) {
+        const login = thread.author.trim().toLowerCase();
+        if (!login || login === 'ghost' || login.endsWith('[bot]')) continue;
         if (!authors.has(login)) authors.set(login, []);
         authors.get(login)!.push(thread);
       }
@@ -289,8 +293,9 @@ const tally = (n, individual = false) => ({
 
       const labels: (() => void)[] = [];
       rows.forEach(posts => {
-        const name = posts[0].author;
-        const replies = posts.reduce((n, post) => n + post.replies, 0);
+        const name = posts[0].author.trim();
+        const replies = posts.reduce((n, post) =>
+          n + (Number.isSafeInteger(post.replies) && post.replies >= 0 ? post.replies : 0), 0);
         const row = template.content.firstElementChild!.cloneNode(true) as HTMLDetailsElement;
         const place = row.querySelector<HTMLElement>('.place')!;
         place.dataset.rank = String(rows.findIndex(group => group.length === posts.length) + 1);

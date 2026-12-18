@@ -3,25 +3,31 @@ import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/community/Icon.astro';
 import { PROJECTS } from '../data/projects.js';
 import { ORG_BY_ID } from '../data/organizations.js';
+import { THEMES, themeForScene } from '../data/themes.js';
 import { TOPICS } from '../data/community.js';
 
 const { tab } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const tabs = [
   { id:'home', zh:'发现', en:'Discover' },
-  { id:'works', zh:'作品广场', en:'Field projects' },
+  { id:'topics', zh:'主题与场景', en:'Topics' },
+  { id:'works', zh:'项目精选', en:'Field projects' },
+  { id:'blog', zh:'社区作品', en:'Stories' },
   { id:'forum', zh:'讨论区', en:'Forum' },
   { id:'events', zh:'社区活动', en:'Events' },
   { id:'creators', zh:'创作者榜', en:'Creators' },
+  { id:'write', zh:'写作与投稿', en:'Contribute' },
+  { id:'following', zh:'我的关注', en:'Following' },
   { id:'challenge', zh:'野外挑战', en:'Challenge' },
   { id:'saved', zh:'我的收藏', en:'My collection' },
   { id:'data', zh:'数据网络', en:'Data network' },
-].map(t=>({...t, path: `${base}/network/${t.id === 'home' ? '' : t.id + '/'}`}));
+].map(t=>({...t, path: `${base}/network/${t.id === 'home' ? '' : t.id === 'following' ? 'topics/#following' : t.id + '/'}`}));
 const heading = tab==='home' ? {zh:'跨物种社区',en:'Field community'} : tabs.find(t=>t.id===tab);
 const results = [
   ...tabs.slice(1),
+  ...THEMES.map(t=>({...t,path:`${base}/network/topics/${t.id}/`})),
   ...PROJECTS.map(p=>({ zh:p.nameZh, en:p.name, path: `${base}/projects/${p.id}/`, tags:[ORG_BY_ID[p.orgId].name, ORG_BY_ID[p.orgId].nameZh, p.summaryZh,p.summary].join(' ') })),
-  ...TOPICS.map(t=>({ zh:t.zh, en:t.en, path: `${base}/network/forum/?topic=${t.id}` })),
+  ...TOPICS.map(t=>({ zh:t.zh, en:t.en, path: `${base}/network/topics/${themeForScene(t.id).id}/${t.id}/` })),
 ];
 ---
 <BaseLayout title={`${heading.zh} — Open Datalogger`} activeNav="network" contentGroup="network" navOverHero={false} joinBand="none"
@@ -31,9 +37,9 @@ const results = [
       <p class="micro" data-en="Community" data-zh="探索社区">探索社区</p>
       {tabs.map(item=>(
         <>
-          {item.id==='challenge' && <p class="micro divider" data-en="Personal" data-zh="我的空间">我的空间</p>}
+          {item.id==='write' && <p class="micro divider" data-en="Personal" data-zh="我的空间">我的空间</p>}
           {item.id==='data' && <p class="micro divider" data-en="Resources" data-zh="共享资源">共享资源</p>}
-          <a href={item.path} class="rail-link" aria-current={item.id===tab?'page':undefined}>
+          <a href={item.path} class="rail-link" data-tab={item.id} aria-current={item.id===tab?'page':undefined}>
             <Icon name={item.id}/><span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
           </a>
         </>
@@ -45,9 +51,15 @@ const results = [
         <button type="button" class="field search-trigger" aria-haspopup="dialog" id="find">
           <Icon name="search" size={18}/><span class="max-[690px]:sr-only" data-en="Find projects and topics" data-zh="搜作品、团队、讨论题">搜作品、团队、讨论题</span>
         </button>
-        <a href={`${base}/network/forum/?compose=1`} class="btn btn--primary shrink-0" data-compose>
-          <Icon name="pen"/><span data-en="Post" data-zh="发帖">发帖</span>
-        </a>
+        {tab==='forum' ? (
+          <button type="button" class="btn btn--primary shrink-0" data-compose>
+            <Icon name="pen"/><span data-en="Post" data-zh="发帖">发帖</span>
+          </button>
+        ) : tab!=='write' && (
+          <a href={`${base}/network/write/`} class="btn btn--primary shrink-0">
+            <Icon name="pen"/><span data-en="Write" data-zh="写博客">写博客</span>
+          </a>
+        )}
       </div>
       <slot />
     </div>
@@ -81,6 +93,16 @@ const results = [
     modal.querySelector('p')!.hidden = results.some(link=>!link.hidden);
   });
   modal.addEventListener('click', e=>{if ((e.target as Element).closest('a')) modal.close()});
+  const topicLink = document.querySelector<HTMLAnchorElement>('.rail-link[data-tab=topics]')!;
+  const followLink = document.querySelector<HTMLAnchorElement>('.rail-link[data-tab=following]')!;
+  function updateRail() {
+    if (topicLink.pathname !== location.pathname) return;
+    const following = location.hash === '#following';
+    (following ? followLink : topicLink).setAttribute('aria-current', 'page');
+    (following ? topicLink : followLink).removeAttribute('aria-current');
+  }
+  updateRail();
+  window.addEventListener('hashchange', updateRail);
   const current = document.querySelector<HTMLElement>('.rail-link[aria-current]')!;
   const rail = current.parentElement!;
   if (rail.scrollWidth > rail.clientWidth) rail.scrollLeft = current.offsetLeft - (rail.clientWidth-current.offsetWidth)/2;
@@ -90,8 +112,8 @@ const results = [
   .community-shell { max-width: 83rem; padding: 1.7rem 1.5rem 5rem; margin: auto; display:grid; grid-template-columns: 10.6rem minmax(0,1fr); gap:2rem; align-items:start; }
   .rail { position:sticky; top:5.6rem; max-height:calc(100dvh - 6rem); overflow:auto; padding:4px; scrollbar-width: thin; }
   .micro { font-size:.74rem; font-weight:600; color:var(--color-muted); letter-spacing:.05em; margin: .4rem .9rem .8rem; }
-  .divider { padding-top:1.35rem; border-top:1px solid var(--color-line); margin-top:1.25rem; }
-  .rail-link { display:flex; align-items:center; gap:.85rem; padding:.78rem .9rem; min-height:var(--tap); text-decoration:none; font-size:.94rem; font-weight:500; border-radius:var(--r-sm); margin-bottom:.3rem; transition:background-color var(--dur-1); }
+  .divider { padding-top:1rem; border-top:1px solid var(--color-line); margin-top:1rem; }
+  .rail-link { display:flex; align-items:center; gap:.85rem; padding:.66rem .9rem; min-height:var(--tap); text-decoration:none; font-size:.94rem; font-weight:500; border-radius:var(--r-sm); margin-bottom:.3rem; transition:background-color var(--dur-1); }
   .rail-link:hover { background:var(--color-surface-dim); }
   .rail-link[aria-current] { color:#284804; background:#e6f3cb; font-weight:700; }
   .community-heading { display:flex; align-items:center; gap:.8rem; margin-bottom:1.4rem; }

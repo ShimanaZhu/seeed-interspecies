@@ -1,4 +1,5 @@
 ---
+import { themeForScene } from '../../data/themes.js';
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { ASSETS } from '../../data/images.js';
@@ -22,15 +23,15 @@ const filters = [
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       {compact &&
         <div class="flex items-center justify-between gap-4 w-full">
-          <h2 class="text-xl font-bold" data-en="Field projects" data-zh="作品广场">作品广场</h2>
-          <a class="link-go go text-sm" href={`${base}/network/works/`} data-en="View all" data-zh="全部作品">全部作品</a>
+          <h2 class="text-xl font-bold" data-en="Field projects" data-zh="项目精选">项目精选</h2>
+          <a class="link-go go text-sm" href={`${base}/network/works/`} data-en="View all" data-zh="全部项目">全部项目</a>
         </div>}
       <div class="chip-group">
         {filters.map(f=><button class="chip" data-key={f.key} aria-pressed={f.key==='all'?'true':'false'} data-en={f.en} data-zh={f.zh}>{f.zh}</button>)}
       </div>
       {!compact && <div class="flex flex-wrap items-center gap-4">
-        <a href={`${base}/network/forum/?kind=build`} class="link-go go text-sm" data-en="Community builds" data-zh="社区投稿">社区投稿</a>
-        <a href={`${base}/network/forum/?compose=build`} class="link-go go text-sm" data-en="Share a build" data-zh="分享我的作品">分享我的作品</a>
+        <a href={`${base}/network/blog/`} class="link-go go text-sm" data-en="Community builds" data-zh="社区投稿">社区投稿</a>
+        <a href={`${base}/network/write/`} class="link-go go text-sm" data-en="Share a build" data-zh="分享我的作品">分享我的作品</a>
       </div>}
     </div>}
   <div class:list={['gallery',{compact}]}>
@@ -51,7 +52,7 @@ const filters = [
           </button>
           <div class="flex items-center justify-between gap-2 mx-3 mt-1 text-sm text-muted">
             <a class="hover-title text-xs py-1" href={`${base}/network/creators/#creator-${p.orgId}`} data-en={team.name.en} data-zh={team.name.zh}>{team.name.zh}</a>
-            <a class="link-go inline-flex items-center gap-1 min-h-11 shrink-0" href={`${base}/network/forum/?topic=${p.id}`}>
+            <a class="link-go inline-flex items-center gap-1 min-h-11 shrink-0" href={`${base}/network/topics/${themeForScene(p.id).id}/${p.id}/`}>
               <Icon name="forum" size={16}/><span data-en="Discuss" data-zh="讨论">讨论</span>
             </a>
           </div>
@@ -62,12 +63,13 @@ const filters = [
   {saved &&
     <div class="text-center px-4 py-10 bg-white rounded-2xl border border-line" id="nothing-saved">
       <p class="mb-5" data-en="Bookmark a field project to find it here." data-zh="喜欢哪件作品？点一下照片上的书签，就能在这里找到它。">喜欢哪件作品？点一下照片上的书签，就能在这里找到它。</p>
-      <a class="btn btn--secondary go" href={`${base}/network/works/`} data-en="Browse projects" data-zh="逛逛作品广场">逛逛作品广场</a>
+      <a class="btn btn--secondary go" href={`${base}/network/works/`} data-en="Browse projects" data-zh="看项目精选">看项目精选</a>
     </div>}
   <p class="text-sm text-muted mt-2" role="status"></p>
 </section>
 <script>
-  const key = 'odl:saved-projects:v1';
+  import { projectBookmarks } from '../../lib/network.js';
+
   const gallery = document.querySelector<HTMLElement>('[data-gallery]')!;
   const cards = [...gallery.querySelectorAll<HTMLElement>('[data-work]')];
   const filters = [...gallery.querySelectorAll<HTMLButtonElement>('[data-key]')];
@@ -75,13 +77,7 @@ const filters = [
   const savedOnly=gallery.dataset.savedOnly==='true';
   const lang=(zh:string,en:string)=>document.documentElement.lang==='en'?en:zh;
   let selected='all';
-  let saved=new Set<string>();
-  function read() {
-    try {
-      const ids = JSON.parse(localStorage.getItem(key)||'[]');
-      if (Array.isArray(ids)) saved = new Set(ids);
-    } catch {}
-  }
+  const saved=projectBookmarks();
   function render() {
     let visible=0;
     filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selected)));
@@ -94,20 +90,17 @@ const filters = [
     if (savedOnly) document.getElementById('nothing-saved')!.hidden=!!visible;
   }
   cards.forEach(card=>card.querySelector('button')!.addEventListener('click',()=>{
-    read();
     const id=card.dataset.work!;
-    if (saved.has(id)) saved.delete(id); else saved.add(id);
-    try {
-      localStorage.setItem(key,JSON.stringify([...saved]));
+    if (saved.toggle(id)) {
       notice.textContent=saved.has(id)?lang('已加入我的收藏。','Bookmarked.'):lang('已取消收藏。','Bookmark removed.');
-    } catch { notice.textContent=lang('无法保存到浏览器，本次选择仅在当前页有效。','Storage unavailable. Selection lasts for this page only.'); }
+    } else { notice.textContent=lang('无法保存到浏览器，本次选择仅在当前页有效。','Storage unavailable. Selection lasts for this page only.'); }
     render();
   }));
   filters.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.key!; render();}));
-  window.addEventListener('pageshow',()=>{read();render();});
-  window.addEventListener('storage',()=>{read();render();});
+  window.addEventListener('pageshow',()=>{saved.read();render();});
+  window.addEventListener('storage',()=>{saved.read();render();});
   document.addEventListener('lang-change',()=>{notice.textContent='';});
-  read();render();
+  saved.read();render();
 </script>
 <style>
   .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }

@@ -1,0 +1,144 @@
+---
+import { Picture } from 'astro:assets';
+import CommunityLayout from '../../layouts/CommunityLayout.astro';
+import BlogArticle from '../../components/community/BlogArticle.astro';
+import { THEMES } from '../../data/themes.js';
+import { FORUM_URL } from '../../lib/forum.js';
+import { ASSETS } from '../../data/images.js';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+---
+<CommunityLayout tab="blog">
+  <div class="mb-5 flex items-center justify-between flex-wrap gap-4">
+    <label id="theme-filter" class="flex gap-3 items-center text-sm max-w-full">
+      <span class="sr-only" data-zh="按主题筛选" data-en="Filter by theme">按主题筛选</span>
+      <select class="select min-w-0">
+        <option value="" data-zh="全部主题" data-en="All themes">全部主题</option>
+        {THEMES.map(t => <option value={t.id} data-en={t.en} data-zh={t.zh}>{t.zh}</option>)}
+      </select>
+    </label>
+    <a id="back-blog" href={`${base}/network/blog/`} hidden class="link-go text-sm" data-zh="返回社区作品" data-en="Back to community work">返回社区作品</a>
+    <a href={FORUM_URL} class="link-go go text-sm" target="_blank" rel="noopener noreferrer" data-en="All GitHub Discussions" data-zh="查看全部 GitHub Discussions">查看全部 GitHub Discussions</a>
+  </div>
+
+  <div id="blog-state" class="rounded-2xl border border-line bg-white overflow-hidden">
+    <Picture src={ASSETS['card-4-acoustic']} alt="" widths={[480, 880, 1280]} sizes="(min-width:1100px) 1000px, 100vw" formats={['webp']} quality={75}
+      class="block w-full h-36 sm:h-52 object-cover" />
+    <div class="p-5 sm:p-7">
+      <h2 class="text-xl font-bold" id="blog-status" role="status"></h2>
+      <p class="mt-2 text-ink/80 leading-relaxed max-w-prose text-sm" id="blog-note"></p>
+      <button type="button" id="blog-retry" class="btn btn--secondary mt-4" hidden data-zh="重新加载" data-en="Try again">重新加载</button>
+      <noscript>请启用 JavaScript 加载社区作品。 Enable JavaScript to read community work.</noscript>
+    </div>
+  </div>
+  <div id="blog-list" class="grid gap-4"></div>
+  <div id="blog-detail" class="max-w-3xl mx-auto" hidden><BlogArticle /></div>
+
+  {THEMES.map(theme => (
+    <template data-cover={theme.id}>
+      <Picture src={ASSETS[theme.image]} alt="" widths={[320,520,800]} sizes="auto, (max-width:640px) 100vw, 260px" formats={['webp']} quality={78} loading="lazy" class="block w-full h-full object-cover" />
+    </template>
+  ))}
+  <template id="blog-card">
+    <article class="rounded-2xl border border-line bg-white p-4 sm:p-5 grid sm:grid-cols-[28%_minmax(0,1fr)] items-center gap-5">
+      <a class="media-zoom rounded-xl aspect-[2/1] sm:aspect-[4/3]" tabindex="-1" aria-hidden="true" data-image></a>
+      <div class="wrap-anywhere min-w-0">
+        <p class="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-muted">
+          <a class="link font-semibold" data-theme></a><time></time>
+        </p>
+        <h2 class="mt-2 text-xl font-bold leading-snug"><a class="hover-title" data-title></a></h2>
+        <p class="my-2 text-sm leading-relaxed text-ink/80 line-clamp-3" data-summary></p>
+        <p class="text-sm text-muted" data-author></p>
+      </div>
+    </article>
+  </template>
+</CommunityLayout>
+
+<script>
+  import { THEMES } from '../../data/themes.js';
+  import { loadPublished } from '../../lib/community-api.js';
+  import { base, translate as tr, nameOf, showDate, renderArticle, errorMessage } from '../../scripts/blog.js';
+
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const filter = document.querySelector<HTMLSelectElement>('#theme-filter select')!;
+  const retry = document.querySelector<HTMLButtonElement>('#blog-retry')!;
+  const container = document.getElementById('blog-list')!;
+  const article = document.getElementById('blog-detail')!;
+  const status = document.getElementById('blog-state')!;
+  const template = document.querySelector<HTMLTemplateElement>('#blog-card')!;
+  document.getElementById('theme-filter')!.hidden = !!id;
+  document.getElementById('back-blog')!.hidden = !id;
+  if (THEMES.some(t => t.id === params.get('theme'))) filter.value = params.get('theme')!;
+  let published = [];
+  let failure;
+  let loading = false;
+
+  function message(title: string, note: string) {
+    document.getElementById('blog-status')!.textContent = title;
+    document.getElementById('blog-note')!.textContent = note;
+    status.hidden = false;
+  }
+
+  function display() {
+    retry.hidden = !failure;
+    status.hidden = true;
+    article.hidden = true;
+    container.replaceChildren();
+    if (loading) return message(tr('正在加载社区作品…', 'Loading community work…'), '');
+    if (failure) return message(tr('暂时无法读取社区作品', 'Could not load community work'), errorMessage(failure));
+    const posts = published.filter(p => p.type === 'blog');
+    if (id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return message(tr('没有找到这篇社区作品', 'Community post not found'), tr('请检查链接，或返回作品列表。', 'Check the link or return to the list.'));
+      renderArticle(article, post, published);
+      article.hidden = false;
+      return;
+    }
+    const visible = posts.filter(p => !filter.value || p.theme === filter.value);
+    if (!visible.length) {
+      return message(
+        filter.value ? tr('这个主题还没有同步的作品', 'No community posts in this theme yet') : tr('还没有同步的社区作品', 'No community posts have synced yet'),
+        tr('记录你的试用过程和结果。这里展示最近同步的至多 100 条公开讨论中的作品。', 'Write about your test and results. This page shows contributions from up to 100 recently synced discussions.'),
+      );
+    }
+    for (const post of visible.sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))) {
+      const theme = THEMES.find(t => t.id === post.theme)!;
+      const row = template.content.cloneNode(true) as DocumentFragment;
+      const cover = document.querySelector<HTMLTemplateElement>(`[data-cover="${theme.id}"]`)!;
+      const href = base + '/network/blog/?id=' + encodeURIComponent(post.id);
+      const image = row.querySelector<HTMLAnchorElement>('[data-image]')!;
+      image.href = href;
+      image.append(cover.content.cloneNode(true));
+      const themeLink = row.querySelector<HTMLAnchorElement>('[data-theme]')!;
+      themeLink.textContent = nameOf(theme);
+      themeLink.href = base + '/network/topics/' + theme.id + '/';
+      const title = row.querySelector<HTMLAnchorElement>('[data-title]')!;
+      title.textContent = post.title;
+      title.href = href;
+      showDate(row.querySelector('time')!, post.publishedAt);
+      row.querySelector('[data-author]')!.textContent = post.author;
+      row.querySelector('[data-summary]')!.textContent = post.summary;
+      container.append(row);
+    }
+  }
+
+  async function refresh() {
+    loading = true;
+    failure = null;
+    display();
+    try { published = await loadPublished(); }
+    catch (error) { failure = error; }
+    finally { loading = false; display(); }
+  }
+
+  filter.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (filter.value) url.searchParams.set('theme', filter.value);
+    else url.searchParams.delete('theme');
+    history.replaceState(history.state, '', url);
+    display();
+  });
+  retry.addEventListener('click', refresh);
+  document.addEventListener('lang-change', display);
+  refresh();
+</script>
