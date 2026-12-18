@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
 import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
@@ -16,14 +17,10 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
-// Numbered callouts on the forest-trail render (anchor pixels / 2400 × 1350, as %), matching DEMO_IDEAS 1–4:
-// 1 Pro unit (sleeps, wakes on events) · 2 vision pod (on-device screening) · 3 ridge relay (long range) · 4 drone (close-range collection).
-const MARKERS = [
-  { n: 1, x: 79.5, y: 26.1 },
-  { n: 2, x: 73.7, y: 49.8 },
-  { n: 3, x: 8.9, y: 24.2 },
-  { n: 4, x: 66.0, y: 23.1 },
-]
+// Header callouts reuse the forest-trail scene markers, matching DEMO_IDEAS 1–4:
+// 1 Pro unit (low power) · 2 vision pod (on-device screening) · 3 relay (long range) · 4 drone (close-range collection).
+const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
+const MARKERS = [0, 1, 3, 4].map((i, k) => ({ n: k + 1, ...forestMarkers[i] }));
 
 const odFamily = FAMILY.filter(d => d.kind === 'od');
 const seeedFamily = FAMILY.filter(d => d.kind === 'seeed');
@@ -32,7 +29,7 @@ const KIND_LABEL = {
   seeed: { en: 'Existing Seeed device', zh: '现有设备' },
 };
 const RENDER_NOTE = { en: 'Rendered 1:1 from real device dimensions.', zh: '按设备真实尺寸 1:1 渲染。' }; // S2110 pod render only
-const SCENE_NOTE = { en: 'Devices are modeled at true 1:1 scale; the environment and animals are illustrative renders.', zh: '设备按真实尺寸 1:1 建模；环境与动物为示意渲染。' };
+const SCENE_NOTE = { en: 'Devices are modeled at true 1:1 scale; the environment and animals are illustrative imagery.', zh: '设备按真实尺寸 1:1 建模；环境与动物为示意图像。' };
 
 // Split "Name — description" (data text verbatim) into a title and a caption.
 const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
@@ -88,7 +85,7 @@ const startLinks = [
       zh: '基于 nRF54LM20B 主控与 LR2021 无线的开源野外数据记录底座。配合扩展舱和现有 Seeed 设备，覆盖陆地声学、水下声学、视觉抓拍、气象水质四类监测：在现场先筛出有效事件，再分链路回传。',
     }}
     photo="od-scene-forest"
-    photoAlt="Render of a forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
+    photoAlt="Illustrative image of a forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
     photoCaption={{ en: `Forest wildlife trail. ${SCENE_NOTE.en}`, zh: `深山兽道场景。${SCENE_NOTE.zh}` }}
     markers={MARKERS}
   >
@@ -160,6 +157,7 @@ const startLinks = [
               <dl class="od-dl">
                 <dt data-en="Records" data-zh="采什么">采什么</dt><dd data-en={d.what.en} data-zh={d.what.zh}>{d.what.zh}</dd>
                 <dt data-en="Screening" data-zh="怎么筛选">怎么筛选</dt><dd data-en={d.screen.en} data-zh={d.screen.zh}>{d.screen.zh}</dd>
+                {d.hw && <><dt data-en="Hardware" data-zh="硬件">硬件</dt><dd data-en={d.hw.en} data-zh={d.hw.zh}>{d.hw.zh}</dd></>}
               </dl>
             </li>
           ))}
@@ -190,9 +188,7 @@ const startLinks = [
           <article id={`scene-${sc.id}`}>
             <div class="relative rounded-2xl overflow-hidden bg-[#e6e8ea]">
               <Picture src={ASSETS[sc.imgKey]} alt={`${sc.title.en}: ${sc.markers.map(m => m.en).join('; ')}`} widths={[640, 960]} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
-              {sc.markers.map((m, k) => (
-                <span class="fig-marker" style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true">{k + 1}</span>
-              ))}
+              <FigMarkers markers={sc.markers.map((m, k) => ({ ...m, n: k + 1 }))} />
             </div>
             <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 mt-3">
               <h3 class="font-display font-bold text-lg text-ink leading-snug m-0" data-en={sc.title.en} data-zh={sc.title.zh}>{sc.title.zh}</h3>
