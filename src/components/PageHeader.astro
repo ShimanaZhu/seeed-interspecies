@@ -13,6 +13,7 @@
  *   crumbs:  [{ href?, en, zh }]
  *   stats:   [{ value, en, zh, href? }] (max 3) — values must come from src/data/derived.js
  *   photo:   ASSETS key
+ *   notesFull: split variant only — at lg the notes slot spans both columns below the text and figure
  *   titleHtml: split variant only — title strings contain trusted inline markup (<br>, nowrap spans) for line breaks
  */
 import { Picture } from 'astro:assets';
@@ -31,6 +32,7 @@ const {
   photoPosition = 'center',
   markers = [],
   titleHtml = false,
+  notesFull = false,
 } = Astro.props;
 
 const isHero = variant === 'hero';
@@ -41,7 +43,7 @@ const shownStats = stats.slice(0, 3);
 
 {variant === 'split' ? (
   <section id="top" class="split-head bg-band-white border-b border-line">
-    <div class="split-grid max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+    <div class={`split-grid${notesFull ? ' split-grid--notes-full' : ''} max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-16`}>
       <div class="split-text">
         {eyebrow && <p class="eyebrow m-0 mb-4" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
         {titleHtml ? (

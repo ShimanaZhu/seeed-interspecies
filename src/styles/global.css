@@ -689,6 +689,7 @@ path.map-connection.pin-dim { opacity: 0.15; }
 @media (min-width: 1024px) {
   .split-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 3.5rem; row-gap: 1.5rem; grid-template-areas: "text fig" "notes fig"; align-items: start; }
   .split-fig { align-self: center; }
+  .split-grid--notes-full { grid-template-rows: auto auto; grid-template-areas: "text fig" "notes notes"; }
 }
 .fig-marker {
   position: absolute; transform: translate(-50%, -50%); width: 1.9rem; height: 1.9rem; border-radius: 999px;

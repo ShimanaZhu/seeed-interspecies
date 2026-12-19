@@ -88,13 +88,17 @@ const startLinks = [
     photoAlt="Illustrative image of a forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
     photoCaption={{ en: `Forest wildlife trail. ${SCENE_NOTE.en}`, zh: `深山兽道场景。${SCENE_NOTE.zh}` }}
     markers={MARKERS}
+    notesFull
   >
     <div slot="notes">
-    <ol id="design" class="od-points list-none p-0 m-0 pt-4 border-t border-line flex flex-wrap items-center gap-x-2 sm:gap-x-5 gap-y-2 sm:gap-y-3">
+    <ol id="design" class="od-points list-none p-0 m-0 pt-5 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-4">
       {DEMO_IDEAS.map((item, i) => (
-        <li class="inline-flex items-center gap-1.5 sm:gap-2">
-          <span class="callout-num" aria-hidden="true">{i + 1}</span>
-          <span class="text-sm sm:text-base font-semibold text-ink whitespace-nowrap" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
+        <li class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="callout-num shrink-0" aria-hidden="true">{i + 1}</span>
+            <span class="text-sm sm:text-base font-semibold text-ink leading-snug" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
+          </div>
+          <p class="text-sm text-muted leading-snug m-0 mt-1.5" data-en={item.note.en} data-zh={item.note.zh}>{item.note.zh}</p>
         </li>
       ))}
     </ol>

@@ -16,24 +16,28 @@ export const DEMO_IDEAS = [
   {
     tag: 'Idea 1',
     part: { en: 'Low power', zh: '低功耗' },
+    note: { en: 'Sleeps until a trigger wakes the AI', zh: '休眠待机，触发后才唤醒 AI' },
     title: 'Microamp-level sleep with three-stage wake-up: a physical trigger, an on-device AI check, then capture and report, so false triggers do not drain the battery',
     titleZh: '微安级休眠，三级唤醒：物理触发 → 端侧 AI 复核 → 确认后抓拍上报，减少误触发耗电',
   },
   {
     tag: 'Idea 2',
     part: { en: 'On-device screening', zh: '端侧筛选' },
+    note: { en: 'Drops empty frames and noise on site', zh: '现场滤掉空拍和杂音' },
     title: 'The built-in NPU filters background noise and the pod’s WE2 chip screens out wind-triggered empty frames, so only valid events are stored and sent',
     titleZh: '底座内置 NPU 过滤环境杂音，扩展舱的 WE2 芯片筛掉风吹草动造成的空拍，只存只传有效事件',
   },
   {
     tag: 'Idea 3',
     part: { en: 'Long + short range', zh: '远近双速' },
+    note: { en: 'Alerts go far; raw data is collected up close', zh: '远距传告警，近距取原始数据' },
     title: 'One LR2021 radio covers both range and speed: LoRa carries alerts across valleys, a direct satellite link backs up sites without a base station, and 2.4 GHz pulls full images and audio when a person or drone comes close',
     titleZh: '一颗 LR2021 兼顾远近：跨山谷用 LoRa 传告警，无基站时直连卫星；人或无人机靠近时切到 2.4 GHz 高速取回原图与录音',
   },
   {
     tag: 'Idea 4',
     part: { en: 'Easy upkeep', zh: '易运维' },
+    note: { en: 'Set up by phone, no need to open the case', zh: '手机配置，不用开盖' },
     title: 'Upkeep without opening the case: wake by NFC, push sampling plans and models over Bluetooth, collect by hand or drone, and export in formats research databases accept',
     titleZh: '不开盖运维：手机 NFC 唤醒、蓝牙下发采样计划与模型，手持或无人机近距收数，导出格式对齐科研数据库',
   },
