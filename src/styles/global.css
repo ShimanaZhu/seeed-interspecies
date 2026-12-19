@@ -712,10 +712,6 @@ path.map-connection.pin-dim { opacity: 0.15; }
 /* ── Hardware: available-now tiles and coming-next roadmap ── */
 .hw-tile { background: #fff; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--sh-2); display: flex; flex-direction: column; }
 .hw-tile-media { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface-dim, #eef0ec); }
-.hw-doc-preview { background: #f7f8f5; padding: 0.9rem 1rem; color: var(--color-ink); border-bottom: 1px solid var(--color-line); }
-.hw-doc-preview ol li { font-size: 0.85rem; line-height: 1.35; padding: 0.3rem 0; border-bottom: 1px dashed rgba(30, 35, 28, .12); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hw-doc-bar { display: flex; gap: 5px; margin-bottom: 0.6rem; }
-.hw-doc-bar i { width: 8px; height: 8px; border-radius: 50%; background: #d3d8cf; }
 .roadmap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; position: relative; }
 .roadmap::before { content: ''; position: absolute; left: 2rem; right: 2rem; top: 2rem; border-top: 2px dashed rgba(180, 105, 14, .45); }
 .roadmap-step { position: relative; padding: 0 0.25rem; }

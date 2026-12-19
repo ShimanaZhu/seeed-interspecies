@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
-import { DOC_BY_SLUG, DOC_CHAPTERS } from '../../data/docs.js';
+import { DOC_BY_SLUG } from '../../data/docs.js';
 import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
@@ -34,12 +34,10 @@ const SCENE_NOTE = { en: 'Devices are modeled at true 1:1 scale; the environment
 const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
 
 // Working on now: each item paired with a photo of that hardware in a project that uses it.
-// The docs item has no photo; it shows the real chapter list instead.
 const AVAILABLE_MEDIA = [
   { imgKey: 'case-crayfish', projectId: 'crayfish' },
   { imgKey: 'case-tnc', projectId: 'tnc' },
   { imgKey: 'case-mothbox-panama', projectId: 'mothbox-panama', review: true },
-  { docs: true },
 ];
 const available = AVAILABLE_NOW.map((item, i) => {
   const [titleEn, capEn] = split(item.en);
@@ -257,31 +255,16 @@ const startLinks = [
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="The core hardware is in design and not yet prototype-tested; below is what is being built now and what comes next." data-zh="核心硬件处于设计阶段，尚未完成样机实测；这里列出正在开发的部分和后续方向。">核心硬件处于设计阶段，尚未完成样机实测；这里列出正在开发的部分和后续方向。</p>
 
       <h3 class="text-base font-bold text-brand-deep m-0 mb-4" data-en="Working On Now" data-zh="现在在做的">现在在做的</h3>
-      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {available.map(item => (
           <li class="hw-tile hover-card card-link">
-            {item.docs ? (
-              <a href={href('/docs/')} class="hw-tile-media hw-doc-preview" tabindex="-1" aria-hidden="true">
-                <span class="hw-doc-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                <ol class="list-none p-0 m-0">
-                  {DOC_CHAPTERS.slice(0, 6).map(d => (
-                    <li><span class="font-mono text-brand-deep">{d.num}</span> <span data-en={d.title} data-zh={d.titleZh}>{d.titleZh}</span></li>
-                  ))}
-                </ol>
-              </a>
-            ) : (
-              <a href={href(`/projects/${item.project.id}/`)} class="hw-tile-media media-zoom" tabindex="-1" aria-hidden="true">
-                <Picture src={ASSETS[item.imgKey]} alt={item.title.en} widths={[400, 640]} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw" formats={['webp']} quality={74} loading="lazy" class="w-full h-full object-cover" />
-              </a>
-            )}
+            <a href={href(`/projects/${item.project.id}/`)} class="hw-tile-media media-zoom" tabindex="-1" aria-hidden="true">
+              <Picture src={ASSETS[item.imgKey]} alt={item.title.en} widths={[400, 640]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw" formats={['webp']} quality={74} loading="lazy" class="w-full h-full object-cover" />
+            </a>
             <div class="p-4 sm:p-5">
               <p class="hover-title font-display font-bold text-base leading-snug m-0" data-en={item.title.en} data-zh={item.title.zh}>{item.title.zh}</p>
               <p class="text-[0.95rem] text-ink/75 leading-relaxed mt-1.5 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
-              {item.project ? (
-                <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go inline-block mt-3 text-sm" data-en={item.review ? 'Read the Mothbox trial retrospective' : `In use: ${item.project.name}`} data-zh={item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}>{item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}</a>
-              ) : (
-                <a href={href('/docs/')} class="stretch link-go go inline-block mt-3 text-sm" data-en={`All ${COUNTS.docChapters} chapters`} data-zh={`全部 ${COUNTS.docChapters} 章`}>全部 {COUNTS.docChapters} 章</a>
-              )}
+              <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go inline-block mt-3 text-sm" data-en={item.review ? 'Read the Mothbox trial retrospective' : `In use: ${item.project.name}`} data-zh={item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}>{item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}</a>
             </div>
           </li>
         ))}

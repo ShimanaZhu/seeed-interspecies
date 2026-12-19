@@ -9,7 +9,7 @@
  * SCENES        — four deployment scenes; markers are % positions on the 1:1 renders
  * LINKS / STEPS — transmission links, install-to-data steps
  * OPEN_PROJECTS / DATA_TARGETS — open-source projects we draw on, data standards and platforms
- * AVAILABLE_NOW — modules and kits being worked on now (shown as "Working On Now")
+ * AVAILABLE_NOW — modules and kits being worked on now (shown as "Working On Now", three cards)
  * COMING_NEXT   — work in progress
  */
 export const DEMO_IDEAS = [
@@ -215,10 +215,6 @@ export const AVAILABLE_NOW = [
   {
     en: 'Moth 8-Class Detector App Package (4.9 MB) — RKNN edge-AI package for reCamera Pro (mAP50 ≈ 0.72), WebUI local import with auto-crop & dedup.',
     zh: 'Moth 8-Class Detector 应用包（4.9MB）— 面向 reCamera Pro 的 8 类飞蛾端侧 RKNN 检测包（mAP50 ≈ 0.72），支持 WebUI 本地导入、自动裁框与去重。',
-  },
-  {
-    en: 'Open JSON Schemas & Step-by-Step Docs — 30-minute quick start from unboxing to first packet.',
-    zh: '通用野外数据规范与分步文档 — 开箱到采集第一条数据半小时跑通。',
   },
 ];
 
