@@ -1,0 +1,115 @@
+---
+import { themeForScene } from '../../data/themes.js';
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { ASSETS } from '../../data/images.js';
+import { PROJECTS, PROJECT_BY_ID } from '../../data/projects.js';
+import { PROJECT_TAXONOMY } from '../../data/project-taxonomy.js';
+import { TEAM_CREATORS } from '../../data/creators.js';
+const base=import.meta.env.BASE_URL.replace(/\/+$/, '');
+const { saved = false, compact=false } = Astro.props;
+const featured = ['buzzcam','bhutan','tnc','mothbox-panama','collarid','lifescience'];
+const projects = [...featured.map(id=>PROJECT_BY_ID[id]),...PROJECTS.filter(p=>!featured.includes(p.id))];
+const filters = [
+  {key:'all',en:'Featured',zh:'推荐'},
+  {key:'insects',en:'Insects',zh:'昆虫'},
+  {key:'mammals',en:'Mammals',zh:'哺乳动物'},
+  {key:'aquatic',en:'Water & wetlands',zh:'水生与湿地'},
+  {key:'multispecies',en:'Multispecies',zh:'多物种'},
+];
+---
+<section data-gallery data-saved-only={saved?'true':'false'} data-limit={compact?6:projects.length}>
+  {!saved &&
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      {compact &&
+        <div class="flex items-center justify-between gap-4 w-full">
+          <h2 class="text-xl font-bold" data-en="Field projects" data-zh="项目精选">项目精选</h2>
+          <a class="link-go go text-sm" href={`${base}/network/works/`} data-en="View all" data-zh="全部项目">全部项目</a>
+        </div>}
+      <div class="chip-group">
+        {filters.map(f=><button class="chip" data-key={f.key} aria-pressed={f.key==='all'?'true':'false'} data-en={f.en} data-zh={f.zh}>{f.zh}</button>)}
+      </div>
+      {!compact && <div class="flex flex-wrap items-center gap-4">
+        <a href={`${base}/network/blog/`} class="link-go go text-sm" data-en="Community builds" data-zh="社区投稿">社区投稿</a>
+        <a href={`${base}/network/write/`} class="link-go go text-sm" data-en="Share a build" data-zh="分享我的作品">分享我的作品</a>
+      </div>}
+    </div>}
+  <div class:list={['gallery',{compact}]}>
+    {projects.map((p,i)=>{
+      const team=TEAM_CREATORS.find(t=>t.id===p.orgId);
+      const subjects = PROJECT_TAXONOMY[p.id].species.map(id=>['horseshoe-crabs','crustaceans'].includes(id)?'aquatic':id);
+      const zh=p.nameZh.split(' — ')[0], en=p.name.split(' — ')[0];
+      return (
+        <article data-work={p.id} data-subjects={subjects.join(' ')} hidden={saved || (compact && i>=6)} class="rounded-2xl bg-white overflow-hidden border border-line relative">
+          <a class="hover-card block" href={`${base}/projects/${p.id}/`}>
+            <div class="media-zoom aspect-[1.67]">
+              <Picture src={ASSETS[p.imgKey]} alt="" widths={[280,480,740]} sizes="(min-width:1024px) 25vw, (min-width:480px) 45vw, 100vw" formats={['webp']} loading="lazy" class="object-cover size-full" />
+            </div>
+            <h3 class="hover-title font-semibold leading-snug text-base mx-3 mt-3" data-zh={zh} data-en={en}>{zh}</h3>
+          </a>
+          <button class="bookmark btn btn--light" aria-pressed="false" type="button">
+            <Icon name="saved" size={18}/><span class="sr-only" data-zh={`收藏 · ${zh}`} data-en={`Bookmark · ${en}`}>收藏 · {zh}</span>
+          </button>
+          <div class="flex items-center justify-between gap-2 mx-3 mt-1 text-sm text-muted">
+            <a class="hover-title text-xs py-1" href={`${base}/network/creators/#creator-${p.orgId}`} data-en={team.name.en} data-zh={team.name.zh}>{team.name.zh}</a>
+            <a class="link-go inline-flex items-center gap-1 min-h-11 shrink-0" href={`${base}/network/topics/${themeForScene(p.id).id}/${p.id}/`}>
+              <Icon name="forum" size={16}/><span data-en="Discuss" data-zh="讨论">讨论</span>
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  {saved &&
+    <div class="text-center px-4 py-10 bg-white rounded-2xl border border-line" id="nothing-saved">
+      <p class="mb-5" data-en="Bookmark a field project to find it here." data-zh="喜欢哪件作品？点一下照片上的书签，就能在这里找到它。">喜欢哪件作品？点一下照片上的书签，就能在这里找到它。</p>
+      <a class="btn btn--secondary go" href={`${base}/network/works/`} data-en="Browse projects" data-zh="看项目精选">看项目精选</a>
+    </div>}
+  <p class="text-sm text-muted mt-2" role="status"></p>
+</section>
+<script>
+  import { projectBookmarks } from '../../lib/network.js';
+
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const cards = [...gallery.querySelectorAll<HTMLElement>('[data-work]')];
+  const filters = [...gallery.querySelectorAll<HTMLButtonElement>('[data-key]')];
+  const notice=gallery.querySelector('[role=status]')!;
+  const savedOnly=gallery.dataset.savedOnly==='true';
+  const lang=(zh:string,en:string)=>document.documentElement.lang==='en'?en:zh;
+  let selected='all';
+  const saved=projectBookmarks();
+  function render() {
+    let visible=0;
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selected)));
+    cards.forEach(card=>{
+      const marked=saved.has(card.dataset.work!);
+      card.querySelector('button')!.setAttribute('aria-pressed',String(marked));
+      card.hidden=savedOnly?!marked:selected==='all'?visible>=Number(gallery.dataset.limit):!card.dataset.subjects!.split(' ').includes(selected);
+      if (!card.hidden) visible++;
+    });
+    if (savedOnly) document.getElementById('nothing-saved')!.hidden=!!visible;
+  }
+  cards.forEach(card=>card.querySelector('button')!.addEventListener('click',()=>{
+    const id=card.dataset.work!;
+    if (saved.toggle(id)) {
+      notice.textContent=saved.has(id)?lang('已加入我的收藏。','Bookmarked.'):lang('已取消收藏。','Bookmark removed.');
+    } else { notice.textContent=lang('无法保存到浏览器，本次选择仅在当前页有效。','Storage unavailable. Selection lasts for this page only.'); }
+    render();
+  }));
+  filters.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.key!; render();}));
+  window.addEventListener('pageshow',()=>{saved.read();render();});
+  window.addEventListener('storage',()=>{saved.read();render();});
+  document.addEventListener('lang-change',()=>{notice.textContent='';});
+  saved.read();render();
+</script>
+<style>
+  .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  article[hidden] { display:none; }
+  .bookmark { position:absolute; right:.6rem; top:.6rem; width:var(--ctl); min-height:var(--ctl); padding:0; }
+  .bookmark[aria-pressed=true] { background:var(--color-brand); }
+  .bookmark[aria-pressed=true] :global(svg) { fill:currentColor; }
+  @media(pointer:coarse) { .bookmark { width:var(--tap); min-height:var(--tap); } }
+  @media(max-width:1190px) { .gallery.compact { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:780px) { .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:530px) { .gallery,.gallery.compact { grid-template-columns:1fr; } }
+</style>

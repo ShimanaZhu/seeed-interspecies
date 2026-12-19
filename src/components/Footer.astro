@@ -1,4 +1,5 @@
 ---
+import { NAV_ITEMS } from '../data/navigation.js';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 ---
@@ -15,7 +16,7 @@ const href = (path) => `${base}${path}`;
               <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
             </svg>
           </span>
-          <span data-en="Seeed · Interspecies" data-zh="Seeed · Interspecies">Seeed · Interspecies</span>
+          <span>Open Datalogger</span>
         </a>
         <p class="text-sm text-[#95a097] leading-relaxed" data-en="Open hardware & edge-AI datalogger platform for wildlife research, conservation, and interspecies understanding." data-zh="面向动物研究、生态保护与跨物种理解的开源硬件与边缘 AI 数据采集平台。">
           面向动物研究、生态保护与跨物种理解的开源硬件与边缘 AI 数据采集平台。
@@ -26,13 +27,13 @@ const href = (path) => `${base}${path}`;
       <div>
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Platform" data-zh="站内导航">站内导航</div>
         <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
-          <li><a href={href('/')} class="text-[#95a097] hover:text-white" data-en="Home" data-zh="首页">首页</a></li>
-          <li><a href={href('/hardware/')} class="text-[#95a097] hover:text-white" data-en="Hardware" data-zh="硬件">硬件</a></li>
-          <li><a href={href('/projects/')} class="text-[#95a097] hover:text-white" data-en="Projects" data-zh="项目">项目</a></li>
-          <li><a href={href('/projects/orgs/')} class="text-[#95a097] hover:text-white" data-en="Organizations" data-zh="合作机构">合作机构</a></li>
-          <li><a href={href('/news/')} class="text-[#95a097] hover:text-white" data-en="News" data-zh="动态">动态</a></li>
-          <li><a href={href('/docs/')} class="text-[#95a097] hover:text-white" data-en="Documentation" data-zh="使用文档">使用文档</a></li>
-          <li><a href="#join" class="text-[#95a097] hover:text-white" data-en="Join" data-zh="参与">参与</a></li>
+          {NAV_ITEMS.map(item => (
+            <li><a href={href(item.path)} class="text-[#b7c4ba] hover:text-white" data-en={item.en} data-zh={item.zh}>{item.zh}</a></li>
+          ))}
+          <li><a href={href('/network/forum/')} class="text-[#b7c4ba] hover:text-white" data-en="Forum" data-zh="讨论区">讨论区</a></li>
+          <li><a href={href('/network/data/')} class="text-[#b7c4ba] hover:text-white" data-en="Data network" data-zh="数据网络">数据网络</a></li>
+          <li><a href={href('/projects/orgs/')} class="text-[#b7c4ba] hover:text-white" data-en="Organizations" data-zh="合作机构">合作机构</a></li>
+          <li><a href={href('/join/')} class="text-[#b7c4ba] hover:text-white" data-en="Get started" data-zh="参与">参与</a></li>
         </ul>
       </div>
 
@@ -52,7 +53,7 @@ const href = (path) => `${base}${path}`;
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Contact" data-zh="联系合作">联系合作</div>
         <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
           <li><a href="mailto:sustainability@seeed.cc" class="text-[#95a097] hover:text-white">sustainability@seeed.cc</a></li>
-          <li><a href="mailto:sustainability@seeed.cc?subject=Subscribe" data-odl-cta="footer_subscribe" class="text-[#95a097] hover:text-white" data-en="Subscribe to updates (email)" data-zh="订阅更新（邮件）">订阅更新（邮件）</a></li>
+          <li><a href={href('/network/topics/')} data-odl-cta="footer_topics" class="text-[#95a097] hover:text-white" data-en="Follow a topic and contribute" data-zh="关注主题与贡献内容">关注主题与贡献内容</a></li>
           <li><a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">Facebook</a></li>
         </ul>
       </div>
@@ -62,8 +63,8 @@ const href = (path) => `${base}${path}`;
       <p class="m-0" data-en="&copy; 2026 Seeed Studio. Interspecies Initiative. Open-source hardware under MIT License." data-zh="&copy; 2026 Seeed Studio. Interspecies 跨物种计划。开源硬件遵循 MIT 许可证。">
         &copy; 2026 Seeed Studio. Interspecies 跨物种计划。开源硬件遵循 MIT 许可证。
       </p>
-      <p class="m-0" data-en="Built for field biologists, NGOs &amp; Fab Labs worldwide." data-zh="为全球野外科研团队、环保 NGO 与 Fab Lab 构建。">
-        为全球野外科研团队、环保 NGO 与 Fab Lab 构建。
+      <p class="m-0" data-en="For researchers, makers and citizen scientists worldwide." data-zh="面向全球研究团队、创客与公民科学爱好者。">
+        面向全球研究团队、创客与公民科学爱好者。
       </p>
     </div>
   </div>

@@ -6,8 +6,10 @@ import { videoSource } from '../../lib/media.js';
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../../data/images.js';
 import { hardwarePhoto } from '../../data/hardware.js';
-import { PROJECT_BY_ID } from '../../data/projects.js';
-import { PROJECTS } from '../../data/projects.js';
+import { PROJECTS, PROJECT_BY_ID } from '../../data/projects.js';
+import { PROJECT_TAXONOMY, SPECIES, REGIONS, TECH_LABELS, CONTRIBUTION_ACTIONS } from '../../data/project-taxonomy.js';
+import { themeForScene } from '../../data/themes.js';
+import { SOURCES } from '../../data/network.js';
 import { statusBadge } from '../../data/derived.js';
 import { ORG_BY_ID } from '../../data/organizations.js';
 import { DOC_BY_SLUG } from '../../data/docs.js';
@@ -26,6 +28,13 @@ const href = (path) => `${base}${path}`;
 
 const org = ORG_BY_ID[project.orgId];
 const badge = statusBadge(project);
+const hasSources = SOURCES.some(source => source.projectId === project.id);
+const { species, region, method, contribution } = PROJECT_TAXONOMY[project.id];
+const action = CONTRIBUTION_ACTIONS[badge.tone];
+const contributeUrl = href(`/join/?type=contribute&project=${project.id}`);
+const proposed = badge.tone === 'planned';
+const hardwareLabel = proposed ? { en: 'Proposed hardware', zh: '拟用硬件' } : { en: 'Hardware used', zh: '用到的硬件' };
+const resultLabel = proposed || badge.tone === 'open' ? { en: 'Current progress', zh: '当前进展' } : { en: 'Results', zh: '结果' };
 const docs = (project.docSlugs || []).map(s => DOC_BY_SLUG[s]).filter(Boolean);
 const interview = project.interviewId ? INTERVIEW_BY_SLUG[project.interviewId] : null;
 const videos = OUR_VIDEOS.filter(v => v.relatedProjectId === project.id);
@@ -70,14 +79,15 @@ const plain = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
     title={{ en: project.name, zh: project.nameZh }}
     lead={{ en: project.desc, zh: project.descZh }}
     actions={[
-      { href: `mailto:sustainability@seeed.cc?subject=Collaborate%20on%20${encodeURIComponent(project.name)}`, en: 'Join Collaboration', zh: '联系加入合作', primary: true, cta: 'project_contact' },
+      { href: contributeUrl, ...action, primary: true, cta: 'project_contact' },
     ]}
     photo={project.imgKey}
   >
     <div class="flex flex-wrap items-center gap-2 mt-5">
-      <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>
+      <span class={`badge tone-${badge.tone} whitespace-normal!`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>
       {project.filterTags.map(tag => (
-        <a href={href(`/projects/?tech=${encodeURIComponent(tag)}#projects`)} class="chip chip--sm">{tag}</a>
+        <a href={href(`/projects/?tech=${encodeURIComponent(tag)}#projects`)} class="chip chip--sm"
+          data-en={TECH_LABELS[tag]?.en ?? tag} data-zh={TECH_LABELS[tag]?.zh ?? tag}>{TECH_LABELS[tag]?.zh ?? tag}</a>
       ))}
     </div>
   </PageHeader>
@@ -87,16 +97,28 @@ const plain = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
       <div>
         <h2 class="detail-h2" data-en="The problem" data-zh="要解决的问题">要解决的问题</h2>
         <p class="font-serif text-xl sm:text-[1.45rem] text-ink leading-[1.6] m-0" data-en={project.problem} data-zh={project.problemZh}>{project.problemZh}</p>
-        {org && (
-          <p class="text-base text-muted mt-4 mb-0">
-            <span data-en="Partner:" data-zh="合作机构：">合作机构：</span>
-            <a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a>
-          </p>
-        )}
+        <dl class="project-facts">
+          <dt data-en="Species group" data-zh="物种类别">物种类别</dt>
+          <dd class="flex flex-wrap gap-x-4">
+            {species.map(id => (
+              <a href={href(`/projects/?species=${id}#projects`)} class="link" data-en={SPECIES[id].en} data-zh={SPECIES[id].zh}>{SPECIES[id].zh}</a>
+            ))}
+          </dd>
+          <dt data-en="Region" data-zh="地区">地区</dt>
+          <dd><a href={href(`/projects/?region=${region}#projects`)} class="link" data-en={REGIONS[region].en} data-zh={REGIONS[region].zh}>{REGIONS[region].zh}</a></dd>
+          {org && (
+            <>
+              <dt data-en="Partner" data-zh="合作机构">合作机构</dt>
+              <dd><a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a></dd>
+            </>
+          )}
+          <dt data-en="Method" data-zh="研究方法">研究方法</dt>
+          <dd data-en={method.en} data-zh={method.zh}>{method.zh}</dd>
+        </dl>
       </div>
 
       <div>
-        <h2 class="detail-h2" data-en="Hardware used" data-zh="用到的硬件">用到的硬件</h2>
+        <h2 class="detail-h2" data-en={hardwareLabel.en} data-zh={hardwareLabel.zh}>{hardwareLabel.zh}</h2>
         <ul class="list-none p-0 m-0 grid sm:grid-cols-2 gap-3">
           {devices.map(d => (
             <li class={`device-row ${d.photo ? 'device-row--photo' : ''}`}>
@@ -117,7 +139,7 @@ const plain = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
       </div>
 
       <div>
-        <h2 class="detail-h2" data-en="Result" data-zh="结果">结果</h2>
+        <h2 class="detail-h2" data-en={resultLabel.en} data-zh={resultLabel.zh}>{resultLabel.zh}</h2>
         <p class="text-base sm:text-lg text-ink/90 leading-relaxed m-0" data-en={project.results} data-zh={project.resultsZh}>{project.resultsZh}</p>
         {ct && (
           <div class="mt-6 rounded-2xl border border-line bg-surface-card overflow-hidden">
@@ -206,6 +228,20 @@ const plain = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
             )}
           </ul>
         )}
+      </div>
+
+      <div id="contribute" class="scroll-mt-24 border-l-4 border-brand pl-5 sm:pl-7">
+        <h2 class="detail-h2" data-en="How to contribute" data-zh="你可以怎样参与">你可以怎样参与</h2>
+        <p class="text-base sm:text-lg text-ink/90 leading-relaxed m-0" data-en={contribution.en} data-zh={contribution.zh}>{contribution.zh}</p>
+        <p class="text-base text-muted mt-2 mb-0" data-en="You can also ask a question or offer a modification, dataset or guide. Indicate any sharing limits." data-zh="也可以提出问题，或分享改装方案、数据集和操作指南。请注明可分享的范围。">也可以提出问题，或分享改装方案、数据集和操作指南。请注明可分享的范围。</p>
+        <div class="flex flex-wrap gap-x-6 gap-y-3 items-center mt-5">
+          <a href={contributeUrl} class="btn btn--primary go" data-odl-cta="project_contribute" data-en="Ask or contribute" data-zh="提问或提交贡献">提问或提交贡献</a>
+          <a href={href(`/network/topics/${themeForScene(project.id).id}/${project.id}/#discussion`)} class="link-go go" data-en="Discuss this project" data-zh="参加项目讨论">参加项目讨论</a>
+          <a href={href(`/network/write/?theme=${themeForScene(project.id).id}&scene=${project.id}`)} class="link-go go" data-en="Write a demo blog" data-zh="写试用博客">写试用博客</a>
+          {hasSources && (
+            <a href={href(`/network/data/?project=${project.id}#directory`)} class="link-go go" data-en="Check data availability" data-zh="查看数据开放情况">查看数据开放情况</a>
+          )}
+        </div>
       </div>
 
       {(interview || recaps.length > 0) && (

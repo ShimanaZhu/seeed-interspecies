@@ -1,0 +1,32 @@
+---
+import CommunityLayout from '../../layouts/CommunityLayout.astro';
+import WorkGallery from '../../components/community/WorkGallery.astro';
+import Icon from '../../components/community/Icon.astro';
+const base=import.meta.env.BASE_URL.replace(/\/+$/, '');
+---
+<CommunityLayout tab="saved">
+  <p class="text-muted text-sm mb-5" data-zh="收藏和挑战成绩只保存在当前浏览器。" data-en="Bookmarks and challenge results stay in this browser.">收藏和挑战成绩只保存在当前浏览器。</p>
+  <a class="hover-card rounded-2xl border border-line bg-brand-light p-5 mb-8 flex items-center gap-4" href={`${base}/network/challenge/#stamp`}>
+    <Icon name="challenge" size={32}/>
+    <span class="grow">
+      <strong id="new" data-en="Earn a Field Observer stamp" data-zh="收集一枚自然观察员图章">收集一枚自然观察员图章</strong>
+      <strong id="earned" hidden data-en="Field Observer · Download your stamp" data-zh="自然观察员 · 下载我的图章">自然观察员 · 下载我的图章</strong>
+      <span class="block text-sm mt-1" id="score"></span>
+    </span>
+    <span class="go"></span>
+  </a>
+  <WorkGallery saved />
+</CommunityLayout>
+<script>
+  import { readChallenge } from '../../data/challenge.js';
+  function sync() {
+    const data=readChallenge();
+    document.getElementById('new')!.hidden=!!data;
+    document.getElementById('earned')!.hidden=!data;
+    document.getElementById('score')!.textContent=!data?'':document.documentElement.lang==='en'?
+      `Best ${data.best}/3 · Rounds played ${data.rounds}`:`最高 ${data.best}/3 · 玩过 ${data.rounds} 次`;
+  }
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('lang-change',sync);
+  sync();
+</script>

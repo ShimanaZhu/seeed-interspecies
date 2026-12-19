@@ -1,0 +1,44 @@
+---
+const { preview = false } = Astro.props;
+---
+<article data-article class="bg-white border border-line rounded-2xl p-5 sm:p-8 wrap-anywhere">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
+    {preview ? <span class="text-brand-deep" data-theme-name></span> : <a data-theme-name class="link"></a>}
+    <span data-scene-name class="text-ink/80"></span>
+    {!preview && <span class="text-muted text-xs" data-en="Community work" data-zh="社区作品">社区作品</span>}
+  </div>
+  <h2 data-text="title" class="mt-4 font-serif text-2xl sm:text-4xl font-bold leading-tight text-pretty"></h2>
+  <p class="text-sm text-muted mt-3 flex items-baseline flex-wrap gap-x-3 gap-y-1">
+    <span data-text="author"></span>
+    {!preview && <time data-date></time>}
+  </p>
+  <p data-text="summary" class="my-7 pl-4 border-l-4 border-brand text-lg leading-relaxed whitespace-pre-wrap"></p>
+  <div class="space-y-7">
+    <section>
+      <h3 class="text-lg font-bold mb-2" data-zh="设备与材料" data-en="Equipment and materials">设备与材料</h3>
+      <p data-text="equipment"></p>
+    </section>
+    <section>
+      <h3 class="text-lg font-bold mb-2" data-label="method"></h3>
+      <p data-text="method"></p>
+    </section>
+    <section>
+      <h3 class="text-lg font-bold mb-2" data-label="results"></h3>
+      <p data-text="results"></p>
+    </section>
+    <section data-resources hidden>
+      <h3 class="text-lg font-bold mb-2" data-en="Resources" data-zh="相关资料">相关资料</h3>
+      {preview ? <p data-link></p> : <a class="link" data-link target="_blank" rel="noopener noreferrer nofollow ugc"></a>}
+    </section>
+  </div>
+  {!preview && (
+    <div class="mt-8 pt-5 border-t border-line flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a class="link-go go text-sm" data-source target="_blank" rel="noopener noreferrer" data-zh="查看原帖与回复" data-en="View original post and replies">查看原帖与回复</a>
+      <a class="link-go go text-sm" data-discuss data-zh="讨论这个场景" data-en="Discuss this scene">讨论这个场景</a>
+    </div>
+  )}
+</article>
+<style>
+  article { overflow-wrap: anywhere; }
+  section p { white-space: pre-wrap; line-height: 1.85; }
+</style>

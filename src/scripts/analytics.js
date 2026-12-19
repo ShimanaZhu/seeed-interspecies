@@ -18,7 +18,7 @@
  *   case_filter      {filter_tag}
  */
 
-const SECTION_IDS = ['top','why','hardware','projects','news','design','family','sensing','scenes','link','progress','open-source','start','orgs','keynote','lead','feed','join','contact'];
+const SECTION_IDS = ['top','why','hardware','projects','news','design','family','sensing','scenes','link','progress','mission-pack','open-source','start','orgs','keynote','lead','feed','join','contact','network','applications','directory','calendar','pathways'];
 const SCROLL_STEPS = [25, 50, 75, 100];
 
 function track(name, params) {

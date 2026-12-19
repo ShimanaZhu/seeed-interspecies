@@ -1,0 +1,333 @@
+---
+import { CATEGORIES } from '../../data/community.js';
+import { THEMES } from '../../data/themes.js';
+import { FORUM_REPO } from '../../lib/forum.js';
+import Icon from './Icon.astro';
+---
+<dialog id="composer" aria-labelledby="compose-title" class="m-auto w-[min(94vw,40rem)] max-h-[92dvh] rounded-2xl text-ink p-5 sm:p-7">
+  <div class="flex items-center justify-between gap-3 mb-5">
+    <h2 class="text-xl font-bold" id="compose-title" data-zh="发起讨论" data-en="Start a discussion">发起讨论</h2>
+    <form method="dialog"><button class="chip" aria-label="关闭 / Close"><Icon name="close" size={16}/></button></form>
+  </div>
+  <form id="post-form" class="grid gap-4 text-sm" method="dialog">
+    <div class="grid sm:grid-cols-[minmax(0,1fr)_10rem] gap-3">
+      <label><span data-zh="主题" data-en="Theme">主题</span>
+        <select name="theme" class="select" required>
+          <option value="" data-zh="请选择主题" data-en="Choose a theme">请选择主题</option>
+          {THEMES.map(t=><option value={t.id} data-en={t.en} data-zh={t.zh}>{t.zh}</option>)}
+        </select>
+      </label>
+      <label><span data-zh="分区" data-en="Category">分区</span>
+        <select name="kind" class="select" required>
+          {Object.entries(CATEGORIES).map(([key,c])=><option value={key} data-en={c.en} data-zh={c.zh}>{c.zh}</option>)}
+        </select>
+      </label>
+    </div>
+    <label><span data-zh="关联场景（选填）" data-en="Scene (optional)">关联场景（选填）</span>
+      <select name="topic" class="select truncate" disabled></select>
+      <small id="scene-note" class="block mt-1 text-muted text-xs empty:hidden" role="status"></small>
+    </label>
+    <label><span data-zh="标题" data-en="Title">标题</span>
+      <input autofocus name="title" class="field w-full" required maxlength="95" pattern=".*\S.*" placeholder="写下你的问题或发现" data-placeholder-zh="写下你的问题或发现" data-placeholder-en="Your question or observation" />
+    </label>
+    <label><span data-zh="内容" data-en="Message">内容</span>
+      <textarea rows="5" required maxlength="1000" class="field w-full resize-y" name="body" placeholder="你看到了什么？试过哪些方法？想听听大家的什么建议？" data-placeholder-zh="你看到了什么？试过哪些方法？想听听大家的什么建议？" data-placeholder-en="What did you observe or try? Where would you like some help?"></textarea>
+    </label>
+    <p class="text-muted leading-relaxed">
+      <span data-zh="下一步将标题和正文带到 GitHub Discussions。请登录并亲自确认发布，保留正文首行的场景标记。请勿附上精确位置、联系方式或照片定位信息。"
+        data-en="Continue to GitHub Discussions to sign in and confirm publication yourself. Keep the first line of the message to link your post here. Remove precise locations, contact details and geotags.">下一步将标题和正文带到 GitHub Discussions。请登录并亲自确认发布，保留正文首行的场景标记。请勿附上精确位置、联系方式或照片定位信息。</span>
+      <small class="block mt-1">{FORUM_REPO}</small>
+    </p>
+    <div class="flex items-center flex-wrap gap-3">
+      <button class="btn btn--primary" type="submit" data-zh="去 GitHub 确认发布" data-en="Continue to GitHub">去 GitHub 确认发布</button>
+      <button class="btn btn--secondary" type="button" id="save-draft" data-zh="保存本地草稿" data-en="Save local draft">保存本地草稿</button>
+      <button class="link cursor-pointer min-h-11" id="copy-post" type="button" data-zh="复制带标记的正文" data-en="Copy marked message">复制带标记的正文</button>
+    </div>
+    <p id="post-status" role="status" class="text-sm leading-relaxed empty:hidden"></p>
+    <label id="copy-fallback" hidden>
+      <span data-zh="请将下方内容完整粘贴到 GitHub Discussions 正文框" data-en="Paste all of this into the GitHub Discussions message field">请将下方内容完整粘贴到 GitHub Discussions 正文框</span>
+      <textarea readonly rows="4" class="field w-full resize-y"></textarea>
+    </label>
+    <div id="draft-controls" hidden tabindex="-1" class="border-t border-line pt-3">
+      <p id="draft-warning" class="text-[#8c4421] mb-1 empty:hidden" role="alert"></p>
+      <div class="flex flex-wrap items-center gap-x-5">
+        <button class="link cursor-pointer min-h-11" type="button" id="restore-draft" data-zh="恢复本地草稿" data-en="Restore local draft">恢复本地草稿</button>
+        <button class="link cursor-pointer min-h-11" id="clear-draft" type="button" data-zh="删除草稿" data-en="Delete draft">删除草稿</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  import { preparePost, validateDraft } from '../../lib/forum.js';
+  import { loadPublished } from '../../lib/community-api.js';
+  import { TOPICS, CATEGORIES } from '../../data/community.js';
+  import { themeForScene } from '../../data/themes.js';
+
+  const modal = document.querySelector<HTMLDialogElement>('#composer')!;
+  const form = modal.querySelector<HTMLFormElement>('#post-form')!;
+  const title = form.querySelector<HTMLInputElement>('[name=title]')!;
+  const body = form.querySelector<HTMLTextAreaElement>('[name=body]')!;
+  const theme = form.querySelector<HTMLSelectElement>('[name=theme]')!;
+  const topic = form.querySelector<HTMLSelectElement>('[name=topic]')!;
+  const kind = form.querySelector<HTMLSelectElement>('[name=kind]')!;
+  const note = document.getElementById('scene-note')!;
+  const status = document.getElementById('post-status')!;
+  const controls = document.getElementById('draft-controls')!;
+  const warning = document.getElementById('draft-warning')!;
+  const save = document.getElementById('save-draft')!;
+  const restore = document.getElementById('restore-draft')!;
+  const resume = document.getElementById('resume-draft');
+  const fallback = document.getElementById('copy-fallback')!;
+  const marked = fallback.querySelector('textarea')!;
+  const lang = (zh:string, en:string) => document.documentElement.lang === 'en' ? en : zh;
+  const key = 'odl:forum-draft:v1';
+  const params = new URLSearchParams(location.search);
+  const compose = params.get('compose');
+  const context = () => document.getElementById('forum')?.dataset.topic || params.get('topic') || '';
+  let scenes: Awaited<ReturnType<typeof loadPublished>> = [];
+  let loading = true;
+  let offline = false;
+  let pendingScene = '';
+  let resumeRequested = false;
+
+  function parentOf(id: string) {
+    return themeForScene(id)?.id || scenes.find(s => s.id === id)?.theme;
+  }
+  function chooseTheme(value: string, selected = '') {
+    theme.value = value;
+    if (!theme.value) theme.value = '';
+    topic.disabled = !theme.value;
+    topic.replaceChildren(new Option(theme.value ? lang('不关联场景', 'No specific scene') : lang('请先选择主题', 'Choose a theme first'), ''));
+    for (const scene of TOPICS) {
+      if (themeForScene(scene.id)?.id === theme.value) topic.add(new Option(lang(scene.zh, scene.en), scene.id));
+    }
+    for (const scene of scenes) {
+      if (scene.theme === theme.value) topic.add(new Option(scene.title, scene.id));
+    }
+    topic.value = selected;
+    if (!topic.value) topic.value = '';
+    updateNote();
+  }
+  function updateNote() {
+    const selected = topic.value ? topic.selectedOptions[0]?.textContent || '' : '';
+    note.textContent = pendingScene ? lang('正在读取社区场景…', 'Loading community scenes…')
+      : offline ? lang('社区场景暂不可用，仍可选择内置场景。', 'Community scenes are unavailable. Built-in scenes are still available.')
+      : '';
+    if (note.textContent || !selected || !modal.open) return;
+    // Native selects truncate long scene names without exposing the overflow.
+    const style = getComputedStyle(topic);
+    const width = topic.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const metrics = document.createElement('canvas').getContext('2d');
+    if (metrics) metrics.font = style.font;
+    if (!metrics || metrics.measureText(selected).width > width) note.textContent = selected;
+  }
+  new ResizeObserver(updateNote).observe(topic);
+
+  // Legacy drafts with a known scene predate themes. Infer only a missing
+  // theme, never silently repair a conflict or coerce a malformed record.
+  function readDraft() {
+    let raw;
+    try { raw = localStorage.getItem(key); } catch { return { state: 'none' }; }
+    if (raw === null) return { state: 'none' };
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        if (typeof parsed.topic === 'string' && /^scene-[1-9]\d*$/.test(parsed.topic)) {
+          if (loading) return { state: 'pending' };
+          if (offline) return { state: 'offline' };
+        }
+        if (!Object.hasOwn(parsed, 'theme')) parsed.theme = parentOf(parsed.topic);
+        if (validateDraft(parsed, scenes)) return { state: 'valid', value: parsed };
+      }
+    } catch { /* Keep the invalid record removable. */ }
+    return { state: 'invalid' };
+  }
+  function indicate(record = readDraft()) {
+    const empty = record.state === 'none';
+    controls.hidden = empty;
+    if (resume) {
+      resume.hidden = empty;
+      resume.textContent = record.state === 'invalid' ? lang('管理损坏的草稿', 'Manage invalid draft') : lang('继续编辑本地草稿', 'Resume local draft');
+    }
+    save.textContent = empty ? lang('保存本地草稿', 'Save local draft') : lang('更新本地草稿', 'Update local draft');
+    restore.hidden = record.state !== 'valid';
+    warning.textContent = record.state === 'invalid' ? lang('本地草稿损坏或关联场景不存在，未恢复。请删除后重新填写。', 'The draft is invalid or references a missing scene. Delete it to start over.')
+      : record.state === 'offline' ? lang('无法核对草稿关联的社区场景，请稍后重试。', 'The scene could not be verified. Try restoring your draft later.')
+      : record.state === 'pending' ? lang('正在核对草稿关联的场景…', 'Checking the saved scene…') : '';
+  }
+  function resetFeedback() {
+    body.setCustomValidity('');
+    status.textContent = '';
+    fallback.hidden = true;
+    marked.value = '';
+  }
+  function restoreDraft() {
+    const record = readDraft();
+    indicate(record);
+    resumeRequested = record.state === 'pending';
+    if (record.state !== 'valid') {
+      if (!controls.hidden) controls.focus();
+      return;
+    }
+    pendingScene = '';
+    resetFeedback();
+    const draft = record.value;
+    title.value = draft.title;
+    body.value = draft.body;
+    kind.value = draft.kind;
+    chooseTheme(draft.theme, draft.topic);
+    title.focus();
+  }
+  function open(resuming = false) {
+    resetFeedback();
+    indicate();
+    if (!title.value && !body.value) {
+      const id = context();
+      const current = document.querySelector<HTMLButtonElement>('#forum button[data-kind][aria-pressed=true]')?.dataset.kind;
+      const suggested = TOPICS.find(s => s.id === id)?.kind;
+      kind.value = compose === 'build' ? 'build' : suggested || (current && Object.hasOwn(CATEGORIES, current) ? current : 'help');
+      pendingScene = loading && /^scene-[1-9]\d*$/.test(id) ? id : '';
+      chooseTheme(parentOf(id) || params.get('theme') || '', id);
+    }
+    modal.showModal();
+    modal.scrollTop = 0;
+    if (resuming) restoreDraft();
+  }
+
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || !event.target.closest('[data-compose]')) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    open();
+  });
+  resume?.addEventListener('click', () => open(true));
+  restore.addEventListener('click', restoreDraft);
+  theme.addEventListener('change', () => {
+    pendingScene = '';
+    chooseTheme(theme.value);
+  });
+  topic.addEventListener('change', () => { pendingScene = ''; updateNote(); });
+  form.addEventListener('input', () => { resumeRequested = false; resetFeedback(); });
+
+  function values() {
+    return { title: title.value, body: body.value, kind: kind.value, theme: theme.value, topic: topic.value };
+  }
+  function check(complete: boolean) {
+    const draft = values();
+    if (pendingScene || resumeRequested) {
+      status.textContent = lang('请等场景加载完成。', 'Please wait for the scene to load.');
+      return;
+    }
+    if (!draft.theme) { theme.reportValidity(); return; }
+    if (complete) {
+      body.setCustomValidity(draft.body.trim() ? '' : lang('请填写讨论内容。', 'Please write a message.'));
+      if (!form.reportValidity()) return;
+    }
+    if (!validateDraft(draft, scenes, complete)) {
+      status.textContent = lang('请核对主题、场景、分区和文字长度。', 'Check the theme, scene, category and text lengths.');
+      return;
+    }
+    return draft;
+  }
+  save.addEventListener('click', () => {
+    const draft = check(false);
+    if (!draft) return;
+    try {
+      localStorage.setItem(key, JSON.stringify(draft));
+      status.textContent = lang('草稿仅保存在当前浏览器。', 'Draft saved in this browser only.');
+      indicate();
+    } catch {
+      status.textContent = lang('浏览器存储不可用，草稿未保存。', 'Storage unavailable. Draft not saved.');
+    }
+  });
+  document.getElementById('clear-draft')!.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(key);
+      resumeRequested = false;
+      status.textContent = lang('已删除本地草稿。', 'Local draft deleted.');
+      indicate();
+    } catch { status.textContent = lang('删除失败。', 'Could not delete this draft.'); }
+  });
+
+  function prepare() {
+    const draft = check(true);
+    if (draft) return preparePost(draft, scenes);
+  }
+  document.getElementById('copy-post')!.addEventListener('click', async () => {
+    const post = prepare();
+    if (!post) return;
+    try {
+      await navigator.clipboard.writeText(post.body);
+      marked.value = post.body;
+      status.textContent = lang('已复制正文和首行标记。请在 GitHub Discussions 中粘贴并确认。', 'Copied the message and marker. Paste them into GitHub Discussions and confirm.');
+    } catch {
+      fallback.hidden = false;
+      marked.value = post.body;
+      marked.select();
+      status.textContent = lang('请手动复制选中的内容。', 'Copy the selected text manually.');
+    }
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const post = prepare();
+    if (!post) return;
+    const needsPaste = !new URL(post.url).searchParams.has('body');
+    if (needsPaste && marked.value !== post.body) {
+      fallback.hidden = false;
+      marked.value = post.body;
+      marked.select();
+      status.textContent = lang('正文较长，请先复制下方内容，再点击「去 GitHub 确认发布」。', 'This message is long. Copy the marked text first, then select Continue to GitHub again.');
+      return;
+    }
+    // Only hand off to the Discussions compose page. GitHub requires the
+    // author to confirm publication there. No draft is added to this page’s URL.
+    const next = window.open('about:blank', '_blank');
+    if (!next) {
+      status.textContent = lang('请允许弹窗后重试，或先复制带标记的正文。', 'Allow pop-ups and retry, or copy the marked message first.');
+      return;
+    }
+    next.opener = null;
+    next.location.replace(post.url);
+    status.textContent = needsPaste
+      ? lang('请粘贴完整正文，再在 GitHub Discussions 确认发布。', 'Paste the complete message, then confirm on GitHub Discussions.')
+      : lang('请在 GitHub Discussions 核对并确认发布。若正文为空，请复制带标记的正文后粘贴。', 'Confirm on GitHub Discussions. If the message is missing, copy and paste the marked text.');
+  });
+
+  document.addEventListener('lang-change', () => {
+    body.setCustomValidity('');
+    status.textContent = '';
+    chooseTheme(theme.value, topic.value);
+    indicate();
+  });
+  window.addEventListener('storage', event => { if (!event.key || event.key === key) indicate(); });
+  loadPublished().then(items => {
+    scenes = items.filter(item => item.type === 'scene');
+  }).catch(() => { offline = true; }).finally(() => {
+    loading = false;
+    const id = pendingScene;
+    pendingScene = '';
+    if (id) chooseTheme(parentOf(id) || theme.value, id);
+    else if (!topic.value || parentOf(topic.value) === theme.value) chooseTheme(theme.value, topic.value);
+    if (resumeRequested) restoreDraft();
+    else indicate();
+  });
+
+  indicate();
+  if (compose === '1' || compose === 'build') {
+    open();
+    params.delete('compose');
+    history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
+  }
+</script>
+<style>
+  dialog::backdrop { background: #0d231b80; }
+  #post-form { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+  label { min-width: 0; }
+  label > span { display: block; font-weight: 600; margin-bottom: .4rem; }
+  .field, .select { min-height: var(--tap); border-radius: var(--r-sm); }
+  textarea.field { display: block; padding: .8rem; line-height: 1.6; }
+  .field:focus-visible { outline-offset: 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) { .field, .select { font-size: 1rem; } }
+</style>

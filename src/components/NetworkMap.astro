@@ -1,0 +1,49 @@
+---
+import { SITES } from '../data/network.js';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+---
+<figure class="m-0">
+  <div class="atlas">
+    <img src={`${base}/network-land.svg`} width="1800" height="900" alt="" class="w-full h-auto block" />
+    {SITES.map(site => (
+      <a href={`${base}/network/data/?site=${site.id}#directory`}
+        class:list={['site-pin', { 'above': site.id === 'tianjin' }]} data-site={site.id}
+        style={`left:${(180 + site.coords[1]) / 3.6}%;top:${(90 - site.coords[0]) / 1.8}%`}>
+        <span data-en={site.name} data-zh={site.nameZh}>{site.nameZh}</span>
+      </a>
+    ))}
+    <small>Natural Earth</small>
+  </div>
+  <figcaption class="flex items-center gap-2 mt-3 text-sm text-muted">
+    <span class="size-2.5 shrink-0 rounded-full bg-[#c2843a]"></span>
+    <span data-en="Approximate sampling areas · Live connections unverified" data-zh="观测区域示意 · 实时接入状态待核验">观测区域示意 · 实时接入状态待核验</span>
+  </figcaption>
+</figure>
+
+<style>
+  .atlas { position: relative; border-radius: var(--r-md); background: #183a37; isolation: isolate; }
+  .atlas img { border-radius: inherit; }
+  .atlas small { position: absolute; right: 2%; bottom: 3%; font-size: .62rem; color: #f0f6ef; text-shadow: 0 1px 2px #132824; }
+  .site-pin {
+    position: absolute; display: flex; align-items: flex-start; justify-content: flex-end;
+    min-height: var(--tap); color: white; text-decoration: none;
+    transform: translate(-100%, -4px); padding: 12px 10px 0 0;
+  }
+  .site-pin.above { transform: translate(-100%, calc(-100% + 4px)); align-items: flex-end; padding: 0 10px 12px 0; }
+  .site-pin::after {
+    content: ""; position: absolute; right: -5px; top: 0; width: 10px; height: 10px;
+    background: #ffc170; border: 1.5px solid #182d29; border-radius: 50%; box-shadow: 0 0 0 4px #ffc17042;
+  }
+  .site-pin.above::after { top: auto; bottom: 0; }
+  .site-pin span {
+    font: 600 clamp(.69rem, 1vw, .875rem)/1.35 var(--font-sans);
+    white-space: nowrap; padding: .25rem .5rem; border-radius: .35rem; background: #0b2625e6;
+    transition: background-color var(--dur-1), color var(--dur-1);
+  }
+  .site-pin:hover span, .site-pin[aria-current] span { background: #ffe2ba; color: #183a37; }
+  .site-pin[hidden] { display: none; }
+  @media (max-width: 540px) {
+    .site-pin[data-site="blest"] { transform: translate(-8px, -4px); padding: 12px 0 0 10px; }
+    .site-pin[data-site="blest"]::after { right: auto; left: 3px; }
+  }
+</style>

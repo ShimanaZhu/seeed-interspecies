@@ -1,6 +1,12 @@
 ---
+import { themeForScene } from '../data/themes.js';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import StageLinks from '../components/StageLinks.astro';
+import Spotlight from '../components/community/Spotlight.astro';
+import { TOPICS } from '../data/community.js';
+import { APPLICATIONS } from '../data/applications.js';
+import { PROJECT_BY_ID } from '../data/projects.js';
 import PageHeader from '../components/PageHeader.astro';
 import LeadStory from '../components/LeadStory.astro';
 import ListRow from '../components/ListRow.astro';
@@ -20,7 +26,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
 const partners = ORGANIZATIONS.filter(o => o.isPartner);
-// Step 03 leads with the playable MakerFaire TechSmith guest video (Danilo),
+// Community coverage leads with the playable MakerFaire TechSmith guest video (Danilo),
 // paired with 3 distinct news/interview/recap rows on the right (no duplicate thumbnails).
 const keynoteSource = videoSource(TECHSMITH_KEYNOTE);
 const leadInterview = [...INTERVIEWS].sort((a, b) => (a.date < b.date ? 1 : -1))[0];
@@ -39,7 +45,7 @@ for (const item of NEWS_FEED) {
 ---
 
 <BaseLayout
-  title="Seeed · Interspecies — 面向动物与生态研究的开源数据采集平台"
+  title="Open Datalogger — 跨物种观测与开源硬件 | Seeed · Interspecies"
   description="Open Datalogger for Interspecies: using open hardware and AI to sense real life, not just simulate it."
   activeNav="home"
   contentGroup="home"
@@ -47,22 +53,34 @@ for (const item of NEWS_FEED) {
 >
   <PageHeader
     variant="hero"
-    eyebrow={{ en: 'Open Datalogger for Interspecies', zh: 'Open Datalogger · 跨物种开源硬件平台' }}
-    title={{ en: 'Use technology to sense real life — not just simulate it.', zh: '用技术去感知真实的生命，而不只是模拟它。' }}
+    eyebrow={{ en: 'Seeed · Open Datalogger for Interspecies', zh: 'Seeed · Open Datalogger 跨物种观测计划' }}
+    title={{ en: 'Use technology to sense real life — not just simulate it.', zh: '用技术去感知真实的生命，\n而不只是模拟它。' }}
     lead={{
-      en: `Open Datalogger is open-source field data-collection hardware for scientists. It is part of ${COUNTS.projects} research projects, ${COUNTS.running} of them deployed in the field. We build each project together with the research team.`,
-      zh: `Open Datalogger 是给科学家用的开源野外数据采集硬件，已进入 ${COUNTS.projects} 个研究项目，其中 ${COUNTS.running} 个已在野外部署运行。我们和研究团队一起把项目做出来。`,
+      en: 'Open Datalogger is open hardware for field observations. Choose a sensor, record birdsong or water quality and join a research team.',
+      zh: 'Open Datalogger 是一套开源野外数据采集硬件。从一段鸟鸣、一次水质变化出发，选好传感器，和研究团队一起记录身边的生命。',
     }}
     actions={[
-      { href: href('/hardware/'), en: 'See the hardware', zh: '看硬件', primary: true, cta: 'home_hardware' },
-      { href: '#join', en: 'Start a collaboration', zh: '发起合作', cta: 'home_join' },
+      { href: href('/join/?type=early'), en: 'Apply for hardware', zh: '申请硬件试用', primary: true, cta: 'home_early' },
+      { href: href('/docs/'), en: 'Start learning', zh: '快速上手', cta: 'home_docs' },
     ]}
-    stats={[
-      { value: COUNTS.availableNow, en: 'hardware modules in the works', zh: '项硬件模块正在做', href: href('/hardware/'), cta: 'home_stat_hardware' },
-      { value: COUNTS.projects, en: 'research projects', zh: '个研究项目', href: href('/projects/'), cta: 'home_stat_projects' },
-      { value: COUNTS.interviews + COUNTS.videos + COUNTS.recaps, en: 'interviews, videos and recaps', zh: '篇访谈、视频与回顾', href: href('/news/'), cta: 'home_stat_news' },
-    ]}
-  />
+  >
+    <StageLinks slot="pathways" />
+  </PageHeader>
+
+  <ul class="max-w-7xl mx-auto flex items-start justify-evenly px-4 list-none py-6 sm:py-9">
+    {[
+      { value: COUNTS.availableNow, en: 'hardware modules in progress', zh: '项硬件模块在研', href: '/hardware/', cta: 'home_stat_hardware' },
+      { value: COUNTS.projects, en: 'research projects', zh: '个研究项目', href: '/projects/', cta: 'home_stat_projects' },
+      { value: COUNTS.running, en: 'field deployments', zh: '个野外部署运行项目', href: '/projects/?status=active', cta: 'home_stat_running' },
+    ].map(s => (
+      <li class="w-1/3 text-center px-1">
+        <a href={href(s.href)} data-odl-cta={s.cta} class="hover-card inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-3">
+          <strong class="hover-title font-display text-3xl sm:text-4xl tabular-nums">{s.value}</strong>
+          <span class="text-xs sm:text-sm text-ink/80" data-en={s.en} data-zh={s.zh}>{s.zh}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
 
   <!-- 1. Why Now — the original artistic block (gradient band, tilted photo prints) -->
   <section id="why" class="bg-band-why py-20 overflow-hidden">
@@ -90,7 +108,7 @@ for (const item of NEWS_FEED) {
     </div>
   </section>
 
-  <!-- 2–4. The story continues as three numbered steps; each one previews and hands off to one page -->
+  <!-- The story continues as four numbered steps; each one previews and hands off to one page -->
   <div id="steps" class="bg-band-white py-20 sm:py-24">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="story-rail relative lg:pl-24">
@@ -123,7 +141,9 @@ for (const item of NEWS_FEED) {
                   </li>
                 ))}
               </ol>
+              <p class="text-sm text-muted mt-4 mb-0" data-en="Pair samples with time and field notes to prepare labelled training data for TinyML." data-zh="给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。">给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。</p>
               <a href={href('/hardware/')} data-odl-cta="home_step_hardware" class="btn btn--primary go story-go" data-en="Go to Hardware" data-zh="前往「硬件」">前往「硬件」</a>
+              <a href={href('/hardware/sensors/')} class="link-go go inline-block mt-4 ml-5" data-en="Sensor library" data-zh="传感器库">传感器库</a>
             </div>
           </div>
         </section>
@@ -132,9 +152,9 @@ for (const item of NEWS_FEED) {
         <section id="projects" class="story-step">
           <span class="story-node" aria-hidden="true">02</span>
           <p class="eyebrow mb-3 m-0" data-en="02 · Projects" data-zh="02 · 项目">02 · 项目</p>
-          <p class="story-bridge" data-en={`The kit is in use in ${COUNTS.projects} research projects; ${COUNTS.running} of them are running in the field.`} data-zh={`这套硬件已用在 ${COUNTS.projects} 个研究项目里，其中 ${COUNTS.running} 个在野外运行。`}>这套硬件已用在 {COUNTS.projects} 个研究项目里，其中 {COUNTS.running} 个在野外运行。</p>
+          <p class="story-bridge" data-en={`Explore ${COUNTS.projects} research projects, including ${COUNTS.running} field deployments.`} data-zh={`这里收录了 ${COUNTS.projects} 个研究项目，其中 ${COUNTS.running} 个在野外运行。`}>这里收录了 {COUNTS.projects} 个研究项目，其中 {COUNTS.running} 个在野外运行。</p>
           <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start mt-8">
-            <ProjectMap id="home-map" connections class="lg:col-span-8" />
+            <ProjectMap id="home-map" class="lg:col-span-8" />
             <div class="lg:col-span-4 flex flex-col">
               <ul class="list-none p-0 m-0">
                 {RUNNING_PROJECTS.map(p => (
@@ -147,6 +167,7 @@ for (const item of NEWS_FEED) {
                 ))}
               </ul>
               <a href={href('/projects/')} data-odl-cta="home_step_projects" class="btn btn--primary go story-go" data-en="Go to Projects" data-zh="前往「项目」">前往「项目」</a>
+              <a href={href('/join/?type=project')} class="link-go go mt-4 self-start" data-en="Submit a project" data-zh="提交我的项目">提交我的项目</a>
             </div>
           </div>
           <DomainTiles size="sm" class="mt-8" />
@@ -164,11 +185,51 @@ for (const item of NEWS_FEED) {
           </div>
         </section>
 
-        <!-- Step 03 · News -->
-        <section id="news" class="story-step story-step--last">
+        <section id="network" class="story-step">
           <span class="story-node" aria-hidden="true">03</span>
-          <p class="eyebrow mb-3 m-0" data-en="03 · News" data-zh="03 · 动态">03 · 动态</p>
-          <p class="story-bridge" data-en="We publish talks, partner interviews and event records about this work on the News page." data-zh="围绕这些项目的演讲、合作方访谈和活动记录，发布在动态页。">围绕这些项目的演讲、合作方访谈和活动记录，发布在动态页。</p>
+          <p class="eyebrow mb-3 m-0" data-en="03 · Community network" data-zh="03 · 社区网络">03 · 社区网络</p>
+          <h2 class="story-bridge" data-en="What did you notice in the field?" data-zh="野外有什么新发现？来和大家聊聊。">野外有什么新发现？来和大家聊聊。</h2>
+          <div class="grid lg:grid-cols-12 gap-8 items-center mt-8">
+            <div class="lg:col-span-7"><Spotlight /></div>
+            <div class="lg:col-span-5">
+              {TOPICS.slice(0, 3).map(t=>(
+                <a class="hover-card flex items-center justify-between gap-3 py-4 border-b border-line" href={href(`/network/topics/${themeForScene(t.id).id}/${t.id}/`)}>
+                  <span class="hover-title font-semibold" data-en={t.en} data-zh={t.zh}>{t.zh}</span><span class="go text-brand-deep"></span>
+                </a>
+              ))}
+              <div class="flex items-center flex-wrap gap-x-6 gap-y-4 mt-6">
+                <a href={href('/network/')} class="btn btn--primary go" data-odl-cta="home_step_network" data-en="Visit the community" data-zh="逛逛社区">逛逛社区</a>
+                <a href={href('/network/data/')} class="link-go go" data-en="Data network and map" data-zh="数据网络与地图">数据网络与地图</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="applications" class="story-step story-step--last">
+          <span class="story-node" aria-hidden="true">04</span>
+          <p class="eyebrow mb-3 m-0" data-en="04 · Applications" data-zh="04 · 应用">04 · 应用</p>
+          <h2 class="story-bridge" data-en="Put observations to work in the field." data-zh="用观测记录回答现场的问题。">用观测记录回答现场的问题。</h2>
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center mt-8">
+            {APPLICATIONS.slice(0, 1).map(a => (
+              <LeadStory class="lg:col-span-7" href={href(`/applications/#${a.id}`)}
+                imgKey={PROJECT_BY_ID[a.project].imgKey} alt={a.title}
+                kicker={{ en: a.category, zh: a.categoryZh }} title={{ en: a.title, zh: a.titleZh }}
+                summary={{ en: a.inputs, zh: a.inputsZh }} />
+            ))}
+            <div class="lg:col-span-5">
+              {APPLICATIONS.filter(a => a.project).slice(1).map(a => (
+                <ListRow href={href(`/applications/#${a.id}`)} imgKey={PROJECT_BY_ID[a.project].imgKey}
+                  kicker={{ en: a.category, zh: a.categoryZh }} title={{ en: a.title, zh: a.titleZh }} />
+              ))}
+              <a href={href('/applications/')} class="btn btn--primary go story-go" data-odl-cta="home_step_applications" data-en="Explore applications" data-zh="探索应用">探索应用</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="news" class="mt-20 border-t border-line pt-14">
+          <p class="eyebrow mb-3 m-0" data-en="Community" data-zh="社区">社区</p>
+          <h2 class="story-bridge" data-en="Events, field notes and interviews" data-zh="活动、实地回顾与访谈">活动、实地回顾与访谈</h2>
           <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-8">
             {keynoteSource ? (
               <figure id="keynote-home" class="lg:col-span-7 m-0">
@@ -203,17 +264,13 @@ for (const item of NEWS_FEED) {
                   title={{ en: item.title, zh: item.titleZh }}
                 />
               ))}
-              <a href={href('/news/')} data-odl-cta="home_step_news" class="btn btn--primary go story-go" data-en="Go to News" data-zh="前往「动态」">前往「动态」</a>
+              <div class="flex flex-wrap gap-5 items-center mt-6">
+                <a href={href('/news/')} data-odl-cta="home_step_news" class="btn btn--primary go" data-en="Events and stories" data-zh="活动与动态">活动与动态</a>
+                <a href={href('/docs/workshop/')} class="link-go go" data-en="Self-guided workshop" data-zh="工作坊自学课程">工作坊自学课程</a>
+              </div>
             </div>
           </div>
-        </section>
-      </div>
-
-      <!-- Hand-off to the join band -->
-      <p class="mt-16 mb-0 lg:pl-24 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-        <span class="font-serif text-xl sm:text-2xl text-ink" data-en="Want to use it for your own research? Here are three ways to take part." data-zh="想用它做你自己的研究？下面是三种参与方式。">想用它做你自己的研究？下面是三种参与方式。</span>
-        <a href="#join" data-odl-cta="home_step_join" class="link-go go go--down text-sm" data-en="Join" data-zh="参与">参与</a>
-      </p>
+      </section>
     </div>
   </div>
 </BaseLayout>

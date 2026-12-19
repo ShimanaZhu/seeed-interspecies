@@ -1,0 +1,379 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { ASSETS } from '../../data/images.js';
+import { TEAM_CREATORS, INDIVIDUAL_CREATORS, HARDWARE_REPO, CONTRIBUTORS_API, SNAPSHOT_DATE } from '../../data/creators.js';
+import { FORUM_URL } from '../../lib/forum.js';
+
+const { compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const boards = [
+  { id: 'teams', en: 'Teams', zh: '团队榜', entries: TEAM_CREATORS },
+  { id: 'individuals', en: 'Individuals', zh: '个人榜', entries: INDIVIDUAL_CREATORS },
+];
+const podium = entries => entries.filter(entry => entry.rank <= 3);
+const tally = (n, individual = false) => ({
+  zh: individual ? `${n} 次提交` : `${n} 项`,
+  en: individual ? `${n} ${n === 1 ? 'commit' : 'commits'}` : `${n} ${n === 1 ? 'entry' : 'entries'}`,
+});
+---
+
+{compact ? (
+  <section class="bg-white border border-line rounded-2xl p-4">
+    <div class="flex flex-wrap gap-x-3 items-center justify-between mb-1">
+      <h2 class="flex gap-2 items-center font-display font-bold text-base">
+        <span class="text-brand-deep"><Icon name="creators" /></span>
+        <span data-en="Top creators" data-zh="创作者榜">创作者榜</span>
+      </h2>
+      <a href={`${base}/network/creators/`} class="link-go go text-xs" data-en="View all" data-zh="查看全部">查看全部</a>
+    </div>
+    <ol>
+      {podium(TEAM_CREATORS).map(entry => (
+        <li>
+          <a href={`${base}/network/creators/#creator-${entry.id}`} class="hover-card flex items-center gap-2.5 min-h-11 text-sm">
+            <span class="place" data-rank={entry.rank}>#{entry.rank}</span>
+            <Image src={ASSETS[entry.photo]} alt="" width={64} height={64} format="webp" class="rounded-full size-8 object-cover" />
+            <span class="hover-title font-semibold min-w-0" data-en={entry.name.en} data-zh={entry.name.zh}>{entry.name.zh}</span>
+            <span class="ml-auto text-xs text-muted whitespace-nowrap" data-en={tally(entry.count).en} data-zh={tally(entry.count).zh}>{tally(entry.count).zh}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+) : (
+  <div data-creator-board class="board">
+    <div class="chip-group mb-4" hidden>
+      {boards.map(board => (
+        <button type="button" class="chip chip--sm" aria-controls={board.id} aria-pressed="false">
+          <span data-en={board.en} data-zh={board.zh}>{board.zh}</span>
+          <span class="opacity-70">{board.entries.length}</span>
+        </button>
+      ))}
+      <button type="button" class="chip chip--sm" aria-controls="authors" aria-pressed="false">
+        <span data-en="Forum authors" data-zh="社区作者">社区作者</span>
+        <span class="opacity-70" id="author-count" hidden></span>
+      </button>
+    </div>
+    {boards.map(board => {
+      const individual = board.id === 'individuals';
+      const leaders = podium(board.entries);
+      const external = individual ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+      const href = path => individual ? path : base + path;
+      return (
+        <section id={board.id}>
+          <h2 class="sr-only" data-en={board.en} data-zh={board.zh}>{board.zh}</h2>
+          {individual ? (
+            <div class="text-sm text-ink/75 leading-relaxed mb-5">
+              <p data-zh="按 Open Datalogger 官方硬件仓库的公开提交次数排名，含合并提交，排除机器人账号。"
+                data-en="Ranked by public commits to the Open Datalogger hardware repository, including merges and excluding bots.">按 Open Datalogger 官方硬件仓库的公开提交次数排名，含合并提交，排除机器人账号。</p>
+              <div class="flex flex-wrap items-center gap-x-4 mt-1">
+                <span><span data-en="Snapshot" data-zh="统计日期">统计日期</span> · <time datetime={SNAPSHOT_DATE}>{SNAPSHOT_DATE}</time> (UTC+8)</span>
+                <a href={CONTRIBUTORS_API} class="link" {...external} data-en="GitHub contributor data" data-zh="GitHub 统计原始数据">GitHub 统计原始数据</a>
+                <a href={`${HARDWARE_REPO}/commits/main/`} class="link" {...external} data-en="Commit history" data-zh="仓库提交记录">仓库提交记录</a>
+              </div>
+            </div>
+          ) : (
+            <p class="text-sm text-ink/75 leading-relaxed mb-5"
+              data-en="Each project, interview and data source listed on this site counts once, including proposals and trial reviews. Equal totals share a rank."
+              data-zh="本站收录的项目、访谈和数据源各计一项，包含项目提案和实验复盘。总数相同的团队并列。">本站收录的项目、访谈和数据源各计一项，包含项目提案和实验复盘。总数相同的团队并列。</p>
+          )}
+
+          <ol class:list={['podium', leaders.length === 4 && 'four']}>
+            {leaders.map(entry => (
+              <li data-rank={entry.rank}>
+                <a class="hover-card" href={`#creator-${entry.id}`}>
+                  <span class="portrait" aria-hidden="true">
+                    {entry.photo ? (
+                      <Image src={ASSETS[entry.photo]} alt="" width={172} height={172} format="webp" class="size-full object-cover" />
+                    ) : entry.id === 'Allenkzl' ? (
+                      <svg viewBox="0 0 80 80" fill="none">
+                        <rect width="80" height="80" fill="#f9dea1" />
+                        <path d="M14 80V15l16 9q10-3 20 0l16-9v65" fill="#234746" />
+                        <path d="M23 80V55h34v25" fill="#79ae9b" />
+                        <path d="m31 65 4 3 5-3m0 8 4 3 5-3" stroke="#234746" stroke-width="3" stroke-linecap="round" />
+                        {[29,51].map(x => <><circle cx={x} cy="42" r="12" fill="#fffbed"/><circle cx={x} cy="42" r="6" fill="#172d32"/><circle cx={x+2} cy="40" r="2" fill="#fff"/></>)}
+                        <path d="m35 52 5 8 5-8-5-3z" fill="#ffb33a"/>
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 80 80" fill="none">
+                        <rect width="80" height="80" fill="#c8e9ed"/>
+                        <path d="M10 80V46a30 21 0 1 1 60 0v34" fill="#59974b"/>
+                        <ellipse cx="40" cy="49" rx="30" ry="22" fill="#95c963"/>
+                        {[24,56].map(x => <><circle cx={x} cy="32" r="14" fill="#95c963"/><circle cx={x} cy="32" r="9" fill="#fcffdc"/><circle cx={x} cy="32" r="5" fill="#183e34"/><circle cx={x+2} cy="30" r="1.8" fill="white"/><ellipse cx={x-2} cy="50" rx="5" ry="2.5" fill="#ea987b"/></>)}
+                        <path d="M26 55q14 8 28 0" stroke="#183e34" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                    )}
+                  </span>
+                  <span class="hover-title font-display font-bold" data-en={entry.name.en} data-zh={entry.name.zh}>{entry.name.zh}</span>
+                  <span class="step">
+                    <strong class="font-display">#{entry.rank}</strong>
+                    <span data-en={tally(entry.count, individual).en} data-zh={tally(entry.count, individual).zh}>{tally(entry.count, individual).zh}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+
+          <div class="bg-white border border-line rounded-2xl px-4 sm:px-6">
+            <div class="flex flex-wrap items-center justify-between py-4 gap-x-3 gap-y-1">
+              <h3 class="font-display font-bold text-lg" data-en="Contributions" data-zh="贡献明细">贡献明细</h3>
+              <span class="text-xs text-muted" data-en="Select a row to explore" data-zh="点击展开查看">点击展开查看</span>
+            </div>
+            {board.entries.map(entry => (
+              <details id={`creator-${entry.id}`} class="border-t border-line">
+                <summary class="hover-card flex items-center gap-3 py-4 cursor-pointer">
+                  <span class="place" data-rank={entry.rank}>#{entry.rank}</span>
+                  <span class="grow min-w-0">
+                    <span class="hover-title font-semibold" data-en={entry.name.en} data-zh={entry.name.zh}>{entry.name.zh}</span>
+                    {!individual && (
+                      <span class="flex flex-wrap gap-x-3 text-xs mt-1 text-muted">
+                        {entry.groups.map(group => (
+                          <span><span data-en={group.en} data-zh={group.zh}>{group.zh}</span> {group.items.length}</span>
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                  <strong class="text-sm whitespace-nowrap tabular-nums" data-en={tally(entry.count, individual).en} data-zh={tally(entry.count, individual).zh}>{tally(entry.count, individual).zh}</strong>
+                  <svg aria-hidden="true" class="shrink-0" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                </summary>
+                <div class="pb-5 sm:pl-12 text-sm">
+                  {entry.groups.map(group => (
+                    <div class="group-links mb-4">
+                      <span class="font-semibold" data-en={group.en} data-zh={group.zh}>{group.zh}</span>
+                      <ul class="space-y-2">
+                        {group.items.map(item => (
+                          <li>
+                            {item.sha && <code class="text-xs mr-2 text-muted">{item.sha}</code>}
+                            <a class="link" href={href(item.href)} {...external} data-en={item.en} data-zh={item.zh}>{item.zh}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <a href={href(entry.href)} class="link-go go" {...external}
+                    data-en={individual ? 'GitHub profile' : 'Meet the team'}
+                    data-zh={individual ? 'GitHub 主页' : '了解团队'}>{individual ? 'GitHub 主页' : '了解团队'}</a>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+    <section id="authors" hidden>
+      <h2 class="sr-only" data-en="Forum authors" data-zh="社区作者">社区作者</h2>
+      <div class="text-sm text-ink/75 leading-relaxed mb-5">
+        <p data-en="This board counts matching posts from the latest sync of up to 100 public GitHub Discussions. Authors with the same post count share a rank. Replies are shown separately. Bots and unidentified authors are excluded."
+          data-zh="仅统计最近同步的至多 100 条公开 GitHub Discussions 中与本站匹配的帖子。按发帖数排名，同数并列，收到的回复单独列出。机器人和无法识别的作者不参与排名。">仅统计最近同步的至多 100 条公开 GitHub Discussions 中与本站匹配的帖子。按发帖数排名，同数并列，收到的回复单独列出。机器人和无法识别的作者不参与排名。</p>
+        <a href={FORUM_URL} class="link-go go inline-block mt-2" target="_blank" rel="noopener noreferrer"
+          data-en="View all discussions on GitHub" data-zh="在 GitHub 查看全部讨论">在 GitHub 查看全部讨论</a>
+      </div>
+      <div class="bg-white border border-line rounded-2xl px-4 sm:px-6">
+        <div role="status" class="py-6" id="author-status">
+          <p id="author-loading" data-en="Loading public discussions…" data-zh="正在读取公开讨论…">正在读取公开讨论…</p>
+          <p id="author-empty" hidden data-en="No eligible authors matched in the latest sync of up to 100 public GitHub Discussions."
+            data-zh="最近同步的至多 100 条公开 GitHub Discussions 中，没有匹配到符合条件的作者。">最近同步的至多 100 条公开 GitHub Discussions 中，没有匹配到符合条件的作者。</p>
+          <p id="author-error" hidden data-en="We couldn’t load the synced records. You can still read all discussions on GitHub."
+            data-zh="暂时无法读取同步记录，你仍可在 GitHub 查看全部讨论。">暂时无法读取同步记录，你仍可在 GitHub 查看全部讨论。</p>
+          <a id="author-forum" class="btn btn--primary go mt-4" href={`${base}/network/forum/`} hidden
+            data-en="Go to forum" data-zh="前往讨论区发帖">前往讨论区发帖</a>
+        </div>
+        <div id="author-list" hidden>
+          <div class="flex flex-wrap justify-between items-center gap-3 py-4">
+            <h3 class="font-display font-bold text-lg" data-en="Forum posts" data-zh="发帖记录">发帖记录</h3>
+            <a class="link-go go text-sm" href={`${base}/network/forum/`} data-en="Visit forum" data-zh="查看讨论区">查看讨论区</a>
+          </div>
+        </div>
+        <template id="author-row">
+          <details class="border-t border-line">
+            <summary class="hover-card flex items-center gap-2 sm:gap-3 py-4 cursor-pointer">
+              <span class="place"></span>
+              <span class="monogram" aria-hidden="true"></span>
+              <span class="grow min-w-0">
+                <strong class="hover-title" data-author></strong>
+                <span class="block text-sm text-muted mt-1" data-totals></span>
+              </span>
+              <svg aria-hidden="true" class="shrink-0" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="pb-5 sm:pl-12 text-sm">
+              <ul class="space-y-3 mb-4"></ul>
+              <a class="link-go go" target="_blank" rel="noopener noreferrer" data-profile></a>
+            </div>
+          </details>
+        </template>
+      </div>
+    </section>
+  </div>
+)}
+
+<style>
+  .board { container-type: inline-size; overflow-wrap: anywhere; }
+  .board [hidden] { display: none; }
+  [data-rank] { --medal: #edf1ee; --ink: #475655; }
+  [data-rank="1"] { --medal: #ffdfa0; --ink: #74410d; --height: 5rem; }
+  [data-rank="2"] { --medal: #d2e5f3; --ink: #305673; --height: 4.3rem; }
+  [data-rank="3"] { --medal: #ffd4bc; --ink: #864125; --height: 3.6rem; }
+  .place {
+    display: inline-grid; place-items: center; flex-shrink: 0;
+    min-width: 2.15rem; height: 1.8rem; border-radius: .55rem;
+    background: var(--medal); color: var(--ink); font: 700 .85rem var(--font-display);
+  }
+  .monogram {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 2.35rem; aspect-ratio: 1; border-radius: 50%;
+    background: #dceec7; color: #33532c; font: 700 .9rem var(--font-display);
+  }
+  details:nth-child(3n) .monogram { background: #dcebee; color: #244952; }
+  details:nth-child(3n+1) .monogram { background: #f7e1cf; color: #794130; }
+  .podium {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .5rem;
+    padding: 1.5rem clamp(.5rem, 4cqi, 2.5rem) 0; margin-bottom: 1.5rem;
+    border-radius: var(--r-md); background: #edf5e6;
+    background-image: radial-gradient(#679b8240 .8px, transparent .9px); background-size: .8rem .8rem;
+  }
+  .podium a { display: flex; align-items: center; flex-direction: column; text-align: center; height: 100%; gap: .65rem; font-size: clamp(.86rem, 2cqi, 1.1rem); }
+  .portrait {
+    display: block; width: clamp(3.35rem, 11cqi, 5.25rem); aspect-ratio: 1; overflow: hidden;
+    border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 3px var(--medal);
+    transition: transform var(--dur-2) var(--ease);
+  }
+  .step {
+    width: 100%; margin-top: auto; height: var(--height); display: flex; gap: .55rem;
+    align-items: center; justify-content: center; flex-wrap: wrap; align-content: center;
+    background: var(--medal); color: var(--ink); border-radius: var(--r-sm) var(--r-sm) 0 0;
+    font-size: .85rem; font-weight: 600; box-shadow: inset 0 -5px 0 #00000008;
+  }
+  .step strong { font-size: clamp(1.25rem, 3cqi, 1.85rem); }
+  .podium li { align-self: end; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary svg { transform: rotate(180deg); }
+  .group-links { display: grid; gap: .5rem; }
+  @container (max-width: 23rem) {
+    :global(html[lang="en"]) .chip .opacity-70 { display: none; }
+  }
+  @container (min-width: 42rem) {
+    .podium { padding-top: 2rem; gap: .85rem; }
+    .podium.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .four li:nth-child(3) { order: -1; }
+    .group-links { grid-template-columns: 7rem 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .podium a:is(:hover, :focus-visible) .portrait { transform: translateY(-3px) rotate(-5deg); }
+  }
+</style>
+
+<script>
+  import { loadThreads } from '../../lib/forum.js';
+
+  async function loadAuthors() {
+    const status = document.getElementById('author-status')!;
+    const list = document.getElementById('author-list')!;
+    const count = document.getElementById('author-count')!;
+    const forum = document.querySelector<HTMLAnchorElement>('#author-forum')!;
+    const template = document.querySelector<HTMLTemplateElement>('#author-row')!;
+    function fallback(reason: 'empty' | 'error') {
+      document.getElementById('author-loading')!.hidden = true;
+      document.getElementById('author-' + reason)!.hidden = false;
+      forum.hidden = false;
+    }
+
+    try {
+      const threads = await loadThreads();
+      const authors = new Map<string, typeof threads>();
+      for (const thread of threads) {
+        const login = thread.author.trim().toLowerCase();
+        if (!login || login === 'ghost' || login.endsWith('[bot]')) continue;
+        if (!authors.has(login)) authors.set(login, []);
+        authors.get(login)!.push(thread);
+      }
+      const rows = [...authors.values()].sort((a, b) => b.length - a.length);
+      count.textContent = String(rows.length);
+      count.hidden = false;
+      if (!rows.length) return fallback('empty');
+
+      const labels: (() => void)[] = [];
+      rows.forEach(posts => {
+        const name = posts[0].author.trim();
+        const replies = posts.reduce((n, post) =>
+          n + (Number.isSafeInteger(post.replies) && post.replies >= 0 ? post.replies : 0), 0);
+        const row = template.content.firstElementChild!.cloneNode(true) as HTMLDetailsElement;
+        const place = row.querySelector<HTMLElement>('.place')!;
+        place.dataset.rank = String(rows.findIndex(group => group.length === posts.length) + 1);
+        place.textContent = '#' + place.dataset.rank;
+        row.querySelector('.monogram')!.textContent = name.slice(0, 2).toUpperCase();
+        row.querySelector('[data-author]')!.textContent = name;
+        const totals = row.querySelector('[data-totals]')!;
+        const profile = row.querySelector<HTMLAnchorElement>('[data-profile]')!;
+        profile.href = 'https://github.com/' + encodeURIComponent(name);
+        labels.push(() => {
+          const english = document.documentElement.lang === 'en';
+          totals.textContent = english
+            ? `${posts.length} ${posts.length === 1 ? 'post' : 'posts'} · ${replies} ${replies === 1 ? 'reply' : 'replies'}`
+            : `${posts.length} 篇帖子 · ${replies} 条回复`;
+          profile.textContent = english ? 'GitHub profile' : 'GitHub 主页';
+        });
+        // GitHub titles and author names must never reach the HTML-based i18n attributes.
+        const links = row.querySelector('ul')!;
+        for (const post of posts) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.className = 'link';
+          link.href = forum.href + '?thread=' + post.number;
+          link.textContent = post.title;
+          item.append(link);
+          links.append(item);
+        }
+        list.append(row);
+      });
+      const translate = () => labels.forEach(update => update());
+      translate();
+      document.addEventListener('lang-change', translate);
+      status.hidden = true;
+      list.hidden = false;
+    } catch {
+      fallback('error');
+    }
+  }
+
+  const board = document.querySelector('[data-creator-board]');
+  if (board) {
+    const switcher = board.querySelector<HTMLElement>('.chip-group')!;
+    const buttons = switcher.querySelectorAll<HTMLButtonElement>('button');
+    const panels = board.querySelectorAll<HTMLElement>('section');
+    let authorsRequested = false;
+
+    function showPanel(id: string) {
+      for (const panel of panels) panel.hidden = panel.id !== id;
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === id));
+      if (id === 'authors' && !authorsRequested) {
+        authorsRequested = true;
+        void loadAuthors();
+      }
+    }
+
+    function followHash() {
+      const target = document.getElementById(location.hash.slice(1));
+      const row = target instanceof HTMLDetailsElement && board!.contains(target) ? target : null;
+      const panel = target && [...panels].includes(target) ? target.id : 'teams';
+      showPanel(row?.closest('section')?.id || panel);
+      if (row) {
+        row.open = true;
+        row.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    for (const button of buttons) button.addEventListener('click', () => {
+      const id = button.getAttribute('aria-controls')!;
+      history.replaceState(null, '', '#' + id);
+      showPanel(id);
+    });
+    for (const link of board.querySelectorAll<HTMLAnchorElement>('.podium a')) {
+      link.addEventListener('click', () => {
+        if (link.hash === location.hash) followHash();
+      });
+    }
+    switcher.hidden = false;
+    window.addEventListener('hashchange', followHash);
+    followHash();
+  }
+</script>

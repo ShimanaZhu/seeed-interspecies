@@ -2,7 +2,7 @@
 /**
  * Page header shared by every page. Both variants are full-bleed photographs with the
  * nav floating over them, so secondary pages read as siblings of the home hero.
- *   variant="hero"   — Home: 100svh, right-aligned serif title (the original single-page hero)
+ *   variant="hero"   — Home: 100svh, right-aligned serif title and participation paths
  *   variant="tab"    — top-level tabs: tall photo header, left-aligned
  *   variant="detail" — detail pages: shorter photo header with breadcrumb
  *   variant="split"  — light header with the image on the right, shown whole. `markers` [{ n, x, y }] (percent)
@@ -84,7 +84,7 @@ const shownStats = stats.slice(0, 3);
         src={img}
         alt=""
         widths={[640, 960, 1280, 1672]}
-        sizes="100vw"
+        sizes="(max-width: 1023px) 160vh, 100vw"
         formats={['webp']}
         quality={70}
         loading="eager"
@@ -106,6 +106,7 @@ const shownStats = stats.slice(0, 3);
         </div>
       )}
     </div>
+    <slot name="pathways" />
     {shownStats.length > 0 && (
       <ul class="hero-stats" aria-label="Track record">
         {shownStats.map(s => (

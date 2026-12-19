@@ -1,0 +1,169 @@
+---
+import CommunityLayout from '../../layouts/CommunityLayout.astro';
+import NetworkMap from '../../components/NetworkMap.astro';
+import { SITES, SOURCES, VERIFIED_NODES } from '../../data/network.js';
+import { PROJECT_BY_ID } from '../../data/projects.js';
+import { PROJECT_TAXONOMY, REGIONS, SPECIES } from '../../data/project-taxonomy.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const kinds = { fixed: { en: 'Fixed', zh: '固定' }, mobile: { en: 'Mobile', zh: '移动' } };
+const filters = [
+  { key: 'region', en: 'All regions', zh: '全部地区', options: REGIONS },
+  { key: 'species', en: 'All research subjects', zh: '全部研究对象', options: SPECIES },
+  { key: 'kind', en: 'All station types', zh: '全部观测方式', options: kinds },
+];
+const counts = [
+  { n: SOURCES.length, en: 'Documented sources', zh: '已收录数据源' },
+  { n: SITES.length, en: 'Sampling areas', zh: '观测区域' },
+  { n: VERIFIED_NODES.length, en: 'Verified Alive Nodes', zh: '已核验活跃节点' },
+];
+---
+<CommunityLayout tab="data">
+  <section id="top" class="bg-band-white rounded-t-2xl">
+    <div class="p-5 sm:p-7">
+      <div class="grid md:grid-cols-[1fr_auto] gap-5 items-center mb-6">
+        <div>
+          <p class="text-ink/80 leading-relaxed max-w-2xl" data-en="Explore observations documented by project teams. Select an area to see what was recorded and ask the team about access or updates." data-zh="选择观测区域，查看项目团队记录了哪些数据，申请访问或订阅更新。">选择观测区域，查看项目团队记录了哪些数据，申请访问或订阅更新。</p>
+        </div>
+        <a href={`${base}/join/?type=node`} class="btn btn--primary go justify-self-start" data-odl-cta="network_register" data-en="Register a source" data-zh="登记数据源">登记数据源</a>
+      </div>
+      <div class="grid lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)] gap-6 lg:gap-7 items-center">
+        <NetworkMap />
+        <aside>
+          <dl class="m-0">
+            {counts.map(c => (
+              <div class="flex justify-between items-center py-3 border-b border-line gap-4">
+                <dt class="font-medium" data-en={c.en} data-zh={c.zh}>{c.zh}</dt>
+                <dd class="font-display font-bold text-3xl tabular-nums">{c.n}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="text-sm text-muted mt-5 leading-relaxed" data-en="An Alive Node requires confirmed ongoing collection and access. A single project can have several nodes, and one node can supply several data sources." data-zh="只有确认持续采集且可按授权访问的节点，才计入 Alive Nodes。一个项目可以有多个节点，一个节点也可以提供多种数据。">只有确认持续采集且可按授权访问的节点，才计入 Alive Nodes。一个项目可以有多个节点，一个节点也可以提供多种数据。</p>
+          <a class="link-go go text-sm mt-4 inline-block" href={`${base}/projects/`} data-en="See all research locations" data-zh="查看所有研究项目分布">查看所有研究项目分布</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-band-white" id="directory">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 pt-8 pb-16">
+      <h2 class="font-serif text-3xl font-bold mb-5" data-en="Data sources" data-zh="数据源目录">数据源目录</h2>
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        {filters.map(f => (
+          <label>
+            <span class="sr-only" data-en={f.en} data-zh={f.zh}>{f.zh}</span>
+            <select class="select" data-filter={f.key}>
+              <option value="" data-en={f.en} data-zh={f.zh}>{f.zh}</option>
+              {Object.entries(f.options).map(([key, label]) => (
+                <option value={key} data-en={label.en} data-zh={label.zh}>{label.zh}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+        <button id="clear-sources" type="button" class="link cursor-pointer text-sm min-h-11" data-en="Show all" data-zh="显示全部">显示全部</button>
+        <span id="match-count" class="text-sm text-muted ml-auto" role="status"></span>
+      </div>
+      <div id="invalid-sources" hidden class="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-950" role="status">
+        <span data-en="Some filters in this link are no longer valid. Only valid filters are applied." data-zh="链接中有已失效的筛选条件，当前只应用有效条件。">链接中有已失效的筛选条件，当前只应用有效条件。</span>
+        <button type="button" class="link cursor-pointer min-h-11" data-en="Clear invalid filters" data-zh="清除失效条件">清除失效条件</button>
+      </div>
+      <p class="text-sm mb-6 text-muted" data-en="Access and subscriptions are reviewed by the data provider. Latest sample times are shown only when confirmed." data-zh="访问和订阅由数据提供方审核。最近采样时间以提供方确认为准。">访问和订阅由数据提供方审核。最近采样时间以提供方确认为准。</p>
+      {SOURCES.map(source => {
+        const project = PROJECT_BY_ID[source.projectId];
+        const site = SITES.find(s => s.id === source.site);
+        const species = PROJECT_TAXONOMY[project.id].species;
+        const meta = (lang) => [lang === 'en' ? site.name : site.nameZh, kinds[site.kind][lang], ...species.map(s => SPECIES[s][lang])].join(' · ');
+        return (
+          <article id={source.id} class="source-entry border-t border-line py-6" data-source={source.id} data-site={site.id} data-kind={site.kind}
+            data-region={site.region} data-species={species.join(',')} data-project={project.id}>
+            <div class="grid md:grid-cols-[1fr_1.35fr_auto] gap-3 md:gap-8 items-start">
+              <div>
+                <p class="text-sm text-brand-deep font-semibold mb-1.5" data-en={meta('en')} data-zh={meta('zh')}>{meta('zh')}</p>
+                <h3 class="font-display text-xl font-bold" data-en={source.name} data-zh={source.nameZh}>{source.nameZh}</h3>
+              </div>
+              <div class="leading-relaxed text-[.95rem]">
+                <p data-en={source.data} data-zh={source.dataZh}>{source.dataZh}</p>
+                <p class="text-sm text-muted mt-1.5" data-en={`Last sample · ${source.lastSample ?? 'Unconfirmed'}`} data-zh={`最近采样 · ${source.lastSample ?? '待确认'}`}>最近采样 · {source.lastSample ?? '待确认'}</p>
+              </div>
+              <div class="flex flex-col gap-2 items-start">
+                <a href={`${base}/join/?type=access&source=${source.id}`} class="link-go go" data-odl-cta="source_access" data-en="Request access or updates" data-zh="申请访问或订阅">申请访问或订阅</a>
+                <a href={`${base}/network/forum/?topic=${project.id}`} class="link-go go text-sm" data-en="Discuss the observations" data-zh="讨论这些观测">讨论这些观测</a>
+                <a href={`${base}/projects/${project.id}/`} class="link text-sm" data-en={project.name} data-zh={project.nameZh}>{project.nameZh}</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+      <div id="no-sources" hidden class="py-8 border-t border-line">
+        <p data-en="No matching sources yet. Help cover this gap by registering your observations." data-zh="这个范围还没有收录的数据源。你可以登记观测记录，补充这里的空白。">这个范围还没有收录的数据源。你可以登记观测记录，补充这里的空白。</p>
+        <a class="link-go go inline-block mt-4" href={`${base}/join/?type=node`} data-en="Register your observations" data-zh="登记我的观测">登记我的观测</a>
+      </div>
+    </div>
+  </section>
+  <section class="bg-band-sky rounded-b-2xl">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 py-12 grid md:grid-cols-2 gap-8 lg:gap-20">
+      <div>
+        <h2 class="font-serif text-2xl font-bold" data-en="Connect a fixed or mobile node" data-zh="接入固定或移动节点">接入固定或移动节点</h2>
+        <p class="my-4 leading-relaxed" data-en="Share a sample description, update schedule and access terms. Use a broad region for sensitive species. The team will confirm what can be listed with you." data-zh="说明采集内容、更新频率和访问条件。涉及敏感物种时请只填大致区域。团队会先与你确认可以展示的范围。">说明采集内容、更新频率和访问条件。涉及敏感物种时请只填大致区域。团队会先与你确认可以展示的范围。</p>
+        <a class="link-go go" href={`${base}/docs/data-platform/`} data-en="Prepare your data" data-zh="了解如何整理数据">了解如何整理数据</a>
+      </div>
+      <div>
+        <h2 class="font-serif text-2xl font-bold" data-en="Network milestones" data-zh="网络建设目标">网络建设目标</h2>
+        <p class="mt-4 leading-relaxed" data-en="Our first goal is 100 verified Alive Nodes. The next is 1,000. We will work with contributors to confirm how often each source updates and who can access it." data-zh="第一阶段的目标是核验 100 个活跃节点，下一阶段是 1,000 个。我们会与贡献者逐一核对数据的更新频率和访问范围。">第一阶段的目标是核验 100 个活跃节点，下一阶段是 1,000 个。我们会与贡献者逐一核对数据的更新频率和访问范围。</p>
+      </div>
+    </div>
+  </section>
+</CommunityLayout>
+
+<script>
+  import { invalidSourceKeys, SOURCE_LINK_KEYS } from '../../lib/network.js';
+
+  const controls = [...document.querySelectorAll<HTMLSelectElement>('[data-filter]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-source]')];
+  const pins = [...document.querySelectorAll<HTMLAnchorElement>('.site-pin')];
+  const count = document.querySelector('#match-count')!;
+  const params = new URLSearchParams(location.search);
+  const warning = document.getElementById('invalid-sources')!;
+  const invalid = invalidSourceKeys(params, rows.map(row => row.dataset));
+  invalid.forEach(key => params.delete(key));
+  warning.hidden = !invalid.length;
+  function render() {
+    const keys = [...controls.map(s => s.dataset.filter!), ...SOURCE_LINK_KEYS];
+    const visible = rows.filter(row => {
+      row.hidden = keys.some(key => params.get(key) && !row.dataset[key]?.split(',').includes(params.get(key)!));
+      return !row.hidden;
+    });
+    for (const pin of pins) {
+      pin.hidden = !visible.some(row => row.dataset.site === pin.dataset.site);
+      if (params.get('site') === pin.dataset.site) pin.setAttribute('aria-current', 'location');
+      else pin.removeAttribute('aria-current');
+    }
+    count.textContent = document.documentElement.lang === 'en' ? `${visible.length} ${visible.length === 1 ? 'source' : 'sources'}` : `${visible.length} 条数据源`;
+    document.getElementById('no-sources')!.hidden = !!visible.length;
+    for (const select of controls) select.classList.toggle('is-set', !!select.value);
+  }
+  for (const select of controls) {
+    const key = select.dataset.filter!;
+    select.value = params.get(key) || '';
+    if (!select.value) { select.value = ''; params.delete(key); }
+    select.addEventListener('change', () => {
+      SOURCE_LINK_KEYS.forEach(name => params.delete(name));
+      if (select.value) params.set(key, select.value);
+      else params.delete(key);
+      update();
+    });
+  }
+  function update() {
+    warning.hidden = true;
+    history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + '#directory');
+    render();
+  }
+  warning.querySelector('button')!.addEventListener('click', update);
+  document.getElementById('clear-sources')!.addEventListener('click', () => {
+    controls.forEach(s => { s.value = ''; params.delete(s.dataset.filter!); });
+    SOURCE_LINK_KEYS.forEach(key => params.delete(key));
+    update();
+  });
+  document.addEventListener('lang-change', render);
+  render();
+</script>

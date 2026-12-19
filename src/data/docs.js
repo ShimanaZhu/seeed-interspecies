@@ -22,48 +22,47 @@ export const DOC_CHAPTERS = [
     goalZh: '点亮一套 Open Datalogger 入门节点（reCamera 或 SenseCAP 节点），完成基础接线与配网，并在 30 分钟内采集并看到第一条带时间戳的观测数据。',
     prereqs: [
       '1× Open Datalogger starter board (reCamera or SenseCAP 4G / LoRa node)',
-      '1× USB-C data cable + 5V/2A power adapter (or LiFePO4 battery pack)',
+      'Power supply and data cable specified for your device',
       '1× Sample Grove/RS485 sensor (temperature/humidity or built-in camera)',
-      'Laptop with Chrome/Edge browser and Git/CLI installed'
+      'Laptop with a browser and the setup guide for this model'
     ],
     prereqsZh: [
       'Open Datalogger 入门主控 1 套（reCamera 或 SenseCAP 4G / LoRa 节点）',
-      'USB-C 数据线 1 根 + 5V/2A 电源（或野外锂电池包）',
+      '设备说明书指定的电源和数据线',
       '1 个示例传感器（如 Grove 温湿度传感器或 reCamera 自带摄像头）',
-      '装有现代浏览器的电脑（可选安装串口工具或 SSH 客户端）'
+      '装有浏览器的电脑和对应型号的安装说明'
     ],
     steps: [
       {
         title: '1. Inspect the kit & connect the sensor port',
         titleZh: '1. 开箱检查并接入第一个传感器接口',
-        body: 'Verify antenna connectors before powering on (never power a LoRa/4G radio without an antenna attached). Plug the Grove/I2C sensor into Port A or confirm the reCamera lens cap is removed.',
-        bodyZh: '上电前务必先拧紧 LoRa / 4G 天线（切勿空载通电以免损坏射频前端）。将 Grove / I2C 传感器接入 Port A，或取下 reCamera 镜头保护盖。',
+        body: 'With power disconnected, follow your device manual to fit any required antenna. For reCamera, uncover the lens. For a sensor node, check the voltage and interface before connecting one compatible sensor.',
+        bodyZh: '断电状态下，按说明书安装设备需要的天线。使用 reCamera 时取下镜头盖。使用传感器节点时，先核对电压与接口，再接入一个兼容的传感器。',
       },
       {
         title: '2. Power on and open the local web console',
         titleZh: '2. 上电并打开本地配置控制台',
-        body: 'Connect via USB-C. Wait ~20 seconds for the status LED to blink green steadily, then open the local dashboard in your browser or inspect via SSH.',
-        bodyZh: '通过 USB-C 供电并等待约 20 秒，待状态指示灯呈绿色规律闪烁后，在浏览器访问本地控制台或通过 SSH 登录查看实时日志。',
-        code: `# Verify node reachability over USB-C RNDIS\nping 192.168.42.1\n\n# Stream live JSON telemetry events\ncurl -s http://192.168.42.1:8080/api/v1/latest | jq .`,
+        body: 'Power up the device and open the setup address or app listed in its guide. Select your device. Confirm that its clock and time zone are correct before recording.',
+        bodyZh: '接通电源，打开说明书标注的配置网址或应用，选择对应设备。记录前先核对设备的日期、时间和时区。',
       },
       {
         title: '3. Trigger your first capture & save locally',
         titleZh: '3. 触发首次采集并确认本地落盘',
-        body: 'Click "Test Capture" in the dashboard or wait one 10-second sampling interval. Confirm that a JSON observation file is written to local storage with ISO-8601 UTC timestamp.',
-        bodyZh: '在控制台中点击「测试采集」或等待一个 10 秒采样周期，确认本地存储中已生成带 UTC 时间戳的标准 JSON 观测记录。',
+        body: 'Take one test image or wait for a sensor update. Save the file or copy the reading, unit and timestamp into a spreadsheet. Here is one way to organize a record in JSON.',
+        bodyZh: '试拍一张照片，或等传感器更新一次读数。保存文件，或将读数、单位和时间戳记入表格。下面是用 JSON 整理观测记录的示例。',
         code: `{\n  "node_id": "odl-node-01",\n  "timestamp": "2026-12-10T08:30:00Z",\n  "modality": "vision+env",\n  "detections": [{ "label": "insect", "confidence": 0.91 }],\n  "temp_c": 24.6\n}`,
       },
     ],
-    expected: 'You should see a steady green status LED, a live preview or sensor reading updating in the browser console, and a valid JSON observation packet stored locally without error flags.',
-    expectedZh: '你应该看到绿色状态灯稳定闪烁、浏览器控制台中出现实时图像或传感器数值刷新，且本地日志输出无报错的标准 JSON 数据包。',
+    expected: 'Open the saved record and check that you can identify the device, the observation time and the image or measurement. Repeat once and check that the timestamp changes.',
+    expectedZh: '重新打开保存的记录，确认能找到设备编号、观测时间和图像或读数。再采一次，检查时间戳是否更新。',
     pitfalls: [
-      'Using a charge-only USB-C cable: switch to a full data-capable USB-C cable if 192.168.42.1 does not respond.',
-      'Forgetting to attach the LoRa/4G antenna before applying power — always screw the SMA antenna in first.',
+      'If a computer cannot see a USB device, check whether your cable supports data transfer.',
+      'For radios that require an external antenna, check the manual before powering up.',
       'Timezone mismatch: always keep device clocks synced to UTC so multi-node field data aligns cleanly.'
     ],
     pitfallsZh: [
-      '使用了仅支持充电的 USB-C 线：若无法访问 192.168.42.1，请更换支持数据传输的 USB-C 线缆。',
-      '忘记拧天线就上电：请务必先安装 SMA 天线再通电，避免射频模块受损。',
+      '电脑无法识别 USB 设备时，先确认线缆是否支持数据传输。',
+      '使用外接天线的型号，通电前按说明书检查天线连接。',
       '设备时间不同步：野外多节点采集务必统一使用 UTC 时间戳，避免后续时间序列错位。'
     ],
   },
@@ -90,14 +89,14 @@ export const DOC_CHAPTERS = [
       {
         title: '1. Choose your core compute & perception board',
         titleZh: '1. 选择核心主控与感知硬件',
-        body: 'Use reCamera for on-device computer vision (YOLO, stripe re-ID, moth counting); use SenseCAP 4G Data Logger for high-power continuous environmental & water-quality probes; pair with LoRa/Meshtastic tracker boards for mobile wildlife telemetry.',
-        bodyZh: '需要端侧视觉识别（如物种计数、行为检测）选 reCamera；需要长期稳定回传多路水质/气象工业探头选 SenseCAP 4G Data Logger；需要移动个体定位选低功耗 GPS + LoRa/Meshtastic 追踪板。',
+        body: 'For visual tasks like crayfish posture recognition, check that reCamera captures enough detail. Consider a SenseCAP 4G Data Logger for water and weather probes, or a GPS board with LoRa or Meshtastic for tracking.',
+        bodyZh: '识别小龙虾姿态等视觉任务，可以先试拍，确认 reCamera 能拍清所需细节。水质与气象探头可搭配 SenseCAP 4G Data Logger，移动定位可评估 GPS 主板与 LoRa 或 Meshtastic 的组合。',
       },
       {
         title: '2. Map each interface port',
         titleZh: '2. 对照接口定义表完成接线规划',
-        body: 'Every Open Datalogger carrier board follows a unified interface convention so sensors remain swappable across projects.',
-        bodyZh: 'Open Datalogger 载板遵循统一接口约定，方便在不同项目间快速复用传感器：',
+        body: 'Use this example to sketch your wiring plan. Check pin assignments, voltage, drivers and connector types in the manuals for your exact board and sensor before connecting them.',
+        bodyZh: '下表为接线规划示例。接入前请按实际主板和传感器型号核对说明书中的引脚定义、电压、驱动和连接器类型。',
         code: `Port A (Grove I2C, 3.3V)  -> Temp/Humidity, Light, Barometer, VOC/Olfactory\nPort B (Grove UART)       -> GPS Module, Ultrasonic / Acoustic Co-processor\nPort C (RS485 / Modbus)   -> SenseCAP S700-C Weather, Industrial Water Probes\nCSI / USB-C               -> reCamera Optical Sensor / Thermal Module\nSMA-Female                -> 868/915MHz LoRa or LTE 4G External Antenna\nXT30 / Solar IN (6-18V)   -> 10W-20W Solar Panel + MPPT Charge Controller`,
       },
       {
@@ -197,8 +196,8 @@ export const DOC_CHAPTERS = [
       {
         title: '1. Enable the sensor driver in config.yaml',
         titleZh: '1. 在配置文件中启用对应传感器驱动',
-        body: 'Declare the bus address and polling interval for each attached probe.',
-        bodyZh: '在 `config.yaml` 的 `sensors` 字段中声明总线类型、Modbus/I2C 地址与采集周期。',
+        body: 'Confirm that your firmware supports the sensor. Set the bus address and interval for one device first. The YAML below is an example, and the settings vary by firmware.',
+        bodyZh: '先确认固件支持这款传感器，再为一个设备设置总线地址与采集周期。下方配置为示例，具体字段以固件说明为准。',
         code: `sensors:\n  - name: "weather_s700c"\n    bus: "rs485"\n    modbus_addr: 1\n    baudrate: 9600\n  - name: "stereo_mic"\n    bus: "i2s"\n    sample_rate: 48000`,
       },
       {
@@ -210,19 +209,19 @@ export const DOC_CHAPTERS = [
       {
         title: '3. Run diagnostic read test',
         titleZh: '3. 运行传感器自检命令读取数值',
-        body: 'Run the built-in CLI probe check to verify non-null readings and perform 2-point calibration where required (e.g., pH / dissolved oxygen).',
-        bodyZh: '运行内置自检命令检查读数是否正常非空，并对 pH、溶解氧等化学探头执行两点标定。',
+        body: 'Check for readings using your device’s diagnostic tool and follow the sensor manual for calibration. Example command and output for a compatible setup follow.',
+        bodyZh: '用设备配套的诊断工具检查读数，按探头说明完成校准。下方为兼容环境中的示例命令与输出。',
         code: `odl-cli sensor test --all\n# Output:\n# [OK] weather_s700c  temp=25.4C  rh=78.2%  wind=2.1m/s\n# [OK] stereo_mic     rms=-34.2dBFS  48kHz stereo ready`,
       },
     ],
     expected: 'Every enabled sensor returns `[OK]` with physically plausible values and zero CRC/timeout warnings over 10 consecutive polls.',
     expectedZh: '所有已启用传感器连续 10 次轮询均返回 `[OK]`，数值符合真实物理量程且无 CRC 校验或超时报错。',
     pitfalls: [
-      'Swapped RS485 A/B wires is the #1 cause of Modbus timeouts — swap the pair if no reply is received.',
+      'If a probe times out, verify the bus address, speed and wiring against the manuals for both devices.',
       'Marine/brackish water destroys standard stainless probes within weeks; always specify titanium or corrosion-resistant housings for tidal wetlands.'
     ],
     pitfallsZh: [
-      'RS485 通信超时最常见的原因是 A/B 线序反接，遇到无响应时优先对调排查。',
+      '如遇通信超时，先核对地址与波特率，再按两端设备的说明书检查接线。',
       '潮汐湿地或海水环境会在几周内腐蚀普通不锈钢外壳探头，务必选用钛合金或专用抗腐蚀型号。'
     ],
   },
@@ -339,18 +338,18 @@ export const DOC_CHAPTERS = [
     titleZh: '数据平台',
     readTime: '15 min',
     readTimeZh: '约 15 分钟',
-    summary: 'Inspect live dashboards, set ecological alert thresholds, and export clean CSV/JSON datasets.',
-    summaryZh: '如何在数据平台查看实时曲线与关键帧、设置告警以及导出科研分析数据。',
-    goal: 'Connect your field nodes to the Open Datalogger dashboard, monitor multi-site telemetry, configure alerts (such as dissolved-oxygen drops), and export reproducible CSV/JSON archives.',
-    goalZh: '将野外节点接入数据平台看板，实时查看多站点曲线与关键帧，配置异常阈值告警（如溶解氧骤降），并导出标准 CSV / JSON 科研数据包。',
+    summary: 'Use your own dashboard to check readings, set alerts and prepare a CSV or JSON export.',
+    summaryZh: '在团队已有的数据看板上核对读数、设置告警并整理 CSV 或 JSON 文件。',
+    goal: 'Use a platform your team already operates. Check a data stream and prepare a sample for review. This site takes source registration requests by email and does not host your data.',
+    goalZh: '用团队自己的数据平台确认观测记录持续更新，并整理一份可供核对的样本。本站通过邮件受理数据源登记申请，暂不提供数据托管。',
     prereqs: [
       'At least one networked Open Datalogger node sending telemetry',
-      'API key or MQTT credentials for your workspace',
+      'Access to a dashboard with export and alert tools',
       'Sensitive-species masking policy reviewed before sharing publicly'
     ],
     prereqsZh: [
       '至少 1 个已联网回传数据的 Open Datalogger 节点',
-      '数据平台账号或 MQTT / Webhook 接入密钥',
+      '团队看板的导出和告警设置权限',
       '公开分享前已核对濒危物种敏感位置脱敏规则'
     ],
     steps: [
@@ -363,15 +362,15 @@ export const DOC_CHAPTERS = [
       {
         title: '2. Configure threshold alerts',
         titleZh: '2. 配置生态事件与设备健康告警',
-        body: 'Create rules for both ecological anomalies (e.g., DO < 3.5 mg/L, target species detected) and device health (battery < 3.5V, offline > 6h).',
-        bodyZh: '同时配置两类告警：生态异常事件（如溶解氧 < 3.5 mg/L、识别到目标物种）与设备运维健康（电量过低或离线超 6 小时）。',
+        body: 'Agree on local thresholds for ecological changes and device health. Test alerts for a drop in dissolved oxygen and for a missed update.',
+        bodyZh: '和团队确认适合当地的生态与设备告警阈值，分别测试溶解氧骤降和设备长时间未回传两类提醒。',
       },
       {
         title: '3. Export reproducible datasets with metadata',
         titleZh: '3. 导出带元数据的标准科研数据集',
-        body: 'Export time ranges as CSV or JSON conforming to the Open Datalogger schema, with automatic coordinate fuzzing enabled for endangered species.',
-        bodyZh: '按时间范围一键导出符合 Open Datalogger Schema 的 CSV/JSON 数据；涉及濒危物种时默认开启坐标模糊脱敏。',
-        code: `# Export 30-day dataset via REST API\ncurl -H "Authorization: Bearer $ODL_TOKEN" \\\n  "https://api.opendatalogger.tech/v1/nodes/tnc-pond-02/export?days=30&format=csv" \\\n  -o deep-bay-30d.csv`,
+        body: 'Export a short time range as CSV or JSON. Check units, timestamps and gaps. Remove exact locations and identifiers from the copy before sharing, and agree on who can use it. The row below is an example.',
+        bodyZh: '选取一小段记录，导出 CSV 或 JSON。核对单位、时间戳与缺测情况。分享前从副本中移除精确位置及身份信息，并确认谁可以使用。下方为示例记录。',
+        code: `site,timestamp_utc,water_temp_c,access\nA,2026-10-01T08:00:00Z,22.5,private`,
       },
     ],
     expected: 'Live time-series charts, verified alert notifications, and a clean CSV/JSON export containing sensor units, node metadata, and UTC timestamps.',
@@ -480,3 +479,64 @@ export const DOC_CHAPTERS = [
 ];
 
 export const DOC_BY_SLUG = Object.fromEntries(DOC_CHAPTERS.map(d => [d.slug, d]));
+
+// The workshop is a standalone field exercise, separate from the technical chapters.
+export const BIRD_WORKSHOP = {
+  slug: 'workshop',
+  title: 'Record your first bird observation',
+  titleZh: '记录第一次鸟类观测',
+  summary: 'All you need is a timer and a window or a spot in a park. Count birds, check the record, and save it as a CSV without a sensor or an account.',
+  summaryZh: '准备一个计时器，在窗边或公园找个位置。无需传感器或账号，就能完成一次计数、核对结果并保存 CSV 文件。',
+  steps: [
+    {
+      title: 'Choose a fixed view',
+      titleZh: '固定一块观察范围',
+      body: 'Choose a tree or a patch of water you can watch from a distance. Call the spot Site A. Note the start time and set a five-minute timer. Leave nests undisturbed and omit precise locations.',
+      bodyZh: '选一棵树或一小片水面，远远观察，记作样点 A。记下开始时间，设定五分钟倒计时。不要靠近巢穴，也不用填写精确位置。',
+    },
+    {
+      title: 'Keep the highest simultaneous count',
+      titleZh: '只记同一时刻的最大值',
+      body: 'If you see two birds, then four, then one, enter 4. Enter 0 if you watched for all five minutes and saw none. If interrupted, start a new session.',
+      bodyZh: '如果先看到两只，后来看到四只，最后只剩一只，就填 4。看满五分钟，一只也没出现就填 0。中途离开则重新计时。',
+    },
+    {
+      title: 'Compare two visits',
+      titleZh: '复查并比较两次观测',
+      body: 'Download the private record and check the time and count. Return at another hour and use the same view and duration. Compare both counts before proposing a project. Two visits alone cannot establish a population trend.',
+      bodyZh: '下载私人记录并核对时间和数量。换个时段，在相同范围再看五分钟，对比两次结果。可以据此提出研究问题，仅凭两次观测还无法判断种群趋势。',
+    },
+  ],
+};
+
+// Entry points for newcomers, each with one task and an observable result.
+export const LEARNING_PATH = [
+  {
+    title: 'Choose your hardware',
+    titleZh: '选设备',
+    task: 'Decide whether you need images, sound or a measurement. List the sensor, power source and recording method for one site.',
+    taskZh: '先决定要看画面、听声音，还是测环境变化。为一个样点列出传感器、供电方式和记录方法。',
+    link: '/hardware/sensors/', action: 'Compare sensors', actionZh: '对照传感器库',
+  },
+  {
+    title: 'Run a small project',
+    titleZh: '做一次小实验',
+    task: 'Try a five-minute bird count. Use a timer and save one observation as a CSV before setting up a device.',
+    taskZh: '还没有设备也可以开始。跟着工作坊做五分钟鸟类计数，保存第一份 CSV 观测表。',
+    link: '/docs/workshop/', action: 'Start the workshop', actionZh: '开始自学工作坊',
+  },
+  {
+    title: 'Register a source',
+    titleZh: '登记数据源',
+    task: 'Once you have repeat observations, describe the units, update schedule and access terms. Omit precise locations and submit a request for review.',
+    taskZh: '能持续观测后，写清数据单位、更新频率和访问范围。隐去精确位置，再提交登记申请。',
+    link: '/network/data/', action: 'Explore the network', actionZh: '查看网络与接入方式',
+  },
+  {
+    title: 'Try an application',
+    titleZh: '尝试数据应用',
+    task: 'Match counts to local weather by time. Mark missing observations separately from zero counts, then compare days with similar conditions.',
+    taskZh: '按时间把计数和当地天气配对。分开标记缺测与零计数，再比较天气条件相近的几天。',
+    link: '/applications/', action: 'See applications', actionZh: '看应用场景',
+  },
+];

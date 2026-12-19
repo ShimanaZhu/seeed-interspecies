@@ -1,17 +1,266 @@
 ---
-// /join/ used to be a page; the three ways to take part now live in the join band on every page.
-const target = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/#join`;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import JoinFields from '../../components/JoinFields.astro';
+import { JOIN_EMAIL, JOIN_PATHS, JOIN_REQUESTS, JOIN_CONTACT } from '../../data/join.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const requests = Object.entries(JOIN_REQUESTS);
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href={target} />
-    <title>Join — Seeed · Interspecies</title>
-  </head>
-  <body>
-    <p><a href={target}>参与 / Join →</a></p>
-  </body>
-</html>
+
+<BaseLayout
+  title="Get Started · 参与 — Open Datalogger"
+  description="Apply for Open Datalogger hardware, contribute to a field project, register a data source or propose an application."
+  activeNav="join"
+  contentGroup="join"
+  joinBand="none"
+>
+  <PageHeader
+    variant="detail"
+    photo="case-mothbox-yellowstone"
+    photoPosition="center 55%"
+    eyebrow={{ en: 'Get started', zh: '参与 Open Datalogger' }}
+    title={{ en: 'What would you like to observe?', zh: '你想观察什么？' }}
+    lead={{
+      en: 'Choose how to take part and draft an email about your question, project or data source.',
+      zh: '选择参与方式，写信告诉我们你的研究问题、项目计划或数据来源。',
+    }}
+    actions={[{ href: `${base}/docs/quick-start/`, en: 'Quick start guide', zh: '快速上手指南', cta: 'join_quick_start' }]}
+  />
+
+  <section id="join" class="bg-band-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 py-10 sm:py-14 lg:py-16">
+      <aside class="flex items-center justify-between flex-wrap gap-4 bg-brand-light rounded-2xl p-5 sm:p-6 mb-8">
+        <div>
+          <h2 class="text-lg font-bold" data-zh="已经收到 Demo 设备？" data-en="Already have a demo kit?">已经收到 Demo 设备？</h2>
+          <p class="text-sm mt-1" data-zh="写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。" data-en="Share your setup and results. Your blog will appear under its topic after editorial approval.">写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。</p>
+        </div>
+        <a href={`${base}/network/write/`} class="btn btn--secondary go" data-en="Write a demo blog" data-zh="写试用博客">写试用博客</a>
+      </aside>
+      <div id="join-options" class="grid lg:grid-cols-12 gap-6 lg:gap-16" hidden>
+        <aside class="lg:col-span-4">
+          <label for="join-type" class="eyebrow block mb-3 lg:mb-6" data-en="Choose how to take part" data-zh="选择参与方式">选择参与方式</label>
+          <select id="join-type" class="select is-set lg:hidden">
+            {requests.map(([type, request]) => (
+              <option value={type} data-en={request.en} data-zh={request.zh}>{request.zh}</option>
+            ))}
+          </select>
+          <div class="hidden lg:block">
+            {JOIN_PATHS.map(path => (
+              <div class="border-b border-line pb-5 mb-5 last:border-0">
+                <h2 class="flex items-baseline gap-3 text-lg font-semibold mb-3">
+                  {path.step && <span class="font-display text-brand-deep">{path.step}</span>}
+                  <span data-en={path.en} data-zh={path.zh}>{path.zh}</span>
+                </h2>
+                <div class="chip-group">
+                  {path.types.map(type => (
+                    <button class="chip" type="button" aria-pressed="false" data-type={type}
+                      data-en={JOIN_REQUESTS[type].en} data-zh={JOIN_REQUESTS[type].zh}>
+                      {JOIN_REQUESTS[type].zh}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </aside>
+
+        {/* No native submission, query-string serialization, or persistence of answers. */}
+        <form id="join-form" method="dialog" class="min-w-0 lg:col-span-8 lg:pl-12 lg:border-l border-line">
+          {requests.map(([type, request]) => (
+            <fieldset data-request={type} disabled hidden>
+              <legend class="font-serif text-[1.75rem] sm:text-4xl font-bold leading-tight"
+                data-zh={request.zh} data-en={request.en}>{request.zh}</legend>
+              <p class="mt-3 mb-7 text-ink/80 leading-relaxed" data-en={request.lead.en} data-zh={request.lead.zh}>{request.lead.zh}</p>
+              {type === 'event' && (
+                <p id="join-ended" class="mb-5 text-sm font-medium" role="status" hidden
+                  data-en="Registration for that event has closed. Please choose another option."
+                  data-zh="这场活动已结束，请选择其他活动或参与方式。">这场活动已结束，请选择其他活动或参与方式。</p>
+              )}
+              <JoinFields prefix={type} fields={request.fields} />
+            </fieldset>
+          ))}
+          <hr class="my-8 border-line" />
+          <fieldset>
+            <legend class="font-display text-xl font-semibold mb-5" data-en="Contact details" data-zh="联系方式">联系方式</legend>
+            <JoinFields prefix="contact" fields={JOIN_CONTACT} />
+          </fieldset>
+          <p class="text-sm text-muted leading-relaxed mt-5 mb-6"
+            data-en="Your draft stays in this browser until you copy it. You can keep your data private. Leave out exact locations, access keys and sensitive records."
+            data-zh="草稿只在当前页面生成，无需公开数据。请勿填写精确坐标、访问密钥或敏感记录。">草稿只在当前页面生成，无需公开数据。请勿填写精确坐标、访问密钥或敏感记录。</p>
+          <button type="submit" class="btn btn--primary go go--down" data-en="Preview email" data-zh="预览邮件草稿">预览邮件草稿</button>
+        </form>
+
+        <section id="join-preview" class="lg:col-start-5 lg:col-span-8 min-w-0 bg-band-green rounded-2xl p-5 sm:p-8" hidden>
+          <h2 class="font-serif text-2xl font-bold" data-en="Draft · Not sent" data-zh="邮件草稿 · 尚未发送">邮件草稿 · 尚未发送</h2>
+          <p class="mt-3 mb-5 leading-relaxed"
+            data-en="Check the text below. Copy the body, paste it into your email app and send it there. The team will review your message."
+            data-zh="请核对下方内容。复制正文并打开邮箱后，请粘贴正文并亲自发送，团队收到邮件后会人工查看。">请核对下方内容。复制正文并打开邮箱后，请粘贴正文并亲自发送，团队收到邮件后会人工查看。</p>
+          <dl class="text-sm grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mb-4">
+            <dt class="text-muted" data-en="To" data-zh="收件人">收件人</dt>
+            <dd><a id="join-recipient" class="link break-all" href={`mailto:${JOIN_EMAIL}`}>{JOIN_EMAIL}</a></dd>
+            <dt class="text-muted" data-en="Subject" data-zh="主题">主题</dt>
+            <dd id="join-subject"></dd>
+          </dl>
+          <label for="join-body" class="sr-only" data-en="Email body" data-zh="邮件正文">邮件正文</label>
+          <textarea id="join-body" readonly rows="10" class="block w-full resize-y rounded-xl bg-white border border-line text-[.95rem] p-4"></textarea>
+          <div class="flex flex-wrap gap-3 mt-5">
+            <button type="button" id="join-open" class="btn btn--primary go"
+              data-en="Copy body and open email" data-zh="复制正文并打开邮箱">复制正文并打开邮箱</button>
+            <button type="button" id="join-copy" class="btn btn--secondary" data-en="Copy body only" data-zh="仅复制正文">仅复制正文</button>
+          </div>
+          <p class="mt-3 text-sm" id="join-status" role="status"></p>
+        </section>
+      </div>
+      <noscript>
+        <p>请启用 JavaScript 生成草稿，或直接发邮件说明参与意向。请勿附上精确坐标或访问密钥。</p>
+        <p>Enable JavaScript to prepare a draft or email the team directly. Omit exact locations and access keys.</p>
+        <a href={`mailto:${JOIN_EMAIL}`} class="link">{JOIN_EMAIL}</a>
+      </noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  #join-type { font-size: 1rem; min-height: var(--tap); }
+  fieldset { min-inline-size: 0; }
+  legend { max-width: 100%; }
+</style>
+
+<script>
+  const options = document.querySelector<HTMLElement>('#join-options')!;
+  const form = document.querySelector<HTMLFormElement>('#join-form')!;
+  const picker = document.querySelector<HTMLSelectElement>('#join-type')!;
+  const buttons = options.querySelectorAll<HTMLButtonElement>('[data-type]');
+  const groups = form.querySelectorAll<HTMLFieldSetElement>('[data-request]');
+  const preview = document.querySelector<HTMLElement>('#join-preview')!;
+  const body = document.querySelector<HTMLTextAreaElement>('#join-body')!;
+  const recipient = document.querySelector<HTMLAnchorElement>('#join-recipient')!;
+  const subject = document.querySelector('#join-subject')!;
+  const status = document.querySelector('#join-status')!;
+  const params = new URLSearchParams(location.search);
+  const english = () => document.documentElement.lang.startsWith('en');
+
+  function clearPreview() {
+    preview.hidden = true;
+    body.value = '';
+    status.textContent = '';
+  }
+
+  function choose(type: string, initial = false) {
+    picker.value = type;
+    if (!picker.value) picker.value = 'early';
+    for (const group of groups) {
+      group.disabled = group.hidden = group.dataset.request !== picker.value;
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.type === picker.value));
+    }
+    clearPreview();
+    if (!initial) {
+      history.replaceState(null, '', '?type=' + picker.value);
+      if (options.getBoundingClientRect().top < 0) options.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  for (const select of form.querySelectorAll('select')) {
+    const id = params.get(select.dataset.param || '');
+    if (id && select.dataset.param && Array.from(select.options).some(option => option.value === id)) {
+      select.value = id;
+    }
+    const update = () => select.classList.toggle('is-set', !!select.value);
+    select.addEventListener('change', update);
+    update();
+  }
+  choose(params.get('type') || 'early', true);
+  // Both shared links and an open tab may outlive a registration window.
+  const eventPicker = form.querySelector<HTMLSelectElement>('select[data-param="event"]')!;
+  const ended = document.querySelector<HTMLElement>('#join-ended')!;
+  function refreshEvents() {
+    const today = new Intl.DateTimeFormat('sv-SE').format(new Date());
+    for (const option of Array.from(eventPicker.options)) {
+      if (!option.dataset.endDate || option.dataset.endDate >= today) continue;
+      if (option.selected) {
+        eventPicker.value = '';
+        eventPicker.classList.remove('is-set');
+        ended.hidden = false;
+        if (picker.value === 'event') clearPreview();
+      }
+      option.remove();
+    }
+    return picker.value !== 'event' || !!eventPicker.value;
+  }
+  refreshEvents();
+  eventPicker.addEventListener('change', () => { ended.hidden = true; });
+  window.addEventListener('pageshow', refreshEvents);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshEvents(); });
+  picker.addEventListener('change', () => choose(picker.value));
+  buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.type!)));
+  options.hidden = false;
+
+  type Answer = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+  const answers = () => form.querySelectorAll<Answer>('[data-answer]:enabled');
+
+  function preparePreview() {
+    if (!refreshEvents()) {
+      eventPicker.reportValidity();
+      return false;
+    }
+    const lines = [];
+    const topic = picker.selectedOptions[0].textContent;
+    for (const field of answers()) {
+      if (!field.value.trim()) continue;
+      const label = field.labels![0].querySelector('[data-label]')!.textContent;
+      const value = field instanceof HTMLSelectElement ? field.selectedOptions[0].textContent : field.value.trim();
+      lines.push(label + '\n' + value);
+    }
+    subject.textContent = '[Open Datalogger] ' + topic;
+    // Only a fixed recipient and catalogue title go into the URI, never the answers.
+    recipient.href = 'mailto:' + recipient.textContent + '?subject=' + encodeURIComponent(subject.textContent);
+    body.value = [topic, ...lines].join('\n\n');
+    preview.hidden = false;
+    status.textContent = '';
+    return true;
+  }
+
+  form.addEventListener('input', event => {
+    (event.target as Answer).setCustomValidity('');
+    clearPreview();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const field of answers()) {
+      if (field.required && !field.value.trim()) {
+        field.setCustomValidity(english() ? 'Please fill out this field.' : '请填写此项。');
+        field.reportValidity();
+        return;
+      }
+    }
+    if (!preparePreview()) return;
+    body.focus({ preventScroll: true });
+    preview.scrollIntoView({ block: 'start' });
+  });
+  document.addEventListener('lang-change', () => {
+    if (!preview.hidden) preparePreview();
+  });
+
+  async function copyDraft(openEmail: boolean) {
+    if (!refreshEvents()) return;
+    try {
+      await navigator.clipboard.writeText(body.value);
+    } catch {
+      body.focus();
+      body.select();
+      status.textContent = english()
+        ? 'Copy the selected text manually, then click the address above and paste it into your email. Nothing has been sent.'
+        : '请手动复制选中的正文，点上方收件人地址打开邮箱，再粘贴正文。邮件尚未发送。';
+      return;
+    }
+    status.textContent = english()
+      ? 'Copied. Paste the body into your email and send it. If your email app did not open, use the address and subject above.'
+      : '正文已复制。请在邮箱中粘贴并发送。如未打开邮箱，请手动填写上方收件人和主题。';
+    if (openEmail) location.href = recipient.href;
+  }
+  document.querySelector('#join-open')!.addEventListener('click', () => copyDraft(true));
+  document.querySelector('#join-copy')!.addEventListener('click', () => copyDraft(false));
+</script>

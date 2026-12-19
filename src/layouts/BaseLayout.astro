@@ -27,7 +27,7 @@ const {
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
-  <meta property="og:url" content={`${Astro.site}`}>
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href}>
   <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={playfairDisplay} as="font" type="font/woff2" crossorigin>
   <script is:inline define:vars={{ contentGroup }}>
@@ -75,7 +75,7 @@ const {
       </div>
     </nav>
   )}
-  {joinBand && <JoinBand variant={joinBand === 'full' ? 'full' : 'compact'} />}
+  {joinBand && joinBand !== 'none' && <JoinBand variant={joinBand === 'full' ? 'full' : 'compact'} />}
   <Footer />
   <script>
     import '../i18n/i18n.js';
