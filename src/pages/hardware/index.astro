@@ -26,7 +26,7 @@ const odFamily = FAMILY.filter(d => d.kind === 'od');
 const seeedFamily = FAMILY.filter(d => d.kind === 'seeed');
 const KIND_LABEL = {
   od: { en: 'Core device · in design', zh: '核心设备 · 设计中' },
-  seeed: { en: 'Seeed ecosystem', zh: 'Seeed 生态' },
+  seeed: { en: 'Ecosystem device', zh: '生态设备' },
 };
 const RENDER_NOTE = { en: 'Rendered 1:1 from real device dimensions.', zh: '按设备真实尺寸 1:1 渲染。' }; // S2110 pod render only
 const SCENE_NOTE = { en: 'Devices are modeled at true 1:1 scale; the environment and animals are illustrative imagery.', zh: '设备按真实尺寸 1:1 建模；环境与动物为示意图像。' };
@@ -81,8 +81,8 @@ const startLinks = [
     title={{ en: 'Open Datalogger: an <span class="whitespace-nowrap">open-source</span> field recorder that filters on site', zh: 'Open Datalogger：<br>会挑重点的<span class="whitespace-nowrap">开源野外记录器</span>' }}
     titleHtml
     lead={{
-      en: 'An open-source field datalogger base built on the nRF54LM20B microcontroller and the LR2021 radio. With expansion pods and Seeed sensors, relays and edge compute devices it covers terrestrial acoustics, underwater acoustics, camera capture, and weather and water monitoring, screening events on site before sending data back.',
-      zh: '基于 nRF54LM20B 主控与 LR2021 无线的开源野外数据记录底座。配合扩展舱，以及 Seeed 的传感器、中继和边缘算力设备，覆盖陆地声学、水下声学、视觉抓拍、气象水质四类监测：在现场先筛出有效事件，再分链路回传。',
+      en: 'An open-source field datalogger base built on the nRF54LM20B microcontroller and the LR2021 radio. With expansion pods and standard interfaces for sensors, relays and edge compute devices, it covers terrestrial acoustics, underwater acoustics, camera capture, and weather and water monitoring, screening events on site before sending data back.',
+      zh: '基于 nRF54LM20B 主控与 LR2021 无线的开源野外数据记录底座。配合扩展舱，通过通用接口接入各类传感器、中继和边缘算力设备，覆盖陆地声学、水下声学、视觉抓拍、气象水质四类监测：在现场先筛出有效事件，再分链路回传。',
     }}
     photo="od-scene-forest"
     photoAlt="Illustrative image of a forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
@@ -109,12 +109,12 @@ const startLinks = [
     </div>
   </PageHeader>
 
-  <!-- Device family: Open Datalogger base / Pro / S2110 pod + companion devices -->
+  <!-- Device family: Open Datalogger core devices + a selection of ecosystem devices -->
   <section id="family" class="bg-band-light py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Open Datalogger at the core, connected to the Seeed ecosystem of sensors and edge compute" data-zh="以 Open Datalogger 为核心，接入 Seeed 传感器与边缘算力生态">以 Open Datalogger 为核心，接入 Seeed 传感器与边缘算力生态</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="The core devices record, screen on site and send data back; Seeed sensors, relays, AI cameras and edge computers join the same network as each site requires." data-zh="核心设备负责采集、现场筛选和回传；Seeed 的传感器、中继、AI 相机和边缘计算设备按场地需要接入同一套网络。">核心设备负责采集、现场筛选和回传；Seeed 的传感器、中继、AI 相机和边缘计算设备按场地需要接入同一套网络。</p>
+      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Open Datalogger at the core, open to a wide device ecosystem through standard interfaces" data-zh="以 Open Datalogger 为核心，通过通用接口接入广阔的设备生态">以 Open Datalogger 为核心，通过通用接口接入广阔的设备生态</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="The base provides standard I2C and USB interfaces, and the S2110 pod adapts RS485 and other research probes; data exports in Darwin Core format and connects to platforms such as EarthRanger. Sensors, cameras and computers from different makers can join; some of them are listed below." data-zh="底座提供 I2C 和 USB 通用接口，S2110 扩展舱可转接 RS485 等科研探头；数据可导出为 Darwin Core 格式，对接 EarthRanger 等平台。不同厂商的传感器、相机和计算设备都可以接入，下面列出其中一部分。">底座提供 I2C 和 USB 通用接口，S2110 扩展舱可转接 RS485 等科研探头；数据可导出为 Darwin Core 格式，对接 EarthRanger 等平台。不同厂商的传感器、相机和计算设备都可以接入，下面列出其中一部分。</p>
       <h3 class="text-sm font-semibold text-muted m-0 mb-2" data-en="Core devices" data-zh="核心设备">核心设备</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
         {odFamily.map(d => (
@@ -131,7 +131,7 @@ const startLinks = [
           </li>
         ))}
       </ul>
-      <h3 class="text-sm font-semibold text-muted m-0 mt-6 mb-2" data-en="Seeed ecosystem" data-zh="Seeed 生态设备">Seeed 生态设备</h3>
+      <h3 class="text-sm font-semibold text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {seeedFamily.map(d => (
           <li class="od-mini">
