@@ -112,11 +112,12 @@ export const SENSING = [
   },
 ];
 
+// x: horizontal centre of each pod on the od-pod-configs image, in % of its width (from the image metadata).
 export const POD_CONFIGS = [
-  { en: 'Power', zh: '电源配置' },
-  { en: 'Vision', zh: '视觉配置' },
-  { en: 'Acoustic', zh: '声学配置' },
-  { en: 'Hydroacoustic', zh: '水声配置' },
+  { en: 'Power', zh: '电源配置', x: 17.3 },
+  { en: 'Vision', zh: '视觉配置', x: 38.8 },
+  { en: 'Acoustic', zh: '声学配置', x: 59.8 },
+  { en: 'Hydroacoustic', zh: '水声配置', x: 87.0 },
 ];
 
 // Marker positions on the 2400 × 1350 scene images, as percentages. (x, y) is the anchor on the device or

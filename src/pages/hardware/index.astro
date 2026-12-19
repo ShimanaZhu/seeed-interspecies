@@ -168,8 +168,8 @@ const startLinks = [
         <figure class="lg:col-span-5 m-0">
           <div class="rounded-2xl border border-line bg-[#eef0f1] overflow-hidden">
             <Picture src={ASSETS['od-pod-configs']} alt="1:1 render of the S2110 expansion pod in four configurations: power, vision, acoustic and hydroacoustic" widths={[640, 960]} sizes="(min-width: 1024px) 500px, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
-            <ol class="od-pod-labels list-none m-0 px-2 pb-2">
-              {POD_CONFIGS.map(c => <li data-en={c.en} data-zh={c.zh}>{c.zh}</li>)}
+            <ol class="od-pod-labels list-none m-0 p-0">
+              {POD_CONFIGS.map(c => <li style={`left:${c.x}%`} data-en={c.en} data-zh={c.zh}>{c.zh}</li>)}
             </ol>
           </div>
           <figcaption class="text-xs text-muted mt-2" data-en={`S2110 expansion pod in four configurations: the same enclosure with a different lid and sensor head for each use. ${RENDER_NOTE.en}`} data-zh={`S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。${RENDER_NOTE.zh}`}>S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。{RENDER_NOTE.zh}</figcaption>
