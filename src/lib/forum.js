@@ -5,6 +5,7 @@ import { validScene, validateContribution, contentFields } from './contributions
 // The mirror and all public handoffs use the same repository. No credentials in the site.
 export const FORUM_REPO = 'ShimanaZhu/seeed-interspecies';
 export const FORUM_URL = `https://github.com/${FORUM_REPO}/discussions`;
+export const SYNC_LIMITS = { discussions: 100, comments: 10, replies: 5 };
 const categories = { help:'q-a', field:'general', event:'general', build:'show-and-tell', scene:'ideas', blog:'show-and-tell' };
 const marker = /^<!-- odl:v2:(help|field|event|build|scene|blog):([a-z-]+):([a-z0-9-]*) -->\s*/;
 const isText = value => typeof value === 'string';
@@ -61,39 +62,49 @@ function readArticle(post, type) {
 
 function comments(nodes, nested = false) {
   if (!Array.isArray(nodes)) return [];
-  return nodes.flatMap(comment => {
-    if (!isText(comment?.body) || comment.isMinimized) return [];
-    const item = { author:username(comment.author), body:comment.body, date:date(comment.createdAt), nested };
-    return nested ? [item] : [item, ...comments(comment.replies?.nodes, true)];
-  });
+  const limit = nested ? SYNC_LIMITS.replies : SYNC_LIMITS.comments;
+  const result = [];
+  let count = 0;
+  for (const comment of nodes) {
+    if (!isText(comment?.body) || comment.isMinimized) continue;
+    result.push({ author: username(comment.author), body: comment.body, date: date(comment.createdAt), nested });
+    if (!nested) result.push(...comments(comment.replies?.nodes, true));
+    if (++count >= limit) break;
+  }
+  return result;
+}
+
+export function normalizeThread(row) {
+  if (!Number.isSafeInteger(row?.number) || row.number < 1 ||
+      !isText(row.title) || !row.title.trim() || !isText(row.body)) return null;
+  const meta = row.body.match(marker);
+  if (!meta || !THEMES.some(t => t.id === meta[2])) return null;
+  const [,kind,theme,topic] = meta;
+  if (topic && themeForScene(topic)?.id !== theme && !/^scene-[1-9]\d*$/.test(topic)) return null;
+  const responses = comments(row.comments?.nodes);
+  const count = row.comments?.totalCount;
+  const post = {
+    number: row.number, author: username(row.author), title: row.title,
+    url: `${FORUM_URL}/${row.number}`, created: date(row.createdAt), updated: date(row.updatedAt),
+    locked: row.locked === true, theme, topic, kind, body: row.body.slice(meta[0].length),
+    responses, replies: Number.isSafeInteger(count) && count >= 0 ? count : responses.length,
+  };
+  if (kind === 'scene' || kind === 'blog') {
+    const article = readArticle(post, kind);
+    if (!article) return null;
+    post.article = article;
+    post.kind = 'build';
+    post.body = article.summary;
+    if (kind === 'scene') post.topic = article.id;
+  }
+  return post;
 }
 
 export function normalizeThreads(nodes) {
   if (!Array.isArray(nodes)) throw new Error('unavailable');
-  return nodes.slice(0,100).flatMap(row => {
-    if (!Number.isSafeInteger(row?.number) || row.number < 1 ||
-        !isText(row.title) || !row.title.trim() || !isText(row.body)) return [];
-    const meta = row.body.match(marker);
-    if (!meta || !THEMES.some(t => t.id === meta[2])) return [];
-    const [,kind,theme,topic] = meta;
-    if (topic && themeForScene(topic)?.id !== theme && !/^scene-[1-9]\d*$/.test(topic)) return [];
-    const responses = comments(row.comments?.nodes);
-    const count = row.comments?.totalCount;
-    const post = {
-      number: row.number, author: username(row.author), title: row.title,
-      url: `${FORUM_URL}/${row.number}`, created: date(row.createdAt), updated:date(row.updatedAt),
-      locked: row.locked === true, theme, topic, kind, body: row.body.slice(meta[0].length),
-      responses, replies: Number.isSafeInteger(count) && count >= 0 ? count : responses.length,
-    };
-    if (kind === 'scene' || kind === 'blog') {
-      const article = readArticle(post, kind);
-      if (!article) return [];
-      post.article = article;
-      post.kind = 'build';
-      post.body = article.summary;
-      if (kind === 'scene') post.topic = article.id;
-    }
-    return [post];
+  return nodes.slice(0, SYNC_LIMITS.discussions).flatMap(row => {
+    const post = normalizeThread(row);
+    return post ? [post] : [];
   });
 }
 

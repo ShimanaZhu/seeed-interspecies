@@ -17,13 +17,19 @@
 需要已登录的 GitHub CLI 和具有该公开仓库读取权限的账号。使用 [GitHub Discussions GraphQL API](https://docs.github.com/en/graphql/guides/using-the-graphql-api-for-discussions)，请勿将访问令牌写进源码、PUBLIC 环境变量或编译产物。
 
 ```sh
-node scripts/sync-discussions.mjs
-git diff -- public/community/discussions.json
-node --test tests/*.test.js
-npm run build
+node scripts/sync-discussions.mjs \
+  && git diff -- public/community/discussions.json \
+  && node --test tests/*.test.js \
+  && npm run build
 ```
 
-同步命令只读 GitHub，成功后更新本地 `public/community/discussions.json`。可用环境变量 `GH_BIN` 指向本机 gh 可执行文件。核对变更后随网站一起提交、构建及发布。在已有网站上点击刷新只能重读已发布的快照。
+同步命令只读 GitHub，使用 `&&` 串联确保任一步失败即停止。同步脚本遵循 fail-closed 与原子写入契约：
+
+- 当 `gh` 执行失败、返回非法 JSON、仓库非公开或未开启 Discussions、存在重复讨论编号、或 GraphQL 响应结构缺失/畸形时，脚本向 `stderr` 输出诊断并以非零状态码退出，不会修改或清空已有的 `public/community/discussions.json`。
+- 有效空仓或当前无匹配站点标记的讨论属于正常同步结果，脚本写出 `{ "repo": "...", "nodes": [] }` 并以 0 退出。
+- 通过结构校验后，脚本逐条按公开白名单字段投影合规讨论与 `isMinimized === false` 的评论和回复，先序列化并自检，再写入同目录临时文件并原子替换目标文件；异常路径会清理临时文件。
+
+可用环境变量 `GH_BIN` 指向本机 `gh` 可执行文件。核对变更后随网站一起提交、构建及发布。在已有网站上点击刷新只能重读已发布的快照。
 
 ## 切换至上游仓库
 
