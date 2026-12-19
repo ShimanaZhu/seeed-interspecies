@@ -252,7 +252,7 @@ const startLinks = [
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="Below is what is being built now and what comes next." data-zh="这里列出正在开发的部分和后续方向。">这里列出正在开发的部分和后续方向。</p>
 
       <h3 class="text-base font-bold text-brand-deep m-0 mb-4" data-en="Working On Now" data-zh="现在在做的">现在在做的</h3>
-      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 md:grid-cols-3 gap-5">
         {available.map(item => (
           <li class="hw-tile hover-card card-link">
             <a href={href(`/projects/${item.project.id}/`)} class="hw-tile-media media-zoom" tabindex="-1" aria-hidden="true">
