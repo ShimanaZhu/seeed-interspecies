@@ -21,7 +21,7 @@ const tally = (n, individual = false) => ({
 {compact ? (
   <section class="bg-white border border-line rounded-2xl p-4">
     <div class="flex flex-wrap gap-x-3 items-center justify-between mb-1">
-      <h2 class="flex gap-2 items-center font-display font-bold text-base">
+      <h2 class="t-h3 flex gap-2 items-center">
         <span class="text-brand-deep"><Icon name="creators" /></span>
         <span data-en="Top creators" data-zh="创作者榜">创作者榜</span>
       </h2>
@@ -116,7 +116,7 @@ const tally = (n, individual = false) => ({
 
           <div class="bg-white border border-line rounded-2xl px-4 sm:px-6">
             <div class="flex flex-wrap items-center justify-between py-4 gap-x-3 gap-y-1">
-              <h3 class="font-display font-bold text-lg" data-en="Contributions" data-zh="贡献明细">贡献明细</h3>
+              <h3 class="t-card" data-en="Contributions" data-zh="贡献明细">贡献明细</h3>
               <span class="text-xs text-muted" data-en="Select a row to explore" data-zh="点击展开查看">点击展开查看</span>
             </div>
             {board.entries.map(entry => (
@@ -180,7 +180,7 @@ const tally = (n, individual = false) => ({
         </div>
         <div id="author-list" hidden>
           <div class="flex flex-wrap justify-between items-center gap-3 py-4">
-            <h3 class="font-display font-bold text-lg" data-en="Forum posts" data-zh="发帖记录">发帖记录</h3>
+            <h3 class="t-card" data-en="Forum posts" data-zh="发帖记录">发帖记录</h3>
             <a class="link-go go text-sm" href={`${base}/network/forum/`} data-en="Visit forum" data-zh="查看讨论区">查看讨论区</a>
           </div>
         </div>

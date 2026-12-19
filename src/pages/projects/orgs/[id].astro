@@ -54,8 +54,8 @@ const headerPhoto = orgWorks[0]?.imgKey;
   <section class="py-16 sm:py-20 bg-band-white">
     <div class="max-w-4xl mx-auto px-5 sm:px-6 space-y-14">
       <div>
-        <h2 class="detail-h2" data-en="Who they are" data-zh="他们是谁">他们是谁</h2>
-        <p class="font-serif text-xl sm:text-[1.45rem] text-ink leading-[1.6] m-0" data-en={org.focus} data-zh={org.focusZh}>{org.focusZh}</p>
+        <h2 class="t-h3 detail-h2" data-en="Who they are" data-zh="他们是谁">他们是谁</h2>
+        <p class="t-lead text-ink m-0" data-en={org.focus} data-zh={org.focusZh}>{org.focusZh}</p>
         <dl class="project-facts mt-6">
           <dt data-en="Devices Used" data-zh="使用的设备">使用的设备</dt>
           <dd data-en={org.howTheyUse.devices.join(' · ')} data-zh={org.howTheyUse.devicesZh.join(' · ')}>{org.howTheyUse.devicesZh.join(' · ')}</dd>
@@ -70,7 +70,7 @@ const headerPhoto = orgWorks[0]?.imgKey;
       </div>
 
       <div>
-        <h2 class="detail-h2" data-en="Their projects" data-zh="他们的项目">他们的项目</h2>
+        <h2 class="t-h3 detail-h2" data-en="Their projects" data-zh="他们的项目">他们的项目</h2>
         {orgWorks.length > 0 ? (
           <ul class="list-none p-0 m-0">
             {orgWorks.map(p => {
@@ -94,13 +94,13 @@ const headerPhoto = orgWorks[0]?.imgKey;
 
       {orgInterviews.length > 0 && (
         <div>
-          <h2 class="detail-h2" data-en="Interviews" data-zh="采访">采访</h2>
+          <h2 class="t-h3 detail-h2" data-en="Interviews" data-zh="采访">采访</h2>
           <ul class="list-none p-0 m-0">
             {orgInterviews.map(iv => (
               <li class="py-4 border-b border-line">
                 <a href={href(`/news/interviews/${iv.slug}/`)} class="hover-card block">
                   <span class="block text-sm text-muted">{iv.date} · <span data-en={iv.interviewee} data-zh={iv.intervieweeZh}>{iv.intervieweeZh}</span></span>
-                  <span class="hover-title block font-serif font-bold text-lg leading-snug mt-1" data-en={iv.title} data-zh={iv.titleZh}>{iv.titleZh}</span>
+                  <span class="t-card hover-title block mt-1" data-en={iv.title} data-zh={iv.titleZh}>{iv.titleZh}</span>
                 </a>
               </li>
             ))}

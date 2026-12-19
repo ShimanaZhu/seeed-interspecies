@@ -15,7 +15,7 @@ const daysZh = '一二三四五六日';
     <aside class="min-w-0">
       <div class="bg-white rounded-2xl border border-line px-4 py-3">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="m-0 flex items-center gap-2 text-base font-bold">
+          <h2 class="t-h3 m-0 flex items-center gap-2">
             <span class="shrink-0 text-brand-deep"><Icon name="events" /></span>
             <span data-en="Event calendar" data-zh="活动日历">活动日历</span>
           </h2>
@@ -99,7 +99,7 @@ const daysZh = '一二三四五六日';
                   <span class="font-semibold text-brand-deep" data-en={ev.category} data-zh={ev.categoryZh}>{ev.categoryZh}</span>
                   {ev.start ? <span class="text-muted tabular-nums" data-period>{ev.start}</span> : <span class="text-muted" data-en="Anytime" data-zh="随时参加">随时参加</span>}
                 </div>
-                <h3 class="font-display text-lg font-bold leading-snug mt-2 mb-1">
+                <h3 class="t-card mt-2 mb-1">
                   <a href={`${base}${ev.path}`} class="hover-title" data-en={ev.title} data-zh={ev.titleZh}>{ev.titleZh}</a>
                 </h3>
                 <p class="m-0 text-muted text-sm leading-relaxed" data-en={ev.detail} data-zh={ev.detailZh}>{ev.detailZh}</p>

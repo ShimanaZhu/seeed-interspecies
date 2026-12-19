@@ -100,8 +100,8 @@ for (const item of NEWS_FEED) {
               />
               <figcaption data-en={item.photoCap} data-zh={item.photoCapZh}>{item.photoCapZh}</figcaption>
             </figure>
-            <h2 class="font-serif font-bold text-lg sm:text-xl text-[#2a2f33] leading-snug mt-6 mb-2" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</h2>
-            <p class="text-sm text-[#4a5246] leading-relaxed m-0" data-en={item.body} data-zh={item.bodyZh}>{item.bodyZh}</p>
+            <h2 class="t-card text-[#2a2f33] mt-6 mb-2" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</h2>
+            <p class="t-small text-[#4a5246] m-0" data-en={item.body} data-zh={item.bodyZh}>{item.bodyZh}</p>
           </div>
         ))}
       </div>
@@ -118,7 +118,7 @@ for (const item of NEWS_FEED) {
         <section id="hardware" class="story-step">
           <span class="story-node" aria-hidden="true">01</span>
           <p class="eyebrow mb-3 m-0" data-en="01 · Hardware" data-zh="01 · 硬件">01 · 硬件</p>
-          <p class="story-bridge" data-en="To capture these signals, we built an open-source field hardware kit." data-zh="为了接住这些信号，我们做了一套开源野外硬件。">为了接住这些信号，我们做了一套开源野外硬件。</p>
+          <p class="t-h2 story-bridge" data-en="To capture these signals, we built an open-source field hardware kit." data-zh="为了接住这些信号，我们做了一套开源野外硬件。">为了接住这些信号，我们做了一套开源野外硬件。</p>
           <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-8">
             <figure class="lg:col-span-6 m-0 rounded-3xl bg-[#f4f5f3] px-4 sm:px-6 py-3 sm:py-4">
               <Picture
@@ -132,16 +132,16 @@ for (const item of NEWS_FEED) {
               />
             </figure>
             <div class="lg:col-span-6">
-              <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-[1.2] m-0" data-en="Sleep in the field, screen events on device, send alerts far, and collect full files up close" data-zh="平时休眠，触发后在端侧筛出有效事件；告警远传，原图与录音近距取回">平时休眠，触发后在端侧筛出有效事件；告警远传，原图与录音近距取回</h2>
+              <h2 class="t-h3 text-ink m-0" data-en="Sleep in the field, screen events on device, send alerts far, and collect full files up close" data-zh="平时休眠，触发后在端侧筛出有效事件；告警远传，原图与录音近距取回">平时休眠，触发后在端侧筛出有效事件；告警远传，原图与录音近距取回</h2>
               <ol class="list-none p-0 mt-7 mb-0 space-y-3">
                 {DEMO_IDEAS.map(item => (
                   <li class="grid grid-cols-[4.25rem_1fr] gap-3 items-baseline border-t border-line pt-3">
-                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-deep">{item.tag}</span>
-                    <span class="text-[0.95rem] text-ink leading-relaxed" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</span>
+                    <span class="eyebrow text-brand-deep">{item.tag}</span>
+                    <span class="t-body text-ink" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</span>
                   </li>
                 ))}
               </ol>
-              <p class="text-sm text-muted mt-4 mb-0" data-en="Pair samples with time and field notes to prepare labelled training data for TinyML." data-zh="给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。">给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。</p>
+              <p class="t-small text-muted mt-4 mb-0" data-en="Pair samples with time and field notes to prepare labelled training data for TinyML." data-zh="给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。">给样本配上时间和观察笔记，为 TinyML 模型训练整理标注数据。</p>
               <a href={href('/hardware/')} data-odl-cta="home_step_hardware" class="btn btn--primary go story-go" data-en="Go to Hardware" data-zh="前往「硬件」">前往「硬件」</a>
               <a href={href('/hardware/sensors/')} class="link-go go inline-block mt-4 ml-5" data-en="Sensor library" data-zh="传感器库">传感器库</a>
             </div>
@@ -152,7 +152,7 @@ for (const item of NEWS_FEED) {
         <section id="projects" class="story-step">
           <span class="story-node" aria-hidden="true">02</span>
           <p class="eyebrow mb-3 m-0" data-en="02 · Projects" data-zh="02 · 项目">02 · 项目</p>
-          <p class="story-bridge" data-en={`Explore ${COUNTS.projects} research projects, including ${COUNTS.running} field deployments.`} data-zh={`这里收录了 ${COUNTS.projects} 个研究项目，其中 ${COUNTS.running} 个在野外运行。`}>这里收录了 {COUNTS.projects} 个研究项目，其中 {COUNTS.running} 个在野外运行。</p>
+          <p class="t-h2 story-bridge" data-en={`Explore ${COUNTS.projects} research projects, including ${COUNTS.running} field deployments.`} data-zh={`这里收录了 ${COUNTS.projects} 个研究项目，其中 ${COUNTS.running} 个在野外运行。`}>这里收录了 {COUNTS.projects} 个研究项目，其中 {COUNTS.running} 个在野外运行。</p>
           <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start mt-8">
             <ProjectMap id="home-map" class="lg:col-span-8" />
             <div class="lg:col-span-4 flex flex-col">
@@ -160,8 +160,8 @@ for (const item of NEWS_FEED) {
                 {RUNNING_PROJECTS.map(p => (
                   <li class="border-b border-line last:border-b-0">
                     <a href={href(`/projects/${p.id}/`)} class="hover-card block py-3.5 first:pt-0">
-                      <span class="hover-title block font-display font-bold text-base leading-snug" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</span>
-                      <span class="block text-sm text-muted mt-0.5" data-en={p.summary} data-zh={p.summaryZh}>{p.summaryZh}</span>
+                      <span class="t-card hover-title block" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</span>
+                      <span class="t-small block text-muted mt-0.5" data-en={p.summary} data-zh={p.summaryZh}>{p.summaryZh}</span>
                     </a>
                   </li>
                 ))}
@@ -188,7 +188,7 @@ for (const item of NEWS_FEED) {
         <section id="network" class="story-step">
           <span class="story-node" aria-hidden="true">03</span>
           <p class="eyebrow mb-3 m-0" data-en="03 · Community network" data-zh="03 · 社区网络">03 · 社区网络</p>
-          <h2 class="story-bridge" data-en="What did you notice in the field?" data-zh="野外有什么新发现？来和大家聊聊。">野外有什么新发现？来和大家聊聊。</h2>
+          <h2 class="t-h2 story-bridge" data-en="What did you notice in the field?" data-zh="野外有什么新发现？来和大家聊聊。">野外有什么新发现？来和大家聊聊。</h2>
           <div class="grid lg:grid-cols-12 gap-8 items-center mt-8">
             <div class="lg:col-span-7"><Spotlight /></div>
             <div class="lg:col-span-5">
@@ -208,7 +208,7 @@ for (const item of NEWS_FEED) {
         <section id="applications" class="story-step story-step--last">
           <span class="story-node" aria-hidden="true">04</span>
           <p class="eyebrow mb-3 m-0" data-en="04 · Applications" data-zh="04 · 应用">04 · 应用</p>
-          <h2 class="story-bridge" data-en="Put observations to work in the field." data-zh="用观测记录回答现场的问题。">用观测记录回答现场的问题。</h2>
+          <h2 class="t-h2 story-bridge" data-en="Put observations to work in the field." data-zh="用观测记录回答现场的问题。">用观测记录回答现场的问题。</h2>
           <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center mt-8">
             {APPLICATIONS.slice(0, 1).map(a => (
               <LeadStory class="lg:col-span-7" href={href(`/applications/#${a.id}`)}
@@ -229,15 +229,15 @@ for (const item of NEWS_FEED) {
 
       <section id="news" class="mt-20 border-t border-line pt-14">
           <p class="eyebrow mb-3 m-0" data-en="Community" data-zh="社区">社区</p>
-          <h2 class="story-bridge" data-en="Events, field notes and interviews" data-zh="活动、实地回顾与访谈">活动、实地回顾与访谈</h2>
+          <h2 class="t-h2 story-bridge" data-en="Events, field notes and interviews" data-zh="活动、实地回顾与访谈">活动、实地回顾与访谈</h2>
           <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-8">
             {keynoteSource ? (
               <figure id="keynote-home" class="lg:col-span-7 m-0">
                 <VideoPlayer source={keynoteSource} title={TECHSMITH_KEYNOTE.title} />
                 <figcaption class="mt-4">
                   <span class="block text-sm font-semibold text-brand-deep" data-en={TECHSMITH_KEYNOTE.eventLabel} data-zh={TECHSMITH_KEYNOTE.eventLabelZh}>{TECHSMITH_KEYNOTE.eventLabelZh}</span>
-                  <h3 class="font-display font-bold text-lg sm:text-xl text-ink leading-snug mt-1 mb-0" data-en={TECHSMITH_KEYNOTE.title} data-zh={TECHSMITH_KEYNOTE.titleZh}>{TECHSMITH_KEYNOTE.titleZh}</h3>
-                  <p class="text-sm sm:text-base text-ink/75 leading-relaxed mt-2 mb-0" data-en={TECHSMITH_KEYNOTE.summary} data-zh={TECHSMITH_KEYNOTE.summaryZh}>{TECHSMITH_KEYNOTE.summaryZh}</p>
+                  <h3 class="t-card text-ink mt-1 mb-0" data-en={TECHSMITH_KEYNOTE.title} data-zh={TECHSMITH_KEYNOTE.titleZh}>{TECHSMITH_KEYNOTE.titleZh}</h3>
+                  <p class="t-small text-ink/75 mt-2 mb-0" data-en={TECHSMITH_KEYNOTE.summary} data-zh={TECHSMITH_KEYNOTE.summaryZh}>{TECHSMITH_KEYNOTE.summaryZh}</p>
                 </figcaption>
               </figure>
             ) : (

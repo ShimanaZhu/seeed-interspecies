@@ -72,7 +72,7 @@ const rowAttrs = (p) => ({
         <ProjectMap id="projects-map" class="lg:col-span-8 project-map-root--compact" />
         <aside class="lg:col-span-4" aria-live="polite">
           <div class="domain-caption is-shown" data-caption="all">
-            <h2 class="font-display font-bold text-lg text-ink m-0" data-en="Project locations" data-zh="项目分布地图">项目分布地图</h2>
+            <h2 class="t-card text-ink m-0" data-en="Project locations" data-zh="项目分布地图">项目分布地图</h2>
             <p class="text-base text-ink/80 leading-relaxed mt-2 mb-0" data-en="Each pin marks a research location. Choose a species or region below, then select a pin to see the project and how you can contribute." data-zh="每个标记代表一个项目地点。在下方选择物种或地区，点击标记查看项目和参与方式。">每个标记代表一个项目地点。在下方选择物种或地区，点击标记查看项目和参与方式。</p>
             <a class="link-go go inline-block mt-4" href={href('/network/data/')} data-en="Explore data sources on the network" data-zh="在网络地图查找数据源">在网络地图查找数据源</a>
           </div>
@@ -145,7 +145,7 @@ const rowAttrs = (p) => ({
 
       <!-- Running in the field: full rows -->
       <div class="works-group mt-12" data-group="active">
-        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 pb-2 border-b-2 border-brand" data-en={`${TONE_LABELS.active.en} · running in the field`} data-zh={`${TONE_LABELS.active.zh} · 野外运行中`}>{TONE_LABELS.active.zh} · 野外运行中</h2>
+        <h2 class="t-h2 text-ink m-0 pb-2 border-b-2 border-brand" data-en={`${TONE_LABELS.active.en} · running in the field`} data-zh={`${TONE_LABELS.active.zh} · 野外运行中`}>{TONE_LABELS.active.zh} · 野外运行中</h2>
         {running.map(p => {
           const org = ORG_BY_ID[p.orgId];
           const iv = p.interviewId ? INTERVIEW_BY_SLUG[p.interviewId] : null;
@@ -163,7 +163,7 @@ const rowAttrs = (p) => ({
                   {p.id === LEAD_ID && <span class="text-sm font-semibold text-brand-deep" data-en="Featured Organization Story" data-zh="精选机构故事">精选机构故事</span>}
                   <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>
                 </div>
-                <h3 class="font-serif font-bold text-2xl sm:text-[1.75rem] leading-snug m-0 mt-2">
+                <h3 class="t-h3 m-0 mt-2">
                   <a href={href(`/projects/${p.id}/`)} class="hover-title" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
                 </h3>
                 <p class="text-base text-muted mt-1 mb-0">
@@ -179,7 +179,7 @@ const rowAttrs = (p) => ({
                   <dd data-en={p.results} data-zh={p.resultsZh}>{p.resultsZh}</dd>
                 </dl>
                 {quote && (
-                  <blockquote class="mt-5 mb-0 pl-4 border-l-4 border-brand font-serif text-lg leading-relaxed text-ink">
+                  <blockquote class="t-lead mt-5 mb-0 pl-4 border-l-4 border-brand text-ink">
                     <span data-en={quote.en} data-zh={quote.zh}>{quote.zh}</span>
                     <footer class="mt-1 text-sm font-sans text-muted" data-en={iv.interviewee} data-zh={iv.intervieweeZh}>{iv.intervieweeZh}</footer>
                   </blockquote>
@@ -198,7 +198,7 @@ const rowAttrs = (p) => ({
       <!-- In progress / open to collaborate: compact rows -->
       {compactGroups.map(g => (
         <div class="works-group mt-14" data-group={g.tone}>
-          <h2 class="font-serif text-[1.4rem] sm:text-[1.7rem] font-bold text-ink leading-tight m-0 pb-2 border-b-2" style={`border-color:${TONE_LABELS[g.tone].dot}`} data-en={TONE_LABELS[g.tone].en} data-zh={TONE_LABELS[g.tone].zh}>{TONE_LABELS[g.tone].zh}</h2>
+          <h2 class="t-h2 text-ink m-0 pb-2 border-b-2" style={`border-color:${TONE_LABELS[g.tone].dot}`} data-en={TONE_LABELS[g.tone].en} data-zh={TONE_LABELS[g.tone].zh}>{TONE_LABELS[g.tone].zh}</h2>
           {g.items.map(p => {
             const org = ORG_BY_ID[p.orgId];
             return (
@@ -231,7 +231,7 @@ const rowAttrs = (p) => ({
   <section id="orgs" class="py-16 sm:py-20 bg-band-white scroll-mt-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="flex flex-wrap items-baseline justify-between gap-3 mb-6">
-        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0" data-en="Who we build with" data-zh="和我们一起做项目的机构">和我们一起做项目的机构</h2>
+        <h2 class="t-h2 text-ink m-0" data-en="Who we build with" data-zh="和我们一起做项目的机构">和我们一起做项目的机构</h2>
         <a href={href('/projects/orgs/')} class="link-go go text-base" data-en="All Organizations" data-zh="全部机构">全部机构</a>
       </div>
       <ul class="list-none p-0 m-0 flex flex-wrap items-center gap-x-8 gap-y-5">

@@ -47,11 +47,11 @@ const shownStats = stats.slice(0, 3);
       <div class="split-text">
         {eyebrow && <p class="eyebrow m-0 mb-4" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
         {titleHtml ? (
-          <h1 class="font-serif text-[2.1rem] sm:text-[2.9rem] font-bold text-ink leading-[1.15] m-0" data-en={title.en} data-zh={title.zh} set:html={title.zh} />
+          <h1 class="t-h1 text-ink m-0" data-en={title.en} data-zh={title.zh} set:html={title.zh} />
         ) : (
-          <h1 class="font-serif text-[2.1rem] sm:text-[2.9rem] font-bold text-ink leading-[1.15] m-0" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+          <h1 class="t-h1 text-ink m-0" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
         )}
-        {lead && <p class="text-base sm:text-lg text-ink/75 leading-relaxed mt-5 mb-0" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
+        {lead && <p class="t-lead text-ink/75 mt-5 mb-0" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
         <slot />
       </div>
       {Astro.slots.has('figure') ? (
@@ -155,8 +155,8 @@ const shownStats = stats.slice(0, 3);
       )}
       <div class="max-w-3xl">
         {eyebrow && <p class="hero-eyebrow page-head-eyebrow" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
-        <h1 class="page-head-title" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
-        {lead && <p class="page-head-lead" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
+        <h1 class="t-h1 page-head-title" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+        {lead && <p class="t-lead page-head-lead" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
         <slot />
         {actions.length > 0 && (
           <div class="flex flex-wrap items-center gap-3 mt-7">

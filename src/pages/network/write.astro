@@ -71,7 +71,7 @@ const fields = [
     <aside class="rounded-2xl border border-line bg-white overflow-hidden">
       <Picture src={ASSETS['case-tnc']} alt="" widths={[360,640,960]} sizes="(min-width: 920px) 300px, 100vw" formats={['webp']} quality={78} class="block w-full aspect-[2/1] object-cover" />
       <div class="p-5">
-        <h2 class="text-lg font-bold" data-zh="分享前检查" data-en="Before sharing">分享前检查</h2>
+        <h2 class="t-h3" data-zh="分享前检查" data-en="Before sharing">分享前检查</h2>
         <ul class="text-sm text-ink/80 space-y-3 leading-relaxed pl-4 mt-3 list-disc marker:text-brand-deep">
           <li data-zh="说清步骤和遇到的困难。没成功的实验也值得记录。" data-en="Explain the steps and what went wrong. Unsuccessful experiments are useful too.">说清步骤和遇到的困难。没成功的实验也值得记录。</li>
           <li data-zh="隐去精确坐标、巢址和动物轨迹。不要附上联系方式、密钥或私有链接。" data-en="Remove coordinates, nest locations, wildlife tracks, contact details, keys and private links.">隐去精确坐标、巢址和动物轨迹。不要附上联系方式、密钥或私有链接。</li>
@@ -84,12 +84,12 @@ const fields = [
 
   <section id="review" hidden class="max-w-3xl mx-auto">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <h2 tabindex="-1" data-en="Local preview" data-zh="本机预览" class="text-xl font-bold">本机预览</h2>
+      <h2 tabindex="-1" data-en="Local preview" data-zh="本机预览" class="t-h3">本机预览</h2>
       <button type="button" class="btn btn--secondary btn--sm" data-edit data-zh="返回编辑" data-en="Back to editing">返回编辑</button>
     </div>
     <BlogArticle preview />
     <div class="rounded-2xl border border-line bg-white p-5 sm:p-7 mt-4">
-      <h2 class="font-bold text-lg" data-en="Keep a local copy" data-zh="保存到本机">保存到本机</h2>
+      <h2 class="t-h3" data-en="Keep a local copy" data-zh="保存到本机">保存到本机</h2>
       <p class="mt-1 mb-4 text-sm leading-relaxed text-ink/80" data-en="Download or copy your Markdown without publishing anything." data-zh="下载或复制 Markdown 内容，作品不会公开。">下载或复制 Markdown 内容，作品不会公开。</p>
       <p id="long-post" hidden class="mb-4 rounded-lg p-3 bg-brand/10 text-sm leading-relaxed font-semibold" data-zh="这篇长文只能预填标题。发布前请先复制正文，打开 GitHub 后粘贴到正文栏。请保留标记，方便网站识别作品。" data-en="Only the title fits in the link. Copy the body first and paste it into GitHub. Keep the markers so the site can recognize your work.">这篇长文只能预填标题。发布前请先复制正文，打开 GitHub 后粘贴到正文栏。请保留标记，方便网站识别作品。</p>
       <div class="flex flex-wrap items-center gap-3">
@@ -104,7 +104,7 @@ const fields = [
         <label class="block text-sm mt-4"><span data-en="Body" data-zh="正文">正文</span><textarea readonly rows="9" class="field mt-2" id="copy-body"></textarea></label>
       </details>
       <hr class="my-6 border-line" />
-      <h2 class="font-bold text-lg" data-en="Share with the community" data-zh="公开分享到社区">公开分享到社区</h2>
+      <h2 class="t-h3" data-en="Share with the community" data-zh="公开分享到社区">公开分享到社区</h2>
       <p class="mt-2 mb-4 text-sm leading-relaxed text-ink/80" data-zh="点击下方按钮后会打开 GitHub Discussions。请核对标题与正文，未自动填入时请手动复制。你在 GitHub 确认后，内容会立即公开，社区页面会在下次同步后收录。此操作不会提交官方博客审核。" data-en="Open GitHub Discussions and check the title and body. Paste them if the fields are empty. Confirming on GitHub makes your work public immediately. Community pages update at the next sync. This does not submit an official blog for review.">点击下方按钮后会打开 GitHub Discussions。请核对标题与正文，未自动填入时请手动复制。你在 GitHub 确认后，内容会立即公开，社区页面会在下次同步后收录。此操作不会提交官方博客审核。</p>
       <label class="flex items-start gap-3 text-sm leading-relaxed">
         <input type="checkbox" id="consent" class="size-5 mt-0.5 shrink-0 accent-brand-deep" required />

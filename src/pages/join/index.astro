@@ -32,7 +32,7 @@ const requests = Object.entries(JOIN_REQUESTS);
     <div class="max-w-7xl mx-auto px-5 sm:px-6 py-10 sm:py-14 lg:py-16">
       <aside class="flex items-center justify-between flex-wrap gap-4 bg-brand-light rounded-2xl p-5 sm:p-6 mb-8">
         <div>
-          <h2 class="text-lg font-bold" data-zh="已经收到 Demo 设备？" data-en="Already have a demo kit?">已经收到 Demo 设备？</h2>
+          <h2 class="t-h3" data-zh="已经收到 Demo 设备？" data-en="Already have a demo kit?">已经收到 Demo 设备？</h2>
           <p class="text-sm mt-1" data-zh="写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。" data-en="Share your setup and results. Your blog will appear under its topic after editorial approval.">写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。</p>
         </div>
         <a href={`${base}/network/write/`} class="btn btn--secondary go" data-en="Write a demo blog" data-zh="写试用博客">写试用博客</a>
@@ -48,7 +48,7 @@ const requests = Object.entries(JOIN_REQUESTS);
           <div class="hidden lg:block">
             {JOIN_PATHS.map(path => (
               <div class="border-b border-line pb-5 mb-5 last:border-0">
-                <h2 class="flex items-baseline gap-3 text-lg font-semibold mb-3">
+                <h2 class="t-h3 flex items-baseline gap-3 mb-3">
                   {path.step && <span class="font-display text-brand-deep">{path.step}</span>}
                   <span data-en={path.en} data-zh={path.zh}>{path.zh}</span>
                 </h2>
@@ -69,7 +69,7 @@ const requests = Object.entries(JOIN_REQUESTS);
         <form id="join-form" method="dialog" class="min-w-0 lg:col-span-8 lg:pl-12 lg:border-l border-line">
           {requests.map(([type, request]) => (
             <fieldset data-request={type} disabled hidden>
-              <legend class="font-serif text-[1.75rem] sm:text-4xl font-bold leading-tight"
+              <legend class="t-h2"
                 data-zh={request.zh} data-en={request.en}>{request.zh}</legend>
               <p class="mt-3 mb-7 text-ink/80 leading-relaxed" data-en={request.lead.en} data-zh={request.lead.zh}>{request.lead.zh}</p>
               {type === 'event' && (
@@ -82,7 +82,7 @@ const requests = Object.entries(JOIN_REQUESTS);
           ))}
           <hr class="my-8 border-line" />
           <fieldset>
-            <legend class="font-display text-xl font-semibold mb-5" data-en="Contact details" data-zh="联系方式">联系方式</legend>
+            <legend class="t-h3 mb-5" data-en="Contact details" data-zh="联系方式">联系方式</legend>
             <JoinFields prefix="contact" fields={JOIN_CONTACT} />
           </fieldset>
           <p class="text-sm text-muted leading-relaxed mt-5 mb-6"
@@ -92,7 +92,7 @@ const requests = Object.entries(JOIN_REQUESTS);
         </form>
 
         <section id="join-preview" class="lg:col-start-5 lg:col-span-8 min-w-0 bg-band-green rounded-2xl p-5 sm:p-8" hidden>
-          <h2 class="font-serif text-2xl font-bold" data-en="Draft · Not sent" data-zh="邮件草稿 · 尚未发送">邮件草稿 · 尚未发送</h2>
+          <h2 class="t-h3" data-en="Draft · Not sent" data-zh="邮件草稿 · 尚未发送">邮件草稿 · 尚未发送</h2>
           <p class="mt-3 mb-5 leading-relaxed"
             data-en="Check the text below. Copy the body, paste it into your email app and send it there. The team will review your message."
             data-zh="请核对下方内容。复制正文并打开邮箱后，请粘贴正文并亲自发送，团队收到邮件后会人工查看。">请核对下方内容。复制正文并打开邮箱后，请粘贴正文并亲自发送，团队收到邮件后会人工查看。</p>

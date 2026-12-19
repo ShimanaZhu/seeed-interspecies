@@ -17,7 +17,7 @@ const events = [...UPCOMING_EVENTS].sort((a, b) => a.date.localeCompare(b.date))
         <span class="text-sm text-brand-deep font-semibold" data-en={ev.category} data-zh={ev.categoryZh}>{ev.categoryZh}</span>
       </div>
       <div>
-        <h3 class="media-row-title" data-en={ev.title} data-zh={ev.titleZh}>{ev.titleZh}</h3>
+        <h3 class="t-card media-row-title" data-en={ev.title} data-zh={ev.titleZh}>{ev.titleZh}</h3>
         <p class="media-row-meta" data-en={ev.location} data-zh={ev.locationZh}>{ev.locationZh}</p>
         <p class="media-row-summary" data-en={ev.summary} data-zh={ev.summaryZh}>{ev.summaryZh}</p>
         <div data-registration hidden>

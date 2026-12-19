@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 <section class="topics rounded-2xl border border-line bg-white px-5 pt-4 pb-2">
   <div class="flex justify-between gap-3 items-center mb-2">
-    <h2 class="flex items-center gap-2 font-bold text-lg"><span class="text-brand-deep"><Icon name="forum"/></span><span data-en="Join a discussion" data-zh="一起聊聊">一起聊聊</span></h2>
+    <h2 class="t-h3 flex items-center gap-2"><span class="text-brand-deep"><Icon name="forum"/></span><span data-en="Join a discussion" data-zh="一起聊聊">一起聊聊</span></h2>
     <a class="link-go go text-sm" href={`${base}/network/forum/`} data-en="Forum" data-zh="进入讨论区">进入讨论区</a>
   </div>
   <div id="recent-topics" data-forum={`${base}/network/forum/`}>

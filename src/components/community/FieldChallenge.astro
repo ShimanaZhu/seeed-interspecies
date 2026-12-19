@@ -15,7 +15,7 @@ const total = questions.length;
 
 <section id="field-challenge" class="rounded-3xl border border-line bg-white overflow-hidden" aria-labelledby="quiz-title">
   <header class="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 sm:px-7">
-    <h2 id="quiz-title" class="flex items-center gap-2.5 font-display text-xl font-bold leading-tight">
+    <h2 id="quiz-title" class="t-h3 flex items-center gap-2.5">
       <svg class="w-7 h-7 text-brand-deep" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
         <path d="M2.5 20 7 7q.5-2 2-2h2q2 0 2 2l1 14m4 0 1-14q0-2 2-2h2q1.5 0 2 2l4.5 13M14 14h4"/>
         <circle cx="8" cy="21" r="6"/><circle cx="24" cy="21" r="6"/>
@@ -48,7 +48,7 @@ const total = questions.length;
         </figcaption>
       </figure>
       <div class="min-w-0 self-center p-5 sm:p-7 lg:p-9">
-        <h3 id={`question-${i}`} tabindex="-1" class="font-serif text-xl sm:text-2xl font-bold leading-snug text-pretty" data-en={q.question.en} data-zh={q.question.zh}>{q.question.zh}</h3>
+        <h3 id={`question-${i}`} tabindex="-1" class="t-h3 text-pretty" data-en={q.question.en} data-zh={q.question.zh}>{q.question.zh}</h3>
         <div class="grid gap-3 my-5" data-options>
           {q.choices.map((choice, letter) => (
             <button class="btn btn--secondary option" type="button" data-option data-correct={choice.correct ? 'yes' : undefined}>
@@ -116,7 +116,7 @@ const total = questions.length;
         <a class="link text-sm" data-save download="field-observer.svg" data-en="Download stamp · SVG" data-zh="下载图章 · SVG">下载图章 · SVG</a>
       </div>
       <div class="min-w-0">
-        <h3 data-summary tabindex="-1" class="font-serif font-bold text-2xl sm:text-3xl leading-snug" data-zh="收集到「自然观察员」图章" data-en="Field Observer stamp earned">收集到「自然观察员」图章</h3>
+        <h3 data-summary tabindex="-1" class="t-h3" data-zh="收集到「自然观察员」图章" data-en="Field Observer stamp earned">收集到「自然观察员」图章</h3>
         <p class="my-3 flex items-baseline gap-2">
           <strong class="text-4xl font-display font-bold tabular-nums"><span data-score></span> / {total}</strong>
           <span data-zh="题答对" data-en="correct">题答对</span>
@@ -144,7 +144,7 @@ const total = questions.length;
     </div>
     <div class="p-5 sm:p-7">
       <div class="flex flex-wrap justify-between gap-3 items-center">
-        <h3 class="text-lg font-bold" data-zh="回看这三个项目" data-en="Revisit the projects">回看这三个项目</h3>
+        <h3 class="t-card" data-zh="回看这三个项目" data-en="Revisit the projects">回看这三个项目</h3>
         <a class="link-go go" href={`${base}/network/forum/?topic=challenge`} data-zh="去论坛聊聊" data-en="Join the discussion">去论坛聊聊</a>
       </div>
       <div class="grid sm:grid-cols-3 gap-5 mt-5">

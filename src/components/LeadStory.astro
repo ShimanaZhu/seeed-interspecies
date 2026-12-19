@@ -26,11 +26,11 @@ const cover = ASSETS[imgKey];
         {badge && <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>}
       </div>
     )}
-    <h3 class="font-serif font-bold text-2xl sm:text-[2rem] leading-[1.2] m-0 max-w-2xl">
+    <h3 class="t-h3 m-0 max-w-2xl">
       <a href={href} class="lead-story-title" data-en={title.en} data-zh={title.zh}>{title.zh}</a>
     </h3>
     {meta && <p class="text-xs text-white/70 mt-2 mb-0" data-en={meta.en} data-zh={meta.zh}>{meta.zh}</p>}
-    {summary && <p class="text-sm sm:text-[0.95rem] text-white/85 leading-relaxed mt-3 mb-0 max-w-xl" data-en={summary.en} data-zh={summary.zh}>{summary.zh}</p>}
+    {summary && <p class="t-small text-white/85 mt-3 mb-0 max-w-xl" data-en={summary.en} data-zh={summary.zh}>{summary.zh}</p>}
     <slot />
   </div>
 </article>

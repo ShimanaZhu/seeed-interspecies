@@ -24,10 +24,10 @@ const network = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/network/';
       class="absolute inset-0 size-full object-cover" />
     <div class="p-5 sm:p-7">
       <div class="flex flex-wrap items-center gap-3">
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl leading-tight" data-en={theme.en} data-zh={theme.zh}>{theme.zh}</h2>
+        <h2 class="t-h2" data-en={theme.en} data-zh={theme.zh}>{theme.zh}</h2>
         <FollowButton theme={theme.id} />
       </div>
-      <p class="my-4 text-[.95rem] leading-relaxed" data-en={theme.description} data-zh={theme.descriptionZh}>{theme.descriptionZh}</p>
+      <p class="t-body my-4" data-en={theme.description} data-zh={theme.descriptionZh}>{theme.descriptionZh}</p>
       <div class="flex items-center flex-wrap gap-x-5 gap-y-2 text-sm">
         <a class="btn btn--primary" href={network+'write/?type=scene&theme='+theme.id} data-en="Add a scene" data-zh="新建场景">新建场景</a>
         <a class="link-go" href={network+'forum/?theme='+theme.id+'&compose=1'} data-en="Post" data-zh="发帖">发帖</a>

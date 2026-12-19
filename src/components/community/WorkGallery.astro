@@ -23,7 +23,7 @@ const filters = [
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       {compact &&
         <div class="flex items-center justify-between gap-4 w-full">
-          <h2 class="text-xl font-bold" data-en="Field projects" data-zh="项目精选">项目精选</h2>
+          <h2 class="t-h3" data-en="Field projects" data-zh="项目精选">项目精选</h2>
           <a class="link-go go text-sm" href={`${base}/network/works/`} data-en="View all" data-zh="全部项目">全部项目</a>
         </div>}
       <div class="chip-group">
@@ -45,7 +45,7 @@ const filters = [
             <div class="media-zoom aspect-[1.67]">
               <Picture src={ASSETS[p.imgKey]} alt="" widths={[280,480,740]} sizes="(min-width:1024px) 25vw, (min-width:480px) 45vw, 100vw" formats={['webp']} loading="lazy" class="object-cover size-full" />
             </div>
-            <h3 class="hover-title font-semibold leading-snug text-base mx-3 mt-3" data-zh={zh} data-en={en}>{zh}</h3>
+            <h3 class="t-card hover-title mx-3 mt-3" data-zh={zh} data-en={en}>{zh}</h3>
           </a>
           <button class="bookmark btn btn--light" aria-pressed="false" type="button">
             <Icon name="saved" size={18}/><span class="sr-only" data-zh={`收藏 · ${zh}`} data-en={`Bookmark · ${en}`}>收藏 · {zh}</span>

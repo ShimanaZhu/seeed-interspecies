@@ -107,7 +107,7 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
 
   <section id="feed" class="pt-12 pb-20 sm:pb-24 bg-band-white scroll-mt-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <h2 id="calendar" class="font-serif font-bold text-3xl sm:text-4xl mb-6 scroll-mt-24" data-en="Event calendar and stories" data-zh="活动日历与现场记录">活动日历与现场记录</h2>
+      <h2 id="calendar" class="t-h2 mb-6 scroll-mt-24" data-en="Event calendar and stories" data-zh="活动日历与现场记录">活动日历与现场记录</h2>
       <div class="chip-group mb-6" id="news-filter-bar" role="group" aria-label="Filter by type">
         {filters.map(f => (
           <button type="button" class="chip" data-kind={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'} data-en={f.en} data-zh={f.zh}>{f.zh}</button>
@@ -161,7 +161,7 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
               )}
               <div class="min-w-0">
                 <p class="media-row-kicker"><span data-en={kind.en} data-zh={kind.zh}>{kind.zh}</span> · {r.date}</p>
-                <h3 class="media-row-title">
+                <h3 class="t-card media-row-title">
                   <a href={href(r.path)} class="hover-title" data-en={r.title} data-zh={r.titleZh}>{r.titleZh}</a>
                 </h3>
                 {r.kind === 'video' && <p class="media-row-meta" data-en={r.category} data-zh={r.categoryZh}>{r.categoryZh}</p>}

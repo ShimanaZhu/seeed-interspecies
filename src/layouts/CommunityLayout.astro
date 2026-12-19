@@ -47,7 +47,7 @@ const results = [
     </nav>
     <div class="min-w-0">
       <div class="community-heading">
-        <h1 class="font-display font-bold tracking-tight text-2xl sm:text-3xl mr-auto" data-en={heading.en} data-zh={heading.zh}>{heading.zh}</h1>
+        <h1 class="t-h1 mr-auto" data-en={heading.en} data-zh={heading.zh}>{heading.zh}</h1>
         <button type="button" class="field search-trigger" aria-haspopup="dialog" id="find">
           <Icon name="search" size={18}/><span class="max-[690px]:sr-only" data-en="Find projects and topics" data-zh="搜作品、团队、讨论题">搜作品、团队、讨论题</span>
         </button>
@@ -137,7 +137,6 @@ const results = [
     .rail-link { padding:.4rem .64rem; }
     .rail-link :global(svg) { display:none; }
     .community-heading { gap:.5rem; margin-bottom:1rem; }
-    .community-heading h1 { font-size:clamp(1.06rem,5.4vw,1.45rem); line-height:1.1; }
     .community-heading .btn { padding-inline:.85rem; }
     .search-trigger { width:var(--tap); justify-content:center; padding:0; flex:none; }
 

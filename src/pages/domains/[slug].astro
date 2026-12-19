@@ -51,8 +51,8 @@ const relatedProjects = domain.relatedProjectIds
   <section class="py-16 sm:py-20 bg-band-white">
     <div class="max-w-4xl mx-auto px-5 sm:px-6 space-y-14">
       <div>
-        <h2 class="detail-h2" data-en="Research problem" data-zh="研究什么问题">研究什么问题</h2>
-        <p class="font-serif text-xl sm:text-[1.45rem] text-ink leading-[1.6] m-0" data-en={domain.problem} data-zh={domain.problemZh}>{domain.problemZh}</p>
+        <h2 class="t-h3 detail-h2" data-en="Research problem" data-zh="研究什么问题">研究什么问题</h2>
+        <p class="t-lead text-ink m-0" data-en={domain.problem} data-zh={domain.problemZh}>{domain.problemZh}</p>
       </div>
 
       <dl class="project-facts">
@@ -68,7 +68,7 @@ const relatedProjects = domain.relatedProjectIds
 
       {relatedProjects.length > 0 && (
         <div>
-          <h2 class="detail-h2" data-en="Projects in this domain" data-zh="这个领域里的项目">这个领域里的项目</h2>
+          <h2 class="t-h3 detail-h2" data-en="Projects in this domain" data-zh="这个领域里的项目">这个领域里的项目</h2>
           <ul class="list-none p-0 m-0">
             {relatedProjects.map(p => {
               const org = ORG_BY_ID[p.orgId];

@@ -110,9 +110,9 @@ const startLinks = [
   <section id="family" class="bg-band-light py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Core loggers, modular pods and an open device ecosystem" data-zh="核心底座、模块化扩展舱与开放设备生态">核心底座、模块化扩展舱与开放设备生态</h2>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Core loggers, modular pods and an open device ecosystem" data-zh="核心底座、模块化扩展舱与开放设备生态">核心底座、模块化扩展舱与开放设备生态</h2>
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="The Base and Pro units and the S2110 pod in four configurations form the core hardware; standard interfaces connect relays, loggers, AI cameras, edge computers and research probes." data-zh="基础版、Pro 版和四种配置的 S2110 扩展舱组成核心硬件，通过标准接口接入中继、记录器、AI 相机、边缘计算机和各类科研探头。">基础版、Pro 版和四种配置的 S2110 扩展舱组成核心硬件，通过标准接口接入中继、记录器、AI 相机、边缘计算机和各类科研探头。</p>
-      <h3 class="text-sm font-semibold text-muted m-0 mb-2" data-en="Core devices" data-zh="核心设备">核心设备</h3>
+      <h3 class="t-label text-muted m-0 mb-2" data-en="Core devices" data-zh="核心设备">核心设备</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
         {odFamily.map(d => (
           <li class="hw-tile">
@@ -122,13 +122,13 @@ const startLinks = [
             <div class="p-4">
               <p class="text-xs font-semibold m-0 text-brand-deep" data-en={KIND_LABEL.od.en} data-zh={KIND_LABEL.od.zh}>{KIND_LABEL.od.zh}</p>
               <p class="font-display font-bold text-base leading-snug m-0 mt-1" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
-              <p class="text-[0.95rem] text-ink/75 leading-snug mt-1 mb-0" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
+              <p class="t-small text-ink/75 mt-1 mb-0" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
               {d.caption && <p class="text-xs text-muted mt-1.5 mb-0" data-en={d.caption.en} data-zh={d.caption.zh}>{d.caption.zh}</p>}
             </div>
           </li>
         ))}
       </ul>
-      <h3 class="text-sm font-semibold text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
+      <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {seeedFamily.map(d => (
           <li class="od-mini">
@@ -148,7 +148,7 @@ const startLinks = [
   <section id="sensing" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="What it records" data-zh="采集维度">采集维度</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Four sensing modalities, screened before transmission" data-zh="四类野外监测，先筛选再回传">四类野外监测，先筛选再回传</h2>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Four sensing modalities, screened before transmission" data-zh="四类野外监测，先筛选再回传">四类野外监测，先筛选再回传</h2>
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Terrestrial bioacoustics, underwater cetacean acoustics, wildlife camera capture, and weather and water monitoring, with empty triggers and background noise filtered on site so only relevant events are kept." data-zh="覆盖陆地声学、水下鲸豚声学、动物视觉抓拍与气象水质，在现场过滤空拍和背景干扰，只保留有效事件。">覆盖陆地声学、水下鲸豚声学、动物视觉抓拍与气象水质，在现场过滤空拍和背景干扰，只保留有效事件。</p>
       <div class="grid lg:grid-cols-12 gap-6 items-center">
         <ul class="lg:col-span-7 list-none p-0 m-0 grid sm:grid-cols-2 gap-3">
@@ -181,7 +181,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Deployments" data-zh="场景">场景</p>
       <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
-        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0" data-en="Field deployments from forest trails to underwater sites" data-zh="从深山兽道到水下的典型布设">从深山兽道到水下的典型布设</h2>
+        <h2 class="t-h2 text-ink m-0" data-en="Field deployments from forest trails to underwater sites" data-zh="从深山兽道到水下的典型布设">从深山兽道到水下的典型布设</h2>
       </div>
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="How the Base, Pro, S2110 pods and ecosystem devices combine in forest, coastal, wetland and underwater settings." data-zh="基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。">基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。</p>
       <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
@@ -192,10 +192,10 @@ const startLinks = [
               <FigMarkers markers={sc.markers.map((m, k) => ({ ...m, n: k + 1 }))} />
             </div>
             <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 mt-3">
-              <h3 class="font-display font-bold text-lg text-ink leading-snug m-0" data-en={sc.title.en} data-zh={sc.title.zh}>{sc.title.zh}</h3>
+              <h3 class="t-card text-ink m-0" data-en={sc.title.en} data-zh={sc.title.zh}>{sc.title.zh}</h3>
               <p class="text-xs font-semibold text-brand-deep m-0" data-en={sc.setup.en} data-zh={sc.setup.zh}>{sc.setup.zh}</p>
             </div>
-            <p class="text-[0.95rem] text-ink/80 leading-snug m-0 mt-1" data-en={sc.summary.en} data-zh={sc.summary.zh}>{sc.summary.zh}</p>
+            <p class="t-small text-ink/80 m-0 mt-1" data-en={sc.summary.en} data-zh={sc.summary.zh}>{sc.summary.zh}</p>
             <p class="text-xs text-muted leading-relaxed m-0 mt-1.5" data-en={sc.markers.map((m, k) => `${k + 1} ${m.en}`).join(', ')} data-zh={sc.markers.map((m, k) => `${k + 1} ${m.zh}`).join('，')}>{sc.markers.map((m, k) => `${k + 1} ${m.zh}`).join('，')}</p>
           </article>
         ))}
@@ -207,7 +207,7 @@ const startLinks = [
   <section id="link" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Getting raw data back" data-zh="原始数据怎么拿回来">原始数据怎么拿回来</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="No more hikes to swap SD cards" data-zh="不用进山换卡，原始数据走近就能收">不用进山换卡，原始数据走近就能收</h2>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="No more hikes to swap SD cards" data-zh="不用进山换卡，原始数据走近就能收">不用进山换卡，原始数据走近就能收</h2>
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Until now, raw data meant either a trip out to open each unit and pull its card, or waiting on a slow wireless link to trickle out photos and recordings. Here, alerts arrive in real time over long range, and full-resolution photos and raw recordings are pulled at high speed when a person walks up or a drone flies over, without opening the enclosure." data-zh="以前要么亲自进山出海拆机取卡，要么等低速无线慢慢传原图和录音。现在告警远距实时送达，完整原图和录音在人走近或无人机飞过时高速收走，全程不开盖。">以前要么亲自进山出海拆机取卡，要么等低速无线慢慢传原图和录音。现在告警远距实时送达，完整原图和录音在人走近或无人机飞过时高速收走，全程不开盖。</p>
       <div class="overflow-x-auto">
         <table class="od-table">
@@ -233,13 +233,13 @@ const startLinks = [
             <VideoPlayer source={v.source} title={v.title.en} poster={v.poster} labelledby={`link-video-${v.videoId}`} />
             <figcaption class="mt-3">
               <p class="text-xs font-semibold tracking-[0.04em] text-brand-deep m-0" data-en={v.tag.en} data-zh={v.tag.zh}>{v.tag.zh}</p>
-              <h3 id={`link-video-${v.videoId}`} class="font-display font-bold text-base text-ink leading-snug m-0 mt-1" data-en={v.title.en} data-zh={v.title.zh}>{v.title.zh}</h3>
+              <h3 id={`link-video-${v.videoId}`} class="t-card text-ink m-0 mt-1" data-en={v.title.en} data-zh={v.title.zh}>{v.title.zh}</h3>
               <p class="text-sm text-ink/75 leading-relaxed m-0 mt-1" data-en={v.line.en} data-zh={v.line.zh}>{v.line.zh}</p>
             </figcaption>
           </figure>
         ))}
       </div>
-      <h3 class="text-base font-bold text-brand-deep m-0 mt-6 mb-3" data-en="From installation to data" data-zh="从安装到收数">从安装到收数</h3>
+      <h3 class="t-h3 text-brand-deep m-0 mt-6 mb-3" data-en="From installation to data" data-zh="从安装到收数">从安装到收数</h3>
       <ol class="od-steps list-none p-0 m-0">
         {STEPS.map((st, k) => (
           <li>
@@ -258,12 +258,12 @@ const startLinks = [
   <section id="progress" class="bg-band-green py-16 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="flex flex-wrap items-baseline justify-between gap-3 mb-2">
-        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Active work and upcoming milestones" data-zh="正在推进的模块与后续计划">正在推进的模块与后续计划</h2>
+        <h2 class="t-h2 text-ink m-0" data-en="Active work and upcoming milestones" data-zh="正在推进的模块与后续计划">正在推进的模块与后续计划</h2>
         <a href={href('/docs/changelog/')} class="link-go go text-base" data-en="Changelog" data-zh="更新记录">更新记录</a>
       </div>
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="Below is what is being built now and what comes next." data-zh="这里列出正在开发的部分和后续方向。">这里列出正在开发的部分和后续方向。</p>
 
-      <h3 class="text-base font-bold text-brand-deep m-0 mb-4" data-en="Working On Now" data-zh="现在在做的">现在在做的</h3>
+      <h3 class="t-h3 text-brand-deep m-0 mb-4" data-en="Working On Now" data-zh="现在在做的">现在在做的</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 md:grid-cols-3 gap-5">
         {available.map(item => (
           <li class="hw-tile hover-card card-link">
@@ -272,14 +272,14 @@ const startLinks = [
             </a>
             <div class="p-4 sm:p-5">
               <p class="hover-title font-display font-bold text-base leading-snug m-0" data-en={item.title.en} data-zh={item.title.zh}>{item.title.zh}</p>
-              <p class="text-[0.95rem] text-ink/75 leading-relaxed mt-1.5 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
+              <p class="t-small text-ink/75 mt-1.5 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
               <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go inline-block mt-3 text-sm" data-en={item.review ? 'Read the Mothbox trial retrospective' : `In use: ${item.project.name}`} data-zh={item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}>{item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}</a>
             </div>
           </li>
         ))}
       </ul>
 
-      <h3 class="text-base font-bold text-amber-700 m-0 mt-12 mb-4" data-en="Coming Next" data-zh="接下来准备做">接下来准备做</h3>
+      <h3 class="t-h3 text-amber-700 m-0 mt-12 mb-4" data-en="Coming Next" data-zh="接下来准备做">接下来准备做</h3>
       <ol class="roadmap list-none p-0 m-0">
         {coming.map((item, i) => (
           <li class="roadmap-step">
@@ -298,7 +298,7 @@ const startLinks = [
               )}
             </span>
             <p class="font-display font-bold text-base text-ink leading-snug m-0 mt-3" data-en={item.title.en} data-zh={item.title.zh}>{item.title.zh}</p>
-            <p class="text-[0.95rem] text-ink/70 leading-relaxed mt-1 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
+            <p class="t-small text-ink/70 mt-1 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
           </li>
         ))}
       </ol>
@@ -309,7 +309,7 @@ const startLinks = [
   <section id="open-source" class="bg-band-light py-8 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Open source and data standards" data-zh="开源与数据标准">开源与数据标准</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Open hardware and firmware, aligned with research data standards" data-zh="开放硬件与固件，对齐科研数据标准">开放硬件与固件，对齐科研数据标准</h2>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Open hardware and firmware, aligned with research data standards" data-zh="开放硬件与固件，对齐科研数据标准">开放硬件与固件，对齐科研数据标准</h2>
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-4" data-en="Hardware and firmware are developed openly on GitHub; data exports as Darwin Core, connects to EarthRanger and SMART, and can be published to GBIF, OBIS and Movebank." data-zh="硬件与固件在 GitHub 开源协作；数据导出为 Darwin Core，可对接 EarthRanger、SMART，可进 GBIF、OBIS、Movebank。">硬件与固件在 GitHub 开源协作；数据导出为 Darwin Core，可对接 EarthRanger、SMART，可进 GBIF、OBIS、Movebank。</p>
       <p class="text-base text-ink leading-relaxed m-0"><span class="font-semibold" data-en="Draws on and connects to:" data-zh="借鉴与对接：">借鉴与对接：</span> {OPEN_PROJECTS.join(' · ')}</p>
       <p class="text-base text-ink leading-relaxed m-0 mt-1.5"><span class="font-semibold" data-en="Data standards and platforms:" data-zh="数据标准与平台：">数据标准与平台：</span> {DATA_TARGETS.join(' · ')}</p>
@@ -324,7 +324,7 @@ const startLinks = [
         <span class="block mt-3 text-sm text-muted" data-en={quickStart.prereqs?.[2] || ''} data-zh={quickStart.prereqsZh?.[2] || ''}>{quickStart.prereqsZh?.[2] || ''}</span>
       </a>
       <div class="lg:col-span-7">
-        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0 mb-6" data-en="Build it from the docs" data-zh="按文档动手搭">按文档动手搭</h2>
+        <h2 class="t-h2 text-ink m-0 mb-6" data-en="Build it from the docs" data-zh="按文档动手搭">按文档动手搭</h2>
         <ul class="list-none p-0 m-0">
           {startLinks.map(l => (
             <li class="py-4 border-b border-line first:border-t">

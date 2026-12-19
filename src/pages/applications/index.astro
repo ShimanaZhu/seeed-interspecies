@@ -26,7 +26,7 @@ const groups = [
   {groups.map(group => (
     <section id={group.id} class:list={['py-12 sm:py-16', group.id === 'field' ? 'bg-band-white' : 'bg-band-green']}>
       <div class="max-w-7xl mx-auto px-5 sm:px-6">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-8" data-en={group.en} data-zh={group.zh}>{group.zh}</h2>
+        <h2 class="t-h2 mb-8" data-en={group.en} data-zh={group.zh}>{group.zh}</h2>
         {group.cases.map(item => {
           const p = PROJECT_BY_ID[item.project];
           const config = SENSOR_CONFIGS.find(c => c.project === item.project);
@@ -36,7 +36,7 @@ const groups = [
               <Picture src={ASSETS[p?.imgKey || item.photo]} alt={p?.name || item.category} widths={[480, 800, 1200]} sizes="(min-width: 768px) 40vw, 100vw" formats={['webp']} quality={78} class="w-full aspect-[3/2] object-cover rounded-2xl" pictureAttributes={{ class: 'md:col-span-5' }} />
               <div class="md:col-span-7">
                 <p class="eyebrow mb-3" data-en={item.category} data-zh={item.categoryZh}>{item.categoryZh}</p>
-                <h3 class="font-serif font-bold text-2xl lg:text-3xl leading-tight" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</h3>
+                <h3 class="t-card" data-en={item.title} data-zh={item.titleZh}>{item.titleZh}</h3>
                 <p class="font-medium mt-4" data-en={item.inputs} data-zh={item.inputsZh}>{item.inputsZh}</p>
                 <p class="leading-relaxed mt-2 text-ink/80 max-w-2xl" data-en={item.body} data-zh={item.bodyZh}>{item.bodyZh}</p>
                 {p ? (
@@ -62,7 +62,7 @@ const groups = [
 
   <section class="bg-band-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 py-14">
-      <h2 class="font-serif text-3xl font-bold" data-en="Using data in your own app" data-zh="把观测数据用在自己的应用里">把观测数据用在自己的应用里</h2>
+      <h2 class="t-h2" data-en="Using data in your own app" data-zh="把观测数据用在自己的应用里">把观测数据用在自己的应用里</h2>
       <p class="max-w-3xl mt-4 leading-relaxed" data-en="Choose a source and request permission for your use. Agree on delivery, units and time zones with the provider. Try a small authorised sample in your own tools and flag missing readings before drawing conclusions." data-zh="在目录里选择数据源，说明用途并申请授权。与提供方约定交付方式、单位和时区，再用少量获准的样本测试。比较记录前，先标出缺失值。">在目录里选择数据源，说明用途并申请授权。与提供方约定交付方式、单位和时区，再用少量获准的样本测试。比较记录前，先标出缺失值。</p>
       <a class="link-go go inline-block mt-4" href={`${base}/network/data/#directory`} data-en="Browse data sources" data-zh="选择数据源">选择数据源</a>
     </div>

@@ -63,7 +63,7 @@ const paths = [
 {variant === 'compact' ? (
 <section id="join" class="join-compact bg-band-sky border-t border-line scroll-mt-16">
   <div class="max-w-7xl mx-auto px-5 sm:px-6 py-8 flex flex-col lg:flex-row lg:items-center gap-x-8 gap-y-4">
-    <h2 class="font-serif text-xl font-bold text-ink m-0 shrink-0" data-en="Take part" data-zh="参与">参与</h2>
+    <h2 class="t-h3 text-ink m-0 shrink-0" data-en="Take part" data-zh="参与">参与</h2>
     <ul class="list-none p-0 m-0 flex flex-wrap gap-x-7 gap-y-2 text-[0.95rem] flex-1">
       {paths.map(p => (
         <li>
@@ -80,7 +80,7 @@ const paths = [
     <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
       <div class="lg:col-span-4">
         <p class="eyebrow mb-4 m-0" data-en="Join" data-zh="参与">参与</p>
-        <h2 class="font-serif text-[2rem] sm:text-[2.6rem] font-bold text-ink leading-[1.15] m-0" data-en="Where will you start?" data-zh="从哪里开始？">从哪里开始？</h2>
+        <h2 class="t-h2 text-ink m-0" data-en="Where will you start?" data-zh="从哪里开始？">从哪里开始？</h2>
         <p class="text-sm text-muted leading-relaxed mt-6 mb-0 max-w-sm" data-en="Register a source, request access or propose a new use for field data." data-zh="已有观测数据或应用想法？可以登记数据源、申请访问或提议合作。">已有观测数据或应用想法？可以登记数据源、申请访问或提议合作。</p>
         <div class="flex flex-wrap gap-3 mt-5 text-sm">
           <a href={href('/join/')} class="btn btn--primary go" data-en="All ways to participate" data-zh="全部参与方式">全部参与方式</a>
@@ -92,10 +92,10 @@ const paths = [
       <ol class="lg:col-span-8 list-none p-0 m-0">
         {paths.map(p => (
           <li class="join-path grid grid-cols-[3.25rem_1fr] sm:grid-cols-[4.5rem_1fr] gap-x-4 py-7 first:pt-0 border-b border-ink/10 last:border-b-0">
-            <span class="font-serif text-3xl sm:text-4xl font-bold text-brand-deep/80 leading-none" aria-hidden="true">{p.num}</span>
+            <span class="font-display text-3xl sm:text-4xl font-bold text-brand-deep/80 leading-none" aria-hidden="true">{p.num}</span>
             <div class="min-w-0">
-              <h3 class="font-display font-bold text-xl text-ink leading-snug m-0" data-en={p.title.en} data-zh={p.title.zh}>{p.title.zh}</h3>
-              <p class="text-[0.95rem] text-muted leading-relaxed mt-2 mb-0 max-w-2xl" data-en={p.body.en} data-zh={p.body.zh}>{p.body.zh}</p>
+              <h3 class="t-card text-ink m-0" data-en={p.title.en} data-zh={p.title.zh}>{p.title.zh}</h3>
+              <p class="t-small text-muted mt-2 mb-0 max-w-2xl" data-en={p.body.en} data-zh={p.body.zh}>{p.body.zh}</p>
               <div class="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-sm">
                 {p.links.map(l => (
                   <a

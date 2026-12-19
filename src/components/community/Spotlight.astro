@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
         <div class="scrim"></div>
         <div class="feature-text">
           <span class="flag"><Icon name={['challenge','forum','events'][i]} size={18}/><span data-en={story.label} data-zh={story.labelZh}>{story.labelZh}</span></span>
-          <h2 data-en={story.title} data-zh={story.titleZh}>{story.titleZh}</h2>
+          <h2 class="t-h2" data-en={story.title} data-zh={story.titleZh}>{story.titleZh}</h2>
           <p data-en={story.text} data-zh={story.textZh}>{story.textZh}</p>
           <a class="btn btn--light go" href={base+story.path} data-en={story.action} data-zh={story.actionZh}>{story.actionZh}</a>
         </div>
@@ -54,7 +54,6 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   .scrim { position:absolute; inset:0; background:linear-gradient(90deg,rgba(7,26,22,.9),rgba(5,22,18,.58) 46%,rgba(5,14,15,.06) 88%),linear-gradient(0deg,#06111267,transparent 38%); }
   .feature-text { position:relative; z-index:1; width:75%; }
   .flag { display:flex; gap:.5rem; align-items:center; color:#d1f58d; font-weight:650; font-size:.9rem; margin-bottom:1.2rem; }
-  h2 { font:700 clamp(1.9rem,3vw,2.85rem)/1.16 var(--font-display); letter-spacing:-.03em; text-wrap:balance; }
   .feature-text p { font-size:.96rem; color:#fffffff0; line-height:1.75; max-width:22rem; margin:.95rem 0 1.7rem; text-wrap:pretty; }
   .focus-mark { position:absolute; width:16%; right:7%; top:45%; opacity:.85; }
   .slide-actions { display:flex; align-items:center; position:absolute; right:1.3rem; bottom:1.25rem; gap:.5rem; z-index:2; }
