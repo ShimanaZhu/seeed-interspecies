@@ -27,13 +27,13 @@ export const DEMO_IDEAS = [
   },
   {
     tag: 'Idea 3',
-    part: { en: 'Long range + fast close range', zh: '远近双速' },
+    part: { en: 'Long + short range', zh: '远近双速' },
     title: 'One LR2021 radio covers both range and speed: LoRa carries alerts across valleys, a direct satellite link backs up sites without a base station, and 2.4 GHz pulls full images and audio when a person or drone comes close',
     titleZh: '一颗 LR2021 兼顾远近：跨山谷用 LoRa 传告警，无基站时直连卫星；人或无人机靠近时切到 2.4 GHz 高速取回原图与录音',
   },
   {
     tag: 'Idea 4',
-    part: { en: 'Easy field upkeep', zh: '易运维' },
+    part: { en: 'Easy upkeep', zh: '易运维' },
     title: 'Upkeep without opening the case: wake by NFC, push sampling plans and models over Bluetooth, collect by hand or drone, and export in formats research databases accept',
     titleZh: '不开盖运维：手机 NFC 唤醒、蓝牙下发采样计划与模型，手持或无人机近距收数，导出格式对齐科研数据库',
   },
