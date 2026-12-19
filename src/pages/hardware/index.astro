@@ -101,12 +101,11 @@ const startLinks = [
         </li>
       ))}
     </ol>
-    <!-- Primary action rendered here (not via `actions`) so the status notice can sit directly under it -->
+    <!-- Primary actions rendered in the notes slot, under the four design points -->
     <div class="flex flex-wrap items-center gap-3 mt-7">
       <a href={href('/docs/quick-start/')} class="btn btn--primary go" data-odl-cta="hardware_quick_start"><span data-en="30-min quick start" data-zh="30 分钟上手">30 分钟上手</span></a>
       <a href={href('/hardware/sensors/')} class="link-go go" data-odl-cta="hardware_sensors" data-en="Explore the sensor library" data-zh="去传感器库选方案">去传感器库选方案</a>
     </div>
-    <p class="mt-4 mb-0 rounded-lg border border-line bg-band-light px-3.5 py-2.5 text-sm text-muted leading-relaxed" role="note" data-en="The hardware is in design and has not yet been tested on prototypes." data-zh="硬件处于设计阶段，尚未在样机上实测。">硬件处于设计阶段，尚未在样机上实测。</p>
     </div>
   </PageHeader>
 
