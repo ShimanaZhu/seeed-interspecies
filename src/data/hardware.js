@@ -102,7 +102,7 @@ export const SENSING = [
     title: { en: 'Camera capture', zh: '视觉抓拍' },
     what: { en: 'Mammals and poachers, with infrared fill light for night shots', zh: '哺乳动物、盗猎人员，红外补光夜拍' },
     screen: { en: 'Infrared trigger → WE2 recognition → capture, so frames triggered by wind and moving grass are filtered out', zh: '红外感应 → WE2 识别 → 抓拍，过滤风吹草动造成的空拍' },
-    hw: { en: 'S2110 vision configuration with the Pro; the off-the-shelf Grove Vision AI V2 camera module also works; reCamera is an option where mains power is available', zh: '野外用 S2110 视觉配置 + Pro 版，也可用现货 Grove Vision AI V2 摄像头模块；有市电时可选 reCamera' },
+    hw: { en: 'S2110 vision configuration with the Pro; the Grove Vision AI V2 camera module also works; reCamera is an option where mains power is available', zh: '野外用 S2110 视觉配置 + Pro 版，也可用 Grove Vision AI V2 摄像头模块；有市电时可选 reCamera' },
   },
   {
     id: 'weather-water',
