@@ -24,11 +24,9 @@ const MARKERS = [0, 1, 3, 4].map((i, k) => ({ n: k + 1, ...forestMarkers[i] }));
 const odFamily = FAMILY.filter(d => d.kind === 'od');
 const seeedFamily = FAMILY.filter(d => d.kind === 'seeed');
 const KIND_LABEL = {
-  od: { en: 'Core device · in design', zh: '核心设备 · 设计中' },
+  od: { en: 'Core device', zh: '核心设备' },
   seeed: { en: 'Ecosystem device', zh: '生态设备' },
 };
-const RENDER_NOTE = { en: 'Modeled at true 1:1 scale; illustrative image.', zh: '外形按设备真实尺寸 1:1 建模，为示意图像。' }; // S2110 pod image only
-const SCENE_NOTE = { en: 'Devices are modeled at true 1:1 scale; the environment and animals are illustrative imagery.', zh: '设备按真实尺寸 1:1 建模；环境与动物为示意图像。' };
 
 // Split "Name — description" (data text verbatim) into a title and a caption.
 const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
@@ -79,12 +77,12 @@ const startLinks = [
     title={{ en: '<span class="whitespace-nowrap">Open-source</span> field recorders that screen wildlife data on site', zh: '<span class="whitespace-nowrap">为野外生态观测</span><span class="whitespace-nowrap">设计的</span><span class="whitespace-nowrap">开源事件记录器</span>' }}
     titleHtml
     lead={{
-      en: 'Open Datalogger screens sound and camera triggers on the device, sends alerts across valleys over long-range LoRa, and keeps full recordings for fast close-range pickup. Currently in design.',
-      zh: '在采集点先由端侧 AI 筛出有效的声音与影像，告警经远距无线跨山谷送出，原始数据在近处快速取回。目前处于设计阶段。',
+      en: 'Open Datalogger screens sound and camera triggers on the device, sends alerts across valleys over long-range LoRa, and keeps full recordings for fast close-range pickup.',
+      zh: '在采集点先由端侧 AI 筛出有效的声音与影像，告警经远距无线跨山谷送出，原始数据在近处快速取回。',
     }}
     photo="od-scene-forest"
-    photoAlt="Illustrative image of a forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
-    photoCaption={{ en: `Forest wildlife trail. ${SCENE_NOTE.en}`, zh: `深山兽道场景。${SCENE_NOTE.zh}` }}
+    photoAlt="A forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
+    photoCaption={{ en: 'Forest wildlife trail.', zh: '深山兽道场景。' }}
     markers={MARKERS}
     notesFull
   >
@@ -167,24 +165,23 @@ const startLinks = [
         </ul>
         <figure class="lg:col-span-5 m-0">
           <div class="rounded-2xl border border-line bg-[#eef0f1] overflow-hidden">
-            <Picture src={ASSETS['od-pod-configs']} alt="1:1 render of the S2110 expansion pod in four configurations: power, vision, acoustic and hydroacoustic" widths={[640, 960]} sizes="(min-width: 1024px) 500px, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
+            <Picture src={ASSETS['od-pod-configs']} alt="The S2110 expansion pod in four configurations: power, vision, acoustic and hydroacoustic" widths={[640, 960]} sizes="(min-width: 1024px) 500px, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
             <ol class="od-pod-labels list-none m-0 p-0">
               {POD_CONFIGS.map(c => <li style={`left:${c.x}%`} data-en={c.en} data-zh={c.zh}>{c.zh}</li>)}
             </ol>
           </div>
-          <figcaption class="text-xs text-muted mt-2" data-en={`S2110 expansion pod in four configurations: the same enclosure with a different lid and sensor head for each use. ${RENDER_NOTE.en}`} data-zh={`S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。${RENDER_NOTE.zh}`}>S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。{RENDER_NOTE.zh}</figcaption>
+          <figcaption class="text-xs text-muted mt-2" data-en="S2110 expansion pod in four configurations: the same enclosure with a different lid and sensor head for each use." data-zh="S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。">S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- Four deployment scenes on 1:1 renders, 2 × 2 -->
+  <!-- Four deployment scenes, 2 × 2 -->
   <section id="scenes" class="bg-band-sky py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Deployments" data-zh="场景">场景</p>
       <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
         <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0" data-en="Field deployments from forest trails to underwater sites" data-zh="从深山兽道到水下的典型布设">从深山兽道到水下的典型布设</h2>
-        <p class="text-sm text-muted m-0" data-en={SCENE_NOTE.en} data-zh={SCENE_NOTE.zh}>{SCENE_NOTE.zh}</p>
       </div>
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="How the Base, Pro, S2110 pods and ecosystem devices combine in forest, coastal, wetland and underwater settings." data-zh="基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。">基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。</p>
       <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
@@ -252,7 +249,7 @@ const startLinks = [
         <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Active work and upcoming milestones" data-zh="正在推进的模块与后续计划">正在推进的模块与后续计划</h2>
         <a href={href('/docs/changelog/')} class="link-go go text-base" data-en="Changelog" data-zh="更新记录">更新记录</a>
       </div>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="The core hardware is in design and not yet prototype-tested; below is what is being built now and what comes next." data-zh="核心硬件处于设计阶段，尚未完成样机实测；这里列出正在开发的部分和后续方向。">核心硬件处于设计阶段，尚未完成样机实测；这里列出正在开发的部分和后续方向。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="Below is what is being built now and what comes next." data-zh="这里列出正在开发的部分和后续方向。">这里列出正在开发的部分和后续方向。</p>
 
       <h3 class="text-base font-bold text-brand-deep m-0 mb-4" data-en="Working On Now" data-zh="现在在做的">现在在做的</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

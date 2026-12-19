@@ -49,13 +49,11 @@ export const FAMILY = [
     id: 'base', line: { en: 'Single-point collection that hosts pods; also a handheld or drone collector.', zh: '单点采集主机，挂扩展舱；也可手持或挂无人机收数。' }, kind: 'od', imgKey: 'od-base',
     name: { en: 'Open Datalogger Base', zh: 'Open Datalogger 基础版' },
     desc: { en: 'Single-point collection. Hosts expansion pods. With a directional antenna it becomes a handheld or drone-mounted data collector.', zh: '单点采集；挂扩展舱的主机；换定向天线后手持或挂无人机收数。' },
-    caption: { en: 'Illustrative; connector positions to be finalized', zh: '外形示意，接口位置待定' },
   },
   {
     id: 'pro', line: { en: 'A standalone station with its own solar, battery and GPS.', zh: '自带太阳能、电池和 GPS 的一体站。' }, kind: 'od', imgKey: 'od-pro-tree',
     name: { en: 'Open Datalogger Pro', zh: 'Open Datalogger Pro 版' },
     desc: { en: 'The same core with built-in solar power, battery and GPS: a standalone station that needs no external power supply.', zh: '同一核心，自带太阳能、电池和 GPS，不外接电源的一体站。' },
-    caption: { en: 'Mounted high on a trunk (1:1 render)', zh: '树干高处布设示意（1:1 渲染）' },
   },
   {
     id: 'pod', line: { en: 'One waterproof enclosure, four configurations, identified on plug-in.', zh: '一个防水外壳，四种配置，插上即识别。' }, kind: 'od', imgKey: 'od-s2110',
