@@ -198,6 +198,23 @@ export const STEPS = [
   { title: { en: 'Archive', zh: '入库' }, desc: { en: 'Export to Darwin Core, with connectors for EarthRanger and SMART.', zh: '导出 Darwin Core，可对接 EarthRanger 和 SMART。' } },
 ];
 
+// Field workflow videos shown under the transmission table in #link (EP02 → LoRa row, EP01 → 2.4 GHz row).
+// Copy is local to the hardware page; the shared desc in content.js is used elsewhere.
+export const LINK_VIDEOS = [
+  {
+    videoId: 'vid-mission-pack-acoustic-alert',
+    tag: { en: 'Long-range LoRa', zh: '远距 LoRa' },
+    title: { en: 'Acoustic alerts', zh: '声学告警' },
+    line: { en: 'No cell signal in the valley: the unit identifies the sound on site and the alert goes out through relays on the ridge.', zh: '山谷里没有手机信号，设备在现场识别声音，告警经山脊中继传出。' },
+  },
+  {
+    videoId: 'vid-mission-pack-vision-ai',
+    tag: { en: 'Short-range high-speed', zh: '近距高速' },
+    title: { en: 'Vision AI loop', zh: '视觉 AI 闭环' },
+    line: { en: 'A drone flying over collects the full-resolution photos; after labelling and retraining, the new model is pushed back to the units.', zh: '无人机飞过时取回原图，标注、重训后把新模型下发回设备。' },
+  },
+];
+
 // Open-source projects we draw on or connect to, and the data standards / platforms we export to.
 export const OPEN_PROJECTS = ['AudioMoth / HydroMoth', 'FieldKit', 'Mothbox', 'Microsoft SPARROW', 'MegaDetector', 'OpenSoundscape', 'BirdNET', 'Perch', 'MeshCore'];
 export const DATA_TARGETS = ['Darwin Core for Biologging', 'GBIF', 'OBIS', 'Movebank', 'EarthRanger', 'SMART'];

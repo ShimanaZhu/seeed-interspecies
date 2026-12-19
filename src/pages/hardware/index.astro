@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
@@ -51,10 +51,10 @@ const coming = COMING_NEXT.map(item => {
 
 const quickStart = DOC_BY_SLUG['quick-start'];
 const hardwareDoc = DOC_BY_SLUG['hardware'];
-const missionPackVideos = ['vid-mission-pack-vision-ai', 'vid-mission-pack-acoustic-alert']
-  .map(id => OUR_VIDEOS.find(v => v.id === id))
-  .filter(Boolean)
-  .map(v => ({ ...v, source: videoSource(v) }));
+const linkVideos = LINK_VIDEOS
+  .map(lv => ({ ...lv, video: OUR_VIDEOS.find(v => v.id === lv.videoId) }))
+  .filter(lv => lv.video)
+  .map(lv => ({ ...lv, source: videoSource(lv.video), poster: lv.video.posterUrl }));
 const startLinks = [
   { href: href(`/docs/${quickStart.slug}/`), title: { en: quickStart.title, zh: quickStart.titleZh }, line: { en: quickStart.summary, zh: quickStart.summaryZh }, cta: 'hardware_start_quick' },
   { href: href(`/docs/${hardwareDoc.slug}/`), title: { en: hardwareDoc.title, zh: hardwareDoc.titleZh }, line: { en: hardwareDoc.summary, zh: hardwareDoc.summaryZh }, cta: 'hardware_start_doc' },
@@ -227,7 +227,19 @@ const startLinks = [
           </tbody>
         </table>
       </div>
-      <h3 class="text-base font-bold text-brand-deep m-0 mt-5 mb-3" data-en="From installation to data" data-zh="从安装到收数">从安装到收数</h3>
+      <div class="grid lg:grid-cols-2 gap-5 lg:gap-6 mt-6">
+        {linkVideos.map(v => (
+          <figure class="m-0 min-w-0">
+            <VideoPlayer source={v.source} title={v.title.en} poster={v.poster} labelledby={`link-video-${v.videoId}`} />
+            <figcaption class="mt-3">
+              <p class="text-xs font-semibold tracking-[0.04em] text-brand-deep m-0" data-en={v.tag.en} data-zh={v.tag.zh}>{v.tag.zh}</p>
+              <h3 id={`link-video-${v.videoId}`} class="font-display font-bold text-base text-ink leading-snug m-0 mt-1" data-en={v.title.en} data-zh={v.title.zh}>{v.title.zh}</h3>
+              <p class="text-sm text-ink/75 leading-relaxed m-0 mt-1" data-en={v.line.en} data-zh={v.line.zh}>{v.line.zh}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <h3 class="text-base font-bold text-brand-deep m-0 mt-6 mb-3" data-en="From installation to data" data-zh="从安装到收数">从安装到收数</h3>
       <ol class="od-steps list-none p-0 m-0">
         {STEPS.map((st, k) => (
           <li>
@@ -290,34 +302,6 @@ const startLinks = [
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <!-- Mission Pack field workflow demos (EP01 Vision AI + EP02 Acoustic Alert) -->
-  <section id="mission-pack" class="bg-band-white py-16 sm:py-20 scroll-mt-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="max-w-3xl mb-8">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep m-0 mb-2" data-en="Mission Pack · Field Workflow" data-zh="Mission Pack · 野外工作流">Mission Pack · 野外工作流</p>
-        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="From handheld survey to closed-loop field AI" data-zh="从手持初访到野外闭环 AI 部署">从手持初访到野外闭环 AI 部署</h2>
-        <p class="text-base text-muted leading-relaxed mt-2.5 mb-0" data-en="Two end-to-end field scenarios built on the same modular kit: vision model iteration with Mission Pack, and zero-cellular bioacoustic alerting over LoRa Mesh." data-zh="基于同一套开源模块化硬件的两种典型野外闭环：Mission Pack 视觉模型迭代与批量更新，以及无蜂窝网络山谷中的端侧声学告警。">基于同一套开源模块化硬件的两种典型野外闭环：Mission Pack 视觉模型迭代与批量更新，以及无蜂窝网络山谷中的端侧声学告警。</p>
-      </div>
-      <div class="grid lg:grid-cols-2 gap-6 lg:gap-8">
-        {missionPackVideos.map(v => (
-          <article class="rounded-2xl border border-line bg-white p-4 sm:p-5 flex flex-col">
-            <VideoPlayer source={v.source} title={v.title} poster={v.posterUrl} />
-            <div class="mt-4 flex-1 flex flex-col">
-              <p class="text-xs font-semibold uppercase tracking-[0.08em] text-brand-deep m-0">
-                <span data-en={v.category} data-zh={v.categoryZh}>{v.categoryZh}</span> · <span>{v.duration}</span>
-              </p>
-              <h3 class="font-display font-bold text-lg text-ink leading-snug m-0 mt-1.5" data-en={v.title} data-zh={v.titleZh}>{v.titleZh}</h3>
-              <p class="text-[0.95rem] text-ink/75 leading-relaxed mt-2 mb-0 flex-1" data-en={v.desc} data-zh={v.descZh}>{v.descZh}</p>
-              {v.hardwareEn && (
-                <p class="text-xs font-mono text-muted mt-3 pt-3 border-t border-line mb-0" data-en={v.hardwareEn} data-zh={v.hardwareZh}>{v.hardwareZh}</p>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
     </div>
   </section>
 
