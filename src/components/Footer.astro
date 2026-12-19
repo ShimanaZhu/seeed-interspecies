@@ -6,9 +6,9 @@ const href = (path) => `${base}${path}`;
 
 <footer id="contact" class="bg-[#1c241e] text-[#c7cfc9] pt-16 pb-10 border-t border-white/10">
   <div class="max-w-7xl mx-auto px-5 sm:px-6">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-      <!-- Col 1: Brand -->
-      <div>
+    <div class="grid grid-cols-2 lg:grid-cols-[1.1fr_1.4fr_1.2fr_1fr] gap-x-6 sm:gap-x-10 gap-y-10 pb-12 border-b border-white/10">
+      <!-- Col 1: Brand (full row below lg) -->
+      <div class="col-span-2 lg:col-span-1 max-w-md">
         <a href={href('/')} class="inline-flex items-center gap-2.5 text-white font-display font-bold text-lg no-underline mb-4">
           <span class="w-8 h-8 rounded-full bg-white text-[#1c241e] flex items-center justify-center">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -23,10 +23,10 @@ const href = (path) => `${base}${path}`;
         </p>
       </div>
 
-      <!-- Col 2: Site Map -->
-      <div>
+      <!-- Col 2: Site Map (link grid: 2 columns on phones, 3 on tablets, 2 beside the other columns) -->
+      <div class="col-span-2 lg:col-span-1">
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Platform" data-zh="站内导航">站内导航</div>
-        <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
+        <ul class="nav-list grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-x-6 gap-y-2.5 pointer-coarse:gap-y-0 text-sm list-none p-0 m-0">
           {NAV_ITEMS.map(item => (
             <li><a href={href(item.path)} class="text-[#b7c4ba] hover:text-white" data-en={item.en} data-zh={item.zh}>{item.zh}</a></li>
           ))}
@@ -37,10 +37,10 @@ const href = (path) => `${base}${path}`;
         </ul>
       </div>
 
-      <!-- Col 3: Resources -->
-      <div>
+      <!-- Col 3: Resources (full row on phones; the GitHub link is too long for half width) -->
+      <div class="col-span-2 sm:col-span-1">
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Resources" data-zh="开源资源">开源资源</div>
-        <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
+        <ul class="nav-list grid gap-x-6 gap-y-2.5 pointer-coarse:gap-y-0 text-sm list-none p-0 m-0">
           <li><a href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">GitHub — Open Datalogger</a></li>
           <li><a href={href('/docs/quick-start/')} class="text-[#95a097] hover:text-white" data-en="30-Min Quick Start" data-zh="30 分钟快速上手">30 分钟快速上手</a></li>
           <li><a href="https://www.seeed.cc" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">Seeed Studio</a></li>
@@ -48,10 +48,10 @@ const href = (path) => `${base}${path}`;
         </ul>
       </div>
 
-      <!-- Col 4: Contact -->
-      <div>
+      <!-- Col 4: Contact (full row on phones so the email address fits) -->
+      <div class="col-span-2 sm:col-span-1">
         <div class="text-xs font-semibold uppercase tracking-widest text-[#e1e8e2] mb-4" data-en="Contact" data-zh="联系合作">联系合作</div>
-        <ul class="nav-list space-y-2.5 text-sm list-none p-0 m-0">
+        <ul class="nav-list grid gap-y-2.5 pointer-coarse:gap-y-0 text-sm list-none p-0 m-0">
           <li><a href="mailto:sustainability@seeed.cc" class="text-[#95a097] hover:text-white">sustainability@seeed.cc</a></li>
           <li><a href={href('/network/topics/')} data-odl-cta="footer_topics" class="text-[#95a097] hover:text-white" data-en="Follow a topic and contribute" data-zh="关注主题与贡献内容">关注主题与贡献内容</a></li>
           <li><a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener" class="text-[#95a097] hover:text-white">Facebook</a></li>
@@ -59,7 +59,7 @@ const href = (path) => `${base}${path}`;
       </div>
     </div>
 
-    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#79847b]">
+    <div class="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-[#79847b]">
       <p class="m-0" data-en="&copy; 2026 Seeed Studio. Interspecies Initiative. Open-source hardware under MIT License." data-zh="&copy; 2026 Seeed Studio. Interspecies 跨物种计划。开源硬件遵循 MIT 许可证。">
         &copy; 2026 Seeed Studio. Interspecies 跨物种计划。开源硬件遵循 MIT 许可证。
       </p>
