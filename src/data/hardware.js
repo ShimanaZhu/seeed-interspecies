@@ -43,7 +43,7 @@ export const DEMO_IDEAS = [
   },
 ];
 
-// kind: 'od' = Open Datalogger hardware in design; 'seeed' = existing Seeed device it works with.
+// kind: 'od' = Open Datalogger hardware in design; 'seeed' = companion Seeed device it works with.
 export const FAMILY = [
   {
     id: 'base', line: { en: 'Single-point collection that hosts pods; also a handheld or drone collector.', zh: '单点采集主机，挂扩展舱；也可手持或挂无人机收数。' }, kind: 'od', imgKey: 'od-base',
@@ -65,7 +65,7 @@ export const FAMILY = [
   {
     id: 'p1pro', line: { en: 'Forwards LoRa signals from a sunny ridge.', zh: '在向阳山脊转发 LoRa 信号。' }, kind: 'seeed', imgKey: 'od-p1pro',
     name: { en: 'SenseCAP P1-Pro ridge radio relay', zh: 'SenseCAP P1-Pro 山脊无线中继' },
-    desc: { en: 'Off-the-shelf solar node with relay firmware. Placed on a ridge, it listens all day and forwards LoRa signals.', zh: '现货太阳能节点，只刷固件。放在山脊，全天监听并转发 LoRa 信号。' },
+    desc: { en: 'Solar node running relay firmware. Placed on a ridge, it listens all day and forwards LoRa signals.', zh: '太阳能节点，运行中继固件。放在山脊，全天监听并转发 LoRa 信号。' },
   },
   {
     id: 's2100', line: { en: 'Primary battery, for shaded and freezing sites.', zh: '一次性电池，用于背阴和严寒点位。' }, kind: 'seeed', imgKey: 'od-s2100',
@@ -158,7 +158,7 @@ export const SCENES = [
   {
     id: 'wetland', imgKey: 'od-scene-wetland',
     title: { en: 'Wetlands, aquaculture and zoos', zh: '湿地、水产、动物园' },
-    setup: { en: 'Existing Seeed devices', zh: '现有产品组合' },
+    setup: { en: 'reCamera + S2100', zh: 'reCamera + S2100' },
     markers: [
       { ...at(700, 150, 160, -60), en: 'Solar panel (battery in the brace)', zh: '太阳能板（电池在斜撑内）' },
       { ...at(1200, 300, 160, -50), en: 'reCamera continuous video', zh: 'reCamera 连续视频' },
@@ -166,7 +166,7 @@ export const SCENES = [
       { ...at(733, 1186, 177, -26), en: 'Dissolved-oxygen probe', zh: '溶解氧探头' },
       { ...at(1721, 344, 139, -144), en: 'Egrets', zh: '鹭' },
     ],
-    summary: { en: 'No new base: reCamera analyses video and S2100 reads dissolved oxygen.', zh: '不用新底座：reCamera 看视频，S2100 测溶解氧。' },
+    summary: { en: 'reCamera analyzes video on the device and the S2100 reads dissolved oxygen.', zh: 'reCamera 在本机分析视频，S2100 测溶解氧。' },
   },
   {
     id: 'cold-forest', imgKey: 'od-scene-cold',

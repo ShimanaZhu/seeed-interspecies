@@ -26,7 +26,7 @@ const odFamily = FAMILY.filter(d => d.kind === 'od');
 const seeedFamily = FAMILY.filter(d => d.kind === 'seeed');
 const KIND_LABEL = {
   od: { en: 'Open Datalogger · in design', zh: 'Open Datalogger · 设计中' },
-  seeed: { en: 'Existing Seeed device', zh: '现有设备' },
+  seeed: { en: 'Companion device', zh: '配套设备' },
 };
 const RENDER_NOTE = { en: 'Rendered 1:1 from real device dimensions.', zh: '按设备真实尺寸 1:1 渲染。' }; // S2110 pod render only
 const SCENE_NOTE = { en: 'Devices are modeled at true 1:1 scale; the environment and animals are illustrative imagery.', zh: '设备按真实尺寸 1:1 建模；环境与动物为示意图像。' };
@@ -81,8 +81,8 @@ const startLinks = [
     title={{ en: 'Open Datalogger: an <span class="whitespace-nowrap">open-source</span> field recorder that filters on site', zh: 'Open Datalogger：<br>会挑重点的<span class="whitespace-nowrap">开源野外记录器</span>' }}
     titleHtml
     lead={{
-      en: 'An open-source field datalogger base built on the nRF54LM20B microcontroller and the LR2021 radio. With expansion pods and existing Seeed devices it covers terrestrial acoustics, underwater acoustics, camera capture, and weather and water monitoring, screening events on site before sending data back.',
-      zh: '基于 nRF54LM20B 主控与 LR2021 无线的开源野外数据记录底座。配合扩展舱和现有 Seeed 设备，覆盖陆地声学、水下声学、视觉抓拍、气象水质四类监测：在现场先筛出有效事件，再分链路回传。',
+      en: 'An open-source field datalogger base built on the nRF54LM20B microcontroller and the LR2021 radio. With expansion pods, relays, cameras and other devices it covers terrestrial acoustics, underwater acoustics, camera capture, and weather and water monitoring, screening events on site before sending data back.',
+      zh: '基于 nRF54LM20B 主控与 LR2021 无线的开源野外数据记录底座。配合扩展舱、中继、相机等设备，覆盖陆地声学、水下声学、视觉抓拍、气象水质四类监测：在现场先筛出有效事件，再分链路回传。',
     }}
     photo="od-scene-forest"
     photoAlt="Illustrative image of a forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
@@ -109,11 +109,11 @@ const startLinks = [
     </div>
   </PageHeader>
 
-  <!-- Device family: Open Datalogger base / Pro / S2110 pod + existing Seeed devices -->
+  <!-- Device family: Open Datalogger base / Pro / S2110 pod + companion devices -->
   <section id="family" class="bg-band-light py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-4" data-en="Two base options, one modular pod, and the Seeed devices around them" data-zh="两种底座、一个多用途扩展舱，加上现有 Seeed 设备">两种底座、一个多用途扩展舱，加上现有 Seeed 设备</h2>
+      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-4" data-en="Two base options, one modular pod, and the relay, logger, camera and base station that work with them" data-zh="两种底座、一个多用途扩展舱，以及配套的中继、记录器、相机和基站">两种底座、一个多用途扩展舱，以及配套的中继、记录器、相机和基站</h2>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
         {odFamily.map(d => (
           <li class="hw-tile">
