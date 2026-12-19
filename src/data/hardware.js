@@ -185,17 +185,17 @@ export const SCENES = [
 ];
 
 export const LINKS = [
-  { link: { en: 'Long-range LoRa', zh: '远距 LoRa' }, reach: { en: 'Across valleys', zh: '跨山谷' }, carries: { en: 'Alerts, recognition results, sensor readings', zh: '告警、识别结果、传感器数值' } },
-  { link: { en: 'Close-range high speed (2.4 GHz FLRC)', zh: '近距高速（2.4 GHz FLRC）' }, reach: { en: 'When a person or drone comes close', zh: '人或无人机靠近时' }, carries: { en: 'Full-resolution images, recordings, firmware and AI models', zh: '原图、录音、固件和 AI 模型' } },
-  { link: { en: 'Direct to satellite', zh: '卫星直连' }, reach: { en: 'No ground base station needed', zh: '无需地面基站' }, carries: { en: 'Heartbeats and critical alerts', zh: '生存心跳与关键告警' } },
+  { link: { en: 'Long-range LoRa', zh: '远距 LoRa' }, reach: { en: 'Across valleys, forests and nearshore waters', zh: '跨山谷、林区与近海' }, carries: { en: 'Species alerts, on-device detections, sensor readings', zh: '物种告警、端侧识别结果、传感器数值' } },
+  { link: { en: 'Short-range high-speed (2.4 GHz)', zh: '近距高速（2.4 GHz）' }, reach: { en: 'When a person walks up or a drone flies over', zh: '人走近或无人机飞过时' }, carries: { en: 'Full-resolution photos and raw recordings; new firmware and AI models pushed down', zh: '完整原图、原始录音；下发新固件和 AI 模型' } },
+  { link: { en: 'Direct-to-satellite', zh: '卫星直连' }, reach: { en: 'Remote sites with no gateway or relay', zh: '没有地面基站和中继的偏远点位' }, carries: { en: 'Device heartbeat and critical alerts', zh: '设备心跳与关键告警' } },
 ];
 
 export const STEPS = [
-  { title: { en: 'Configure', zh: '配置' }, desc: { en: 'Wake by NFC, set up over Bluetooth', zh: 'NFC 唤醒，蓝牙配置' } },
-  { title: { en: 'Deploy', zh: '布设' }, desc: { en: 'Relay on the ridge, base at the site', zh: '中继上山脊，底座守点位' } },
-  { title: { en: 'Run', zh: '运行' }, desc: { en: 'Sleep until an event occurs', zh: '休眠，有事件才唤醒' } },
-  { title: { en: 'Send back', zh: '回传' }, desc: { en: 'Alerts over LoRa, files up close', zh: '告警走 LoRa，原图近距取' } },
-  { title: { en: 'Archive', zh: '入库' }, desc: { en: 'Export as Darwin Core', zh: '导出 Darwin Core' } },
+  { title: { en: 'Set up', zh: '配置' }, desc: { en: 'Expansion pods are recognised when plugged in; tap a phone to wake the unit over NFC, then send the sampling plan and model over Bluetooth, without opening it.', zh: '扩展舱插上即识别；手机 NFC 唤醒，蓝牙下发采样计划和模型，不开盖。' } },
+  { title: { en: 'Deploy', zh: '布设' }, desc: { en: 'Relays go high on the ridge; the base unit and pods stay at the monitoring point.', zh: '中继放山脊高处，底座和扩展舱守监测点。' } },
+  { title: { en: 'Run', zh: '运行' }, desc: { en: 'The unit sleeps until an event wakes it, then screens the data on site.', zh: '平时休眠，有事件才唤醒并在现场筛选。' } },
+  { title: { en: 'Retrieve', zh: '回传' }, desc: { en: 'Alerts go out over long-range LoRa; photos and recordings are collected when someone walks up or a drone flies over, with no card swaps.', zh: '告警经 LoRa 远距发出；原图和录音走近或无人机飞过时收走，不用拆卡。' } },
+  { title: { en: 'Archive', zh: '入库' }, desc: { en: 'Export to Darwin Core, with connectors for EarthRanger and SMART.', zh: '导出 Darwin Core，可对接 EarthRanger 和 SMART。' } },
 ];
 
 // Open-source projects we draw on or connect to, and the data standards / platforms we export to.
