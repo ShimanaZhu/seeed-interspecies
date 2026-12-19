@@ -10,7 +10,7 @@
  * LINKS / STEPS — transmission links, install-to-data steps
  * OPEN_PROJECTS / DATA_TARGETS — open-source projects we draw on, data standards and platforms
  * AVAILABLE_NOW — modules and kits being worked on now (shown as "Working On Now", three cards)
- * COMING_NEXT   — work in progress
+ * COMING_NEXT   — work in progress; `icon` picks the roadmap icon on /hardware/ (relay, collar, waveform)
  */
 export const DEMO_IDEAS = [
   {
@@ -236,18 +236,17 @@ export const AVAILABLE_NOW = [
 
 export const COMING_NEXT = [
   {
+    icon: 'relay',
     en: 'Long-range alerts + close-range high-speed retrieval — LoRa carries wildlife and anti-poaching alerts across valleys; images and recordings are collected at close range by hand or drone.',
     zh: '远距告警与近距高速收数 — LoRa 跨山谷传物种与异常事件告警，原图和录音由手持或无人机近距收走。',
   },
   {
+    icon: 'collar',
     en: 'CollarID Small-Batch Pilot — MIT open multi-species GPS + Meshtastic collar via Seeed Fusion.',
     zh: 'CollarID 小批量试产 — 与 MIT 联合推进开源低成本多物种追踪项圈工程化。',
   },
   {
-    en: 'Sub-$150 High-Res Insect Camera & Mothbox 2.0 — validating RTC deep-sleep wake + high-resolution still imaging + solar power for global Fab Labs.',
-    zh: '低于 $150 专用高分昆虫相机与 Mothbox 2.0 — 验证低功耗深睡唤醒（RTC + 太阳能）与高分辨率静态图路线，面向全球 Fab Lab 推广。',
-  },
-  {
+    icon: 'waveform',
     en: 'On-Device Bioacoustic & VLM Pipelines — open stereo audio classification and behavioral summaries.',
     zh: '端侧声学分类与 VLM 行为摘要 — 覆盖更多濒危传粉昆虫与跨物种声学研究场景。',
   },
