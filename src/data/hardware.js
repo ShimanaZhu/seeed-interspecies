@@ -114,9 +114,9 @@ export const SENSING = [
 
 // x: horizontal centre of each pod on the od-pod-configs image, in % of its width (from the image metadata).
 export const POD_CONFIGS = [
-  { en: 'Power', zh: '电源配置', x: 17.3 },
-  { en: 'Vision', zh: '视觉配置', x: 38.8 },
-  { en: 'Acoustic', zh: '声学配置', x: 59.8 },
+  { en: 'Power', zh: '电源配置', x: 17.0 },
+  { en: 'Vision', zh: '视觉配置', x: 39.0 },
+  { en: 'Acoustic', zh: '声学配置', x: 60.0 },
   { en: 'Hydroacoustic', zh: '水声配置', x: 87.0 },
 ];
 
