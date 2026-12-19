@@ -1,11 +1,13 @@
 ---
-import { NAV_ITEMS } from '../data/navigation.js';
+import { NAV_ITEMS, SITE_LINKS } from '../data/navigation.js';
 import { LANGS } from '../i18n/langs.js';
 const { activeNav = 'home', overHero = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
 const navItems = NAV_ITEMS.map(item => ({ ...item, href: href(item.path) }));
+// Mobile menu lists the same links as the footer's site map
+const menuItems = SITE_LINKS.map(item => ({ ...item, href: href(item.path) }));
 ---
 
 <header id="site-nav" class={`site-nav ${overHero ? 'over-hero' : ''}`}>
@@ -82,7 +84,7 @@ const navItems = NAV_ITEMS.map(item => ({ ...item, href: href(item.path) }));
 
   <!-- Mobile Dropdown -->
   <div id="mobile-menu" class="mobile-menu max-h-[calc(100dvh-4rem)] overflow-y-auto hidden lg:hidden bg-white border-t border-line px-5 sm:px-6 py-3 text-left">
-    {navItems.map(item => (
+    {menuItems.map(item => (
       <a
         href={item.href}
         class="mobile-menu-link"

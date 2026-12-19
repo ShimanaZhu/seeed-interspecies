@@ -27,3 +27,11 @@ export const NAV_ITEMS = [
   { id: 'news', path: '/news/', en: 'Events', zh: '活动' },
   { id: 'docs', path: '/docs/', en: 'Docs', zh: '文档' },
 ];
+// Full site link list: the footer "Platform" column and the mobile menu show the same links in this order.
+export const SITE_LINKS = [
+  ...NAV_ITEMS,
+  { id: 'forum', path: '/network/forum/', en: 'Forum', zh: '讨论区' },
+  { id: 'data', path: '/network/data/', en: 'Data network', zh: '数据网络' },
+  { id: 'orgs', path: '/projects/orgs/', en: 'Organizations', zh: '合作机构' },
+  { id: 'join', path: '/join/', en: 'Get started', zh: '参与' },
+];
