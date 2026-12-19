@@ -90,14 +90,11 @@ const startLinks = [
     markers={MARKERS}
   >
     <div slot="notes">
-    <ol id="design" class="callout-list">
+    <ol id="design" class="list-none p-0 m-0 pt-4 border-t border-line flex flex-wrap items-center gap-x-5 gap-y-3">
       {DEMO_IDEAS.map((item, i) => (
-        <li>
+        <li class="inline-flex items-center gap-2">
           <span class="callout-num" aria-hidden="true">{i + 1}</span>
-          <span>
-            <span class="block text-sm font-semibold text-brand-deep" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
-            <span class="block text-base text-ink leading-snug mt-0.5" data-en={item.short.en} data-zh={item.short.zh}>{item.short.zh}</span>
-          </span>
+          <span class="text-base font-semibold text-ink whitespace-nowrap" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
         </li>
       ))}
     </ol>
