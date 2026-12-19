@@ -78,11 +78,11 @@ const startLinks = [
   <PageHeader
     variant="split"
     eyebrow={{ en: '01 · Hardware', zh: '01 · 硬件' }}
-    title={{ en: 'Open Datalogger: an <span class="whitespace-nowrap">open-source</span> field recorder that filters on site', zh: 'Open Datalogger：<br>会挑重点的<span class="whitespace-nowrap">开源野外记录器</span>' }}
+    title={{ en: '<span class="whitespace-nowrap">Open-source</span> field recorders that screen wildlife data on site', zh: '<span class="whitespace-nowrap">为野外生态观测</span><span class="whitespace-nowrap">设计的</span><span class="whitespace-nowrap">开源事件记录器</span>' }}
     titleHtml
     lead={{
-      en: 'An open-source field datalogger base built on the nRF54LM20B microcontroller and the LR2021 radio. With expansion pods and standard interfaces for sensors, relays and edge compute devices, it covers terrestrial acoustics, underwater acoustics, camera capture, and weather and water monitoring, screening events on site before sending data back.',
-      zh: '基于 nRF54LM20B 主控与 LR2021 无线的开源野外数据记录底座。配合扩展舱，通过通用接口接入各类传感器、中继和边缘算力设备，覆盖陆地声学、水下声学、视觉抓拍、气象水质四类监测：在现场先筛出有效事件，再分链路回传。',
+      en: 'Open Datalogger screens sound and camera triggers on the device, sends alerts across valleys over long-range LoRa, and keeps full recordings for fast close-range pickup. Currently in design.',
+      zh: '在采集点先由端侧 AI 筛出有效的声音与影像，告警经远距无线跨山谷送出，原始数据在近处快速取回。目前处于设计阶段。',
     }}
     photo="od-scene-forest"
     photoAlt="Illustrative image of a forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
@@ -114,8 +114,8 @@ const startLinks = [
   <section id="family" class="bg-band-light py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Open Datalogger at the core, open to a wide device ecosystem through standard interfaces" data-zh="以 Open Datalogger 为核心，通过通用接口接入广阔的设备生态">以 Open Datalogger 为核心，通过通用接口接入广阔的设备生态</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="The base provides standard I2C and USB interfaces, and the S2110 pod adapts RS485 and other research probes; data exports in Darwin Core format and connects to platforms such as EarthRanger. Sensors, cameras and computers from different makers can join; some of them are listed below." data-zh="底座提供 I2C 和 USB 通用接口，S2110 扩展舱可转接 RS485 等科研探头；数据可导出为 Darwin Core 格式，对接 EarthRanger 等平台。不同厂商的传感器、相机和计算设备都可以接入，下面列出其中一部分。">底座提供 I2C 和 USB 通用接口，S2110 扩展舱可转接 RS485 等科研探头；数据可导出为 Darwin Core 格式，对接 EarthRanger 等平台。不同厂商的传感器、相机和计算设备都可以接入，下面列出其中一部分。</p>
+      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Core loggers, modular pods and an open device ecosystem" data-zh="核心底座、模块化扩展舱与开放设备生态">核心底座、模块化扩展舱与开放设备生态</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="The Base and Pro units and the S2110 pod in four configurations form the core hardware; standard interfaces connect relays, loggers, AI cameras, edge computers and research probes." data-zh="基础版、Pro 版和四种配置的 S2110 扩展舱组成核心硬件，通过标准接口接入中继、记录器、AI 相机、边缘计算机和各类科研探头。">基础版、Pro 版和四种配置的 S2110 扩展舱组成核心硬件，通过标准接口接入中继、记录器、AI 相机、边缘计算机和各类科研探头。</p>
       <h3 class="text-sm font-semibold text-muted m-0 mb-2" data-en="Core devices" data-zh="核心设备">核心设备</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
         {odFamily.map(d => (
@@ -152,7 +152,8 @@ const startLinks = [
   <section id="sensing" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="What it records" data-zh="采集维度">采集维度</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-4" data-en="Four types of field data, screened at the source before transmission" data-zh="四类野外数据，在采集现场先筛后传">四类野外数据，在采集现场先筛后传</h2>
+      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Four sensing modalities, screened before transmission" data-zh="四类野外监测，先筛选再回传">四类野外监测，先筛选再回传</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Terrestrial bioacoustics, underwater cetacean acoustics, wildlife camera capture, and weather and water monitoring, with empty triggers and background noise filtered on site so only relevant events are kept." data-zh="覆盖陆地声学、水下鲸豚声学、动物视觉抓拍与气象水质，在现场过滤空拍和背景干扰，只保留有效事件。">覆盖陆地声学、水下鲸豚声学、动物视觉抓拍与气象水质，在现场过滤空拍和背景干扰，只保留有效事件。</p>
       <div class="grid lg:grid-cols-12 gap-6 items-center">
         <ul class="lg:col-span-7 list-none p-0 m-0 grid sm:grid-cols-2 gap-3">
           {SENSING.map(d => (
@@ -183,10 +184,11 @@ const startLinks = [
   <section id="scenes" class="bg-band-sky py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Deployments" data-zh="场景">场景</p>
-      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
-        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0" data-en="Four typical deployment scenes" data-zh="四类典型布设场景">四类典型布设场景</h2>
+      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
+        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0" data-en="Field deployments from forest trails to underwater sites" data-zh="从深山兽道到水下的典型布设">从深山兽道到水下的典型布设</h2>
         <p class="text-sm text-muted m-0" data-en={SCENE_NOTE.en} data-zh={SCENE_NOTE.zh}>{SCENE_NOTE.zh}</p>
       </div>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="How the Base, Pro, S2110 pods and ecosystem devices combine in forest, coastal, wetland and underwater settings." data-zh="基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。">基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。</p>
       <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
         {SCENES.map(sc => (
           <article id={`scene-${sc.id}`}>
@@ -210,7 +212,8 @@ const startLinks = [
   <section id="link" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Transmission and upkeep" data-zh="传输与运维">传输与运维</p>
-      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-5" data-en="Alerts travel far, full data is collected up close" data-zh="告警走远距，原始数据近距收">告警走远距，原始数据近距收</h2>
+      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Long-range alerts, close-range retrieval" data-zh="告警跨山谷送达，原始数据近距快速收走">告警跨山谷送达，原始数据近距快速收走</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Alerts travel over long-range LoRa; full data is collected at close range by hand or drone. Configuration and model updates need no opening of the case, suiting long unattended deployments." data-zh="远距 LoRa 传告警，手持或无人机在近处高速收数；不开盖即可配置和更新模型，适合长期无人值守。">远距 LoRa 传告警，手持或无人机在近处高速收数；不开盖即可配置和更新模型，适合长期无人值守。</p>
       <div class="overflow-x-auto">
         <table class="od-table">
           <thead><tr>
@@ -247,10 +250,11 @@ const startLinks = [
   <!-- Working on now (photos of the hardware in use) / coming next (roadmap) -->
   <section id="progress" class="bg-band-green py-16 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-8">
-        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="What We’re Working On Now — and What’s Next" data-zh="现在在做的，与接下来准备做的">现在在做的，与接下来准备做的</h2>
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-2">
+        <h2 class="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold text-ink leading-tight m-0" data-en="Active work and upcoming milestones" data-zh="正在推进的模块与后续计划">正在推进的模块与后续计划</h2>
         <a href={href('/docs/changelog/')} class="link-go go text-base" data-en="Changelog" data-zh="更新记录">更新记录</a>
       </div>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="The core hardware is in design and not yet prototype-tested; below is what is being built now and what comes next." data-zh="核心硬件处于设计阶段，尚未完成样机实测；这里列出正在开发的部分和后续方向。">核心硬件处于设计阶段，尚未完成样机实测；这里列出正在开发的部分和后续方向。</p>
 
       <h3 class="text-base font-bold text-brand-deep m-0 mb-4" data-en="Working On Now" data-zh="现在在做的">现在在做的</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -340,7 +344,9 @@ const startLinks = [
   <!-- Open-source projects and data standards -->
   <section id="open-source" class="bg-band-light py-8 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <p class="eyebrow m-0 mb-3" data-en="Open source and data standards" data-zh="开源与数据标准">开源与数据标准</p>
+      <p class="eyebrow m-0 mb-2" data-en="Open source and data standards" data-zh="开源与数据标准">开源与数据标准</p>
+      <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 mb-2" data-en="Open hardware and firmware, aligned with research data standards" data-zh="开放硬件与固件，对齐科研数据标准">开放硬件与固件，对齐科研数据标准</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-4" data-en="Hardware and firmware are developed openly on GitHub; data exports as Darwin Core, connects to EarthRanger and SMART, and can be published to GBIF, OBIS and Movebank." data-zh="硬件与固件在 GitHub 开源协作；数据导出为 Darwin Core，可对接 EarthRanger、SMART，可进 GBIF、OBIS、Movebank。">硬件与固件在 GitHub 开源协作；数据导出为 Darwin Core，可对接 EarthRanger、SMART，可进 GBIF、OBIS、Movebank。</p>
       <p class="text-base text-ink leading-relaxed m-0"><span class="font-semibold" data-en="Draws on and connects to:" data-zh="借鉴与对接：">借鉴与对接：</span> {OPEN_PROJECTS.join(' · ')}</p>
       <p class="text-base text-ink leading-relaxed m-0 mt-1.5"><span class="font-semibold" data-en="Data standards and platforms:" data-zh="数据标准与平台：">数据标准与平台：</span> {DATA_TARGETS.join(' · ')}</p>
     </div>
