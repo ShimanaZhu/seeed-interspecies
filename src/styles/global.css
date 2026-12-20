@@ -751,21 +751,32 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .od-media { aspect-ratio: 3 / 1; background: #fff; border-bottom: 1px solid var(--color-line); padding: 0.75rem; overflow: hidden; }
 .od-media picture, .od-media img { display: block; width: 100%; height: 100%; }
 .od-card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 1rem; }
-.od-dl { margin: 0.6rem 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.4rem; }
-.od-dl dt { font-size: 0.75rem; font-weight: 600; color: var(--color-brand-deep); padding-top: 0.15rem; white-space: nowrap; }
-.od-dl dd { margin: 0; font-size: 0.92rem; line-height: 1.45; color: rgba(30, 35, 28, .8); }
 .od-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
 .od-table th { text-align: left; font-size: 0.8rem; font-weight: 600; color: var(--color-muted); padding: 0.6rem 1rem 0.6rem 0; border-bottom: 2px solid var(--color-line); }
 .od-table td { vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); }
-.od-pod-labels { position: relative; height: 2rem; font-size: 0.9rem; font-weight: 600; color: var(--color-ink); }
-.od-pod-labels li { position: absolute; top: 0.2rem; transform: translateX(-50%); white-space: nowrap; }
+/* Sensing cards: rows are shared across a row of cards (subgrid), so titles and the Records / Screening /
+   Hardware blocks line up. Each card crops its pod from od-pod-configs (1600 × 439): --x0 and --cw are the
+   crop's left edge and width in % of the image width; vertically every crop keeps y 30–430 px, so all four
+   pods show at the same scale. */
+.od-sense { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+@media (min-width: 640px) { .od-sense { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .od-sense { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.od-sense-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0.6rem; padding: 0 0 1rem; overflow: hidden; }
+.od-sense-card > :not(.od-pod) { padding: 0 1rem; }
+.od-sense-dl { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0.6rem; margin: 0; }
+.od-sense-dl dt { font-size: 0.75rem; font-weight: 600; color: var(--color-brand-deep); }
+.od-sense-dl dd { margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.45; color: rgba(30, 35, 28, .8); }
+.od-pod { background: #f5f4f0; border-bottom: 1px solid var(--color-line); padding-top: 0.5rem; }
+.od-pod-crop { position: relative; width: auto; height: 8.5rem; aspect-ratio: calc(var(--cw) * 16) / 400; margin: 0 auto; overflow: hidden; --fade: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in; mask-image: var(--fade); mask-composite: intersect; }
+.od-pod-crop img { position: absolute; max-width: none; height: auto; width: calc(10000% / var(--cw)); left: calc(-100% * var(--x0) / var(--cw)); top: -7.5%; }
+.od-pod figcaption { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--color-ink); padding: 0.15rem 1rem 0.45rem; }
 .od-mini { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; align-items: center; background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 0.6rem 0.75rem; }
 .od-mini-img, .od-mini picture img { width: 4rem; height: 4rem; object-fit: contain; display: block; }
 .od-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
 .od-steps li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: 0.6rem; align-items: start; }
 @media (max-width: 1023px) { .od-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 479px) { .od-steps { grid-template-columns: 1fr; gap: 0.75rem; } }
-@media (max-width: 639px) { .od-pod-labels { font-size: 0.75rem; } .od-table { font-size: 0.9rem; } }
+@media (max-width: 639px) { .od-table { font-size: 0.9rem; } }
 
 /* ── News media feed ── */
 .media-row { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 1.75rem; padding: 1.5rem 0; border-bottom: 1px solid var(--color-line); align-items: start; }

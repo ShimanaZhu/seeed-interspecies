@@ -84,38 +84,40 @@ export const FAMILY = [
 
 export const SENSING = [
   {
-    id: 'land-acoustic',
+    id: 'land-acoustic', pod: 'acoustic',
     title: { en: 'Terrestrial acoustics', zh: '陆地声学' },
     what: { en: 'Calls of birds, frogs and bats, including bat ultrasound', zh: '鸟、蛙、蝙蝠的叫声，包括蝙蝠超声' },
     screen: { en: 'The base’s NPU recognises target calls, keeps only valid clips and sends species events', zh: '底座 NPU 识别目标叫声，只存有效片段，只发物种事件' },
   },
   {
-    id: 'hydroacoustic',
+    id: 'hydroacoustic', pod: 'hydro',
     title: { en: 'Underwater acoustics and ultrasound', zh: '水下声学与超声' },
     what: { en: 'Orca and dolphin calls, whistles and echolocation', zh: '虎鲸、海豚的叫声、哨音和回声定位' },
     screen: { en: 'The signal is digitised in a waterproof pod next to the hydrophone; the pod’s WE2 chip recognises cetacean events', zh: '信号在水听器旁的防水舱内数字化，扩展舱的 WE2 芯片识别鲸豚事件' },
   },
   {
-    id: 'vision',
+    id: 'vision', pod: 'vision',
     title: { en: 'Camera capture', zh: '视觉抓拍' },
     what: { en: 'Mammals and poachers, with infrared fill light for night shots', zh: '哺乳动物、盗猎人员，红外补光夜拍' },
     screen: { en: 'Infrared trigger → WE2 recognition → capture, so frames triggered by wind and moving grass are filtered out', zh: '红外感应 → WE2 识别 → 抓拍，过滤风吹草动造成的空拍' },
     hw: { en: 'S2110 vision configuration with the Pro; the Grove Vision AI V2 camera module also works; reCamera is an option where mains power is available', zh: '野外用 S2110 视觉配置 + Pro 版，也可用 Grove Vision AI V2 摄像头模块；有市电时可选 reCamera' },
   },
   {
-    id: 'weather-water',
+    id: 'weather-water', pod: 'power',
     title: { en: 'Weather and water quality', zh: '气象与水质' },
     what: { en: 'Weather, soil and water quality (dissolved oxygen, pH, salinity) on a schedule', zh: '气象、土壤、水质（溶解氧、pH、盐度），定时采集' },
     screen: { en: 'No AI needed; readings are reported directly', zh: '无需 AI，直接上报' },
   },
 ];
 
-// x: horizontal centre of each pod on the od-pod-configs image, in % of its width (from the image metadata).
+// crop: left and right edges of each pod on the od-pod-configs image (1600 × 439), in % of its width; each
+// sensing card shows its pod by cropping this one image. Weather and water quality use the power
+// configuration: water-quality probes reach the Base through it (see the cold-forest scene below).
 export const POD_CONFIGS = [
-  { en: 'Power', zh: '电源配置', x: 17.0 },
-  { en: 'Vision', zh: '视觉配置', x: 39.0 },
-  { en: 'Acoustic', zh: '声学配置', x: 60.0 },
-  { en: 'Hydroacoustic', zh: '水声配置', x: 87.0 },
+  { id: 'power', en: 'Power', zh: '电源配置', crop: [1.25, 25] },
+  { id: 'vision', en: 'Vision', zh: '视觉配置', crop: [25, 48.75] },
+  { id: 'acoustic', en: 'Acoustic', zh: '声学配置', crop: [48.75, 75.3] },
+  { id: 'hydro', en: 'Hydroacoustic', zh: '水声配置', crop: [75.3, 98.8] },
 ];
 
 // Marker positions on the 2400 × 1350 scene images, as percentages. (x, y) is the anchor on the device or
