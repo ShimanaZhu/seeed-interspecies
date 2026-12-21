@@ -3,7 +3,7 @@ import { THEMES, themeForScene } from '../data/themes.js';
 import { validScene, validateContribution, contentFields } from './contributions.js';
 
 // The mirror and all public handoffs use the same repository. No credentials in the site.
-export const FORUM_REPO = 'ShimanaZhu/seeed-interspecies';
+export const FORUM_REPO = 'rebeccah321/seeed-interspecies';
 export const FORUM_URL = `https://github.com/${FORUM_REPO}/discussions`;
 export const SYNC_LIMITS = { discussions: 100, comments: 10, replies: 5 };
 const categories = { help:'q-a', field:'general', event:'general', build:'show-and-tell', scene:'ideas', blog:'show-and-tell' };

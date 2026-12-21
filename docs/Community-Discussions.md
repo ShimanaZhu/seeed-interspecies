@@ -4,7 +4,7 @@
 
 ## 讨论来源
 
-当前使用 [ShimanaZhu/seeed-interspecies Discussions](https://github.com/ShimanaZhu/seeed-interspecies/discussions)。站点由 GitHub Pages 静态托管，浏览器无需 GitHub 令牌。站内展示的是快照。完整历史和最新回复以 GitHub 为准。
+当前使用 [rebeccah321/seeed-interspecies Discussions](https://github.com/rebeccah321/seeed-interspecies/discussions)，需由仓库管理员在 Settings → General → Features 勾选 Discussions。未开启时站点仍可构建，社区页显示空快照，发帖入口跳转到 GitHub 会得到 404。站点由 GitHub Pages 静态托管，浏览器无需 GitHub 令牌。站内展示的是快照。完整历史和最新回复以 GitHub 为准。
 
 - 普通帖子按分区打开 General、Q&A 或 Show and tell。新场景使用 Ideas，试用作品使用 Show and tell。
 - 编辑器在开头放入 `<!-- odl:v2:类型:主题:场景 -->`，长文另含按字段排列的 Markdown 小标题。粘贴内容时请保留标记。未关联具体场景时，最后一段留空。
@@ -33,4 +33,4 @@ node scripts/sync-discussions.mjs \
 
 ## 切换至上游仓库
 
-上游管理员开启 Discussions 后，先核对 General、Q&A、Ideas、Show and tell 的分类路径。切换前核对讨论归属、旧链接和场景 ID 的对应关系。改动 `src/lib/forum.js` 的 `FORUM_REPO`，重新生成快照并验证发帖入口、原帖链接、主题页、关注列表和创作者榜。改仓库地址不会自动移动已发布的帖子。
+`FORUM_REPO` 已从 `ShimanaZhu/seeed-interspecies` 切换为上游 `rebeccah321/seeed-interspecies`。切换时原仓库没有讨论，快照为空，无帖子需要迁移。开启 Discussions 时 GitHub 默认创建的 General、Q&A、Ideas、Show and tell 分类即可使用，无需新建。开启后验证发帖入口、原帖链接、主题页、关注列表和创作者榜。今后再改仓库地址时需同步重新生成快照，改仓库地址不会自动移动已发布的帖子。
