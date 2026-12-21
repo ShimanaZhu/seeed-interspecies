@@ -85,6 +85,9 @@ body {
 }
 /* Components with their own shadow keep the white halo while focused */
 .btn:focus-visible, .domain-tile:focus-visible { box-shadow: 0 0 0 6px var(--focus-halo); }
+/* Text links: the ring is for keyboard users only. Some mobile browsers match :focus-visible after a tap, so
+   BaseLayout also marks pointer input (html[data-pointer]) and the ring stays off until a key is pressed. */
+.link-go:focus:not(:focus-visible), html[data-pointer] .link-go:focus { outline: none; box-shadow: none; }
 .skip-link {
   position: absolute; left: .75rem; top: -5rem; z-index: 100;
   transition: top var(--dur-1) var(--ease);

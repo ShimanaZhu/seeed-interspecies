@@ -77,6 +77,11 @@ const {
   )}
   {joinBand && joinBand !== 'none' && <JoinBand variant={joinBand === 'full' ? 'full' : 'compact'} />}
   <Footer />
+  <script is:inline>
+    // Focus ring modality for text links (see .link-go in global.css): pointer input hides it, any key restores it.
+    addEventListener('pointerdown', () => { document.documentElement.dataset.pointer = ''; }, true);
+    addEventListener('keydown', () => { delete document.documentElement.dataset.pointer; }, true);
+  </script>
   <script>
     import '../i18n/i18n.js';
   </script>
