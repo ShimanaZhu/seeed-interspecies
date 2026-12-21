@@ -33,7 +33,7 @@ function restore() {
   const requested = moveCalendarDate(params.get('date'));
   const now = localDate();
   const event = sessionByHash();
-  const nearest = closest(rows, now);
+  const nearest = rows.find(row => !row.dataset.recap && row.dataset.end >= now);
   view = views.find(b => b.dataset.view === params.get('view'))?.dataset.view || 'month';
   date = now;
   selected = false;

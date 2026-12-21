@@ -12,12 +12,11 @@ function render() {
   }
   const byTopic = card => state.topic === 'all' || card.dataset.topics.split(' ').includes(state.topic);
   for (const card of items) {
-    card.hidden = !byTopic(card) || (state.type !== 'all' && card.dataset.format !== state.type);
+    card.hidden = !byTopic(card) || (state.type !== 'all' && !card.dataset.format.split(' ').includes(state.type));
   }
   const n = items.filter(item => !item.hidden).length;
   get('[data-count]').textContent = english() ? n + (n === 1 ? ' resource' : ' resources') : '共 ' + n + ' 条资料';
   get('#news-empty').hidden = n > 0;
-  get('[data-forest-note]').hidden = state.topic !== 'forest' || !n;
   get('[data-clear-archive]').hidden = state.topic === 'all' && state.type === 'all';
   const today = new Intl.DateTimeFormat('sv-SE').format(new Date());
   const past = [...archive.querySelectorAll('[data-past-end]')];

@@ -1,4 +1,4 @@
-import { TECHSMITH_KEYNOTE, OUR_VIDEOS, INTERVIEWS, EVENT_RECAPS } from './content.js';
+import { TECHSMITH_KEYNOTE, MAKER_FAIRE_SHENZHEN, OUR_VIDEOS, INTERVIEWS, EVENT_RECAPS } from './content.js';
 import { PROJECT_BY_ID } from './projects.js';
 import { EVENT_TYPES, SESSIONS } from './event-guide.js';
 import { videoSource } from '../lib/media.js';
@@ -6,7 +6,7 @@ import { videoSource } from '../lib/media.js';
 export const ARCHIVE_TOPICS = [
   { id: 'all', zh: '全部主题', en: 'All topics' },
   ...EVENT_TYPES,
-  { id: 'makerfaire', zh: '创客节', en: 'Maker Faire' },
+  { id: 'forest', zh: '森林监测', en: 'Forest monitoring' },
 ];
 
 export const ARCHIVE_FORMATS = [
@@ -23,10 +23,12 @@ const projectTopics = {
   buzzcam: ['forest', 'forum'], bhutan: ['forest', 'forum'],
   tnc: ['workshop'], collarid: ['forum'], 'mothbox-panama': ['forest','forum'],
 };
+// One archive card links to both the talk and its event page.
 const keynote = {
   ...TECHSMITH_KEYNOTE, id: 'keynote', kind: 'recording', topics: ['makerfaire'],
   imgKey: TECHSMITH_KEYNOTE.posterImgKey, source: videoSource(TECHSMITH_KEYNOTE),
   meta: TECHSMITH_KEYNOTE.eventLabel, metaZh: TECHSMITH_KEYNOTE.eventLabelZh,
+  recapPath: '/news/recaps/' + MAKER_FAIRE_SHENZHEN.id + '/',
 };
 
 const tutorials = OUR_VIDEOS.filter(v => v.id.startsWith('vid-mission-pack-')).map(v => ({
@@ -52,7 +54,7 @@ const interviews = [...INTERVIEWS].sort((a,b) => b.date.localeCompare(a.date)).m
   meta: iv.date, metaZh: iv.date,
 }));
 
-const recaps = EVENT_RECAPS.map(ev => ({
+const recaps = EVENT_RECAPS.filter(ev => ev.id !== MAKER_FAIRE_SHENZHEN.id).map(ev => ({
   ...ev, kind: 'recap', topics: [SESSIONS.find(s => s.id === ev.id).type],
   imgKey: ev.photos[1]?.imgKey || ev.photos[0].imgKey, path: '/news/recaps/' + ev.id + '/',
   meta: ev.date, metaZh: ev.date,

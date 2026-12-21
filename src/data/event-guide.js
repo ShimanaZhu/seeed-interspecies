@@ -1,24 +1,16 @@
 // The calendar and banners share the same dates, modes and IDs as registration.
-import { UPCOMING_EVENTS, EVENT_RECAPS, TECHSMITH_KEYNOTE } from './content.js';
+import { UPCOMING_EVENTS, EVENT_RECAPS, TECHSMITH_KEYNOTE, MAKER_FAIRE_SHENZHEN } from './content.js';
 import { videoSource } from '../lib/media.js';
 
 export const EVENT_TYPES = [
   { id: 'workshop', zh: '田野工作坊', en: 'Field workshop' },
   { id: 'forum', zh: '国际论坛', en: 'Global forum' },
-  { id: 'forest', zh: '森林黑客松', en: 'Forest hackathon' },
+  { id: 'makerfaire', zh: '创客节', en: 'Maker Faire' },
 ];
 
 const guide = {
-  'forest-hackathon-2027': {
-    type: 'forest',
-    zh: '48 小时森林黑客松', en: '48-hour forest hackathon',
-  },
-  'fab26-interspecies-track': {
-    type: 'forum', cover: 'od-scene-forest',
-    zh: '全球 Fab Lab 开源硬件论坛', en: 'Global Fab Lab hardware forum',
-    placeZh: '全球线上', place: 'Online worldwide',
-    lineZh: '跟 10 家 Fab Lab 一起拆解 Mothbox，看看怎样在当地搭建昆虫观测站。',
-    line: 'Join ten Fab Labs to explore Mothbox and build a local insect monitoring station.',
+  [MAKER_FAIRE_SHENZHEN.id]: {
+    type: 'makerfaire', mode: 'offline', zh: '深圳创客节', en: 'Maker Faire Shenzhen',
   },
   'field-workshop-shenzhen-2026': {
     type: 'workshop', zh: '湿地部署工作坊', en: 'Wetland workshop',
@@ -42,19 +34,15 @@ export const SESSIONS = [
 export const HIGHLIGHTS = [
   {
     id: 'keynote', cover: TECHSMITH_KEYNOTE.posterImgKey,
-    series: TECHSMITH_KEYNOTE.eventLabel, seriesZh: TECHSMITH_KEYNOTE.eventLabelZh,
+    series: MAKER_FAIRE_SHENZHEN.date, seriesZh: MAKER_FAIRE_SHENZHEN.dateZh,
     zh: TECHSMITH_KEYNOTE.badgeZh, en: TECHSMITH_KEYNOTE.badge,
     labelZh: '现场录播', label: 'Recording',
     lineZh: TECHSMITH_KEYNOTE.summaryZh, line: TECHSMITH_KEYNOTE.summary,
     period: TECHSMITH_KEYNOTE.speaker, periodZh: TECHSMITH_KEYNOTE.speakerZh,
-    placeZh: '中国深圳', place: 'Shenzhen, China',
+    placeZh: MAKER_FAIRE_SHENZHEN.locationZh, place: MAKER_FAIRE_SHENZHEN.location,
     recording: videoSource(TECHSMITH_KEYNOTE), path: TECHSMITH_KEYNOTE.watchUrl,
     action: 'Watch the talk', actionZh: '观看完整演讲',
   },
-  ...SESSIONS.filter(session => session.cover).reverse().map(session => ({
-    ...session, path: '#' + session.id, labelZh: session.modeLabelZh, label: session.modeLabel,
-    period: session.date, periodZh: session.dateZh, action: 'Event details', actionZh: '查看活动',
-  })),
   {
     id: 'bird-workshop', cover: 'case-tnc', path: '/docs/workshop/',
     zh: '从窗边开始观鸟', en: 'Count birds from your window',

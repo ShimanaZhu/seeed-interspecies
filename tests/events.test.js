@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import { calendarCells, calendarRange, shiftPeriod, matchesPeriod, matchesMode } from '../src/lib/calendar.js';
 import { EVENT_TYPES, SESSIONS, HIGHLIGHTS } from '../src/data/event-guide.js';
 import { ARCHIVE_ITEMS, ARCHIVE_FORMATS, ARCHIVE_TOPICS, FIELD_CLIPS } from '../src/data/event-archive.js';
-import { OUR_VIDEOS } from '../src/data/content.js';
+import { OUR_VIDEOS, TECHSMITH_KEYNOTE, MAKER_FAIRE_SHENZHEN } from '../src/data/content.js';
+import { COMMUNITY_EVENTS } from '../src/data/community-events.js';
+import { JOIN_REQUESTS } from '../src/data/join.js';
+import { selectHomeNews } from '../src/data/home-news.js';
+import { videoSource } from '../src/lib/media.js';
 
 test('month grid starts on Monday and includes complete weeks across leap months and year boundaries', () => {
   const january = calendarCells('2027-01-14', 'month');
@@ -44,8 +48,12 @@ test('all featured events and calendar filters resolve to existing, categorized 
     assert.ok(event.start <= event.end);
     assert.ok(['online','offline','hybrid'].includes(event.mode));
   }
-  for (const banner of HIGHLIGHTS.filter(b => b.path.startsWith('#'))) {
-    assert.ok(SESSIONS.some(event => banner.path === '#' + event.id && banner.start === event.start));
+  for (const banner of HIGHLIGHTS) {
+    if (banner.path.startsWith('#')) {
+      assert.ok(SESSIONS.some(event => banner.path === '#' + event.id && banner.start === event.start));
+    } else {
+      assert.ok(banner.recording || banner.path.startsWith('/'), banner.id);
+    }
   }
 });
 
@@ -65,4 +73,40 @@ test('recordings, video tutorials and projects have distinct actions and discove
   const forest = ARCHIVE_ITEMS.filter(i => i.topics.includes('forest'));
   assert.ok(forest.some(i => i.kind === 'video' && i.source));
   assert.ok(forest.some(i => i.kind === 'project'));
+});
+
+test('homepage keeps playable videos and the BuzzCam interview with distinct covers', () => {
+  const lead = TECHSMITH_KEYNOTE.posterImgKey;
+  const rows = selectHomeNews(lead);
+  assert.equal(rows.length, 3);
+  assert.equal(new Set([lead, ...rows.map(row => row.thumb)]).size, 4);
+  assert.ok(rows.some(row => row.id === 'mit-buzzcam-patagonia'));
+  for (const row of rows.filter(row => row.kind === 'video')) {
+    assert.ok(videoSource(OUR_VIDEOS.find(video => video.id === row.id)), row.id);
+  }
+});
+
+test('both calendars show both days of Maker Faire Shenzhen as a recorded event', () => {
+  const { id } = MAKER_FAIRE_SHENZHEN;
+  for (const entries of [SESSIONS, COMMUNITY_EVENTS]) {
+    const event = entries.find(entry => entry.id === id);
+    assert.ok(event.recap);
+    assert.equal(event.start, '2026-12-13');
+    assert.equal(event.end, '2026-12-14');
+  }
+  const cards = ARCHIVE_ITEMS.filter(item => item.topics.includes('makerfaire'));
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].recapPath, '/news/recaps/' + id + '/');
+  assert.ok(cards[0].source);
+  assert.equal(videoSource(MAKER_FAIRE_SHENZHEN).src, HIGHLIGHTS[0].recording.src);
+  assert.doesNotMatch([TECHSMITH_KEYNOTE.title, TECHSMITH_KEYNOTE.titleZh, HIGHLIGHTS[0].en, HIGHLIGHTS[0].zh].join(' '), /techsmith/i);
+});
+
+test('removed events stay out of the banners, calendars, archive and registration form', () => {
+  const options = JOIN_REQUESTS.event.fields.find(field => field.param === 'event').options;
+  for (const list of [HIGHLIGHTS, SESSIONS, COMMUNITY_EVENTS, ARCHIVE_ITEMS, options]) {
+    assert.ok(!list.some(item => ['fab26-interspecies-track', 'forest-hackathon-2027'].includes(item.id)));
+  }
+  assert.ok(!options.some(item => item.id === MAKER_FAIRE_SHENZHEN.id));
+  assert.ok(options.some(item => item.id === 'field-workshop-shenzhen-2026'));
 });

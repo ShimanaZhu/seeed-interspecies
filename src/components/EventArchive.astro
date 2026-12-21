@@ -30,7 +30,6 @@ const groups = [
     </div>
     <div class="flex items-baseline flex-wrap gap-x-4 gap-y-2 my-6 text-sm text-muted">
       <p aria-live="polite" data-count></p>
-      <p data-forest-note hidden data-zh="以下是与森林黑客松相关的参考资料。" data-en="These resources relate to the forest hackathon.">以下是与森林黑客松相关的参考资料。</p>
       <button type="button" data-clear-archive hidden class="link-go cursor-pointer" data-zh="清除筛选" data-en="Clear filters">清除筛选</button>
     </div>
     <div id="news-empty" hidden class="pb-8">
@@ -41,7 +40,7 @@ const groups = [
       {ARCHIVE_ITEMS.map(item => {
         const kind = format(item.kind);
         return (
-          <article id={item.id} class="hover-card card-link" data-archive-item data-format={item.kind} data-topics={item.topics.join(' ')}>
+          <article id={item.id} class="hover-card card-link" data-archive-item data-format={item.recapPath ? item.kind + ' recap' : item.kind} data-topics={item.topics.join(' ')}>
             <div class="media-zoom relative rounded-2xl aspect-video w-full">
               <Picture src={ASSETS[item.imgKey]} alt="" widths={[360,640,840]} sizes="(min-width: 1280px) 395px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" formats={['webp']} quality={78} loading="lazy" class="w-full h-full object-cover" />
               {item.source && (
@@ -73,6 +72,9 @@ const groups = [
             ) : item.path && !['recording','video'].includes(item.kind) ? (
               <a href={base + item.path} class="stretch link-go go inline-block mt-3 text-sm" aria-describedby={'title-' + item.id} data-zh={kind.actionZh} data-en={kind.action}>{kind.actionZh}</a>
             ) : <p class="mt-2 text-sm" data-zh="视频即将上线" data-en="Video coming soon">视频即将上线</p>}
+            {item.recapPath && (
+              <a class="link-go go inline-block mt-3 ml-4 text-sm" href={base + item.recapPath} aria-describedby={'title-' + item.id} data-zh="查看活动回顾" data-en="Read recap">查看活动回顾</a>
+            )}
           </article>
         );
       })}
