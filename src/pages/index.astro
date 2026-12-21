@@ -18,30 +18,18 @@ import { ASSETS } from '../data/images.js';
 import { ORGANIZATIONS } from '../data/organizations.js';
 import { DEMO_IDEAS } from '../data/hardware.js';
 import { WHY_NOW } from '../data/story.js';
-import { TECHSMITH_KEYNOTE, INTERVIEWS, EVENT_RECAPS, OUR_VIDEOS } from '../data/content.js';
+import { TECHSMITH_KEYNOTE, INTERVIEWS } from '../data/content.js';
 import { videoSource } from '../lib/media.js';
-import { COUNTS, RUNNING_PROJECTS, NEWS_FEED, NEWS_KINDS } from '../data/derived.js';
+import { selectHomeNews } from '../data/home-news.js';
+import { COUNTS, RUNNING_PROJECTS, NEWS_KINDS } from '../data/derived.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
 const partners = ORGANIZATIONS.filter(o => o.isPartner);
-// Community coverage leads with the playable MakerFaire TechSmith guest video (Danilo),
-// paired with 3 distinct news/interview/recap rows on the right (no duplicate thumbnails).
 const keynoteSource = videoSource(TECHSMITH_KEYNOTE);
 const leadInterview = [...INTERVIEWS].sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-const usedImgs = new Set([TECHSMITH_KEYNOTE.posterImgKey]);
-const recapById = Object.fromEntries(EVENT_RECAPS.map(r => [r.id, r]));
-const moreNews = [];
-for (const item of NEWS_FEED) {
-  if (moreNews.length === 3) break;
-  const candidates = item.kind === 'recap' ? recapById[item.id].photos.map(ph => ph.imgKey) : [item.imgKey];
-  const img = candidates.find(k => k && !usedImgs.has(k));
-  if (!img) continue;
-  usedImgs.add(img);
-  const soon = item.kind === 'video' && !videoSource(OUR_VIDEOS.find(v => v.id === item.id));
-  moreNews.push({ ...item, thumb: img, soon });
-}
+const moreNews = selectHomeNews(keynoteSource ? TECHSMITH_KEYNOTE.posterImgKey : leadInterview.coverImgKey);
 ---
 
 <BaseLayout
@@ -258,9 +246,7 @@ for (const item of NEWS_FEED) {
                   href={href(item.path)}
                   imgKey={item.thumb}
                   alt={item.title}
-                  kicker={item.soon
-                    ? { en: `${NEWS_KINDS[item.kind].en} · ${item.date} · Video coming soon`, zh: `${NEWS_KINDS[item.kind].zh} · ${item.date} · 视频即将上线` }
-                    : { en: `${NEWS_KINDS[item.kind].en} · ${item.date}`, zh: `${NEWS_KINDS[item.kind].zh} · ${item.date}` }}
+                  kicker={{ en: `${NEWS_KINDS[item.kind].en} · ${item.date}`, zh: `${NEWS_KINDS[item.kind].zh} · ${item.date}` }}
                   title={{ en: item.title, zh: item.titleZh }}
                 />
               ))}

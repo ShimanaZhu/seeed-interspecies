@@ -30,7 +30,7 @@ export const COMMUNITY_EVENTS = [
   },
   ...EVENT_RECAPS.map(recap => ({
     id: recap.id, topic: 'events', path: `/news/recaps/${recap.id}/`,
-    start: recap.date, end: recap.date, recap: true,
+    start: recap.date.slice(0, 10), end: recap.date.slice(-10), recap: true,
     title: recap.title, titleZh: recap.titleZh, imgKey: recap.photos[0].imgKey,
     category: 'Event recap', categoryZh: '活动回顾',
     detail: recap.location, detailZh: recap.locationZh,
