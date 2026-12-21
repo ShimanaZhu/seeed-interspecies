@@ -41,7 +41,7 @@ const groups = [
                 <p class="leading-relaxed mt-2 text-ink/80 max-w-2xl" data-en={item.body} data-zh={item.bodyZh}>{item.bodyZh}</p>
                 {p ? (
                   <div class="mt-5 space-y-2 text-sm">
-                    <a href={`${base}/hardware/sensors/?type=${config.types[0]}#combinations`} class="link" data-en={config.kit} data-zh={config.kitZh}>{config.kitZh}</a>
+                    <a href={`${base}/hardware/sensors/?type=${config.types[0]}#verified`} class="link" data-en={config.kit} data-zh={config.kitZh}>{config.kitZh}</a>
                     <div class="flex flex-wrap gap-x-6 gap-y-3 mt-3">
                       <a href={`${base}/projects/${p.id}/`} class="link-go go" data-en="Research project" data-zh="研究项目">研究项目</a>
                       {sources.map(source => (
