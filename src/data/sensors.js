@@ -67,8 +67,8 @@ export const SENSOR_CONFIGS = [
 // Sensor library interfaces. The S2110 line follows the Seeed product page
 // (seeedstudio.com/SenseCAP-XIAO-LoRaWAN-Controller-p-5474.html: "has one Grove and one RS485 connector").
 export const SENSOR_INTERFACES = [
-  { port: { en: 'Base · waterproof USB-C', zh: '底座 · 防水 USB-C' }, use: { en: 'USB devices such as USB microphones and cameras', zh: '接 USB 设备，如 USB 麦克风、USB 相机' } },
-  { port: { en: 'Base · I2C', zh: '底座 · I2C' }, use: { en: 'I2C sensors', zh: '接 I2C 传感器' } },
+  // The base USB-C is a debug port, sealed with a waterproof plug in the field; data goes out over 4G.
+  { port: { en: 'Base · I2C', zh: '底座 · I2C' }, use: { en: 'I2C sensors and expansion boards, with an interrupt line and power on the same connector. The USB-C port is for debugging and maintenance only and stays sealed in the field.', zh: '接 I2C 传感器和扩展板，同一接口提供中断线和供电。USB-C 仅用于调试和维护，野外使用时用防水塞封住。' } },
   { port: { en: 'S2110 pod', zh: 'S2110 扩展舱' }, use: { en: 'RS485 probes and 12 V supply, for weather stations and water-quality probes; it also has one Grove connector', zh: 'RS485 探头和 12 V 供电，用于气象站、水质探头；另有 1 个 Grove 接口' } },
 ];
 

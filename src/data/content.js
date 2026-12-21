@@ -1,7 +1,7 @@
 /**
  * 内容名单 (Content Registry)
  * Unified source for:
- * 0. TECHSMITH_KEYNOTE — Featured MakerFaire offline guest keynote ("TechSmith"), shown on Home & Events
+ * 0. TECHSMITH_KEYNOTE — Maker Faire Shenzhen guest talk, shown on Home & Events
  * 1. UPCOMING_EVENTS   — Ongoing / upcoming forums, workshops, field events
  * 2. INTERVIEWS        — Partner interviews (blog), each combining article + landscape video + vertical short video
  * 3. OUR_VIDEOS        — Self-produced product / field / event videos (marked landscape or vertical)
@@ -10,16 +10,16 @@
 
 export const TECHSMITH_KEYNOTE = {
   id: 'makerfaire-techsmith-keynote',
-  badge: 'MakerFaire Guest Talk · TechSmith',
-  badgeZh: 'MakerFaire 创客节嘉宾 · TechSmith',
-  speaker: 'Danilo (TechSmith)',
-  speakerZh: 'Danilo（TechSmith）',
-  eventLabel: 'MakerFaire Stage · TechSmith Guest Danilo',
-  eventLabelZh: 'MakerFaire 创客节 · TechSmith 嘉宾 Danilo',
-  title: 'Danilo (TechSmith) at MakerFaire: Talking Interspecies',
-  titleZh: 'TechSmith 嘉宾 Danilo 在创客节聊 Interspecies',
-  summary: 'Recorded at MakerFaire — TechSmith guest speaker Danilo talks about Interspecies, sharing how open field hardware and edge AI help us sense real life beyond the screen.',
-  summaryZh: 'TechSmith 嘉宾 Danilo 受邀来到 MakerFaire 创客节现场聊 Interspecies 话题——分享开源野外硬件与端侧 AI 如何走出屏幕，真正服务于现实世界的动物研究与生态保护。',
+  badge: 'Maker Faire Shenzhen talk',
+  badgeZh: 'Maker Faire Shenzhen 演讲',
+  speaker: 'Danilo Olivaz',
+  speakerZh: 'Danilo Olivaz',
+  eventLabel: 'Maker Faire Shenzhen',
+  eventLabelZh: 'Maker Faire Shenzhen',
+  title: 'What is Interspecies? A talk by Danilo Olivaz',
+  titleZh: 'Danilo Olivaz 谈跨物种沟通',
+  summary: 'How do different species communicate? Danilo Olivaz explores how bioacoustic design helps us listen to the natural world.',
+  summaryZh: '不同物种如何交流？Danilo Olivaz 从生物声学设计出发，分享如何用技术聆听自然。',
   duration: 'Full Talk · 16:9',
   durationZh: '现场完整视频 · 横屏 16:9',
   // Drop your MP4 into public/videos/techsmith-makerfaire.mp4 (works automatically with zero code edits!)
@@ -27,7 +27,8 @@ export const TECHSMITH_KEYNOTE = {
   // Hosted YouTube iframe embed URL:
   embedUrl: 'https://www.youtube.com/embed/u7w2LGbjAVI?rel=0',
   watchUrl: 'https://youtu.be/u7w2LGbjAVI',
-  posterImgKey: 'honeyguide-hero',
+  // Original cover from the talk linked below (YouTube u7w2LGbjAVI).
+  posterImgKey: 'maker-faire-danilo',
 };
 
 export const UPCOMING_EVENTS = [
@@ -49,44 +50,6 @@ export const UPCOMING_EVENTS = [
     summary: 'Hands-on 3-day build sprint: wire a SenseCAP + reCamera node, configure LoRa/4G telemetry, deploy at the wetland edge, and inspect live ecological streams together with conservation researchers.',
     summaryZh: '三天沉浸式实操工作坊：从开箱接线 SenseCAP 与 reCamera、配置 LoRa/4G 无线回传，到湿地边缘实地布设，与一线生态保护研究者共同验证连续数据回传。',
     registerUrl: 'mailto:sustainability@seeed.cc?subject=Register%3A%20Open%20Datalogger%20Field%20Workshop',
-  },
-  {
-    id: 'fab26-interspecies-track',
-    featured: false,
-    category: 'Global Forum',
-    categoryZh: '国际论坛',
-    title: 'Interspecies Hardware Track — Fab Lab Replication Call',
-    titleZh: '跨物种开源硬件专题论坛 — 全球 Fab Lab 复制计划启动',
-    date: '2027-01-14',
-    dateZh: '2027年1月14日',
-    location: 'Online Global Session (Boston / Shenzhen / Panama)',
-    locationZh: '全球线上同步（波士顿 / 深圳 / 巴拿马）',
-    mode: 'online',
-    modeLabel: 'Online',
-    modeLabelZh: '线上',
-    imgKey: 'case-mothbox-panama',
-    summary: 'Connecting 10 regional Fab Labs to replicate Mothbox and Open Datalogger kits for local biodiversity monitoring.',
-    summaryZh: '连接全球 10 个区域 Fab Lab，现场拆解 Mothbox 与 Open Datalogger 复制包（BOM + 固件 + 外壳 CAD），启动本地化复制部署。',
-    registerUrl: 'mailto:sustainability@seeed.cc?subject=Register%3A%20Fab%20Lab%20Replication%20Call',
-  },
-  {
-    id: 'forest-hackathon-2027',
-    featured: false,
-    category: 'Field Hackathon',
-    categoryZh: '森林黑客松',
-    title: '48-Hour Acoustic & Edge-AI Rainforest Hackathon',
-    titleZh: '48 小时热带雨林声学与边缘 AI 黑客松',
-    date: '2027-02-22 — 2027-02-24',
-    dateZh: '2027年2月22日 – 2月24日',
-    location: 'Panama City & Soberanía Field Station',
-    locationZh: '巴拿马城 & 索韦拉尼亚野外站（线下）',
-    mode: 'offline',
-    modeLabel: 'In-Person',
-    modeLabelZh: '线下',
-    imgKey: 'case-buzzcam',
-    summary: 'Build real-time species detectors and keyframe alert nodes in 48 hours alongside field biologists and Dina Lab.',
-    summaryZh: '与田野生物学家和 Dina Lab 并肩作战 48 小时，基于 Open Datalogger 脚手架打造实时物种识别与关键帧告警节点。',
-    registerUrl: 'mailto:sustainability@seeed.cc?subject=Register%3A%20Rainforest%20Hackathon',
   },
 ];
 
@@ -367,7 +330,28 @@ export const OUR_VIDEOS = [
   },
 ];
 
+// Event days per shenzhenmakerfaire.com (Dec 12–13, 2026). The recording has no separate talk date.
+export const MAKER_FAIRE_SHENZHEN = {
+  id: 'maker-faire-shenzhen-2026',
+  date: '2026-12-12 — 2026-12-13',
+  dateZh: '2026年12月12日 – 12月13日',
+  location: 'Shenzhen, China',
+  locationZh: '中国深圳',
+  title: TECHSMITH_KEYNOTE.eventLabel,
+  titleZh: TECHSMITH_KEYNOTE.eventLabelZh,
+  summary: 'How can open hardware help us listen to other species? Watch Danilo Olivaz’s Maker Faire Shenzhen talk on bioacoustic design.',
+  summaryZh: '怎样用开源硬件聆听其他物种？回看 Danilo Olivaz 在 Maker Faire Shenzhen 分享的生物声学设计思路。',
+  photos: [
+    { imgKey: TECHSMITH_KEYNOTE.posterImgKey, caption: 'Danilo Olivaz at Maker Faire Shenzhen', captionZh: 'Danilo Olivaz 在 Maker Faire Shenzhen 演讲' },
+  ],
+  videoTitle: TECHSMITH_KEYNOTE.title,
+  videoTitleZh: TECHSMITH_KEYNOTE.titleZh,
+  embedUrl: TECHSMITH_KEYNOTE.embedUrl,
+  videoPath: TECHSMITH_KEYNOTE.videoPath,
+};
+
 export const EVENT_RECAPS = [
+  MAKER_FAIRE_SHENZHEN,
   {
     id: 'recap-deep-bay-deployment',
     date: '2026-09-01',

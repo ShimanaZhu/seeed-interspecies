@@ -38,7 +38,7 @@ const filters = [{ id: 'all', en: 'All', zh: '全部' }, ...SENSOR_TYPES.filter(
   <section id="interfaces" class="bg-band-white py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <h2 class="t-h2 m-0" data-en="Interfaces" data-zh="接口">接口</h2>
-      <ul class="list-none p-0 m-0 mt-6 grid sm:grid-cols-3 gap-3">
+      <ul class="list-none p-0 m-0 mt-6 grid sm:grid-cols-2 gap-3">
         {SENSOR_INTERFACES.map(i => (
           <li class="od-card">
             <h3 class="t-card text-ink m-0" data-en={i.port.en} data-zh={i.port.zh}>{i.port.zh}</h3>
