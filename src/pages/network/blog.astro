@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import CommunityLayout from '../../layouts/CommunityLayout.astro';
 import BlogArticle from '../../components/community/BlogArticle.astro';
+import FieldNotesShelf from '../../components/FieldNotesShelf.astro';
 import { THEMES } from '../../data/themes.js';
 import { FORUM_URL } from '../../lib/forum.js';
 import { ASSETS } from '../../data/images.js';
@@ -32,6 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   </div>
   <div id="blog-list" class="grid gap-4"></div>
   <div id="blog-detail" class="max-w-3xl mx-auto" hidden><BlogArticle /></div>
+  <div id="editorial-reading" class="mt-10"><FieldNotesShelf /></div>
 
   {THEMES.map(theme => (
     <template data-cover={theme.id}>
@@ -68,6 +70,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   const template = document.querySelector<HTMLTemplateElement>('#blog-card')!;
   document.getElementById('theme-filter')!.hidden = !!id;
   document.getElementById('back-blog')!.hidden = !id;
+  document.getElementById('editorial-reading')!.hidden = !!id;
   if (THEMES.some(t => t.id === params.get('theme'))) filter.value = params.get('theme')!;
   let published = [];
   let failure;

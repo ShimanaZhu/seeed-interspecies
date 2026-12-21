@@ -1,0 +1,116 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { FIELD_NOTES, NOTE_KINDS, NOTE_TOPICS, READING } from '../../data/field-notes.js';
+import { ASSETS } from '../../data/images.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
+---
+<BaseLayout title="野外观测手记 | Open Datalogger" activeNav="applications" contentGroup="applications"
+  description="Field notes and hands-on workshops adapted from Seeed Studio reports on wildlife, water and environmental sensing."
+  next={{ href: base + '/network/topics/', zh: '和社区一起做一次观测', en: 'Join a community observation', cta: 'notes_topics' }}>
+  <PageHeader variant="detail" photo="liberia-rainforest"
+    crumbs={[{ href: base + '/applications/', zh: '应用', en: 'Applications' }, { zh: 'Seeed SDG 选读', en: 'Seeed SDG readings' }]}
+    title={{ zh: '野外观测手记', en: 'Field notes' }}
+    lead={{ zh: '一只企鹅经过了几次？一段录音里有几种声音？跟随 Seeed 的项目团队，看看他们如何用相机、麦克风和环境传感器观察生命。', en: 'How many times did a penguin pass? How many sounds overlap in a recording? See how teams featured by Seeed use cameras, microphones and environmental sensors to observe life.' }} />
+
+  <div class="bg-band-white">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 pb-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 py-4 text-sm text-muted">
+        <p data-zh="展开手记，阅读项目原文或跟着工作坊动手试一试。" data-en="Open a note to read the original report or try a self-guided workshop.">展开手记，阅读项目原文或跟着工作坊动手试一试。</p>
+        <a href={READING.liberia} class="link text-xs" target="_blank" rel="noopener noreferrer"
+          data-zh="封面 · 利比里亚雨林 / Seeed Studio" data-en="Cover · Liberia’s rainforest / Seeed Studio">封面 · 利比里亚雨林 / Seeed Studio</a>
+      </div>
+      <div id="browse" class="scroll-mt-20 py-5 border-t border-line" hidden>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="chip-group" role="group" aria-label="筛选手记 / Filter notes">
+            {filters.map(f => <button type="button" class="chip" data-filter={f.id} aria-pressed={String(!f.id)}
+              data-zh={f.zh} data-en={f.en}>{f.zh}</button>)}
+          </div>
+          <label class="field w-full sm:w-64">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            </svg>
+            <span class="sr-only" data-zh="搜索手记" data-en="Search field notes">搜索手记</span>
+            <input type="search" class="text-sm min-w-0 flex-1" placeholder="搜索物种、环境或设备" data-placeholder-zh="搜索物种、环境或设备" data-placeholder-en="Species, habitat or device" />
+          </label>
+        </div>
+        <div class="mt-4 flex gap-4 items-baseline text-sm text-muted">
+          <p role="status" aria-atomic="true" id="found"></p>
+          <button class="link" id="clear-notes" type="button" hidden data-zh="清除筛选" data-en="Clear filters">清除筛选</button>
+        </div>
+      </div>
+      {NOTE_TOPICS.map(topic => (
+        <section data-group={topic.id} class="border-t border-line py-8 md:py-12">
+          <div class="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-5 md:gap-10 lg:gap-16 items-start">
+            <div class="md:sticky md:top-24">
+              <h2 class="t-h2 mb-5" data-zh={topic.zh} data-en={topic.en}>{topic.zh}</h2>
+              <figure>
+                <Picture src={ASSETS[topic.photo]} widths={[360,640,880]} sizes="(min-width:768px) 34vw, 96vw" formats={['webp']} loading="lazy" alt=""
+                  class:list={['block rounded-2xl w-full', topic.id === 'workshop' ? 'h-auto' : 'aspect-[2.35/1] object-cover md:aspect-[4/3]']} />
+                <figcaption class="mt-2 text-xs text-muted leading-relaxed">
+                  <span data-zh={topic.caption.zh} data-en={topic.caption.en}>{topic.caption.zh}</span>
+                  {topic.credit && <a href={READING[topic.credit]} target="_blank" rel="noopener noreferrer" class="link ml-2">Seeed Studio</a>}
+                </figcaption>
+              </figure>
+            </div>
+            <div class="divide-y divide-line">
+              {FIELD_NOTES.filter(n => n.topic === topic.id).map(note => {
+                const kind = NOTE_KINDS[note.kind];
+                const source = READING[note.source];
+                return (
+                  <details class="group scroll-mt-24 py-5 md:first:pt-0" id={note.id}>
+                    <summary class="flex items-center justify-between gap-4 cursor-pointer hover-card list-none">
+                      <span class="min-w-0">
+                        <span class="block text-sm font-semibold text-brand-deep" data-zh={kind.zh} data-en={kind.en}>{kind.zh}</span>
+                        <span class="block t-card mt-2 hover-title" data-zh={note.title.zh} data-en={note.title.en}>{note.title.zh}</span>
+                        <span class="block mt-2 text-sm text-muted wrap-anywhere">{note.kit}</span>
+                      </span>
+                      <svg width="20" height="20" viewBox="0 0 20 20" class="shrink-0 text-brand-deep" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                        <path d="M2 10H18" /><path d="M10 2V18" class="group-open:hidden" />
+                      </svg>
+                    </summary>
+                    <div class="pt-5 max-w-prose leading-relaxed">
+                      <p class="text-sm font-semibold wrap-anywhere">{note.name}</p>
+                      <p class="mt-2" data-zh={note.body.zh} data-en={note.body.en}>{note.body.zh}</p>
+                      {note.steps && (
+                        <>
+                          <h3 class="mt-5 font-semibold" data-zh="动手步骤 · 本站改编" data-en="Try it · Our adaptation">动手步骤 · 本站改编</h3>
+                          <ol class="list-decimal pl-5 marker:font-semibold space-y-2 mt-2">
+                            {note.steps.map(step => <li data-zh={step.zh} data-en={step.en}>{step.zh}</li>)}
+                          </ol>
+                        </>
+                      )}
+                      <div class="my-5 border-l-3 border-brand pl-4">
+                        <h3 class="text-sm font-semibold text-brand-deep" data-zh="留给你的问题" data-en="A question to explore">留给你的问题</h3>
+                        <p class="mt-1" data-zh={note.check.zh} data-en={note.check.en}>{note.check.zh}</p>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+                        <a class="link-go go" href={source} target="_blank" rel="noopener noreferrer"
+                          data-zh="Seeed 原文" data-en="Seeed article">Seeed 原文</a>
+                        <a class="link-go go" href={base + '/network/topics/' + note.theme + '/'}
+                          data-zh="参与主题讨论" data-en="Explore the topic">参与主题讨论</a>
+                        <a class="link-go go" href={base + '/network/write/?theme=' + note.theme}
+                          data-zh="写我的实践记录" data-en="Write a field report">写我的实践记录</a>
+                      </div>
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+</style>
+
+<script>
+  import '../../scripts/field-notes.js';
+</script>
