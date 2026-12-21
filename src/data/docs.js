@@ -79,11 +79,11 @@ export const DOC_CHAPTERS = [
     goalZh: '全面了解 Open Datalogger 模块化硬件体系（感知模块、边缘算力、无线回传与供电），明确每块板子的接口定义与选型边界。',
     prereqs: [
       'Project scenario checklist (wildlife species, deployment duration, power availability)',
-      'Basic familiarity with I2C, UART, RS485, and SMA antenna connectors'
+      'Basic familiarity with I2C, RS485, and SMA antenna connectors'
     ],
     prereqsZh: [
       '明确目标物种、连续部署时长与现场供电/网络条件',
-      '了解基础接口常识（I2C / UART / RS485 / SMA 天线接口）'
+      '了解基础接口常识（I2C / RS485 / SMA 天线接口）'
     ],
     steps: [
       {
@@ -97,7 +97,7 @@ export const DOC_CHAPTERS = [
         titleZh: '2. 对照接口定义表完成接线规划',
         body: 'Use this example to sketch your wiring plan. Check pin assignments, voltage, drivers and connector types in the manuals for your exact board and sensor before connecting them.',
         bodyZh: '下表为接线规划示例。接入前请按实际主板和传感器型号核对说明书中的引脚定义、电压、驱动和连接器类型。',
-        code: `Port A (Grove I2C, 3.3V)  -> Temp/Humidity, Light, Barometer, VOC/Olfactory\nPort B (Grove UART)       -> GPS Module, Ultrasonic / Acoustic Co-processor\nPort C (RS485 / Modbus)   -> SenseCAP S700-C Weather, Industrial Water Probes\nS2110 vision pod          -> Infrared-triggered camera capture (with the Pro unit)\nBase I2C (expansion)      -> Grove Vision AI V2 camera module\nLAN / network             -> reCamera video AI node (separate unit, mains or large solar)\nSMA-Female                -> 868/915MHz LoRa or LTE 4G External Antenna\nXT30 / Solar IN (6-18V)   -> 10W-20W Solar Panel + MPPT Charge Controller`,
+        code: `Base I2C + INT + power    -> I2C sensors and expansion boards (Temp/Humidity, Light, Barometer, VOC)\nBase I2C (expansion)      -> Grove Vision AI V2 camera module\nBase USB-C                -> Debugging and maintenance only, sealed in the field\nS2110 pod RS485 + 12V     -> SenseCAP S700-C Weather, Industrial Water Probes\nS2110 pod Grove           -> One additional Grove sensor\nS2110 vision pod          -> Infrared-triggered camera capture (with the Pro unit)\nLAN / network             -> reCamera video AI node (separate unit, mains or large solar)\nSMA-Female                -> 868/915MHz LoRa or LTE 4G External Antenna\nXT30 / Solar IN (6-18V)   -> 10W-20W Solar Panel + MPPT Charge Controller`,
       },
       {
         title: '3. Select enclosure & weatherproofing rating',
@@ -109,11 +109,11 @@ export const DOC_CHAPTERS = [
     expected: 'A verified Bill of Materials (BOM) and port wiring sheet where every sensor voltage (3.3V / 5V / 12V) and bus protocol matches its assigned board header.',
     expectedZh: '完成一份核对无误的硬件 BOM 清单与端口接线图，所有传感器的供电电压（3.3V/5V/12V）和通信协议均与主板接口一一匹配。',
     pitfalls: [
-      'Mixing 12V RS485 industrial probes directly into 3.3V Grove pins — always route RS485 probes through the isolated Modbus terminal.',
+      'Mixing 12V RS485 industrial probes directly into 3.3V Grove pins — route RS485 probes through the RS485 port on the S2110 pod.',
       'Skipping desiccant packs inside sealed camera enclosures causes condensation overnight in humid forests.'
     ],
     pitfallsZh: [
-      '切勿将 12V RS485 工业探头直接误接至 3.3V Grove 引脚，工业探头必须走隔离 RS485 端子。',
+      '切勿将 12V RS485 工业探头直接误接至 3.3V Grove 引脚，工业探头应接 S2110 扩展舱的 RS485 接口。',
       '高湿地区密封外壳内若未放置干燥剂与防凝露透气阀，夜间温差极易导致镜头内部起雾。'
     ],
   },
