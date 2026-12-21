@@ -97,7 +97,7 @@ export const DOC_CHAPTERS = [
         titleZh: '2. 对照接口定义表完成接线规划',
         body: 'Use this example to sketch your wiring plan. Check pin assignments, voltage, drivers and connector types in the manuals for your exact board and sensor before connecting them.',
         bodyZh: '下表为接线规划示例。接入前请按实际主板和传感器型号核对说明书中的引脚定义、电压、驱动和连接器类型。',
-        code: `Port A (Grove I2C, 3.3V)  -> Temp/Humidity, Light, Barometer, VOC/Olfactory\nPort B (Grove UART)       -> GPS Module, Ultrasonic / Acoustic Co-processor\nPort C (RS485 / Modbus)   -> SenseCAP S700-C Weather, Industrial Water Probes\nCSI / USB-C               -> reCamera Optical Sensor / Thermal Module\nSMA-Female                -> 868/915MHz LoRa or LTE 4G External Antenna\nXT30 / Solar IN (6-18V)   -> 10W-20W Solar Panel + MPPT Charge Controller`,
+        code: `Port A (Grove I2C, 3.3V)  -> Temp/Humidity, Light, Barometer, VOC/Olfactory\nPort B (Grove UART)       -> GPS Module, Ultrasonic / Acoustic Co-processor\nPort C (RS485 / Modbus)   -> SenseCAP S700-C Weather, Industrial Water Probes\nS2110 vision pod          -> Infrared-triggered camera capture (with the Pro unit)\nBase I2C (expansion)      -> Grove Vision AI V2 camera module\nLAN / network             -> reCamera video AI node (separate unit, mains or large solar)\nSMA-Female                -> 868/915MHz LoRa or LTE 4G External Antenna\nXT30 / Solar IN (6-18V)   -> 10W-20W Solar Panel + MPPT Charge Controller`,
       },
       {
         title: '3. Select enclosure & weatherproofing rating',

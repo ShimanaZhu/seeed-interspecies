@@ -91,8 +91,8 @@ test('both calendars show both days of Maker Faire Shenzhen as a recorded event'
   for (const entries of [SESSIONS, COMMUNITY_EVENTS]) {
     const event = entries.find(entry => entry.id === id);
     assert.ok(event.recap);
-    assert.equal(event.start, '2026-12-13');
-    assert.equal(event.end, '2026-12-14');
+    assert.equal(event.start, '2026-12-12');
+    assert.equal(event.end, '2026-12-13');
   }
   const cards = ARCHIVE_ITEMS.filter(item => item.topics.includes('makerfaire'));
   assert.equal(cards.length, 1);

@@ -330,11 +330,11 @@ export const OUR_VIDEOS = [
   },
 ];
 
-// The project team confirmed the two event days. The recording has no separate talk date.
+// Event days per shenzhenmakerfaire.com (Dec 12–13, 2026). The recording has no separate talk date.
 export const MAKER_FAIRE_SHENZHEN = {
   id: 'maker-faire-shenzhen-2026',
-  date: '2026-12-13 — 2026-12-14',
-  dateZh: '2026年12月13日 – 12月14日',
+  date: '2026-12-12 — 2026-12-13',
+  dateZh: '2026年12月12日 – 12月13日',
   location: 'Shenzhen, China',
   locationZh: '中国深圳',
   title: TECHSMITH_KEYNOTE.eventLabel,
