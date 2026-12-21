@@ -1,0 +1,137 @@
+---
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../data/images.js';
+import { ARCHIVE_ITEMS, ARCHIVE_FORMATS, ARCHIVE_TOPICS, FIELD_CLIPS } from '../data/event-archive.js';
+import { SESSIONS } from '../data/event-guide.js';
+import VideoPlayer from './VideoPlayer.astro';
+import Icon from './community/Icon.astro';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const format = id => ARCHIVE_FORMATS.find(f => f.id === id);
+const groups = [
+  { id: 'topic', zh: '活动主题', en: 'Topic', items: ARCHIVE_TOPICS },
+  { id: 'type', zh: '内容形式', en: 'Format', items: ARCHIVE_FORMATS },
+];
+---
+<section id="feed" class="border-y border-line py-12 sm:py-16" aria-labelledby="archive-title">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6">
+    <div class="flex flex-wrap gap-3 items-baseline justify-between">
+      <h2 id="archive-title" class="t-h2" data-zh="历史活动" data-en="Past events">历史活动</h2>
+      <a href={base + '/network/forum/?topic=events'} class="link-go go text-sm" data-zh="活动讨论" data-en="Event discussions">活动讨论</a>
+    </div>
+    <div id="news-filter-bar" class="grid gap-3 mt-6">
+      {groups.map(group => (
+        <div class="filter-row" data-group={group.id} role="group" aria-labelledby={'filter-' + group.id}>
+          <span class="text-sm font-semibold" id={'filter-' + group.id} data-zh={group.zh} data-en={group.en}>{group.zh}</span>
+          <div class="chip-group">
+            {group.items.map(item => <button class="chip" type="button" data-kind={item.id} aria-pressed={String(item.id === 'all')} data-zh={item.zh} data-en={item.en}>{item.zh}</button>)}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="flex items-baseline flex-wrap gap-x-4 gap-y-2 my-6 text-sm text-muted">
+      <p aria-live="polite" data-count></p>
+      <p data-forest-note hidden data-zh="以下是与森林黑客松相关的参考资料。" data-en="These resources relate to the forest hackathon.">以下是与森林黑客松相关的参考资料。</p>
+      <button type="button" data-clear-archive hidden class="link-go cursor-pointer" data-zh="清除筛选" data-en="Clear filters">清除筛选</button>
+    </div>
+    <div id="news-empty" hidden class="pb-8">
+      <p class="text-lg font-semibold" data-zh="这个主题下还没有这类内容。" data-en="No items in this format for this topic yet.">这个主题下还没有这类内容。</p>
+      <button type="button" class="link-go go mt-3 cursor-pointer" data-clear-format data-zh="查看这个主题的全部资料" data-en="All resources for this topic">查看这个主题的全部资料</button>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10" id="news-list">
+      {ARCHIVE_ITEMS.map(item => {
+        const kind = format(item.kind);
+        return (
+          <article id={item.id} class="hover-card card-link" data-archive-item data-format={item.kind} data-topics={item.topics.join(' ')}>
+            <div class="media-zoom relative rounded-2xl aspect-video w-full">
+              <Picture src={ASSETS[item.imgKey]} alt="" widths={[360,640,840]} sizes="(min-width: 1280px) 395px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" formats={['webp']} quality={78} loading="lazy" class="w-full h-full object-cover" />
+              {item.source && (
+                <div class="play" aria-hidden="true">
+                  <svg width="31" height="31" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.6a.8.8 0 0 1 1.2-.7l10.1 6.4a.8.8 0 0 1 0 1.4L9.2 19a.8.8 0 0 1-1.2-.7z"/></svg>
+                  {item.kind === 'video' && <span>{item.duration}</span>}
+                </div>
+              )}
+            </div>
+            <div class="flex items-center gap-2 mt-4 text-sm text-muted">
+              <b class="category" data-zh={kind.zh} data-en={kind.en}>{kind.zh}</b>
+              <span aria-hidden="true">·</span>
+              <span data-zh={item.metaZh} data-en={item.meta}>{item.metaZh}</span>
+            </div>
+            <h3 class="t-card mt-2 hover-title" id={'title-' + item.id} data-zh={item.titleZh} data-en={item.title}>{item.titleZh}</h3>
+            {item.kind === 'project' && <p class="mt-2 text-sm leading-relaxed text-muted" data-zh={item.summaryZh} data-en={item.summary}>{item.summaryZh}</p>}
+            {item.source ? (
+              <>
+                <button type="button" class="stretch link-go go inline-block mt-3 cursor-pointer text-sm" aria-haspopup="dialog" aria-describedby={'title-' + item.id} data-play data-zh={kind.actionZh} data-en={kind.action}>{kind.actionZh}</button>
+                <template>
+                  <VideoPlayer source={item.source} title={item.title} labelledby="player-title"/>
+                  <p class="mt-4 text-sm leading-relaxed" data-zh={item.summaryZh} data-en={item.summary}>{item.summaryZh}</p>
+                  <div class="mt-4 flex flex-wrap gap-4 text-sm">
+                    <a class="link-go go" target="_blank" rel="noopener noreferrer" href={item.watchUrl || item.source.src} data-zh="单独打开视频" data-en="Open video in a new tab">单独打开视频</a>
+                    {item.path && <a class="link-go go" href={base + item.path} data-zh="查看相关硬件" data-en="Explore the hardware">查看相关硬件</a>}
+                  </div>
+                </template>
+              </>
+            ) : item.path && !['recording','video'].includes(item.kind) ? (
+              <a href={base + item.path} class="stretch link-go go inline-block mt-3 text-sm" aria-describedby={'title-' + item.id} data-zh={kind.actionZh} data-en={kind.action}>{kind.actionZh}</a>
+            ) : <p class="mt-2 text-sm" data-zh="视频即将上线" data-en="Video coming soon">视频即将上线</p>}
+          </article>
+        );
+      })}
+    </div>
+
+    <details class="extras" data-past hidden>
+      <summary><span data-zh="往期活动日程" data-en="Previous sessions">往期活动日程</span></summary>
+      {SESSIONS.filter(s => !s.recap).map(s => (
+        <div class="mt-4" data-past-end={s.end} data-topics={s.type}>
+          <a class="link-go go" href={'#' + s.id} data-zh={s.titleZh} data-en={s.title}>{s.titleZh}</a>
+          <span class="block mt-1 text-sm text-muted" data-zh={s.dateZh} data-en={s.date}>{s.dateZh}</span>
+        </div>
+      ))}
+    </details>
+    <details class="extras" data-clips>
+      <summary><span data-zh="更多现场短片与产品演示" data-en="More field clips and product demos">更多现场短片与产品演示</span></summary>
+      <div class="grid gap-6 mt-6 sm:grid-cols-2">
+        {FIELD_CLIPS.map(v => (
+          <article data-clip data-topics={v.topics.join(' ')}>
+            <h3 class="t-card" data-zh={v.titleZh} data-en={v.title}>{v.titleZh}</h3>
+            <p class="my-2 text-sm text-muted" data-zh={v.descZh} data-en={v.desc}>{v.descZh}</p>
+            {v.source ? <VideoPlayer source={v.source} title={v.title} vertical={v.orientation==='vertical'} /> :
+              <span class="mr-3 text-xs text-muted" data-zh="视频即将上线" data-en="Video coming soon">视频即将上线</span>}
+            {v.relatedProjectId && <a class="link-go go text-sm" href={base + '/projects/' + v.relatedProjectId + '/'} data-zh="相关项目" data-en="Related project">相关项目</a>}
+          </article>
+        ))}
+      </div>
+    </details>
+    <dialog id="news-player" aria-labelledby="player-title">
+      <div class="flex items-center justify-between mb-4 gap-4">
+        <h3 id="player-title" class="t-card"></h3>
+        <button type="button" class="btn btn--secondary shrink-0 px-3" data-close>
+          <Icon name="close"/><span class="sr-only" data-zh="关闭播放器" data-en="Close player">关闭播放器</span>
+        </button>
+      </div>
+      <div data-player-body></div>
+    </dialog>
+  </div>
+</section>
+<script>
+  import '../scripts/news-archive.js';
+</script>
+<style>
+  #feed [hidden] { display:none; }
+  .filter-row { display:grid; grid-template-columns:5.25rem 1fr; align-items:baseline; }
+  .category { color:#09684e; }
+  .play { display:flex; align-items:center; gap:.5rem; position:absolute; bottom:.9rem; left:.95rem; color:white; font-size:.8rem; font-weight:600; }
+  .play svg { background:#111b17cd; border-radius:50%; padding:.6rem; width:2.9rem; height:2.9rem; }
+  .play span { background:#111b17ce; padding:.18rem .45rem; border-radius:.35rem; }
+  [data-archive-item] { min-width:0; scroll-margin-top:1rem; display:flex; flex-direction:column; align-items:start; }
+  [data-archive-item] .stretch { margin-top:auto; padding-top:.8rem; text-align:left; }
+  .extras { border-top:1px solid var(--color-line); margin-top:2rem; padding-top:1.25rem; }
+  .extras summary { cursor:pointer; font-size:1rem; font-weight:600; }
+  dialog { margin:auto; background:white; color:var(--color-ink); border-radius:var(--r-md); width:min(56rem,94vw); padding:clamp(1rem,3vw,1.8rem); max-height:90dvh; overscroll-behavior:contain; }
+  dialog::backdrop { background:#071610c2; }
+  :global(html:has(#news-player[open])) { overflow:hidden; }
+  @media(max-width:640px) {
+    .filter-row { grid-template-columns:1fr; gap:.5rem; }
+    .chip-group { gap:.4rem; }
+    .chip { padding-inline:.7rem; }
+  }
+</style>

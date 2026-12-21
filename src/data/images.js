@@ -3,6 +3,7 @@
  * image optimization (astro:assets) without duplicating import paths.
  */
 import honeyguideHero from '../assets/images/honeyguide-hero.png';
+import makerFaireDanilo from '../assets/images/maker-faire-shenzhen-danilo.jpg';
 import lucyPhoto from '../assets/images/Lucy.png';
 
 import card1 from '../assets/images/card-1-identification.png';
@@ -48,6 +49,7 @@ import groveSensorsRow from '../assets/images/grove-sensors-row.png';
 
 export const ASSETS = {
   'honeyguide-hero': honeyguideHero,
+  'maker-faire-danilo': makerFaireDanilo,
   'lucy': lucyPhoto,
   'sensor-strip-banner': sensorStripBanner,
   // Open Datalogger hardware page

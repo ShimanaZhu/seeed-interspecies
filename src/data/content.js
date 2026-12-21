@@ -10,16 +10,16 @@
 
 export const TECHSMITH_KEYNOTE = {
   id: 'makerfaire-techsmith-keynote',
-  badge: 'MakerFaire Guest Talk · TechSmith',
-  badgeZh: 'MakerFaire 创客节嘉宾 · TechSmith',
-  speaker: 'Danilo (TechSmith)',
-  speakerZh: 'Danilo（TechSmith）',
-  eventLabel: 'MakerFaire Stage · TechSmith Guest Danilo',
-  eventLabelZh: 'MakerFaire 创客节 · TechSmith 嘉宾 Danilo',
-  title: 'Danilo (TechSmith) at MakerFaire: Talking Interspecies',
-  titleZh: 'TechSmith 嘉宾 Danilo 在创客节聊 Interspecies',
-  summary: 'Recorded at MakerFaire — TechSmith guest speaker Danilo talks about Interspecies, sharing how open field hardware and edge AI help us sense real life beyond the screen.',
-  summaryZh: 'TechSmith 嘉宾 Danilo 受邀来到 MakerFaire 创客节现场聊 Interspecies 话题——分享开源野外硬件与端侧 AI 如何走出屏幕，真正服务于现实世界的动物研究与生态保护。',
+  badge: 'TechSmith guest talk',
+  badgeZh: 'TechSmith 嘉宾演讲',
+  speaker: 'Danilo Olivaz',
+  speakerZh: 'Danilo Olivaz',
+  eventLabel: 'Maker Faire Shenzhen',
+  eventLabelZh: 'Maker Faire Shenzhen',
+  title: 'What is Interspecies? A talk by Danilo Olivaz from TechSmith',
+  titleZh: 'TechSmith 嘉宾 Danilo Olivaz 谈跨物种沟通',
+  summary: 'How do different species communicate? Danilo Olivaz explores how bioacoustic design helps us listen to the natural world.',
+  summaryZh: '不同物种如何交流？Danilo Olivaz 从生物声学设计出发，分享如何用技术聆听自然。',
   duration: 'Full Talk · 16:9',
   durationZh: '现场完整视频 · 横屏 16:9',
   // Drop your MP4 into public/videos/techsmith-makerfaire.mp4 (works automatically with zero code edits!)
@@ -27,7 +27,8 @@ export const TECHSMITH_KEYNOTE = {
   // Hosted YouTube iframe embed URL:
   embedUrl: 'https://www.youtube.com/embed/u7w2LGbjAVI?rel=0',
   watchUrl: 'https://youtu.be/u7w2LGbjAVI',
-  posterImgKey: 'honeyguide-hero',
+  // Original cover from the talk linked below (YouTube u7w2LGbjAVI).
+  posterImgKey: 'maker-faire-danilo',
 };
 
 export const UPCOMING_EVENTS = [

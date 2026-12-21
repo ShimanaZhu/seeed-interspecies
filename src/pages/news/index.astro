@@ -1,224 +1,30 @@
 ---
-import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
+import EventHighlights from '../../components/EventHighlights.astro';
 import EventCalendar from '../../components/EventCalendar.astro';
+import EventArchive from '../../components/EventArchive.astro';
 import EventPrograms from '../../components/EventPrograms.astro';
-import LeadStory from '../../components/LeadStory.astro';
-import VideoPlayer from '../../components/VideoPlayer.astro';
-import { ASSETS } from '../../data/images.js';
-import { TECHSMITH_KEYNOTE, INTERVIEWS, OUR_VIDEOS, EVENT_RECAPS } from '../../data/content.js';
-import { ORG_BY_ID } from '../../data/organizations.js';
-import { COUNTS, NEWS_FEED, NEWS_KINDS } from '../../data/derived.js';
-import { videoSource } from '../../lib/media.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const href = (path) => `${base}${path}`;
-
-const filters = [
-  { id: 'all', en: 'All', zh: '全部' },
-  { id: 'upcoming', ...NEWS_KINDS.upcoming },
-  { id: 'interview', ...NEWS_KINDS.interview },
-  { id: 'video', ...NEWS_KINDS.video },
-  { id: 'recap', ...NEWS_KINDS.recap },
-];
-
-const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
-
-// Lead: the most recent interview, with its first pull quote.
-const leadInterview = [...INTERVIEWS].sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-const leadOrg = leadInterview.orgId ? ORG_BY_ID[leadInterview.orgId] : null;
-
-const keynoteSource = videoSource(TECHSMITH_KEYNOTE);
-const videoById = Object.fromEntries(OUR_VIDEOS.map(v => [v.id, v]));
-const recapById = Object.fromEntries(EVENT_RECAPS.map(r => [r.id, r]));
-const interviewById = Object.fromEntries(INTERVIEWS.map(i => [i.id, i]));
-
-/**
- * Media archive follows the calendar, with the latest interview featured separately.
- * Image rule: an entry never shows an image the entry directly above it shows.
- *   recap     — up to 3 photos from its own set, skipping the ones above
- *   interview — its cover; if the row above shows the same photo, its pull quote takes the image slot
- *   video — its cover
- */
-const rows = NEWS_FEED
-  .filter(i => !(i.kind === 'interview' && i.id === leadInterview.id))
-  .map(item => ({
-    ...item,
-    source: item.kind === 'video' ? videoSource(videoById[item.id]) : null,
-    quote: item.kind === 'interview' ? interviewById[item.id]?.quotes?.[0] : null,
-    imgs: item.kind === 'recap' ? recapById[item.id].photos.map(p => p.imgKey) : [item.imgKey],
-  }));
-let prev = new Set([leadInterview.coverImgKey]);
-for (const r of rows) {
-  if (r.kind === 'recap') {
-    r.imgs = r.imgs.filter(k => !prev.has(k)).slice(0, 3);
-  } else if (r.kind === 'interview' && prev.has(r.imgs[0]) && r.quote) {
-    r.quotePanel = true;
-    r.imgs = [];
-  }
-  prev = new Set(r.imgs);
-}
-const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key);
 ---
-
 <BaseLayout
-  title="活动 — 工作坊、黑客松与访谈 | Open Datalogger"
-  description="Explore the Open Datalogger event calendar, follow a workshop, share a hackathon project or watch the MakerFaire keynote."
+  title="活动日历与历史活动 | Open Datalogger"
+  description="Find field workshops, forums and forest hackathons. Watch recordings, follow a video tutorial or explore related projects."
   activeNav="news"
   contentGroup="news"
   navOverHero={false}
-  next={{ href: href('/join/?type=event&event=host'), en: 'Host a local workshop or hackathon', zh: '申请主办本地工作坊或黑客松', cta: 'next_host' }}
+  next={{ href: base + '/join/?type=event&event=host', en: 'Host a local workshop or hackathon', zh: '申请主办本地工作坊或黑客松', cta: 'next_host' }}
 >
-  <PageHeader
-    variant="split"
-    eyebrow={{ en: 'Community events', zh: '社区活动' }}
-    title={{ en: 'Join a workshop or hackathon', zh: '参加工作坊与黑客松' }}
-    lead={{
-      en: `Find a field session, try a bird count at home or host an event. Explore the MakerFaire talk, ${COUNTS.interviews} interviews, ${COUNTS.videos} videos and ${COUNTS.recaps} event recaps.`,
-      zh: `报名参加实地活动，在家试做一次观鸟练习，或在当地组织活动。这里还收录了 MakerFaire 演讲、${COUNTS.interviews} 篇访谈、${COUNTS.videos} 支视频和 ${COUNTS.recaps} 场活动回顾。`,
-    }}
-    actions={[
-      { href: href('/news/#calendar'), en: 'View the calendar', zh: '查看活动日历', primary: true, cta: 'news_upcoming' },
-    ]}
-  >
-    <div slot="notes" class="flex flex-wrap gap-x-6 gap-y-2">
-      <a href={href('/network/events/')} class="link-go go" data-en="Community challenges" data-zh="社区挑战">社区挑战</a>
-      <a href={href('/network/forum/?topic=events')} class="link-go go" data-en="Event discussions" data-zh="活动讨论">活动讨论</a>
-      <a href={href('/docs/workshop/')} class="link-go go" data-en="Self-guided workshop" data-zh="自学工作坊">自学工作坊</a>
-      <a href={href('/join/?type=event&event=host')} class="link-go go" data-odl-cta="news_host" data-en="Host a local event" data-zh="申请主办本地活动">申请主办本地活动</a>
-    </div>
-    <figure slot="figure" id="keynote" class="m-0 scroll-mt-20">
-      {keynoteSource ? (
-        <VideoPlayer source={keynoteSource} title={TECHSMITH_KEYNOTE.title} />
-      ) : (
-        <div class="relative aspect-video rounded-2xl overflow-hidden bg-surface-dim">
-          <Picture src={ASSETS[TECHSMITH_KEYNOTE.posterImgKey]} alt={TECHSMITH_KEYNOTE.title} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 720px, 100vw" formats={['webp']} quality={78} loading="eager" class="w-full h-full object-cover" />
-          <span class="media-soon badge badge--soon" data-en={SOON.en} data-zh={SOON.zh}>{SOON.zh}</span>
-        </div>
-      )}
-      <figcaption class="mt-4">
-        <span class="block text-sm font-semibold text-brand-deep" data-en={TECHSMITH_KEYNOTE.eventLabel} data-zh={TECHSMITH_KEYNOTE.eventLabelZh}>{TECHSMITH_KEYNOTE.eventLabelZh}</span>
-        <span class="block font-display font-bold text-lg sm:text-xl text-ink leading-snug mt-1" data-en={TECHSMITH_KEYNOTE.title} data-zh={TECHSMITH_KEYNOTE.titleZh}>{TECHSMITH_KEYNOTE.titleZh}</span>
-        <span class="block text-base text-ink/75 leading-relaxed mt-2" data-en={TECHSMITH_KEYNOTE.summary} data-zh={TECHSMITH_KEYNOTE.summaryZh}>{TECHSMITH_KEYNOTE.summaryZh}</span>
-      </figcaption>
-    </figure>
-  </PageHeader>
-
-  <section id="feed" class="pt-12 pb-20 sm:pb-24 bg-band-white scroll-mt-16">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <h2 id="calendar" class="t-h2 mb-6 scroll-mt-24" data-en="Event calendar and stories" data-zh="活动日历与现场记录">活动日历与现场记录</h2>
-      <div class="chip-group mb-6" id="news-filter-bar" role="group" aria-label="Filter by type">
-        {filters.map(f => (
-          <button type="button" class="chip" data-kind={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'} data-en={f.en} data-zh={f.zh}>{f.zh}</button>
-        ))}
-      </div>
+  <div class="bg-band-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 pt-5 sm:pt-7">
+      <EventHighlights />
       <EventCalendar />
-      <EventPrograms />
-      <LeadStory
-        attrs={{ id: 'lead', 'data-kind': 'interview' }}
-        href={href(`/news/interviews/${leadInterview.slug}/`)}
-        imgKey={leadInterview.coverImgKey}
-        alt={leadInterview.title}
-        kicker={{ en: `${NEWS_KINDS.interview.en} · ${leadInterview.date}`, zh: `${NEWS_KINDS.interview.zh} · ${leadInterview.date}` }}
-        title={{ en: leadInterview.title, zh: leadInterview.titleZh }}
-        meta={{ en: leadInterview.interviewee, zh: leadInterview.intervieweeZh }}
-        summary={leadInterview.quotes?.[0] && { en: leadInterview.quotes[0].en, zh: leadInterview.quotes[0].zh }}
-        sizes="(min-width: 1280px) 1232px, 100vw"
-        class="feed-item min-h-[22rem] sm:min-h-[26rem] mb-6 scroll-mt-20"
-      >
-        {leadOrg && (
-          <a href={href(`/projects/orgs/${leadOrg.id}/`)} class="link-go go inline-block mt-4 text-sm" data-en={leadOrg.name} data-zh={leadOrg.nameZh}>{leadOrg.nameZh}</a>
-        )}
-      </LeadStory>
-
-      <ol class="list-none p-0 m-0" id="news-list">
-        {rows.map(r => {
-          const kind = NEWS_KINDS[r.kind];
-          const action = r.kind === 'video'
-            ? (r.projectId ? { en: 'Related project', zh: '关联项目' } : { en: 'View hardware', zh: '查看硬件' })
-            : r.kind === 'recap' ? { en: 'Read recap', zh: '查看回顾' } : { en: 'Read interview', zh: '查看访谈' };
-          return (
-            <li id={r.kind === 'recap' ? r.id : undefined} class={`feed-item media-row scroll-mt-20 ${r.kind === 'recap' ? 'media-row--recap' : ''}`} data-kind={r.kind}>
-              {r.kind === 'recap' ? (
-                <a href={href(r.path)} class="media-strip media-zoom" tabindex="-1" aria-hidden="true">
-                  {r.imgs.map(k => {
-                    const ph = recapPhoto(r.id, k);
-                    return <Picture src={ASSETS[k]} alt={ph?.caption || r.title} widths={[240, 400]} sizes="(min-width: 768px) 150px, 33vw" formats={['webp']} quality={70} loading="lazy" class="w-full h-full object-cover" />;
-                  })}
-                </a>
-              ) : r.quotePanel ? (
-                <a href={href(r.path)} class="media-row-media media-quote" tabindex="-1" aria-hidden="true">
-                  <span data-en={r.quote.en} data-zh={r.quote.zh}>{r.quote.zh}</span>
-                </a>
-              ) : r.source ? (
-                <div class="media-row-media media-row-media--player"><VideoPlayer source={r.source} title={r.title} vertical={r.orientation === 'vertical'} /></div>
-              ) : (
-                <a href={href(r.path)} class="media-row-media media-zoom" tabindex="-1" aria-hidden="true">
-                  <Picture src={ASSETS[r.imgs[0]]} alt={r.title} widths={[400, 640]} sizes="(min-width: 768px) 288px, 100vw" formats={['webp']} quality={72} loading="lazy" class="w-full h-full object-cover" />
-                  {r.kind === 'video' && <span class="media-soon badge badge--soon" data-en={SOON.en} data-zh={SOON.zh}>{SOON.zh}</span>}
-                </a>
-              )}
-              <div class="min-w-0">
-                <p class="media-row-kicker"><span data-en={kind.en} data-zh={kind.zh}>{kind.zh}</span> · {r.date}</p>
-                <h3 class="t-card media-row-title">
-                  <a href={href(r.path)} class="hover-title" data-en={r.title} data-zh={r.titleZh}>{r.titleZh}</a>
-                </h3>
-                {r.kind === 'video' && <p class="media-row-meta" data-en={r.category} data-zh={r.categoryZh}>{r.categoryZh}</p>}
-                {r.kind === 'recap' && <p class="media-row-meta" data-en={r.location} data-zh={r.locationZh}>{r.locationZh}</p>}
-                <p class="media-row-summary" data-en={r.summary} data-zh={r.summaryZh}>{r.summaryZh}</p>
-                {r.quote && !r.quotePanel && <p class="media-row-quote" data-en={r.quote.en} data-zh={r.quote.zh}>{r.quote.zh}</p>}
-                <a href={href(r.path)} class="link-go go inline-block mt-2 text-sm" data-en={action.en} data-zh={action.zh}>{action.zh}</a>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      <p id="news-empty" class="hidden text-base text-muted py-8 m-0" data-en="Nothing of this type yet." data-zh="暂时没有这一类内容。">暂时没有这一类内容。</p>
     </div>
-  </section>
+  </div>
+  <EventArchive />
+  <div class="bg-band-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <EventPrograms />
+    </div>
+  </div>
 </BaseLayout>
-
-<script>
-  const btns = document.querySelectorAll('#news-filter-bar [data-kind]');
-  // GitHub Pages is static. Re-evaluate registration in the visitor's local
-  // calendar on load and when returning to an open tab. Keep old event URLs.
-  const programs = document.getElementById('programs');
-  const items = document.querySelectorAll('#feed .feed-item');
-  const schedule = document.getElementById('schedule');
-  const dates = schedule.querySelectorAll('[data-end-date]');
-  function updateSchedule() {
-    const today = new Intl.DateTimeFormat('sv-SE').format(new Date());
-    dates.forEach(row => {
-      const ended = row.dataset.endDate < today;
-      row.querySelector('[data-registration]').hidden = ended;
-      row.querySelector('[data-ended]').hidden = !ended;
-      row.dataset.kind = ended ? 'past' : 'upcoming';
-      if (ended) schedule.append(row);
-    });
-  }
-  const empty = document.getElementById('news-empty');
-  function setKind(kind) {
-    updateSchedule();
-    programs.hidden = kind !== 'all';
-    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind ? 'true' : 'false'));
-    let shown = 0;
-    items.forEach(c => {
-      const on = kind === 'all' || c.dataset.kind === kind;
-      c.style.display = on ? '' : 'none';
-      if (on) shown++;
-    });
-    empty?.classList.toggle('hidden', shown > 0);
-    const params = new URLSearchParams(window.location.search);
-    if (kind === 'all') params.delete('type'); else params.set('type', kind);
-    const qs = params.toString();
-    window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
-  }
-  function refresh() {
-    const requested = new URLSearchParams(window.location.search).get('type');
-    setKind(Array.from(btns).some(b => b.dataset.kind === requested) ? requested : 'all');
-  }
-  refresh();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-  btns.forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind || 'all')));
-</script>
