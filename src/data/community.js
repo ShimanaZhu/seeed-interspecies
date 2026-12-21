@@ -21,7 +21,7 @@ export const TOPICS = [
   {
     id: 'bird', kind: 'field', zh: '同一只鸟飞回来，观鸟记录该怎么算？', en: 'A bird comes back. Would you count it twice?',
     hintZh: '试试 15 分钟的观鸟工作坊。分享你怎样记录停留、离开和折返，以及哪些地方拿不准。',
-    hint: 'Try the 15-minute bird count. How do you record arrivals, departures and uncertain sightings?',
+    hint: 'Try the 15-minute bird workshop. How do you record arrivals, departures and uncertain sightings?',
     image: 'honeyguide-hero', path: '/docs/workshop/',
   },
   {
@@ -86,8 +86,8 @@ export const SPOTLIGHTS = [
   },
   {
     image: 'case-tnc', path: '/docs/workshop/', label: 'Bird count', labelZh: '观鸟工作坊',
-    title: 'Watch the sky for 15 minutes', titleZh: '给窗外的鸟点个名',
-    text: 'Pick one spot, count the birds and take home a field log.', textZh: '选一个固定位置，花 15 分钟数数身边的鸟，带走一份自己的观测记录。',
+    title: 'A 15-minute bird workshop', titleZh: '给窗外的鸟点个名',
+    text: 'Pick one spot, do a five-minute bird count and take home a field log.', textZh: '选一个固定位置，用五分钟数数身边的鸟，带走一份自己的观测记录。',
     action: 'Start counting', actionZh: '开始观鸟',
   },
 ];

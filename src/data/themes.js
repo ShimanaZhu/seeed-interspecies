@@ -23,8 +23,8 @@ export const THEMES = [
   },
   {
     id: 'field', zh: '野外实践', en: 'Field practice',
-    descriptionZh: '从窗边的 15 分钟观鸟开始。练习记录、辨认和计数，带着新问题参加下一场工作坊。',
-    description: 'Start with a 15-minute bird count from your window. Practise identifying and recording sightings, then bring a question to a workshop.',
+    descriptionZh: '从窗边 15 分钟的观鸟工作坊开始。练习记录、辨认和计数，带着新问题参加下一场工作坊。',
+    description: 'Start with a 15-minute bird workshop at your window. Practise identifying and recording sightings, then bring a question to a workshop.',
     image: 'card-4-acoustic',
     scenes: ['bird', 'events', 'challenge'],
   },
