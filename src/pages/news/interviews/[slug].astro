@@ -47,7 +47,7 @@ const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
   <PageHeader
     variant="detail"
     crumbs={[
-      { href: href('/news/'), en: 'News', zh: '动态' },
+      { href: href('/news/'), en: 'Events', zh: '活动' },
       { href: href('/news/?type=interview#feed'), en: 'Interviews', zh: '访谈' },
       { en: interview.title, zh: interview.titleZh },
     ]}
@@ -75,7 +75,7 @@ const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
         <div class="flex flex-col gap-8 mb-12">
           {interview.quotes.map(q => (
             <blockquote class="m-0 border-l-4 border-brand pl-6">
-              <p class="font-serif text-xl sm:text-2xl text-ink leading-relaxed m-0" data-en={q.en} data-zh={q.zh}>{q.zh}</p>
+              <p class="t-lead text-ink m-0" data-en={q.en} data-zh={q.zh}>{q.zh}</p>
               <footer class="mt-2 text-sm text-muted" data-en={`— ${interview.interviewee}`} data-zh={`—— ${interview.intervieweeZh}`}>—— {interview.intervieweeZh}</footer>
             </blockquote>
           ))}
@@ -85,7 +85,7 @@ const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
       <div class="space-y-5">
         {interview.body.map((para, i) => (
           <>
-            <p class="text-base sm:text-[1.075rem] text-ink/90 leading-[1.85] m-0" data-en={para.en} data-zh={para.zh}>{para.zh}</p>
+            <p class="t-body text-ink/90 m-0" data-en={para.en} data-zh={para.zh}>{para.zh}</p>
             {i === 0 && inlinePhoto && (
               <figure class="m-0 py-3">
                 <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-surface-dim">
@@ -100,7 +100,7 @@ const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
 
       {(interview.landscapeVideo || interview.shortVideo) && (
         <div id="full-interview" class="mt-14">
-          <h2 class="detail-h2" data-en="Video" data-zh="视频">视频</h2>
+          <h2 class="t-h3 detail-h2" data-en="Video" data-zh="视频">视频</h2>
           {interview.landscapeVideo && (
             <div class="mb-8">
               <p class="font-display font-bold text-lg text-ink leading-snug m-0" data-en={interview.landscapeVideo.title} data-zh={interview.landscapeVideo.titleZh}>{interview.landscapeVideo.titleZh}</p>
@@ -131,7 +131,7 @@ const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
 
       {(project || sourceEvent) && (
         <div class="mt-14">
-          <h2 class="detail-h2" data-en="Project and event" data-zh="相关项目与活动">相关项目与活动</h2>
+          <h2 class="t-h3 detail-h2" data-en="Project and event" data-zh="相关项目与活动">相关项目与活动</h2>
           <ul class="list-none p-0 m-0">
             {project && (
               <li class="py-4 border-b border-line">

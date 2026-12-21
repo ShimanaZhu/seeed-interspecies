@@ -2,7 +2,7 @@
 /**
  * Page header shared by every page. Both variants are full-bleed photographs with the
  * nav floating over them, so secondary pages read as siblings of the home hero.
- *   variant="hero"   — Home: 100svh, right-aligned serif title (the original single-page hero)
+ *   variant="hero"   — Home: 100svh, right-aligned serif title and participation paths
  *   variant="tab"    — top-level tabs: tall photo header, left-aligned
  *   variant="detail" — detail pages: shorter photo header with breadcrumb
  *   variant="split"  — light header with the image on the right, shown whole. `markers` [{ n, x, y }] (percent)
@@ -13,9 +13,12 @@
  *   crumbs:  [{ href?, en, zh }]
  *   stats:   [{ value, en, zh, href? }] (max 3) — values must come from src/data/derived.js
  *   photo:   ASSETS key
+ *   notesFull: split variant only — at lg the notes slot spans both columns below the text and figure
+ *   titleHtml: split variant only — title strings contain trusted inline markup (<br>, nowrap spans) for line breaks
  */
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../data/images.js';
+import FigMarkers from './FigMarkers.astro';
 
 const {
   variant = 'tab',
@@ -28,6 +31,8 @@ const {
   photo,
   photoPosition = 'center',
   markers = [],
+  titleHtml = false,
+  notesFull = false,
 } = Astro.props;
 
 const isHero = variant === 'hero';
@@ -38,11 +43,15 @@ const shownStats = stats.slice(0, 3);
 
 {variant === 'split' ? (
   <section id="top" class="split-head bg-band-white border-b border-line">
-    <div class="split-grid max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+    <div class={`split-grid${notesFull ? ' split-grid--notes-full' : ''} max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-16`}>
       <div class="split-text">
         {eyebrow && <p class="eyebrow m-0 mb-4" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
-        <h1 class="font-serif text-[2.1rem] sm:text-[2.9rem] font-bold text-ink leading-[1.15] m-0" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
-        {lead && <p class="text-base sm:text-lg text-ink/75 leading-relaxed mt-5 mb-0" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
+        {titleHtml ? (
+          <h1 class="t-h1 text-ink m-0" data-en={title.en} data-zh={title.zh} set:html={title.zh} />
+        ) : (
+          <h1 class="t-h1 text-ink m-0" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+        )}
+        {lead && <p class="t-lead text-ink/75 mt-5 mb-0" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
         <slot />
       </div>
       {Astro.slots.has('figure') ? (
@@ -51,9 +60,7 @@ const shownStats = stats.slice(0, 3);
         <figure class="split-fig m-0">
           <div class="relative">
             <Picture src={img} alt={Astro.props.photoAlt || ''} widths={[800, 1200, 1600]} sizes="(min-width: 1024px) 760px, 100vw" formats={['webp']} quality={88} loading="eager" fetchpriority="high" class="w-full h-auto block" />
-            {markers.map(m => (
-              <span class="fig-marker" style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true">{m.n}</span>
-            ))}
+            <FigMarkers markers={markers} />
           </div>
           {Astro.props.photoCaption && <figcaption class="mt-2 text-sm text-muted" data-en={Astro.props.photoCaption.en} data-zh={Astro.props.photoCaption.zh}>{Astro.props.photoCaption.zh}</figcaption>}
         </figure>
@@ -79,7 +86,7 @@ const shownStats = stats.slice(0, 3);
         src={img}
         alt=""
         widths={[640, 960, 1280, 1672]}
-        sizes="100vw"
+        sizes="(max-width: 1023px) 160vh, 100vw"
         formats={['webp']}
         quality={70}
         loading="eager"
@@ -101,6 +108,7 @@ const shownStats = stats.slice(0, 3);
         </div>
       )}
     </div>
+    <slot name="pathways" />
     {shownStats.length > 0 && (
       <ul class="hero-stats" aria-label="Track record">
         {shownStats.map(s => (
@@ -147,8 +155,8 @@ const shownStats = stats.slice(0, 3);
       )}
       <div class="max-w-3xl">
         {eyebrow && <p class="hero-eyebrow page-head-eyebrow" data-en={eyebrow.en} data-zh={eyebrow.zh}>{eyebrow.zh}</p>}
-        <h1 class="page-head-title" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
-        {lead && <p class="page-head-lead" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
+        <h1 class="t-h1 page-head-title" data-en={title.en} data-zh={title.zh}>{title.zh}</h1>
+        {lead && <p class="t-lead page-head-lead" data-en={lead.en} data-zh={lead.zh}>{lead.zh}</p>}
         <slot />
         {actions.length > 0 && (
           <div class="flex flex-wrap items-center gap-3 mt-7">

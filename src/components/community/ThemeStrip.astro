@@ -1,0 +1,260 @@
+---
+import { Picture } from 'astro:assets';
+import { THEMES } from '../../data/themes.js';
+import { TOPICS } from '../../data/community.js';
+import { PROJECT_BY_ID } from '../../data/projects.js';
+import { ASSETS } from '../../data/images.js';
+import FollowButton from './FollowButton.astro';
+import Icon from './Icon.astro';
+
+const { theme, following = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const topics = base + '/network/topics/';
+const write = base + '/network/write/?theme=';
+---
+
+{!theme ? (
+  <section class="topics rounded-2xl border border-line bg-white p-4 sm:px-5">
+    <div class="flex items-center justify-between gap-2 flex-wrap mb-4">
+      <h2 class="t-h3 flex items-center gap-2">
+        <span class="text-brand-deep"><Icon name="topics" /></span>
+        <span data-en="Explore themes" data-zh="探索主题">探索主题</span>
+      </h2>
+      <div class="flex items-center gap-4 text-sm">
+        <a href={topics+'#following'} class="link-go" data-en="Following" data-zh="我的关注">我的关注</a>
+        <a href={topics} class="link-go go" data-en="View all" data-zh="全部主题">全部主题</a>
+      </div>
+    </div>
+    <div class="strip">
+      {THEMES.map(t => (
+        <a class="hover-card" href={topics+t.id+'/'}>
+          <span class="media-zoom rounded-xl">
+            <Picture src={ASSETS[t.image]} widths={[240,420]} sizes="(max-width: 600px) 44vw, 180px" formats={['webp']} alt="" class="w-full aspect-[1.55] object-cover" />
+          </span>
+          <span class="hover-title block font-semibold leading-snug text-sm mt-2" data-en={t.en} data-zh={t.zh}>{t.zh}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+) : (
+  <section data-theme-list={theme.id} data-following={following ? 'yes' : undefined} data-base={base} hidden={following}
+    class="theme-list min-w-0 rounded-2xl border border-line bg-white px-4 sm:px-6">
+    {following ? (
+      <header class="flex items-center flex-wrap gap-x-4 gap-y-2 py-5">
+        <h2 class="t-h3 mr-auto">
+          <a class="hover-title go" href={topics+theme.id+'/'} data-en={theme.en} data-zh={theme.zh}>{theme.zh}</a>
+        </h2>
+        <FollowButton theme={theme.id} />
+        <div class="w-full flex items-center flex-wrap gap-x-5 text-sm">
+          <a class="link-go" href={base+'/network/write/?type=scene&theme='+theme.id} data-en="Add a scene" data-zh="新建场景">新建场景</a>
+          <a class="link-go" href={base+'/network/forum/?theme='+theme.id+'&compose=1'} data-en="Post" data-zh="发帖">发帖</a>
+          <a class="link-go" href={write+theme.id} data-en="Write a demo blog" data-zh="写 Demo 博客">写 Demo 博客</a>
+        </div>
+      </header>
+    ) : null}
+    <div data-thread-section class="py-5" hidden>
+      <div class="flex flex-wrap items-center justify-between gap-x-3 mb-2">
+        <h2 class="t-h3" data-en="Recent discussions" data-zh="最近讨论">最近讨论</h2>
+        <a class="link-go go text-sm" href={base+'/network/forum/?theme='+theme.id} data-zh="进入讨论区" data-en="Visit forum">进入讨论区</a>
+      </div>
+      <ul class="max-h-64 overflow-y-auto space-y-1"></ul>
+    </div>
+    {!following && <h2 class="t-h3 py-5" data-en="Scenes and field notes" data-zh="场景与作品">场景与作品</h2>}
+    <div data-publications></div>
+    <div data-missing></div>
+    {theme.scenes.map(id => {
+      const scene = TOPICS.find(t => t.id === id);
+      const project = PROJECT_BY_ID[id];
+      const path = topics + theme.id + '/' + id + '/';
+      return (
+        <article class="scene border-t border-line" data-scene-item={id}>
+          <a class="media-zoom rounded-xl" href={path} tabindex="-1" aria-hidden="true">
+            <Picture src={ASSETS[scene.image || project.imgKey]} widths={[240,400]} sizes="(max-width: 600px) 86px, 184px" formats={['webp']} alt="" loading="lazy" class="w-full h-full object-cover" />
+          </a>
+          <div class="min-w-0">
+            <h3 class="t-card">
+              <a class="hover-title" href={path} data-en={scene.en} data-zh={scene.zh}>{scene.zh}</a>
+            </h3>
+            {!following && <p class="text-sm leading-relaxed mt-2 text-ink/75" data-en={scene.hint} data-zh={scene.hintZh}>{scene.hintZh}</p>}
+          </div>
+          <div class="actions flex items-center flex-wrap gap-x-5 gap-y-1 text-sm">
+            <a href={path} class="link-go go" data-en="Take part" data-zh="参与挑战">参与挑战</a>
+            <a href={write+theme.id+'&scene='+id} class="link-go" data-en="Write a demo blog" data-zh="写 Demo 博客">写 Demo 博客</a>
+            {!following && <a class="link" href={base+(scene.path || '/projects/'+id+'/')}
+              data-en={scene.path ? 'View activity' : 'Research project'} data-zh={scene.path ? '查看活动' : '研究项目'}>{scene.path ? '查看活动' : '研究项目'}</a>}
+          </div>
+          <div class="follow"><FollowButton theme={theme.id} scene={id} /></div>
+        </article>
+      );
+    })}
+    <p data-feed-message class="text-sm text-muted leading-relaxed py-4 border-t border-line" role="status" hidden></p>
+    <template>
+      <article class="published border-t border-line py-5 flex flex-wrap gap-4 items-start">
+        <div class="min-w-0 grow basis-64">
+          <span class="text-xs font-semibold text-brand-deep" data-byline></span>
+          <h3 class="t-card mt-1"><a class="hover-title" data-title></a></h3>
+          <p class="text-sm text-ink/75 leading-relaxed mt-1 line-clamp-3" data-summary></p>
+          <div class="flex items-center flex-wrap gap-x-5 mt-2 text-sm">
+            <a class="link-go go" data-view></a>
+            <a class="link-go" data-demo></a>
+          </div>
+        </div>
+      </article>
+    </template>
+  </section>
+)}
+
+<style>
+  .topics { container-type: inline-size; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .85rem; }
+  @container (max-width: 30rem) {
+    .strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  .theme-list { container-type: inline-size; overflow-wrap: anywhere; }
+  .theme-list [hidden], .theme-list[hidden] { display: none; }
+  .scene {
+    display: grid; gap: .8rem 1.3rem; padding-block: 1.3rem;
+    grid-template-columns: min(22%, 11.5rem) minmax(0,1fr) auto;
+  }
+  .scene .media-zoom { grid-row: 1/3; align-self: center; aspect-ratio: 1.5; }
+  .follow { grid-area: 1/3; }
+  .actions { grid-column: 2/-1; }
+  @container (max-width: 39rem) {
+    .scene { grid-template-columns: max(24%, 6.25rem) minmax(0,1fr); gap: .7rem; }
+    .scene .media-zoom { grid-row: 1; aspect-ratio: 1; align-self: start; }
+    .actions { grid-column: 1/-1; gap: 0 .85rem; }
+    .follow { grid-area: 2/1; align-self: center; }
+    .scene > div:first-of-type { grid-area: 1/2/3; }
+    .follow :global(.chip) { padding-inline: .55rem; }
+  }
+</style>
+
+<script>
+  import { loadPublished } from '../../lib/community-api.js';
+  import { loadThreads } from '../../lib/forum.js';
+  import { themeForScene } from '../../data/themes.js';
+  import { readFollows, matchesFollow, FOLLOW_CHANGE } from '../../lib/follows.js';
+
+  const lists = [...document.querySelectorAll<HTMLElement>('[data-theme-list]')];
+  const english = () => document.documentElement.lang === 'en';
+  let state: 'idle' | 'loading' | 'ready' | 'offline' = 'idle';
+  const published = new Map<HTMLElement, Awaited<ReturnType<typeof loadPublished>>[number]>();
+
+  function addThreads(threads: Awaited<ReturnType<typeof loadThreads>>) {
+    for (const post of threads) {
+      const theme = themeForScene(post.topic)?.id || post.theme;
+      const list = lists.find(el => el.dataset.themeList === theme);
+      if (!list || !Number.isSafeInteger(post.number)) continue;
+      const item = document.createElement('li');
+      item.dataset.topic = post.topic || '';
+      const title = document.createElement('a');
+      title.className = 'hover-title font-semibold';
+      title.href = list.dataset.base + '/network/forum/?thread=' + post.number;
+      title.textContent = post.title;
+      const author = document.createElement('span');
+      author.className = 'text-xs text-muted';
+      author.textContent = '@' + post.author;
+      item.className = 'flex flex-wrap items-baseline justify-between gap-x-4 rounded-xl bg-surface px-3 py-2 text-sm';
+      item.append(title, author);
+      list.querySelector('[data-thread-section] ul')!.append(item);
+    }
+  }
+
+  function addEntries(entries: Awaited<ReturnType<typeof loadPublished>>) {
+    for (const entry of entries) {
+      const list = lists.find(el => el.dataset.themeList === entry.theme);
+      if (!list) continue;
+      const network = list.dataset.base + '/network/';
+      const scene = entry.type === 'scene';
+      const url = network + (scene ? 'forum/?topic=' : 'blog/?id=') + encodeURIComponent(entry.id);
+      const row = list.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const title = row.querySelector<HTMLAnchorElement>('[data-title]')!;
+      title.textContent = entry.title;
+      title.href = url;
+      row.querySelector('[data-summary]')!.textContent = entry.summary;
+      row.querySelector<HTMLAnchorElement>('[data-view]')!.href = url;
+      const demo = row.querySelector<HTMLAnchorElement>('[data-demo]')!;
+      if (scene) {
+        demo.href = network + 'write/?theme=' + entry.theme + '&scene=' + encodeURIComponent(entry.id);
+        const follow = document.createElement('odl-follow');
+        follow.dataset.theme = entry.theme;
+        follow.dataset.scene = entry.id;
+        row.append(follow);
+      } else demo.hidden = true;
+      published.set(row, entry);
+      list.querySelector('[data-publications]')!.append(row);
+    }
+  }
+
+  function updateLists() {
+    const keys = readFollows();
+    const en = english();
+    let visible = false;
+    for (const list of lists) {
+      const theme = list.dataset.themeList!;
+      const following = list.hasAttribute('data-following');
+      list.hidden = following && (location.hash !== '#following' ||
+        ![...keys].some(key => key === theme || key.startsWith(theme + '/')));
+      if (list.hidden) continue;
+      for (const item of list.querySelectorAll<HTMLElement>('[data-scene-item]')) {
+        item.hidden = following && !matchesFollow(keys, { type: 'scene', theme, id: item.dataset.sceneItem });
+      }
+      const discussions = list.querySelector<HTMLElement>('[data-thread-section]')!;
+      for (const item of discussions.querySelectorAll('li')) {
+        item.hidden = following && !matchesFollow(keys, { theme, topic: item.dataset.topic });
+      }
+      discussions.hidden = !discussions.querySelector('li:not([hidden])');
+      // An unavailable scene still needs an unfollow control. Keep no copy of
+      // withdrawn content, just the public discussion number in the preference.
+      if (following && (state === 'ready' || state === 'offline')) {
+        const missing = list.querySelector('[data-missing]')!;
+        missing.replaceChildren();
+        for (const key of keys) {
+          if (!key.startsWith(theme + '/scene-')) continue;
+          const id = key.split('/')[1];
+          if ([...published.values()].some(entry => entry.id === id)) continue;
+          const line = document.createElement('div');
+          line.className = 'flex gap-2 flex-wrap items-center justify-between border-t border-line py-4 text-sm';
+          line.textContent = (en ? 'Scene unavailable · #' : '场景暂不可用 · #') + id.slice(6);
+          const follow = document.createElement('odl-follow');
+          follow.dataset.theme = theme;
+          follow.dataset.scene = id;
+          line.append(follow);
+          missing.append(line);
+        }
+      }
+      const status = list.querySelector<HTMLElement>('[data-feed-message]')!;
+      status.hidden = visible || state === 'ready';
+      status.textContent = state === 'offline'
+        ? (en ? 'Some community contributions are unavailable.' : '部分社区内容暂时无法读取。')
+        : (en ? 'Loading community contributions…' : '正在读取社区贡献…');
+      visible = true;
+    }
+    for (const [row, entry] of published) {
+      row.hidden = !!row.closest('[data-following]') && !matchesFollow(keys, entry);
+      const scene = entry.type === 'scene';
+      const label = scene ? (en ? 'Community scene' : '社区场景') : (en ? 'Community project' : '社区作品');
+      // Do not put user content into HTML or translation attributes.
+      row.querySelector('[data-byline]')!.textContent = label + ' · ' + entry.author;
+      row.querySelector('[data-view]')!.textContent = scene ? (en ? 'Discuss' : '进入讨论') : (en ? 'Read' : '阅读全文');
+      row.querySelector('[data-demo]')!.textContent = en ? 'Write a demo blog' : '写 Demo 博客';
+    }
+    if (visible && state === 'idle') {
+      state = 'loading';
+      const posts = loadThreads().then(addThreads).then(updateLists);
+      const entries = loadPublished().then(addEntries).then(updateLists);
+      Promise.allSettled([posts, entries]).then(results => {
+        state = results.some(result => result.status === 'rejected') ? 'offline' : 'ready';
+        updateLists();
+      });
+    }
+  }
+
+  if (lists.length) {
+    document.addEventListener('lang-change', updateLists);
+    document.addEventListener(FOLLOW_CHANGE, updateLists);
+    window.addEventListener('hashchange', updateLists);
+    window.addEventListener('pageshow', updateLists);
+    updateLists();
+  }
+</script>

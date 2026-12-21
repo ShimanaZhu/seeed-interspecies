@@ -7,6 +7,7 @@ import DomainTiles from '../../components/DomainTiles.astro';
 import PartnerLogo from '../../components/PartnerLogo.astro';
 import { ASSETS } from '../../data/images.js';
 import { PROJECTS, TONE_LABELS, FILTER_TECHS } from '../../data/projects.js';
+import { PROJECT_TAXONOMY, SPECIES, REGIONS, TECH_LABELS, CONTRIBUTION_ACTIONS } from '../../data/project-taxonomy.js';
 import { ORGANIZATIONS, ORG_BY_ID } from '../../data/organizations.js';
 import { DOMAINS } from '../../data/domains.js';
 import { INTERVIEWS } from '../../data/content.js';
@@ -16,6 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
 const INTERVIEW_BY_SLUG = Object.fromEntries(INTERVIEWS.map(i => [i.slug, i]));
+const technologies = FILTER_TECHS.map(t => ({ ...t, ...TECH_LABELS[t.id] }));
 
 // Lead entry: TNC Deep Bay Wetland (actively running 24/7). Then the other running projects as full rows.
 const LEAD_ID = 'tnc';
@@ -37,6 +39,8 @@ const rowAttrs = (p) => ({
   'data-work-id': p.id,
   'data-org-id': p.orgId,
   'data-tone': statusTone(p),
+  'data-species': PROJECT_TAXONOMY[p.id].species.join(','),
+  'data-region': PROJECT_TAXONOMY[p.id].region,
   'data-domains': (p.domainIds || []).join(','),
   'data-techs': (p.filterTags || []).join(','),
 });
@@ -48,16 +52,16 @@ const rowAttrs = (p) => ({
   description="Research projects built with Open Datalogger: global map, field results, research domains and the organizations behind them."
   activeNav="projects"
   contentGroup="projects"
-  next={{ href: href('/news/'), num: '03', en: 'News — talks, interviews and event recaps', zh: '动态：演讲、访谈与活动回顾', cta: 'next_news' }}
+  next={{ href: href('/network/'), num: '03', en: 'Community · Share your field notes', zh: '社区 · 分享野外发现', cta: 'next_network' }}
 >
   <PageHeader
     eyebrow={{ en: '02 · Projects', zh: '02 · 项目' }}
-    title={{ en: 'Projects scientists have built with Open Datalogger', zh: '科学家用 Open Datalogger 做的项目' }}
+    title={{ en: 'Find a field project to join', zh: '找到你想参与的研究项目' }}
     lead={{
-      en: `${COUNTS.projects} projects with ${COUNTS.orgs} organizations; ${COUNTS.running} are deployed and running in the field.`,
-      zh: `${COUNTS.projects} 个项目，${COUNTS.orgs} 家机构；其中 ${COUNTS.running} 个已在野外部署运行。`,
+      en: `Explore ${COUNTS.projects} projects with ${COUNTS.orgs} organizations, including ${COUNTS.running} running in the field. Share a field note, propose a test or start a project of your own.`,
+      zh: `${COUNTS.orgs} 家机构参与了 ${COUNTS.projects} 个研究项目，其中 ${COUNTS.running} 个已在野外部署运行。你可以分享观察记录、提出实验方案，或发起自己的项目。`,
     }}
-    actions={[{ href: '#join', en: 'Start a collaboration', zh: '发起合作', primary: true, cta: 'projects_join' }]}
+    actions={[{ href: href('/join/?type=project'), en: 'Submit a project', zh: '提交我的项目', primary: true, cta: 'projects_submit' }]}
     photo="case-bhutan"
   />
 
@@ -68,8 +72,9 @@ const rowAttrs = (p) => ({
         <ProjectMap id="projects-map" class="lg:col-span-8 project-map-root--compact" />
         <aside class="lg:col-span-4" aria-live="polite">
           <div class="domain-caption is-shown" data-caption="all">
-            <p class="font-display font-bold text-lg text-ink m-0" data-en="All projects on the map" data-zh="全部项目与部署地图">全部项目与部署地图</p>
-            <p class="text-base text-ink/80 leading-relaxed mt-2 mb-0" data-en="Every pin on this map is a project location. Filter by technology, domain, status or organization." data-zh="地图上每个标记是一个项目地点。可按技术、领域、状态或机构筛选。">地图上每个标记是一个项目地点。可按技术、领域、状态或机构筛选。</p>
+            <h2 class="t-card text-ink m-0" data-en="Project locations" data-zh="项目分布地图">项目分布地图</h2>
+            <p class="text-base text-ink/80 leading-relaxed mt-2 mb-0" data-en="Each pin marks a research location. Choose a species or region below, then select a pin to see the project and how you can contribute." data-zh="每个标记代表一个项目地点。在下方选择物种或地区，点击标记查看项目和参与方式。">每个标记代表一个项目地点。在下方选择物种或地区，点击标记查看项目和参与方式。</p>
+            <a class="link-go go inline-block mt-4" href={href('/network/data/')} data-en="Explore data sources on the network" data-zh="在网络地图查找数据源">在网络地图查找数据源</a>
           </div>
           {DOMAINS.map(d => (
             <div class="domain-caption" data-caption={d.slug}>
@@ -93,49 +98,61 @@ const rowAttrs = (p) => ({
         </aside>
       </div>
 
-      <!-- One classification block for the list: domain (primary), then tech / status / organisation -->
       <div id="classify" class="classify-bar mt-6 scroll-mt-20" role="search" aria-label="Filter projects">
-        <p class="classify-label" data-en="By domain" data-zh="按领域">按领域</p>
+        <p class="classify-label" data-en="Research domain" data-zh="研究领域">研究领域</p>
         <DomainTiles mode="filter" id="domain-tiles" />
-        <p class="classify-label classify-label--gap" data-en="By tech, status, organisation" data-zh="按技术、状态、机构">按技术、状态、机构</p>
-        <div class="flex flex-col xl:flex-row xl:items-end gap-3 xl:gap-5 secondary-filters">
-          <div class="shrink-0">
-            <div class="chip-group" id="tech-filter-bar" role="group" aria-label="Filter by technology">
-              {FILTER_TECHS.map(t => (
-                <button type="button" class="chip" data-tech={t.id} aria-pressed={t.id === 'all' ? 'true' : 'false'} data-en={t.en} data-zh={t.zh}>{t.zh}</button>
-              ))}
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3 flex-1 max-w-xl">
-            <label class="flex flex-col gap-1 text-sm text-muted">
-              <span data-en="Status" data-zh="状态">状态</span>
-              <select id="status-filter-select" class="select">
-                <option value="all" data-en="All statuses" data-zh="全部状态">全部状态</option>
-                {Object.entries(TONE_LABELS).map(([id, t]) => <option value={id} data-en={t.en} data-zh={t.zh}>{t.zh}</option>)}
-              </select>
-            </label>
-            <label class="flex flex-col gap-1 text-sm text-muted">
-              <span data-en="Organization" data-zh="机构">机构</span>
-              <select id="org-filter-select" class="select">
-                <option value="all" data-en="All organizations" data-zh="全部机构">全部机构</option>
-                {ORGANIZATIONS.map(org => <option value={org.id} data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</option>)}
-              </select>
-            </label>
-          </div>
+        <p class="classify-label classify-label--gap" data-en="Technology" data-zh="技术">技术</p>
+        <div class="chip-group" id="tech-filter-bar" role="group" aria-label="Filter by technology">
+          {technologies.map(t => (
+            <button type="button" class="chip" data-tech={t.id} aria-pressed={t.id === 'all' ? 'true' : 'false'} data-en={t.en} data-zh={t.zh}>{t.zh}</button>
+          ))}
         </div>
-        <div id="works-count-label" class="mt-4 pt-3 border-t border-line text-sm font-medium text-ink" aria-live="polite"></div>
+        <div class="grid grid-cols-1 min-[430px]:grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+          <label class="flex flex-col gap-1 text-sm text-muted">
+            <span data-en="Species group" data-zh="物种类别">物种类别</span>
+            <select id="species-filter-select" class="select truncate">
+              <option value="all" data-en="All species" data-zh="全部物种">全部物种</option>
+              {Object.entries(SPECIES).map(([id, t]) => <option value={id} data-en={t.en} data-zh={t.zh}>{t.zh}</option>)}
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-muted">
+            <span data-en="Region" data-zh="地区">地区</span>
+            <select id="region-filter-select" class="select truncate">
+              <option value="all" data-en="All regions" data-zh="全部地区">全部地区</option>
+              {Object.entries(REGIONS).map(([id, t]) => <option value={id} data-en={t.en} data-zh={t.zh}>{t.zh}</option>)}
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-muted">
+            <span data-en="Status" data-zh="状态">状态</span>
+            <select id="status-filter-select" class="select truncate">
+              <option value="all" data-en="All" data-zh="全部状态">全部状态</option>
+              {Object.entries(TONE_LABELS).map(([id, t]) => <option value={id} data-en={t.en} data-zh={t.zh}>{t.zh}</option>)}
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-muted">
+            <span data-en="Organization" data-zh="机构">机构</span>
+            <select id="org-filter-select" class="select truncate">
+              <option value="all" data-en="All" data-zh="全部机构">全部机构</option>
+              {ORGANIZATIONS.map(org => <option value={org.id} data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</option>)}
+            </select>
+          </label>
+        </div>
+        <div class="mt-4 pt-3 border-t border-line flex flex-wrap gap-2 items-center justify-between">
+          <span id="works-count-label" class="text-sm font-medium text-ink" aria-live="polite"></span>
+          <button type="button" id="reset-works-filters" class="btn btn--secondary btn--sm" data-en="Reset filters" data-zh="重置筛选">重置筛选</button>
+        </div>
       </div>
-
 
       <!-- Running in the field: full rows -->
       <div class="works-group mt-12" data-group="active">
-        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0 pb-2 border-b-2 border-brand" data-en={`${TONE_LABELS.active.en} · running in the field`} data-zh={`${TONE_LABELS.active.zh} · 野外运行中`}>{TONE_LABELS.active.zh} · 野外运行中</h2>
+        <h2 class="t-h2 text-ink m-0 pb-2 border-b-2 border-brand" data-en={`${TONE_LABELS.active.en} · running in the field`} data-zh={`${TONE_LABELS.active.zh} · 野外运行中`}>{TONE_LABELS.active.zh} · 野外运行中</h2>
         {running.map(p => {
           const org = ORG_BY_ID[p.orgId];
           const iv = p.interviewId ? INTERVIEW_BY_SLUG[p.interviewId] : null;
           const qi = QUOTE_FOR[p.id];
           const quote = iv && qi !== undefined ? iv.quotes?.[qi] : null;
           const badge = statusBadge(p);
+          const action = CONTRIBUTION_ACTIONS[badge.tone];
           return (
             <article class="work-row project-full" {...rowAttrs(p)}>
               <a href={href(`/projects/${p.id}/`)} class="media-zoom self-start rounded-2xl bg-surface-dim aspect-[4/3]" tabindex="-1" aria-hidden="true">
@@ -146,7 +163,7 @@ const rowAttrs = (p) => ({
                   {p.id === LEAD_ID && <span class="text-sm font-semibold text-brand-deep" data-en="Featured Organization Story" data-zh="精选机构故事">精选机构故事</span>}
                   <span class={`badge tone-${badge.tone}`} data-en={badge.en} data-zh={badge.zh}>{badge.zh}</span>
                 </div>
-                <h3 class="font-serif font-bold text-2xl sm:text-[1.75rem] leading-snug m-0 mt-2">
+                <h3 class="t-h3 m-0 mt-2">
                   <a href={href(`/projects/${p.id}/`)} class="hover-title" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
                 </h3>
                 <p class="text-base text-muted mt-1 mb-0">
@@ -162,13 +179,14 @@ const rowAttrs = (p) => ({
                   <dd data-en={p.results} data-zh={p.resultsZh}>{p.resultsZh}</dd>
                 </dl>
                 {quote && (
-                  <blockquote class="mt-5 mb-0 pl-4 border-l-4 border-brand font-serif text-lg leading-relaxed text-ink">
+                  <blockquote class="t-lead mt-5 mb-0 pl-4 border-l-4 border-brand text-ink">
                     <span data-en={quote.en} data-zh={quote.zh}>{quote.zh}</span>
                     <footer class="mt-1 text-sm font-sans text-muted" data-en={iv.interviewee} data-zh={iv.intervieweeZh}>{iv.intervieweeZh}</footer>
                   </blockquote>
                 )}
                 <p class="mt-4 mb-0 flex flex-wrap gap-x-6 gap-y-1 text-base">
                   <a href={href(`/projects/${p.id}/`)} class="link-go go" data-en="Project page" data-zh="项目详情">项目详情</a>
+                  <a href={href(`/projects/${p.id}/#contribute`)} class="link-go go" data-en={action.en} data-zh={action.zh}>{action.zh}</a>
                   {iv && <a href={href(`/news/interviews/${iv.slug}/`)} class="link-go go" data-en="Read interview" data-zh="看采访">看采访</a>}
                 </p>
               </div>
@@ -180,12 +198,17 @@ const rowAttrs = (p) => ({
       <!-- In progress / open to collaborate: compact rows -->
       {compactGroups.map(g => (
         <div class="works-group mt-14" data-group={g.tone}>
-          <h2 class="font-serif text-[1.4rem] sm:text-[1.7rem] font-bold text-ink leading-tight m-0 pb-2 border-b-2" style={`border-color:${TONE_LABELS[g.tone].dot}`} data-en={TONE_LABELS[g.tone].en} data-zh={TONE_LABELS[g.tone].zh}>{TONE_LABELS[g.tone].zh}</h2>
+          <h2 class="t-h2 text-ink m-0 pb-2 border-b-2" style={`border-color:${TONE_LABELS[g.tone].dot}`} data-en={TONE_LABELS[g.tone].en} data-zh={TONE_LABELS[g.tone].zh}>{TONE_LABELS[g.tone].zh}</h2>
           {g.items.map(p => {
             const org = ORG_BY_ID[p.orgId];
             return (
               <div class="work-row project-compact" {...rowAttrs(p)}>
-                <a href={href(`/projects/${p.id}/`)} class="hover-title font-display font-bold text-base leading-snug" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
+                <div>
+                  <a href={href(`/projects/${p.id}/`)} class="hover-title font-display font-bold text-base leading-snug" data-en={p.name} data-zh={p.nameZh}>{p.nameZh}</a>
+                  <div class="mt-1">
+                    <a href={href(`/projects/${p.id}/#contribute`)} class="link-go go text-sm" data-en={CONTRIBUTION_ACTIONS[g.tone].en} data-zh={CONTRIBUTION_ACTIONS[g.tone].zh}>{CONTRIBUTION_ACTIONS[g.tone].zh}</a>
+                  </div>
+                </div>
                 <span class="text-base text-muted">
                   <span data-en={p.location} data-zh={p.locationZh}>{p.locationZh}</span>
                   {org && <> · <a href={href(`/projects/orgs/${org.id}/`)} class="link" data-en={org.name} data-zh={org.nameZh}>{org.nameZh}</a></>}
@@ -199,7 +222,7 @@ const rowAttrs = (p) => ({
 
       <div id="works-empty" class="hidden py-12 text-center">
         <p class="text-base text-muted mb-3" data-en="No projects match the current filters." data-zh="当前筛选条件下没有匹配的项目。">当前筛选条件下没有匹配的项目。</p>
-        <button type="button" id="reset-works-filters" class="btn btn--secondary" data-en="Reset Filters" data-zh="重置筛选">重置筛选</button>
+        <a href={href('/join/?type=project')} class="link-go go" data-en="Propose a project" data-zh="发起一个新项目">发起一个新项目</a>
       </div>
     </div>
   </section>
@@ -208,7 +231,7 @@ const rowAttrs = (p) => ({
   <section id="orgs" class="py-16 sm:py-20 bg-band-white scroll-mt-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="flex flex-wrap items-baseline justify-between gap-3 mb-6">
-        <h2 class="font-serif text-[1.6rem] sm:text-[2rem] font-bold text-ink leading-tight m-0" data-en="Who we build with" data-zh="和我们一起做项目的机构">和我们一起做项目的机构</h2>
+        <h2 class="t-h2 text-ink m-0" data-en="Who we build with" data-zh="和我们一起做项目的机构">和我们一起做项目的机构</h2>
         <a href={href('/projects/orgs/')} class="link-go go text-base" data-en="All Organizations" data-zh="全部机构">全部机构</a>
       </div>
       <ul class="list-none p-0 m-0 flex flex-wrap items-center gap-x-8 gap-y-5">
@@ -229,15 +252,17 @@ const rowAttrs = (p) => ({
   const rows = Array.from(document.querySelectorAll('#projects .work-row'));
   const groups = document.querySelectorAll('#projects .works-group');
   const total = rows.length;
-  const state = { tech: 'all', domain: 'all', tone: 'all', org: 'all' };
+  const state = { tech: 'all', domain: 'all', tone: 'all', org: 'all', species: 'all', region: 'all' };
   const techBtns = document.querySelectorAll('#tech-filter-bar [data-tech]');
   const domainBtns = document.querySelectorAll('#domain-tiles [data-domain]');
   const captions = document.querySelectorAll('.domain-caption');
   const selects = {
     tone: document.getElementById('status-filter-select'),
     org: document.getElementById('org-filter-select'),
+    species: document.getElementById('species-filter-select'),
+    region: document.getElementById('region-filter-select'),
   };
-  const paramName = { tech: 'tech', domain: 'domain', tone: 'status', org: 'org' };
+  const paramName = { tech: 'tech', domain: 'domain', tone: 'status', org: 'org', species: 'species', region: 'region' };
   const emptyEl = document.getElementById('works-empty');
   const countEl = document.getElementById('works-count-label');
   const getLang = () => (window.__i18n && window.__i18n.lang) || 'zh';
@@ -248,7 +273,9 @@ const rowAttrs = (p) => ({
   const passesOthers = (r) =>
     (state.tech === 'all' || (r.dataset.techs || '').split(',').includes(state.tech))
     && (state.tone === 'all' || r.dataset.tone === state.tone)
-    && (state.org === 'all' || r.dataset.orgId === state.org);
+    && (state.org === 'all' || r.dataset.orgId === state.org)
+    && (state.species === 'all' || r.dataset.species.split(',').includes(state.species))
+    && (state.region === 'all' || r.dataset.region === state.region);
 
   function updateCountText() {
     if (!countEl) return;
@@ -260,7 +287,7 @@ const rowAttrs = (p) => ({
   function syncMap() {
     const m = window.__projectMaps?.['projects-map'];
     if (!m) return;
-    // Tech / status / org remove pins; the domain keeps every pin and dims the others.
+    // The domain dims unrelated pins, while all other filters remove them.
     m.setVisible(rows.filter(passesOthers).map(r => r.dataset.workId));
     m.setHighlight(domainIds);
   }
@@ -281,8 +308,11 @@ const rowAttrs = (p) => ({
     emptyEl?.classList.toggle('hidden', visibleIds.length > 0);
     updateCountText();
     syncMap();
-    const params = new URLSearchParams();
-    Object.keys(state).forEach(k => { if (state[k] !== 'all') params.set(paramName[k], state[k]); });
+    const params = new URLSearchParams(window.location.search);
+    Object.keys(state).forEach(k => {
+      if (state[k] === 'all') params.delete(paramName[k]);
+      else params.set(paramName[k], state[k]);
+    });
     const qs = params.toString();
     window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
   }
@@ -314,7 +344,7 @@ const rowAttrs = (p) => ({
   applyFilters();
   // Landing via #projects or a filter link: desktop shows map + tile row; mobile lands on the filter block.
   const q = new URLSearchParams(window.location.search);
-  if (window.location.hash === '#projects' || ['domain', 'tech', 'status', 'org'].some(k => q.has(k))) {
+  if (window.location.hash === '#projects' || Object.values(paramName).some(k => q.has(k))) {
     const wide = window.matchMedia('(min-width: 1024px)').matches;
     const target = document.getElementById(wide ? 'projects' : 'classify');
     requestAnimationFrame(() => target?.scrollIntoView({ block: 'start', behavior: 'instant' }));

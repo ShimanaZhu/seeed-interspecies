@@ -1,0 +1,49 @@
+---
+const { prefix, fields } = Astro.props;
+---
+
+<div class="grid sm:grid-cols-2 gap-x-5 gap-y-5">
+  {fields.map((field, index) => {
+    const id = `join-${prefix}-${index}`;
+    const attrs = { id, required: !field.optional, 'data-answer': true };
+    return (
+      <div class:list={['min-w-0', !field.half && 'sm:col-span-2']}>
+        <label for={id} class="block mb-2 text-[.95rem] font-medium">
+          <span data-label data-en={field.en} data-zh={field.zh}>{field.zh}</span>
+          {field.optional && <span class="ml-1 text-muted text-sm" data-en="(optional)" data-zh="（选填）">（选填）</span>}
+        </label>
+        {field.options ? (
+          <select {...attrs} class="select" data-param={field.param}>
+            <option value="" data-zh="请选择" data-en="Choose an option">请选择</option>
+            {field.options.map((option, i) => (
+              <option value={option.id ?? i} data-end-date={option.endDate} data-en={option.en} data-zh={option.zh}>{option.zh}</option>
+            ))}
+          </select>
+        ) : field.multiline ? (
+          <textarea {...attrs} class="field" rows="3" maxlength="1500"></textarea>
+        ) : (
+          <input {...attrs} class="field" type={field.type || 'text'} autocomplete={field.autocomplete}
+            maxlength={field.type === 'url' ? 500 : 254}
+            placeholder={field.type === 'url' ? 'https://' : undefined}
+            pattern={field.type === 'url' ? 'https?://.+' : undefined} />
+        )}
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .field, .select {
+    width: 100%;
+    min-height: var(--tap);
+    font-size: 1rem;
+    border-color: var(--line-strong);
+    border-radius: var(--r-sm);
+  }
+  .field { display: block; padding-block: .6rem; }
+  .field:hover, .select:hover { border-color: var(--hover-border); }
+  .select { text-overflow: ellipsis; }
+  .select.is-set { border-color: var(--sel-border); }
+  textarea { resize: vertical; }
+  :user-invalid { border-color: #a2452a; }
+</style>

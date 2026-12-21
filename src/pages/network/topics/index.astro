@@ -1,0 +1,85 @@
+---
+import { Picture } from 'astro:assets';
+import CommunityLayout from '../../../layouts/CommunityLayout.astro';
+import ThemeStrip from '../../../components/community/ThemeStrip.astro';
+import FollowButton from '../../../components/community/FollowButton.astro';
+import { THEMES } from '../../../data/themes.js';
+import { ASSETS } from '../../../data/images.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const path = base + '/network/topics/';
+---
+<CommunityLayout tab="topics">
+  <nav class="chip-group mb-4" aria-label="主题视图 / Theme views">
+    <a class="chip" href="#all" id="all" data-mode="all" aria-current="page" data-en="All themes" data-zh="全部主题">全部主题</a>
+    <a class="chip" href="#following" id="following" data-mode="following" hidden>
+      <span data-en="Following" data-zh="我的关注">我的关注</span>
+      <span id="following-count" class="tabular-nums"></span>
+    </a>
+  </nav>
+
+  <section id="theme-directory">
+    <p class="text-ink/75 text-sm mb-5 leading-relaxed"
+      data-en="Choose a theme, find a field question or share a new observation. Follow a theme or a single scene to revisit it here."
+      data-zh="先选一个主题，再挑一个想研究的场景。可以关注整个主题，也可以只关注一个具体问题。">先选一个主题，再挑一个想研究的场景。可以关注整个主题，也可以只关注一个具体问题。</p>
+    <div class="grid md:grid-cols-2 gap-5">
+      {THEMES.map(theme => (
+        <article class="rounded-2xl overflow-hidden bg-white border border-line flex flex-col">
+          <a class="media-zoom" href={path+theme.id+'/'} tabindex="-1" aria-hidden="true">
+            <Picture src={ASSETS[theme.image]} widths={[400,680,1024]} sizes="(max-width:768px) 95vw, 520px"
+              formats={['webp']} loading="eager" alt="" class="w-full aspect-[2.55] object-cover" />
+          </a>
+          <div class="p-4 sm:p-5 flex flex-col grow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h2 class="t-card">
+                <a href={path+theme.id+'/'} class="hover-title" data-en={theme.en} data-zh={theme.zh}>{theme.zh}</a>
+              </h2>
+              <FollowButton theme={theme.id} />
+            </div>
+            <p class="text-sm text-ink/75 leading-relaxed mb-5" data-en={theme.description} data-zh={theme.descriptionZh}>{theme.descriptionZh}</p>
+            <div class="mt-auto flex items-center flex-wrap gap-x-5 text-sm">
+              <a href={path+theme.id+'/'} class="link-go go" data-en="Explore scenes" data-zh="进入场景">进入场景</a>
+              <a href={base+'/network/write/?type=scene&theme='+theme.id} class="link" data-en="Add a scene" data-zh="新建场景">新建场景</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="theme-following" hidden>
+    <p class="text-sm text-ink/75 leading-relaxed mb-5"
+      data-en="Follows are saved in this browser. Follow a theme for all its scenes, posts and demos, or one scene for updates about a specific question."
+      data-zh="关注记录保存在当前浏览器。关注主题可看到它的全部场景、帖子和作品。只关注某个场景，就能在这里查看与它有关的更新。">关注记录保存在当前浏览器。关注主题可看到它的全部场景、帖子和作品。只关注某个场景，就能在这里查看与它有关的更新。</p>
+    <div class="bg-band-green p-6 sm:p-8 rounded-2xl" id="no-follows">
+      <h2 class="t-h3" data-en="What would you like to follow?" data-zh="想持续了解哪一种观察？">想持续了解哪一种观察？</h2>
+      <p class="mt-2 mb-5 text-sm" data-en="Start with the sound of a bee, or see how a team studies tidal wetlands." data-zh="从熊蜂的振翅声开始，或者看看后海湾如何观察潮汐湿地。">从熊蜂的振翅声开始，或者看看后海湾如何观察潮汐湿地。</p>
+      <a class="btn btn--primary go" href="#all" data-en="Browse themes" data-zh="浏览主题">浏览主题</a>
+    </div>
+    <div class="grid gap-5">
+      {THEMES.map(theme => <ThemeStrip theme={theme} following />)}
+    </div>
+  </section>
+</CommunityLayout>
+
+<script>
+  import { readFollows, FOLLOW_CHANGE } from '../../../lib/follows.js';
+  const controls = document.querySelectorAll<HTMLAnchorElement>('a[data-mode]');
+  function updateView() {
+    const following = location.hash === '#following';
+    const count = readFollows().size;
+    document.getElementById('theme-directory')!.hidden = following;
+    document.getElementById('theme-following')!.hidden = !following;
+    document.getElementById('following-count')!.textContent = String(count);
+    document.getElementById('no-follows')!.hidden = count > 0;
+    for (const link of controls) {
+      link.hidden = false;
+      if (link.dataset.mode === (following ? 'following' : 'all')) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('hashchange', updateView);
+  window.addEventListener('pageshow', updateView);
+  document.addEventListener(FOLLOW_CHANGE, updateView);
+  updateView();
+</script>

@@ -1,0 +1,159 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import FollowButton from '../../../../components/community/FollowButton.astro';
+import Composer from '../../../../components/community/Composer.astro';
+import Icon from '../../../../components/community/Icon.astro';
+import { THEMES } from '../../../../data/themes.js';
+import { TOPICS } from '../../../../data/community.js';
+import { SCENE_BRIEFS } from '../../../../data/scene-briefs.js';
+import { ASSETS } from '../../../../data/images.js';
+import { PROJECT_BY_ID } from '../../../../data/projects.js';
+import { FORUM_URL } from '../../../../lib/forum.js';
+
+export function getStaticPaths() {
+  return THEMES.flatMap(theme => theme.scenes.map(id => ({
+    params: { theme:theme.id, scene:id }, props: { theme, scene:TOPICS.find(item=>item.id===id) },
+  })));
+}
+
+const { theme, scene } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const network = base+'/network/';
+const brief = SCENE_BRIEFS[scene.id];
+const project = PROJECT_BY_ID[scene.id];
+const source = base + (scene.path || `/projects/${scene.id}/`);
+const other = TOPICS.find(t=>t.id===theme.scenes[(theme.scenes.indexOf(scene.id)+1)%theme.scenes.length]);
+const write = network + `write/?theme=${theme.id}&scene=${scene.id}`;
+const tabs = [
+  { id:'brief', zh:'场景任务', en:'Brief' },
+  { id:'tools', zh:'工具与资料', en:'Resources' },
+  { id:'evidence', zh:'成果自查', en:'Checklist' },
+  { id:'entries', zh:'社区作品', en:'Contributions' },
+  { id:'sharing', zh:'分享约定', en:'Sharing' },
+];
+const explanations = [
+  { zh:'现场问题',en:'Question',value:brief.goal },
+  { zh:'动手试试',en:'Try this',value:brief.contribution },
+  { zh:'带回什么',en:'What to share',value:brief.evidence },
+];
+---
+<BaseLayout activeNav="network" contentGroup="network" title={scene.zh+' — Open Datalogger'} description={scene.hint} navOverHero={false} joinBand="none">
+  <div id="forum" data-topic={scene.id} data-network={network} class="max-w-7xl mx-auto px-5 sm:px-6 pb-16">
+    <nav class="nav-list text-sm text-muted flex flex-wrap gap-2 items-center py-6" aria-label="当前位置 / Breadcrumbs">
+      <a href={network} data-zh="社区" data-en="Community">社区</a><span>/</span>
+      <a href={network+'topics/'} data-zh="主题与场景" data-en="Topics">主题与场景</a><span>/</span>
+      <a href={network+'topics/'+theme.id+'/'} data-zh={theme.zh} data-en={theme.en}>{theme.zh}</a>
+    </nav>
+    <header class="scene-intro overflow-hidden rounded-3xl bg-[#e9f2e3]">
+      <div class="min-w-0 p-6 sm:p-9 lg:p-10">
+        <div class="inline-flex gap-2 items-center text-sm text-[#246042] font-bold">
+          <Icon name="challenge" /><span data-en="Field challenge" data-zh="野外共创挑战">野外共创挑战</span>
+        </div>
+        <h1 class="t-h1 my-4" data-en={scene.en} data-zh={scene.zh}>{scene.zh}</h1>
+        <p class="text-ink/80 leading-relaxed" data-en={scene.hint} data-zh={scene.hintZh}>{scene.hintZh}</p>
+        <div class="mt-5 flex items-center flex-wrap gap-x-5 gap-y-3 text-sm">
+          <FollowButton theme={theme.id} scene={scene.id} />
+          <a href={network+'topics/#following'} class="link-go" data-zh="我的关注" data-en="Following">我的关注</a>
+          <button class="link-go cursor-pointer" type="button" data-compose data-zh="发新帖" data-en="New post">发新帖</button>
+          <a href="#discussion" class="link-go go go--down" data-zh="参与讨论" data-en="Discussion">参与讨论</a>
+        </div>
+      </div>
+      <Picture src={ASSETS[scene.image || project.imgKey]} widths={[400,680,960,1200]} sizes="(min-width: 768px) 40vw,100vw" formats={['webp']} alt="" loading="eager"
+        pictureAttributes={{class:'cover relative'}} class="absolute inset-0 size-full object-cover" />
+    </header>
+    <div class="scene-body grid gap-5 mt-6 lg:gap-7 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">
+      <div class="min-w-0">
+        <nav class="chip-group mb-4" aria-label="场景内容 / Challenge sections">
+          {tabs.map((t,i)=><a class="chip" data-panel-link={t.id} href={'#'+t.id} aria-current={i===0?'location':undefined} data-en={t.en} data-zh={t.zh}>{t.zh}</a>)}
+        </nav>
+        <section class="panel" id="brief" data-panel>
+          <h2 class="t-h3" data-en="The challenge" data-zh="场景任务">场景任务</h2>
+          {explanations.map(item=>(
+            <div class="brief-row">
+              <h3 class="t-card" data-zh={item.zh} data-en={item.en}>{item.zh}</h3>
+              <p data-zh={item.value.zh} data-en={item.value.en}>{item.value.zh}</p>
+            </div>
+          ))}
+        </section>
+        <section class="panel" id="tools" data-panel>
+          <h2 class="t-h3" data-en="What you’ll need" data-zh="准备工具">准备工具</h2>
+          <p class="my-5" data-zh={brief.tools.zh} data-en={brief.tools.en}>{brief.tools.zh}</p>
+          <div class="flex flex-wrap gap-5 items-center">
+            <a class="link-go go" href={source} data-en={project?'Read the project':'Open the activity'} data-zh={project?'查看项目方法':'参加相关活动'}>{project?'查看项目方法':'参加相关活动'}</a>
+            <a class="link-go go" href={base+'/hardware/sensors/'} data-en="Sensor library" data-zh="传感器库">传感器库</a>
+            <a class="link-go go" href={base+'/join/?type=early'} data-zh="申请硬件试用" data-en="Apply for a demo kit">申请硬件试用</a>
+          </div>
+        </section>
+        <section class="panel" id="evidence" data-panel>
+          <h2 class="t-h3" data-zh="分享前，检查一下" data-en="Before you share">分享前，检查一下</h2>
+          <p class="my-4" data-zh={brief.evidence.zh} data-en={brief.evidence.en}>{brief.evidence.zh}</p>
+          {brief.checks.map((item,i)=>(
+            <label class="flex items-center gap-3 border-t border-line min-h-14 cursor-pointer py-2">
+              <input class="size-5 shrink-0 accent-brand-deep" type="checkbox" data-check={i}/>
+              <span data-zh={item.zh} data-en={item.en}>{item.zh}</span>
+            </label>
+          ))}
+          <a class="btn btn--primary go mt-5" href={write} data-zh="写下我的成果" data-en="Write up my results">写下我的成果</a>
+        </section>
+        <section class="panel" id="entries" data-panel>
+          <h2 class="t-h3" data-zh="这个场景下的社区作品" data-en="Contributions to this challenge">这个场景下的社区作品</h2>
+          <div id="scene-entries" class="mt-4"></div>
+          <a class="link-go go inline-block mt-4" href={write} data-zh="分享我的作品" data-en="Share my work">分享我的作品</a>
+        </section>
+        <section class="panel" id="sharing" data-panel>
+          <h2 class="t-h3" data-zh="保护观察对象，尊重创作者" data-en="Protect wildlife and credit contributors">保护观察对象，尊重创作者</h2>
+          <p class="mt-4" data-zh="只分享你有权公开的材料。去掉精确地点、设备编号、联系方式与照片定位，标注引用来源和可复用范围。请区分实际观测、模拟练习和个人推测。" data-en="Only share materials you can publish. Remove precise locations, device identifiers, contact information and geotags. Credit your sources, specify reuse terms and distinguish observations from simulations or guesses.">只分享你有权公开的材料。去掉精确地点、设备编号、联系方式与照片定位，标注引用来源和可复用范围。请区分实际观测、模拟练习和个人推测。</p>
+          <p class="mt-4" data-en="Drafts stay in this browser. Once confirmed on GitHub Discussions, posts are public and can appear on the community site." data-zh="草稿保存在当前浏览器。在 GitHub Discussions 确认发布后，帖子将公开，并可同步到社区页面。">草稿保存在当前浏览器。在 GitHub Discussions 确认发布后，帖子将公开，并可同步到社区页面。</p>
+        </section>
+        <section id="discussion" class="panel mt-5">
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-4">
+            <h2 class="t-h3" data-en="Field discussions" data-zh="场景讨论">场景讨论</h2>
+            <button type="button" class="btn btn--secondary btn--sm" data-compose><Icon name="pen"/><span data-zh="发新帖" data-en="New post">发新帖</span></button>
+          </div>
+          <div id="scene-threads"></div>
+          <div class="mt-4 flex items-center gap-4 flex-wrap text-sm">
+            <button type="button" id="resume-draft" class="link cursor-pointer" hidden data-zh="继续编辑草稿" data-en="Resume draft">继续编辑草稿</button>
+            <a class="link-go go" href={FORUM_URL} target="_blank" rel="noopener noreferrer" data-en="All GitHub discussions" data-zh="查看全部 Discussions">查看全部 Discussions</a>
+          </div>
+        </section>
+      </div>
+      <aside class="grid gap-4 lg:sticky lg:top-20">
+        <section class="panel">
+          <h2 class="t-h3" data-zh="我来参与" data-en="Take part">我来参与</h2>
+          <div class="flex justify-between mt-4 mb-2 text-sm"><span data-zh="成果自查" data-en="Checklist">成果自查</span><b id="done-count" aria-live="polite"></b></div>
+          <progress id="completed" class="w-full block h-2 accent-brand-deep mb-4" max={brief.checks.length} value="0"></progress>
+          <a href="#evidence" class="btn btn--primary w-full go" data-zh="我要参与" data-en="Join the challenge">我要参与</a>
+          <a href={write} class="btn btn--secondary w-full mt-3" data-zh="提交作品" data-en="Contribute a project">提交作品</a>
+          <p id="local-progress" class="text-xs mt-3 text-muted" data-zh="进度仅保存在此浏览器。" data-en="Progress stays in this browser.">进度仅保存在此浏览器。</p>
+        </section>
+        <section class="panel text-sm">
+          <h2 class="t-h3" data-zh="相关资料" data-en="Related resources">相关资料</h2>
+          <a href={source} class="link-go go block mt-4" data-zh={project?.nameZh || '查看相关活动'} data-en={project?.name || 'View activity'}>{project?.nameZh || '查看相关活动'}</a>
+          <a href={network+'topics/'+theme.id+'/'+other.id+'/'} class="hover-title block mt-4 pt-4 border-t border-line font-semibold" data-zh={other.zh} data-en={other.en}>{other.zh}</a>
+          <a href={network+'write/?type=scene&theme='+theme.id} class="link-go go block mt-4" data-zh="提出新场景" data-en="Propose a scene">提出新场景</a>
+        </section>
+      </aside>
+    </div>
+    <Composer />
+  </div>
+</BaseLayout>
+<script>
+  import '../../../../scripts/scene.js';
+</script>
+<style>
+  progress { appearance:none; border:none; background:#e5ebdf; border-radius:var(--r-pill); overflow:hidden; }
+  progress::-webkit-progress-bar { background:#e5ebdf; }
+  progress::-webkit-progress-value { background:var(--color-brand); }
+  progress::-moz-progress-bar { background:var(--color-brand); }
+  .scene-intro { display:grid; grid-template-columns:1.45fr 1fr; }
+  .panel { background:white; border:1px solid var(--color-line); border-radius:var(--r-md); padding:clamp(1.1rem,2vw,1.75rem); overflow-wrap:anywhere; }
+  .panel p { line-height:1.85; }
+  .brief-row { display:grid; grid-template-columns:7rem 1fr; gap:.8rem; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--color-line); }
+  @media(max-width:767px) {
+    .scene-intro { grid-template-columns:1fr; }
+    .scene-intro :global(.cover) { grid-row:1; aspect-ratio:3/1; }
+    .brief-row { display:block; margin-top:1rem; padding-top:1rem; }
+    .brief-row p { margin-top:.25rem; }
+  }
+</style>

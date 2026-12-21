@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+import CommunityLayout from '../../../layouts/CommunityLayout.astro';
+import ThemeStrip from '../../../components/community/ThemeStrip.astro';
+import FollowButton from '../../../components/community/FollowButton.astro';
+import { THEMES } from '../../../data/themes.js';
+import { ASSETS } from '../../../data/images.js';
+
+export function getStaticPaths() {
+  return THEMES.map(theme => ({ params: { theme: theme.id }, props: { theme } }));
+}
+
+const { theme } = Astro.props;
+const network = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/network/';
+---
+<CommunityLayout tab="topics">
+  <nav class="text-sm flex items-center flex-wrap gap-x-5 mb-5" aria-label="主题导航 / Theme navigation">
+    <a href={network+'topics/'} class="link-go" data-en="All themes" data-zh="全部主题">全部主题</a>
+    <a href={network+'topics/#following'} class="link-go" data-en="Following" data-zh="我的关注">我的关注</a>
+  </nav>
+  <header class="bg-band-green rounded-2xl overflow-hidden grid md:grid-cols-[1.3fr_1fr] items-center mb-5">
+    <Picture src={ASSETS[theme.image]} widths={[480,720,1080]} sizes="(max-width:768px) 96vw, 460px" formats={['webp']} loading="eager" alt=""
+      pictureAttributes={{ class: 'block relative aspect-[2.4] md:aspect-auto md:self-stretch md:col-start-2 md:row-start-1' }}
+      class="absolute inset-0 size-full object-cover" />
+    <div class="p-5 sm:p-7">
+      <div class="flex flex-wrap items-center gap-3">
+        <h2 class="t-h2" data-en={theme.en} data-zh={theme.zh}>{theme.zh}</h2>
+        <FollowButton theme={theme.id} />
+      </div>
+      <p class="t-body my-4" data-en={theme.description} data-zh={theme.descriptionZh}>{theme.descriptionZh}</p>
+      <div class="flex items-center flex-wrap gap-x-5 gap-y-2 text-sm">
+        <a class="btn btn--primary" href={network+'write/?type=scene&theme='+theme.id} data-en="Add a scene" data-zh="新建场景">新建场景</a>
+        <a class="link-go" href={network+'forum/?theme='+theme.id+'&compose=1'} data-en="Post" data-zh="发帖">发帖</a>
+        <a class="link-go" href={network+'write/?theme='+theme.id} data-en="Write a demo blog" data-zh="写 Demo 博客">写 Demo 博客</a>
+      </div>
+    </div>
+  </header>
+  <ThemeStrip theme={theme} />
+</CommunityLayout>

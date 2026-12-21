@@ -1,0 +1,56 @@
+---
+const { theme, scene } = Astro.props;
+---
+<odl-follow data-theme={theme} data-scene={scene}></odl-follow>
+
+<script>
+  import { FOLLOW_CHANGE, FOLLOWS_KEY, followKey, readFollows, toggleFollow } from '../../lib/follows.js';
+
+  // Published scenes create the same element after the initial page render.
+  class FollowButton extends HTMLElement {
+    static observedAttributes = ['data-theme', 'data-scene'];
+    button = document.createElement('button');
+    warning = document.createElement('small');
+    get key() {
+      return followKey(this.dataset.theme, this.dataset.scene);
+    }
+    connectedCallback() {
+      this.button.type = 'button';
+      this.button.className = 'chip whitespace-nowrap';
+      this.warning.className = 'block text-xs text-[#8c4421] mt-1';
+      this.warning.setAttribute('role', 'status');
+      this.replaceChildren(this.button, this.warning);
+      this.button.onclick = () => {
+        try {
+          toggleFollow(this.key);
+          this.warning.textContent = '';
+          document.dispatchEvent(new Event(FOLLOW_CHANGE));
+        } catch {
+          this.warning.textContent = document.documentElement.lang === 'en'
+            ? 'Allow site storage to follow.' : '请允许网站存储后再关注。';
+        }
+      };
+      this.update();
+    }
+    attributeChangedCallback() { this.update(); }
+    update(keys = readFollows()) {
+      const active = keys.has(this.key);
+      const en = document.documentElement.lang === 'en';
+      this.button.setAttribute('aria-pressed', String(active));
+      this.button.textContent = active ? (en ? '✓ Following' : '✓ 已关注') : (en ? '+ Follow' : '+ 关注');
+      this.button.title = active ? (en ? 'Unfollow' : '取消关注') : (en ? 'Follow' : '关注');
+    }
+  }
+
+  customElements.define('odl-follow', FollowButton);
+  const sync = () => {
+    const keys = readFollows();
+    document.querySelectorAll<FollowButton>('odl-follow').forEach(el => el.update(keys));
+  };
+  document.addEventListener(FOLLOW_CHANGE, sync);
+  document.addEventListener('lang-change', sync);
+  window.addEventListener('pageshow', sync);
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === FOLLOWS_KEY) document.dispatchEvent(new Event(FOLLOW_CHANGE));
+  });
+</script>

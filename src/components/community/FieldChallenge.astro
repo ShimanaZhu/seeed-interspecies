@@ -1,0 +1,358 @@
+---
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../../data/images.js';
+import { PROJECT_BY_ID } from '../../data/projects.js';
+import { FIELD_QUESTIONS } from '../../data/challenge.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const questions = FIELD_QUESTIONS.map(item => ({
+  ...item,
+  image: ASSETS[PROJECT_BY_ID[item.project].imgKey],
+  href: `${base}/projects/${item.project}/`,
+}));
+const total = questions.length;
+---
+
+<section id="field-challenge" class="rounded-3xl border border-line bg-white overflow-hidden" aria-labelledby="quiz-title">
+  <header class="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 sm:px-7">
+    <h2 id="quiz-title" class="t-h3 flex items-center gap-2.5">
+      <svg class="w-7 h-7 text-brand-deep" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2.5 20 7 7q.5-2 2-2h2q2 0 2 2l1 14m4 0 1-14q0-2 2-2h2q1.5 0 2 2l4.5 13M14 14h4"/>
+        <circle cx="8" cy="21" r="6"/><circle cx="24" cy="21" r="6"/>
+        <path d="M5 21q0-3 3-3m13 3q0-3 3-3" stroke-linecap="round"/>
+      </svg>
+      <span data-zh="谁在镜头里？" data-en="Who’s in the frame?">谁在镜头里？</span>
+    </h2>
+    <div class="ml-auto flex items-center gap-4 text-sm tabular-nums">
+      <button data-view-stamp type="button" hidden class="link-go cursor-pointer" data-en="My stamp" data-zh="我的图章">我的图章</button>
+      <span data-best hidden class="text-ink/75"><span data-zh="个人最佳" data-en="Best">个人最佳</span> <strong></strong> / {total}</span>
+      <span data-position class="font-mono font-bold text-ink/80">01 / 0{total}</span>
+    </div>
+    <div data-progress class="flex w-full gap-1.5 mt-1.5" aria-hidden="true">
+      {questions.map((_, i) => <span class="progress-mark" data-step={i === 0 ? 'current' : ''}></span>)}
+    </div>
+  </header>
+
+  <noscript><p class="px-6 pb-6">请启用 JavaScript 参加挑战。 Enable JavaScript to play.</p></noscript>
+  {questions.map((q, i) => (
+    <article data-round hidden={i !== 0} aria-labelledby={`question-${i}`} class="grid md:grid-cols-[46%_1fr] border-t border-line">
+      <figure class="field-photo m-0 relative overflow-hidden bg-ink">
+        <Picture src={q.image} widths={[480, 768, 1080]} sizes="(min-width: 768px) 460px, 100vw" formats={['webp']} quality={82}
+          loading={i === 0 ? 'eager' : 'lazy'} alt="" class="absolute inset-0 w-full h-full object-cover" />
+        <span class="sr-only" data-zh={q.alt.zh} data-en={q.alt.en}>{q.alt.zh}</span>
+        <figcaption class="absolute inset-x-0 bottom-0 flex items-center gap-2 px-5 pb-4 pt-12 text-sm font-medium text-white bg-linear-to-t from-black/75 to-transparent">
+          <svg viewBox="0 0 24 24" class="size-4 shrink-0" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span data-zh={q.place.zh} data-en={q.place.en}>{q.place.zh}</span>
+        </figcaption>
+      </figure>
+      <div class="min-w-0 self-center p-5 sm:p-7 lg:p-9">
+        <h3 id={`question-${i}`} tabindex="-1" class="t-h3 text-pretty" data-en={q.question.en} data-zh={q.question.zh}>{q.question.zh}</h3>
+        <div class="grid gap-3 my-5" data-options>
+          {q.choices.map((choice, letter) => (
+            <button class="btn btn--secondary option" type="button" data-option data-correct={choice.correct ? 'yes' : undefined}>
+              <span class="letter" aria-hidden="true">{'ABC'[letter]}</span>
+              <span data-en={choice.en} data-zh={choice.zh}>{choice.zh}</span>
+              <span class="verdict ml-auto" aria-hidden="true"></span>
+            </button>
+          ))}
+        </div>
+        <details data-clue>
+          <summary class="link-go inline-flex items-center gap-1.5 cursor-pointer text-sm">
+            <svg class="size-5" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true">
+              <path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4M12 17v-5l-2-2m2 2 2-2"/>
+            </svg>
+            <span data-en="A little hint" data-zh="给我一点提示">给我一点提示</span>
+          </summary>
+          <p class="text-sm text-ink/80 leading-relaxed mt-2" data-en={q.hint.en} data-zh={q.hint.zh}>{q.hint.zh}</p>
+        </details>
+      </div>
+      <div data-feedback hidden class="md:col-span-2 grid gap-5 md:grid-cols-[1fr_auto] items-center border-t border-line bg-band-green p-5 sm:px-7">
+        <div role="status" id={`feedback-${i}`} class="border-l-3 border-brand pl-4">
+          <strong data-hit class="text-[#346a13]" data-en="You spotted it!" data-zh="答对了！">答对了！</strong>
+          <strong data-miss class="text-[#95421b]" data-en="Take another look" data-zh="差一点，来看看线索">差一点，来看看线索</strong>
+          <p class="mt-1.5 text-sm text-ink/85 leading-relaxed" data-zh={q.answer.zh} data-en={q.answer.en}>{q.answer.zh}</p>
+        </div>
+        <div class="flex flex-wrap md:flex-col-reverse items-center justify-between gap-3">
+          <a class="link-go go text-sm" href={q.href} data-zh="看项目原文" data-en="Read the project">看项目原文</a>
+          <button type="button" data-next class="btn btn--primary go" aria-describedby={`feedback-${i}`} data-zh={i + 1 === total ? '领取自然图章' : '下一题'} data-en={i + 1 === total ? 'Collect your stamp' : 'Next question'}>{i + 1 === total ? '领取自然图章' : '下一题'}</button>
+        </div>
+      </div>
+    </article>
+  ))}
+
+  <div id="stamp" data-finish hidden>
+    <div class="grid sm:grid-cols-[40%_1fr] gap-4 sm:gap-7 items-center py-7 px-5 sm:px-9 bg-band-green border-y border-line">
+      <div class="grid justify-items-center gap-3">
+        <svg data-stamp viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" width="220" height="220" fill="none" aria-hidden="true">
+          <circle cx="110" cy="110" r="102" fill="#fdfbe9" stroke="#185141" stroke-width="5"/>
+          <circle cx="110" cy="110" r="95" stroke="#185141" stroke-width="2" stroke-dasharray="2 4.2"/>
+          <circle cx="110" cy="110" r="72" fill="#daf1c9" stroke="#185141" stroke-width="2"/>
+          <path id="stamp-top" d="M27 110a83 83 0 0 1 166 0"/>
+          <path id="stamp-bottom" d="M22 110a88 88 0 0 0 176 0"/>
+          <g fill="#185141" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" letter-spacing="2">
+            <text><textPath href="#stamp-top" startOffset="50%">FIELD OBSERVER</textPath></text>
+            <text><textPath href="#stamp-bottom" startOffset="50%">OPEN DATALOGGER</textPath></text>
+            <circle cx="27" cy="110" r="4"/><circle cx="193" cy="110" r="4"/>
+          </g>
+          <g stroke="#174639" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+            <path d="M71 161q29 12 63 2m-30 3q-5-18-26-17 7 15 26 17m10 0q4-14 22-18-4 14-22 18" fill="#84b44f"/>
+            <path d="M106 107C92 61 61 71 71 87q6 11 35 20Z" fill="#fffef2"/>
+            <g transform="rotate(-15 111 112)">
+              <path d="M101 126 92 140l-9 1m36-15 7 13 11 4M81 118l-13 9-8-2"/>
+              <path d="M94 97q42-18 63 13l5 5-8 3q-22 23-60 9Z" fill="#eda947"/>
+              <path d="M125 93q-11 14-8 37l10-1q1-21 9-32Zm22 9q-6 9-6 22l10-5 9-4Z" fill="#174639"/>
+              <circle cx="99" cy="109" r="23" fill="#f69d38"/>
+              <path d="M78 93Q71 77 56 79m23 13q-3-14-15-20"/>
+              <circle cx="73" cy="105" r="14" fill="#174639"/>
+              <circle cx="69" cy="102" r="3" fill="white" stroke="none"/>
+              <path d="M107 99c-7-35 20-49 32-35 10 13-8 31-32 35Z" fill="#fffef6"/>
+              <path d="M108 97q17-9 23-23" stroke-width="2"/>
+            </g>
+          </g>
+          <path d="m61 128 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm95-62 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#185141"/>
+        </svg>
+        <a class="link text-sm" data-save download="field-observer.svg" data-en="Download stamp · SVG" data-zh="下载图章 · SVG">下载图章 · SVG</a>
+      </div>
+      <div class="min-w-0">
+        <h3 data-summary tabindex="-1" class="t-h3" data-zh="收集到「自然观察员」图章" data-en="Field Observer stamp earned">收集到「自然观察员」图章</h3>
+        <p class="my-3 flex items-baseline gap-2">
+          <strong class="text-4xl font-display font-bold tabular-nums"><span data-score></span> / {total}</strong>
+          <span data-zh="题答对" data-en="correct">题答对</span>
+        </p>
+        <p data-stored class="text-ink/75 text-sm" data-en="Your stamp and best score are saved in this browser." data-zh="图章与最佳成绩已保存在这个浏览器中。">图章与最佳成绩已保存在这个浏览器中。</p>
+        <p data-volatile hidden class="text-ink/75 text-sm" data-en="Storage unavailable. Download your stamp to keep it." data-zh="浏览器无法保存记录，可以下载图章留作纪念。">浏览器无法保存记录，可以下载图章留作纪念。</p>
+        <div class="flex flex-wrap gap-3 mt-5">
+          <button data-replay type="button" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 4v6h6m-6 0A9 9 0 1 1 4 16"/></svg>
+            <span data-en="Play again" data-zh="再玩一次">再玩一次</span>
+          </button>
+          <button data-copy type="button" class="btn btn--secondary">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h1"/></svg>
+            <span data-zh="复制成绩" data-en="Copy score">复制成绩</span>
+          </button>
+        </div>
+        <div role="status" class="text-sm mt-3">
+          <span data-copied hidden data-en="Score and challenge link copied." data-zh="成绩和挑战链接已复制。">成绩和挑战链接已复制。</span>
+          <label data-manual hidden>
+            <span data-en="Select the text below to copy it." data-zh="请手动复制下方成绩和链接。">请手动复制下方成绩和链接。</span>
+            <textarea class="w-full mt-2 p-2 rounded-lg border border-line bg-white" rows="3" readonly></textarea>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="p-5 sm:p-7">
+      <div class="flex flex-wrap justify-between gap-3 items-center">
+        <h3 class="t-card" data-zh="回看这三个项目" data-en="Revisit the projects">回看这三个项目</h3>
+        <a class="link-go go" href={`${base}/network/forum/?topic=challenge`} data-zh="去论坛聊聊" data-en="Join the discussion">去论坛聊聊</a>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-5 mt-5">
+        {questions.map(q => (
+          <a class="hover-card flex gap-3 items-center" href={q.href}>
+            <span class="media-zoom rounded-lg shrink-0"><Picture src={q.image} alt="" widths={[128, 200]} sizes="72px" formats={['webp']} loading="eager" class="object-cover w-18 h-14" /></span>
+            <span class="hover-title font-semibold text-sm go" data-zh={q.name.zh} data-en={q.name.en}>{q.name.zh}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #field-challenge [hidden] { display: none; }
+  .progress-mark { flex: 1; border-radius: var(--r-pill); height: 5px; background: var(--color-line); transition: background-color var(--dur-2); }
+  .progress-mark[data-step=current] { background: var(--color-brand); }
+  .progress-mark[data-step=hit] { background: #0b8460; }
+  .progress-mark[data-step=miss] { background: #df9157; }
+  .field-photo { min-height: 22rem; }
+  .field-photo::after {
+    content: ""; position: absolute; inset: 1.1rem 1.1rem auto; height: 1.3rem;
+    border: 2px solid rgb(255 255 255 / 85%); border-bottom: none;
+    clip-path: polygon(0 0, 1.3rem 0, 1.3rem 100%, calc(100% - 1.3rem) 100%, calc(100% - 1.3rem) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .option { justify-content: flex-start; gap: .8rem; text-align: left; min-height: 3.25rem; padding: .6rem .9rem; line-height: 1.4; border-radius: var(--r-sm); }
+  .letter { flex: none; display: grid; place-items: center; width: 1.8rem; aspect-ratio: 1; border-radius: 50%; font: 600 .875rem var(--font-display); background: var(--color-surface-dim); }
+  .verdict { font-size: 1.125rem; font-weight: 700; }
+  .option:disabled { cursor: default; transform: none; color: var(--color-muted); border-color: var(--color-line); }
+  .option[data-result=hit] { background: #f1f8e4; color: #255720; border-color: #7aa239; }
+  .option[data-result=miss] { background: #fff5ef; color: #95421b; border-color: #de9668; }
+  [data-result] .letter { background: #fff; }
+  [data-stamp] { width: min(100%, 13.75rem); height: auto; transform: rotate(-9deg); }
+  @media (max-width: 47.99rem) {
+    .field-photo { min-height: 0; aspect-ratio: 16/8; }
+    [data-stamp] { width: 10.5rem; }
+    [data-copy], [data-replay] { padding-inline: .8rem; flex-grow: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-stamp] { animation: press-stamp .42s var(--ease); }
+    [data-feedback], [data-round] { animation: develop .28s var(--ease); }
+    @keyframes press-stamp {
+      from { transform: rotate(-22deg) scale(1.32); opacity: .05; }
+      65% { transform: rotate(-8deg) scale(.94); }
+    }
+    @keyframes develop { from { opacity: .25; transform: translateY(5px); } }
+  }
+</style>
+
+<script>
+  import { FIELD_CHALLENGE_KEY, readChallenge } from '../../data/challenge.js';
+
+  const root = document.querySelector<HTMLElement>('#field-challenge')!;
+  const find = <T extends HTMLElement = HTMLElement>(selector: string, within = root) =>
+    within.querySelector<T>(selector)!;
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-round]')];
+  const marks = [...root.querySelectorAll<HTMLElement>('.progress-mark')];
+  const total = cards.length;
+  const best = find('[data-best]');
+  const viewStamp = find('[data-view-stamp]');
+  const position = find('[data-position]');
+  const finish = find('[data-finish]');
+  let record = readChallenge();
+  let score = 0;
+  let saved = Boolean(record);
+
+  function showBest() {
+    if (!record) return;
+    best.hidden = false;
+    find('strong', best).textContent = String(record.best);
+  }
+
+  function reveal(feedback: HTMLElement) {
+    find('[data-next]', feedback).focus({ preventScroll: true });
+    const bounds = feedback.getBoundingClientRect();
+    if (bounds.bottom > window.innerHeight - 20 || bounds.top < 76) {
+      feedback.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function showQuestion(index: number) {
+    cards[index].hidden = false;
+    marks[index].dataset.step = 'current';
+    position.hidden = false;
+    position.textContent = [index + 1, total].map(n => String(n).padStart(2, '0')).join(' / ');
+    find('h3', cards[index]).focus({ preventScroll: true });
+    root.scrollIntoView({ block: 'start' });
+  }
+
+  function collectStamp() {
+    const previous = readChallenge() || record;
+    record = { last: score, best: Math.max(previous?.best ?? 0, score), rounds: (previous?.rounds ?? 0) + 1 };
+    try {
+      localStorage.setItem(FIELD_CHALLENGE_KEY, JSON.stringify(record));
+      saved = true;
+    } catch {
+      saved = false;
+    }
+    window.dispatchEvent(new CustomEvent('odl:challenge-complete', { detail: record }));
+    showStamp();
+  }
+
+  function showStamp() {
+    cards.forEach(card => { card.hidden = true; });
+    viewStamp.hidden = true;
+    position.hidden = true;
+    find('[data-stored]').hidden = !saved;
+    find('[data-volatile]').hidden = saved;
+    showBest();
+    find('[data-score]').textContent = String(score);
+    const svg = new XMLSerializer().serializeToString(find('[data-stamp]'));
+    find<HTMLAnchorElement>('[data-save]').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    finish.hidden = false;
+    find('[data-summary]').focus({ preventScroll: true });
+    root.scrollIntoView({ block: 'start' });
+  }
+
+  function showLastResult() {
+    if (!record) return;
+    score = record.last;
+    find('[data-progress]').hidden = true;
+    showStamp();
+  }
+
+  cards.forEach((card, index) => {
+    const options = [...card.querySelectorAll<HTMLButtonElement>('[data-option]')];
+    const feedback = find('[data-feedback]', card);
+    const next = find<HTMLButtonElement>('[data-next]', card);
+    options.forEach(option => option.addEventListener('click', () => {
+      if (!feedback.hidden) return;
+      viewStamp.hidden = true;
+      const hit = Boolean(option.dataset.correct);
+      if (hit) score++;
+      marks[index].dataset.step = hit ? 'hit' : 'miss';
+      options.forEach(button => {
+        button.disabled = true;
+        if (button.dataset.correct || option === button) {
+          button.dataset.result = button.dataset.correct ? 'hit' : 'miss';
+          find('.verdict', button).textContent = button.dataset.correct ? '✓' : '×';
+        }
+      });
+      find('[data-clue]', card).hidden = true;
+      find('[data-hit]', feedback).hidden = !hit;
+      find('[data-miss]', feedback).hidden = hit;
+      feedback.hidden = false;
+      reveal(feedback);
+    }));
+    next.addEventListener('click', () => {
+      if (card.hidden || feedback.hidden) return;
+      card.hidden = true;
+      if (index + 1 === total) collectStamp();
+      else showQuestion(index + 1);
+    });
+  });
+
+  find('[data-replay]').addEventListener('click', () => {
+    if (location.hash === '#stamp') history.replaceState(null, '', location.pathname + location.search);
+    finish.hidden = true;
+    find('[data-progress]').hidden = false;
+    viewStamp.hidden = false;
+    find('[data-copied]').hidden = true;
+    find('[data-manual]').hidden = true;
+    score = 0;
+    cards.forEach((card, i) => {
+      const hint = find<HTMLDetailsElement>('[data-clue]', card);
+      hint.hidden = hint.open = false;
+      marks[i].dataset.step = '';
+      find('[data-feedback]', card).hidden = true;
+      const group = find('[data-options]', card);
+      const buttons = [...group.querySelectorAll<HTMLButtonElement>('button')];
+      // Shuffle responses so repeat visits reward recalling the clue, not a letter.
+      for (let n = buttons.length - 1; n > 0; n--) {
+        const other = Math.floor(Math.random() * (n + 1));
+        [buttons[n], buttons[other]] = [buttons[other], buttons[n]];
+      }
+      buttons.forEach((button, j) => {
+        button.disabled = false;
+        delete button.dataset.result;
+        find('.letter', button).textContent = 'ABC'[j];
+        find('.verdict', button).textContent = '';
+        group.append(button);
+      });
+    });
+    showQuestion(0);
+  });
+
+  find('[data-copy]').addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    const text = document.documentElement.lang.startsWith('zh')
+      ? `我在 Open Datalogger「谁在镜头里？」挑战中答对了 ${score}/${total} 题，收集到自然观察员图章。你也来试试！ ${url}`
+      : `I scored ${score}/${total} on Open Datalogger’s “Who’s in the frame?” and earned a Field Observer stamp. Try it! ${url}`;
+    const manual = find('[data-manual]');
+    try {
+      await navigator.clipboard.writeText(text);
+      manual.hidden = true;
+      find('[data-copied]').hidden = false;
+    } catch {
+      find('[data-copied]').hidden = true;
+      manual.hidden = false;
+      const textarea = find<HTMLTextAreaElement>('textarea', manual);
+      textarea.value = text;
+      textarea.select();
+    }
+  });
+
+  showBest();
+  viewStamp.hidden = !record;
+  viewStamp.addEventListener('click', showLastResult);
+  if (location.hash === '#stamp') showLastResult();
+</script>

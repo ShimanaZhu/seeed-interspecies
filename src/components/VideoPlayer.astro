@@ -2,15 +2,16 @@
 /**
  * Renders a real player for a { kind, src } source from src/lib/media.js. Renders nothing without one.
  */
-const { source, title = '', vertical = false } = Astro.props;
+const { source, title = '', vertical = false, poster, labelledby } = Astro.props;
 const frame = vertical ? 'aspect-[9/16] max-w-xs' : 'aspect-video';
+const videoPoster = poster || source?.poster;
 ---
 {source && (
   <div class={`${frame} w-full rounded-2xl overflow-hidden bg-black`}>
     {source.kind === 'embed' ? (
       <iframe src={source.src} title={title} class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
     ) : (
-      <video class="w-full h-full" controls playsinline preload="metadata"><source src={source.src} type="video/mp4" /></video>
+      <video class="w-full h-full" aria-labelledby={labelledby} controls playsinline preload="metadata" poster={videoPoster}><source src={source.src} type="video/mp4" /></video>
     )}
   </div>
 )}

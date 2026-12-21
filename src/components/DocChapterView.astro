@@ -45,7 +45,7 @@ const sectionChips = [
         <span data-en={chapter.readTime} data-zh={chapter.readTimeZh}>{chapter.readTimeZh}</span>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-[2.5rem] font-extrabold tracking-tight text-[#14171a] leading-[1.15] m-0" data-en={`${chapter.title} · Open Datalogger`} data-zh={`${chapter.titleZh} Open Datalogger`}>
+      <h1 class="t-h1 text-[#14171a] m-0" data-en={`${chapter.title} · Open Datalogger`} data-zh={`${chapter.titleZh} Open Datalogger`}>
         {chapter.titleZh} Open Datalogger
       </h1>
 
@@ -89,13 +89,13 @@ const sectionChips = [
 
     <!-- 1. 这一章要做成什么 -->
     <section id="sec-goal" class="scroll-mt-24 pt-2 border-t border-[#f0f1f3]">
-      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-3 mt-6" data-en="What You Will Accomplish" data-zh="这一章要做成什么">这一章要做成什么</h2>
-      <p class="text-[15px] text-[#3a4047] leading-[1.8] m-0" data-en={chapter.goal} data-zh={chapter.goalZh}>{chapter.goalZh}</p>
+      <h2 class="t-h2 text-[#14171a] mb-3 mt-6" data-en="What You Will Accomplish" data-zh="这一章要做成什么">这一章要做成什么</h2>
+      <p class="t-body text-[#3a4047] m-0" data-en={chapter.goal} data-zh={chapter.goalZh}>{chapter.goalZh}</p>
     </section>
 
     <!-- 2. 需要准备什么 -->
     <section id="sec-prereqs" class="scroll-mt-24">
-      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-3" data-en="What You Need" data-zh="需要准备什么">需要准备什么</h2>
+      <h2 class="t-h2 text-[#14171a] mb-3" data-en="What You Need" data-zh="需要准备什么">需要准备什么</h2>
       <ul class="space-y-2.5 list-none p-5 m-0 rounded-xl bg-[#f8f9fa] border border-[#eceef0]">
         {chapter.prereqs.map((item, i) => (
           <li class="flex items-start gap-2.5 text-sm text-[#3a4047] leading-relaxed">
@@ -108,11 +108,11 @@ const sectionChips = [
 
     <!-- 3. 具体步骤 -->
     <section id="sec-steps" class="scroll-mt-24">
-      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-4" data-en="Step-by-Step Guide" data-zh="具体步骤">具体步骤</h2>
+      <h2 class="t-h2 text-[#14171a] mb-4" data-en="Step-by-Step Guide" data-zh="具体步骤">具体步骤</h2>
       <div class="space-y-5">
         {chapter.steps.map(step => (
           <div class="rounded-xl border border-[#eceef0] p-5 bg-white">
-            <h3 class="font-display font-bold text-base text-[#14171a] mb-2 mt-0" data-en={step.title} data-zh={step.titleZh}>{step.titleZh}</h3>
+            <h3 class="t-card text-[#14171a] mb-2 mt-0" data-en={step.title} data-zh={step.titleZh}>{step.titleZh}</h3>
             <p class="text-sm text-[#5b626a] leading-relaxed m-0" data-en={step.body} data-zh={step.bodyZh}>{step.bodyZh}</p>
             {step.code && <pre class="doc-code"><code>{step.code}</code></pre>}
           </div>
@@ -122,7 +122,7 @@ const sectionChips = [
 
     <!-- 4. 做完应该看到什么 -->
     <section id="sec-expected" class="scroll-mt-24">
-      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-3" data-en="What Success Looks Like" data-zh="做完应该看到什么">做完应该看到什么</h2>
+      <h2 class="t-h2 text-[#14171a] mb-3" data-en="What Success Looks Like" data-zh="做完应该看到什么">做完应该看到什么</h2>
       <div class="rounded-xl bg-[#f2f8e6] border border-[#8FC31F]/30 p-5">
         <p class="text-sm text-[#1e2620] leading-relaxed m-0" data-en={chapter.expected} data-zh={chapter.expectedZh}>{chapter.expectedZh}</p>
       </div>
@@ -130,7 +130,7 @@ const sectionChips = [
 
     <!-- 5. 容易出错的地方 -->
     <section id="sec-pitfalls" class="scroll-mt-24">
-      <h2 class="font-display text-xl sm:text-2xl font-bold text-[#14171a] mb-3" data-en="Common Pitfalls" data-zh="容易出错的地方">容易出错的地方</h2>
+      <h2 class="t-h2 text-[#14171a] mb-3" data-en="Common Pitfalls" data-zh="容易出错的地方">容易出错的地方</h2>
       <div class="rounded-xl bg-amber-50/75 border border-amber-200/80 p-5">
         <ul class="space-y-2 list-none p-0 m-0">
           {chapter.pitfalls.map((pit, i) => (
@@ -146,7 +146,7 @@ const sectionChips = [
     <!-- 6. 谁这样用了 (Cross-link to Community Works) -->
     <section id="sec-used-by" class="scroll-mt-24 pt-6 border-t border-[#eef0f2]">
       <div class="flex items-center justify-between gap-3 mb-4">
-        <h2 class="font-display text-xl font-bold text-[#14171a] m-0" data-en="Who Built With This" data-zh="谁这样用了">谁这样用了</h2>
+        <h2 class="t-h3 text-[#14171a] m-0" data-en="Who Built With This" data-zh="谁这样用了">谁这样用了</h2>
         <a href={href('/projects/')} class="link-go go text-xs" data-en="All projects" data-zh="查看全部项目">查看全部项目</a>
       </div>
       <div class="grid sm:grid-cols-3 gap-4">

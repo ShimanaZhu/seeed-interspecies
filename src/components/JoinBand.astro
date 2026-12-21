@@ -1,7 +1,7 @@
 ---
 /**
- * Closing call-to-action at the end of every page (id="join", target of the nav Join button).
- * Holds the three ways to take part, follow / subscribe links and the SDG row.
+ * Closing call-to-action at the end of every page (id="join", legacy anchor).
+ * Holds the three ways to take part, topic and blog links and the SDG row.
  */
 const { variant = 'full' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -22,26 +22,26 @@ const paths = [
   {
     num: '01',
     icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
-    title: { en: 'Build a project with the hardware', zh: '用硬件做项目' },
+    title: { en: 'Apply for hardware', zh: '申请硬件试用' },
     body: {
-      en: 'Set up Open Datalogger by following the docs and use it at your own field site.',
-      zh: '按文档搭一套 Open Datalogger，用在你自己的研究现场。',
+      en: 'Tell us what you want to observe and where you plan to deploy. You can apply before choosing a sensor.',
+      zh: '说说你想观察什么、在哪里部署。还没选好传感器，也可以申请。',
     },
     links: [
-      { href: href('/hardware/'), en: 'See the hardware', zh: '看硬件', cta: 'join_band_hardware' },
-      { href: GITHUB, en: 'GitHub', zh: 'GitHub', external: true, cta: 'join_browse_github' },
+      { href: href('/join/?type=early'), en: 'Early access & sponsorship', zh: '试用与赞助申请', cta: 'join_band_early' },
+      { href: href('/network/write/'), en: 'Write a demo blog', zh: '撰写试用博客', cta: 'join_demo_blog' },
     ],
   },
   {
     num: '02',
     icon: '<path d="M12 5v14"/><path d="M5 12h14"/>',
-    title: { en: 'Bring a research question', zh: '提出研究问题' },
+    title: { en: 'Submit a project', zh: '提交项目' },
     body: {
       en: "Have a research question that needs a hardware answer? Submit your proposal and we'll help find the right tools.",
       zh: '有需要硬件方案的研究问题？提交你的提案，我们帮你找到合适的工具。',
     },
     links: [
-      { href: 'mailto:sustainability@seeed.cc', en: 'Email sustainability@seeed.cc', zh: '发邮件到 sustainability@seeed.cc', cta: 'join_submit_project' },
+      { href: href('/join/?type=project'), en: 'Describe your project', zh: '填写项目信息', cta: 'join_submit_project' },
     ],
   },
   {
@@ -63,7 +63,7 @@ const paths = [
 {variant === 'compact' ? (
 <section id="join" class="join-compact bg-band-sky border-t border-line scroll-mt-16">
   <div class="max-w-7xl mx-auto px-5 sm:px-6 py-8 flex flex-col lg:flex-row lg:items-center gap-x-8 gap-y-4">
-    <h2 class="font-serif text-xl font-bold text-ink m-0 shrink-0" data-en="Take part" data-zh="参与">参与</h2>
+    <h2 class="t-h3 text-ink m-0 shrink-0" data-en="Take part" data-zh="参与">参与</h2>
     <ul class="list-none p-0 m-0 flex flex-wrap gap-x-7 gap-y-2 text-[0.95rem] flex-1">
       {paths.map(p => (
         <li>
@@ -80,21 +80,22 @@ const paths = [
     <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
       <div class="lg:col-span-4">
         <p class="eyebrow mb-4 m-0" data-en="Join" data-zh="参与">参与</p>
-        <h2 class="font-serif text-[2rem] sm:text-[2.6rem] font-bold text-ink leading-[1.15] m-0" data-en="Three ways to take part" data-zh="三种参与方式">三种参与方式</h2>
-        <p class="text-sm text-muted leading-relaxed mt-6 mb-0 max-w-sm" data-en="Follow us for the latest deployments, open-source tools, and interspecies research stories from the field." data-zh="关注我们获取最新部署、开源工具和来自野外的跨物种研究故事。">关注我们获取最新部署、开源工具和来自野外的跨物种研究故事。</p>
+        <h2 class="t-h2 text-ink m-0" data-en="Where will you start?" data-zh="从哪里开始？">从哪里开始？</h2>
+        <p class="text-sm text-muted leading-relaxed mt-6 mb-0 max-w-sm" data-en="Register a source, request access or propose a new use for field data." data-zh="已有观测数据或应用想法？可以登记数据源、申请访问或提议合作。">已有观测数据或应用想法？可以登记数据源、申请访问或提议合作。</p>
         <div class="flex flex-wrap gap-3 mt-5 text-sm">
+          <a href={href('/join/')} class="btn btn--primary go" data-en="All ways to participate" data-zh="全部参与方式">全部参与方式</a>
           <a href="https://www.facebook.com/seeedstudiosz/" target="_blank" rel="noopener" data-odl-cta="join_follow_facebook" class="btn btn--secondary go" data-en="Follow on Facebook" data-zh="在 Facebook 关注">在 Facebook 关注</a>
-          <a href="mailto:sustainability@seeed.cc?subject=Subscribe" data-odl-cta="join_band_subscribe" class="btn btn--secondary go" data-en="Subscribe to updates (email)" data-zh="订阅更新（邮件）">订阅更新（邮件）</a>
+          <a href={href('/network/topics/')} data-odl-cta="join_band_topics" class="btn btn--secondary go" data-en="Follow a topic" data-zh="关注感兴趣的主题">关注感兴趣的主题</a>
         </div>
       </div>
 
       <ol class="lg:col-span-8 list-none p-0 m-0">
         {paths.map(p => (
           <li class="join-path grid grid-cols-[3.25rem_1fr] sm:grid-cols-[4.5rem_1fr] gap-x-4 py-7 first:pt-0 border-b border-ink/10 last:border-b-0">
-            <span class="font-serif text-3xl sm:text-4xl font-bold text-brand-deep/80 leading-none" aria-hidden="true">{p.num}</span>
+            <span class="font-display text-3xl sm:text-4xl font-bold text-brand-deep/80 leading-none" aria-hidden="true">{p.num}</span>
             <div class="min-w-0">
-              <h3 class="font-display font-bold text-xl text-ink leading-snug m-0" data-en={p.title.en} data-zh={p.title.zh}>{p.title.zh}</h3>
-              <p class="text-[0.95rem] text-muted leading-relaxed mt-2 mb-0 max-w-2xl" data-en={p.body.en} data-zh={p.body.zh}>{p.body.zh}</p>
+              <h3 class="t-card text-ink m-0" data-en={p.title.en} data-zh={p.title.zh}>{p.title.zh}</h3>
+              <p class="t-small text-muted mt-2 mb-0 max-w-2xl" data-en={p.body.en} data-zh={p.body.zh}>{p.body.zh}</p>
               <div class="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-sm">
                 {p.links.map(l => (
                   <a

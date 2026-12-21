@@ -2,10 +2,12 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import EventCalendar from '../../components/EventCalendar.astro';
+import EventPrograms from '../../components/EventPrograms.astro';
 import LeadStory from '../../components/LeadStory.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { ASSETS } from '../../data/images.js';
-import { TECHSMITH_KEYNOTE, UPCOMING_EVENTS, INTERVIEWS, OUR_VIDEOS, EVENT_RECAPS } from '../../data/content.js';
+import { TECHSMITH_KEYNOTE, INTERVIEWS, OUR_VIDEOS, EVENT_RECAPS } from '../../data/content.js';
 import { ORG_BY_ID } from '../../data/organizations.js';
 import { COUNTS, NEWS_FEED, NEWS_KINDS } from '../../data/derived.js';
 import { videoSource } from '../../lib/media.js';
@@ -33,23 +35,20 @@ const recapById = Object.fromEntries(EVENT_RECAPS.map(r => [r.id, r]));
 const interviewById = Object.fromEntries(INTERVIEWS.map(i => [i.id, i]));
 
 /**
- * One media feed: upcoming events pinned first, then everything else newest first.
+ * Media archive follows the calendar, with the latest interview featured separately.
  * Image rule: an entry never shows an image the entry directly above it shows.
  *   recap     — up to 3 photos from its own set, skipping the ones above
  *   interview — its cover; if the row above shows the same photo, its pull quote takes the image slot
- *   video/upcoming — its cover
+ *   video — its cover
  */
-const rows = [
-  ...UPCOMING_EVENTS.map(ev => ({ kind: 'upcoming', id: ev.id, ev, imgs: [ev.imgKey] })),
-  ...NEWS_FEED
-    .filter(i => !(i.kind === 'interview' && i.id === leadInterview.id))
-    .map(item => ({
-      ...item,
-      source: item.kind === 'video' ? videoSource(videoById[item.id]) : null,
-      quote: item.kind === 'interview' ? interviewById[item.id]?.quotes?.[0] : null,
-      imgs: item.kind === 'recap' ? recapById[item.id].photos.map(p => p.imgKey) : [item.imgKey],
-    })),
-];
+const rows = NEWS_FEED
+  .filter(i => !(i.kind === 'interview' && i.id === leadInterview.id))
+  .map(item => ({
+    ...item,
+    source: item.kind === 'video' ? videoSource(videoById[item.id]) : null,
+    quote: item.kind === 'interview' ? interviewById[item.id]?.quotes?.[0] : null,
+    imgs: item.kind === 'recap' ? recapById[item.id].photos.map(p => p.imgKey) : [item.imgKey],
+  }));
 let prev = new Set([leadInterview.coverImgKey]);
 for (const r of rows) {
   if (r.kind === 'recap') {
@@ -64,25 +63,31 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
 ---
 
 <BaseLayout
-  title="动态 — 演讲、访谈、视频与活动 | Seeed · Interspecies"
-  description="MakerFaire keynote, upcoming workshops, partner interviews, original videos and past event recaps."
+  title="活动 — 工作坊、黑客松与访谈 | Open Datalogger"
+  description="Explore the Open Datalogger event calendar, follow a workshop, share a hackathon project or watch the MakerFaire keynote."
   activeNav="news"
   contentGroup="news"
   navOverHero={false}
-  next={{ href: '#join', en: 'Join — three ways to take part', zh: '参与：三种参与方式', cta: 'next_join' }}
+  next={{ href: href('/join/?type=event&event=host'), en: 'Host a local workshop or hackathon', zh: '申请主办本地工作坊或黑客松', cta: 'next_host' }}
 >
   <PageHeader
     variant="split"
-    eyebrow={{ en: '03 · News', zh: '03 · 动态' }}
-    title={{ en: 'What we have said and what we have run', zh: '我们说了什么、办了什么' }}
+    eyebrow={{ en: 'Community events', zh: '社区活动' }}
+    title={{ en: 'Join a workshop or hackathon', zh: '参加工作坊与黑客松' }}
     lead={{
-      en: `A MakerFaire keynote, ${COUNTS.interviews} partner interviews, ${COUNTS.videos} videos and ${COUNTS.recaps} event recaps, plus ${COUNTS.upcoming} upcoming events open for registration.`,
-      zh: `MakerFaire 演讲、${COUNTS.interviews} 篇合作方访谈、${COUNTS.videos} 支视频和 ${COUNTS.recaps} 场活动回顾；另有 ${COUNTS.upcoming} 场即将举行的活动开放报名。`,
+      en: `Find a field session, try a bird count at home or host an event. Explore the MakerFaire talk, ${COUNTS.interviews} interviews, ${COUNTS.videos} videos and ${COUNTS.recaps} event recaps.`,
+      zh: `报名参加实地活动，在家试做一次观鸟练习，或在当地组织活动。这里还收录了 MakerFaire 演讲、${COUNTS.interviews} 篇访谈、${COUNTS.videos} 支视频和 ${COUNTS.recaps} 场活动回顾。`,
     }}
     actions={[
-      { href: '?type=upcoming#feed', en: 'Upcoming events', zh: '即将举行的活动', primary: true, cta: 'news_upcoming' },
+      { href: href('/news/#calendar'), en: 'View the calendar', zh: '查看活动日历', primary: true, cta: 'news_upcoming' },
     ]}
   >
+    <div slot="notes" class="flex flex-wrap gap-x-6 gap-y-2">
+      <a href={href('/network/events/')} class="link-go go" data-en="Community challenges" data-zh="社区挑战">社区挑战</a>
+      <a href={href('/network/forum/?topic=events')} class="link-go go" data-en="Event discussions" data-zh="活动讨论">活动讨论</a>
+      <a href={href('/docs/workshop/')} class="link-go go" data-en="Self-guided workshop" data-zh="自学工作坊">自学工作坊</a>
+      <a href={href('/join/?type=event&event=host')} class="link-go go" data-odl-cta="news_host" data-en="Host a local event" data-zh="申请主办本地活动">申请主办本地活动</a>
+    </div>
     <figure slot="figure" id="keynote" class="m-0 scroll-mt-20">
       {keynoteSource ? (
         <VideoPlayer source={keynoteSource} title={TECHSMITH_KEYNOTE.title} />
@@ -100,10 +105,18 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
     </figure>
   </PageHeader>
 
-  <!-- Lead: newest interview -->
-  <section id="lead" class="pt-12 pb-4 sm:pt-14 bg-band-white">
+  <section id="feed" class="pt-12 pb-20 sm:pb-24 bg-band-white scroll-mt-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <h2 id="calendar" class="t-h2 mb-6 scroll-mt-24" data-en="Event calendar and stories" data-zh="活动日历与现场记录">活动日历与现场记录</h2>
+      <div class="chip-group mb-6" id="news-filter-bar" role="group" aria-label="Filter by type">
+        {filters.map(f => (
+          <button type="button" class="chip" data-kind={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'} data-en={f.en} data-zh={f.zh}>{f.zh}</button>
+        ))}
+      </div>
+      <EventCalendar />
+      <EventPrograms />
       <LeadStory
+        attrs={{ id: 'lead', 'data-kind': 'interview' }}
         href={href(`/news/interviews/${leadInterview.slug}/`)}
         imgKey={leadInterview.coverImgKey}
         alt={leadInterview.title}
@@ -112,48 +125,18 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
         meta={{ en: leadInterview.interviewee, zh: leadInterview.intervieweeZh }}
         summary={leadInterview.quotes?.[0] && { en: leadInterview.quotes[0].en, zh: leadInterview.quotes[0].zh }}
         sizes="(min-width: 1280px) 1232px, 100vw"
-        class="min-h-[22rem] sm:min-h-[26rem]"
+        class="feed-item min-h-[22rem] sm:min-h-[26rem] mb-6 scroll-mt-20"
       >
         {leadOrg && (
           <a href={href(`/projects/orgs/${leadOrg.id}/`)} class="link-go go inline-block mt-4 text-sm" data-en={leadOrg.name} data-zh={leadOrg.nameZh}>{leadOrg.nameZh}</a>
         )}
       </LeadStory>
-    </div>
-  </section>
-
-  <!-- Media feed: upcoming pinned, then newest first -->
-  <section id="feed" class="pt-10 pb-20 sm:pb-24 bg-band-white scroll-mt-16">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="mb-6">
-        <div class="chip-group" id="news-filter-bar" role="group" aria-label="Filter by type">
-          {filters.map(f => (
-            <button type="button" class="chip" data-kind={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'} data-en={f.en} data-zh={f.zh}>{f.zh}</button>
-          ))}
-        </div>
-      </div>
 
       <ol class="list-none p-0 m-0" id="news-list">
         {rows.map(r => {
           const kind = NEWS_KINDS[r.kind];
-          if (r.kind === 'upcoming') {
-            const ev = r.ev;
-            return (
-              <li id={ev.id} class="feed-item media-row media-row--pinned scroll-mt-20" data-kind="upcoming">
-                <a href={ev.registerUrl} class="media-row-media media-zoom" tabindex="-1" aria-hidden="true">
-                  <Picture src={ASSETS[ev.imgKey]} alt={ev.title} widths={[400, 640]} sizes="(min-width: 768px) 288px, 100vw" formats={['webp']} quality={72} loading="lazy" class="w-full h-full object-cover" />
-                </a>
-                <div class="min-w-0">
-                  <p class="media-row-kicker"><span class="label-soon" data-en={kind.en} data-zh={kind.zh}>{kind.zh}</span> · <span data-en={ev.date} data-zh={ev.dateZh}>{ev.dateZh}</span></p>
-                  <h3 class="media-row-title" data-en={ev.title} data-zh={ev.titleZh}>{ev.titleZh}</h3>
-                  <p class="media-row-meta" data-en={`${ev.location} · ${ev.modeLabel}`} data-zh={`${ev.locationZh} · ${ev.modeLabelZh}`}>{ev.locationZh} · {ev.modeLabelZh}</p>
-                  <p class="media-row-summary" data-en={ev.summary} data-zh={ev.summaryZh}>{ev.summaryZh}</p>
-                  <a href={ev.registerUrl} data-odl-cta="news_register" class="link-go go inline-block mt-2 text-base" data-en="Register by email" data-zh="邮件报名">邮件报名</a>
-                </div>
-              </li>
-            );
-          }
           const action = r.kind === 'video'
-            ? { en: 'Related project', zh: '关联项目' }
+            ? (r.projectId ? { en: 'Related project', zh: '关联项目' } : { en: 'View hardware', zh: '查看硬件' })
             : r.kind === 'recap' ? { en: 'Read recap', zh: '查看回顾' } : { en: 'Read interview', zh: '查看访谈' };
           return (
             <li id={r.kind === 'recap' ? r.id : undefined} class={`feed-item media-row scroll-mt-20 ${r.kind === 'recap' ? 'media-row--recap' : ''}`} data-kind={r.kind}>
@@ -178,7 +161,7 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
               )}
               <div class="min-w-0">
                 <p class="media-row-kicker"><span data-en={kind.en} data-zh={kind.zh}>{kind.zh}</span> · {r.date}</p>
-                <h3 class="media-row-title">
+                <h3 class="t-card media-row-title">
                   <a href={href(r.path)} class="hover-title" data-en={r.title} data-zh={r.titleZh}>{r.titleZh}</a>
                 </h3>
                 {r.kind === 'video' && <p class="media-row-meta" data-en={r.category} data-zh={r.categoryZh}>{r.categoryZh}</p>}
@@ -198,9 +181,26 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
 
 <script>
   const btns = document.querySelectorAll('#news-filter-bar [data-kind]');
+  // GitHub Pages is static. Re-evaluate registration in the visitor's local
+  // calendar on load and when returning to an open tab. Keep old event URLs.
+  const programs = document.getElementById('programs');
   const items = document.querySelectorAll('#feed .feed-item');
+  const schedule = document.getElementById('schedule');
+  const dates = schedule.querySelectorAll('[data-end-date]');
+  function updateSchedule() {
+    const today = new Intl.DateTimeFormat('sv-SE').format(new Date());
+    dates.forEach(row => {
+      const ended = row.dataset.endDate < today;
+      row.querySelector('[data-registration]').hidden = ended;
+      row.querySelector('[data-ended]').hidden = !ended;
+      row.dataset.kind = ended ? 'past' : 'upcoming';
+      if (ended) schedule.append(row);
+    });
+  }
   const empty = document.getElementById('news-empty');
   function setKind(kind) {
+    updateSchedule();
+    programs.hidden = kind !== 'all';
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind ? 'true' : 'false'));
     let shown = 0;
     items.forEach(c => {
@@ -214,7 +214,11 @@ const recapPhoto = (id, key) => recapById[id].photos.find(p => p.imgKey === key)
     const qs = params.toString();
     window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
   }
-  const initKind = new URLSearchParams(window.location.search).get('type');
-  if (initKind && Array.from(btns).some(b => b.dataset.kind === initKind)) setKind(initKind);
+  function refresh() {
+    const requested = new URLSearchParams(window.location.search).get('type');
+    setKind(Array.from(btns).some(b => b.dataset.kind === requested) ? requested : 'all');
+  }
+  refresh();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   btns.forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind || 'all')));
 </script>

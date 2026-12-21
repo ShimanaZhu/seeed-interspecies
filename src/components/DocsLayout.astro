@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from './PageHeader.astro';
-import { DOC_CHAPTERS } from '../data/docs.js';
+import DocsPath from './DocsPath.astro';
+import { BIRD_WORKSHOP, DOC_CHAPTERS } from '../data/docs.js';
 import { COUNTS } from '../data/derived.js';
 
 const {
@@ -20,7 +21,7 @@ const docGroups = [
     id: 'start',
     labelEn: '',
     labelZh: '',
-    slugs: ['quick-start'],
+    slugs: ['quick-start', BIRD_WORKSHOP.slug],
   },
   {
     id: 'hardware-guide',
@@ -42,7 +43,8 @@ const docGroups = [
   },
 ];
 
-const chBySlug = Object.fromEntries(DOC_CHAPTERS.map(c => [c.slug, c]));
+const catalog = [...DOC_CHAPTERS, { ...BIRD_WORKSHOP, num: 'W' }];
+const chBySlug = Object.fromEntries(catalog.map(c => [c.slug, c]));
 
 const tocItems = [
   { id: 'sec-goal', zh: '这一章要做成什么', en: 'What You Will Accomplish' },
@@ -53,7 +55,7 @@ const tocItems = [
   { id: 'sec-used-by', zh: '谁这样用了', en: 'Who Built With This' },
 ];
 
-const searchCatalog = DOC_CHAPTERS.map(c => ({
+const searchCatalog = catalog.map(c => ({
   slug: c.slug,
   num: c.num,
   title: c.title,
@@ -63,30 +65,28 @@ const searchCatalog = DOC_CHAPTERS.map(c => ({
 }));
 ---
 
-<BaseLayout title={title} description={description} activeNav="hardware" contentGroup="docs">
+<BaseLayout title={isIndex ? 'Open Datalogger Wiki · 使用文档' : title} description={description} activeNav="docs" contentGroup="docs">
   <PageHeader
-    variant="detail"
+    variant={isIndex ? 'tab' : 'detail'}
     photo="case-collarid"
-    crumbs={isIndex ? [
-      { href: href('/hardware/'), en: 'Hardware', zh: '硬件' },
-      { en: 'Docs', zh: '文档' },
-    ] : [
-      { href: href('/hardware/'), en: 'Hardware', zh: '硬件' },
+    crumbs={isIndex ? [] : [
       { href: href('/docs/'), en: 'Docs', zh: '文档' },
       { en: currentChapter.title, zh: currentChapter.titleZh },
     ]}
     eyebrow={{ en: 'Docs', zh: '文档' }}
-    title={{ en: 'Open Datalogger documentation', zh: 'Open Datalogger 使用文档' }}
-    lead={{
-      en: `${COUNTS.docChapters} chapters, from a 30-minute quick start to networking, model training and the data platform. Each chapter lists the goal, what you need, the steps, the expected result and common pitfalls.`,
-      zh: `共 ${COUNTS.docChapters} 章，从 30 分钟快速上手到组网、模型训练和数据平台。每章写明目标、准备清单、具体步骤、预期结果和易错点。`,
-    }}
-    actions={[
-      { href: href('/docs/quick-start/'), en: 'Quick start', zh: '快速上手', primary: true, cta: 'docs_quick_start' },
-      { href: 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies', en: 'GitHub', zh: 'GitHub', external: true, cta: 'docs_github' },
+    title={{ en: 'Open Datalogger Wiki', zh: 'Open Datalogger Wiki' }}
+    lead={isIndex ? {
+      en: `Start with a self-guided workshop or follow ${COUNTS.docChapters} technical chapters on hardware, deployment, model training and data export.`,
+      zh: `从零开始可以跟着自学工作坊做一次观测。已有硬件也可以直接查阅 ${COUNTS.docChapters} 章技术指南，学习接线、部署、模型训练和数据导出。`,
+    } : { en: currentChapter.summary, zh: currentChapter.summaryZh }}
+    actions={isIndex ? [
+      { href: href('/docs/workshop/'), en: 'Start the bird workshop', zh: '开始观鸟工作坊', cta: 'docs_workshop' },
+    ] : [
+      { href: '#sec-goal', en: 'Read this chapter', zh: '阅读本章', cta: 'docs_chapter' },
     ]}
   />
-  <div class="bg-band-light min-h-[calc(100vh-64px)] py-6 px-4 sm:px-6">
+  {isIndex && <DocsPath />}
+  <div id="guide" class="bg-band-light min-h-[calc(100vh-64px)] py-6 px-4 sm:px-6">
     <div class="max-w-[1380px] mx-auto docs-shell">
       <!-- Column 1: Left Floating Clean Directory Bar (No Grid) -->
       <aside class="lg:sticky lg:top-20">

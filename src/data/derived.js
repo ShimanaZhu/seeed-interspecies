@@ -76,7 +76,7 @@ export const NEWS_FEED = [
     kind: 'video',
     id: v.id,
     date: v.date,
-    path: `/projects/${v.relatedProjectId}/`,
+    path: v.relatedProjectId ? `/projects/${v.relatedProjectId}/` : (v.path || '/hardware/#link'),
     imgKey: v.coverImgKey,
     title: v.title,
     titleZh: v.titleZh,

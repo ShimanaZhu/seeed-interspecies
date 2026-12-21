@@ -1,0 +1,52 @@
+---
+import { themeForScene } from '../../data/themes.js';
+import { CATEGORIES, TOPICS } from '../../data/community.js';
+import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+---
+<section class="topics rounded-2xl border border-line bg-white px-5 pt-4 pb-2">
+  <div class="flex justify-between gap-3 items-center mb-2">
+    <h2 class="t-h3 flex items-center gap-2"><span class="text-brand-deep"><Icon name="forum"/></span><span data-en="Join a discussion" data-zh="一起聊聊">一起聊聊</span></h2>
+    <a class="link-go go text-sm" href={`${base}/network/forum/`} data-en="Forum" data-zh="进入讨论区">进入讨论区</a>
+  </div>
+  <div id="recent-topics" data-forum={`${base}/network/forum/`}>
+    {TOPICS.slice(0,3).map(t=>(
+      <a href={`${base}/network/topics/${themeForScene(t.id).id}/${t.id}/`} class="hover-card">
+        <span class="kind" data-tone={CATEGORIES[t.kind].tone} data-en={CATEGORIES[t.kind].en} data-zh={CATEGORIES[t.kind].zh}>{CATEGORIES[t.kind].zh}</span>
+        <span class="hover-title" data-en={t.en} data-zh={t.zh}>{t.zh}</span>
+        <span class="go text-muted ml-auto" aria-hidden="true"></span>
+      </a>
+    ))}
+  </div>
+</section>
+<script>
+  import { loadThreads } from '../../lib/forum.js';
+  import { CATEGORIES } from '../../data/community.js';
+  const box = document.getElementById('recent-topics')!;
+  // Keep conversation starters available even if GitHub is unreachable.
+  loadThreads().then(posts=>{
+    posts.slice(0,3).forEach((post,i)=>{
+      const link = box.children[i] as HTMLAnchorElement;
+      link.href = box.dataset.forum+'?thread='+post.number;
+      const [kind,title] = link.querySelectorAll('span');
+      const label = CATEGORIES[post.kind];
+      kind.dataset.tone = label.tone;
+      kind.dataset.zh=label.zh; kind.dataset.en=label.en;
+      kind.textContent=document.documentElement.lang==='en'?label.en:label.zh;
+      title.removeAttribute('data-en'); title.removeAttribute('data-zh');
+      title.textContent=post.title+' · @'+post.author;
+    });
+  }).catch(()=>{});
+</script>
+<style>
+  .hover-card { display:flex; align-items:center; gap:.8rem; border-top:1px solid #eef0ed; min-height:3.25rem; padding:.6rem 0; }
+  .hover-title { font-size:.94rem; font-weight:550; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .kind { font-size:.75rem; font-weight:600; flex:none; background:#e4f2e8; color:#156042; padding:.22rem .55rem; border-radius:.5rem; }
+  [data-tone="amber"] { background:#fff0d9; color:#884702; }
+  [data-tone="blue"] { background:#e8f1ff; color:#295785; }
+  [data-tone="plum"] { background:#f4ebff; color:#643f87; }
+  @media(max-width:680px) {
+    .hover-title { white-space:normal; font-size:.87rem; overflow-wrap:anywhere; }
+    .hover-card { gap:.6rem; }
+  }
+</style>

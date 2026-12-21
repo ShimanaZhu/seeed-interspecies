@@ -1,0 +1,57 @@
+---
+import CommunityLayout from '../../layouts/CommunityLayout.astro';
+import Spotlight from '../../components/community/Spotlight.astro';
+import ThemeStrip from '../../components/community/ThemeStrip.astro';
+import TopicStrip from '../../components/community/TopicStrip.astro';
+import WorkGallery from '../../components/community/WorkGallery.astro';
+import CommunityEvents from '../../components/community/CommunityEvents.astro';
+import CreatorBoard from '../../components/community/CreatorBoard.astro';
+import { SOURCES } from '../../data/network.js';
+import { mapBookmarks } from '../../lib/network.js';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const bookmarks = mapBookmarks(base, SOURCES);
+---
+<CommunityLayout tab="home">
+  <script is:inline define:vars={{bookmarks}}>
+    // Keep older map bookmarks, including filters and individual source anchors.
+    const params = new URLSearchParams(location.search);
+    if (bookmarks.hashes.includes(location.hash) || bookmarks.keys.some(key => params.has(key))) {
+      location.replace(bookmarks.path + location.search + location.hash);
+    }
+  </script>
+  <div class="discovery">
+    <Spotlight />
+    <div class="calendar"><CommunityEvents compact /></div>
+    <div class="themes"><ThemeStrip /></div>
+    <div class="questions"><TopicStrip /></div>
+    <div class="leaders"><CreatorBoard compact /></div>
+    <div class="projects"><WorkGallery compact /></div>
+    <div class="resources">
+      <h2 class="t-h3" data-en="Share your observations" data-zh="分享你的观察">分享你的观察</h2>
+      <p class="text-sm mt-2 mb-4 leading-relaxed" data-en="Have a sensor or a notebook full of observations? Add your work to the field network." data-zh="手上有一组观测记录，或者搭好了自己的传感器？把你的发现带到数据网络里。">手上有一组观测记录，或者搭好了自己的传感器？把你的发现带到数据网络里。</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 items-center text-sm">
+        <a class="link-go go" href={`${base}/network/data/`} id="directory" data-zh="观测地图" data-en="Field map">观测地图</a>
+        <a class="link-go go" href={`${base}/join/?type=node`} data-zh="登记数据源" data-en="Add a source">登记数据源</a>
+      </div>
+    </div>
+  </div>
+</CommunityLayout>
+<style>
+  .discovery { display:grid; grid-template-columns:minmax(0,1fr) minmax(18rem,29%); gap:1.3rem; align-items:start; }
+  .discovery > :global(.feature) { align-self:stretch; min-height:19rem; }
+  .questions :global(.topics) { height:100%; }
+  .questions :global(.hover-card) { min-height:3.62rem; }
+  .themes { grid-column:1/-1; min-width:0; }
+  .leaders,.resources { grid-column:2; }
+  .questions,.projects { grid-column:1; min-width:0; }
+  .resources { background:#eaf2e1; border-radius:var(--r-md); padding:1.3rem; }
+  .resources .link-go { color:#146143; }
+  @media(max-width:910px) {
+    .discovery { grid-template-columns:minmax(0,1fr); }
+    .calendar,.leaders,.resources,.questions,.projects { grid-column:1; }
+    .themes { grid-row:2; }
+    .questions { grid-row:3; }
+    .calendar { grid-row:4; }
+    .projects { grid-row:6; }
+  }
+</style>

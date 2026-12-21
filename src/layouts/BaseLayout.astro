@@ -27,7 +27,7 @@ const {
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
-  <meta property="og:url" content={`${Astro.site}`}>
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href}>
   <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={playfairDisplay} as="font" type="font/woff2" crossorigin>
   <script is:inline define:vars={{ contentGroup }}>
@@ -69,14 +69,19 @@ const {
         <span class="text-[11px] font-semibold tracking-[2px] uppercase text-muted" data-en="Next" data-zh="下一步">下一步</span>
         <a href={next.href} data-odl-cta={next.cta} class="hover-card inline-flex items-baseline gap-3">
           {next.num && <span class="font-display text-sm font-bold text-brand">{next.num}</span>}
-          <span class="hover-title font-serif text-2xl sm:text-3xl font-bold" data-en={next.en} data-zh={next.zh}>{next.zh}</span>
+          <span class="t-h3 hover-title" data-en={next.en} data-zh={next.zh}>{next.zh}</span>
           <span class="arrow text-xl text-brand-deep" aria-hidden="true">→</span>
         </a>
       </div>
     </nav>
   )}
-  {joinBand && <JoinBand variant={joinBand === 'full' ? 'full' : 'compact'} />}
+  {joinBand && joinBand !== 'none' && <JoinBand variant={joinBand === 'full' ? 'full' : 'compact'} />}
   <Footer />
+  <script is:inline>
+    // Focus ring modality for text links (see .link-go in global.css): pointer input hides it, any key restores it.
+    addEventListener('pointerdown', () => { document.documentElement.dataset.pointer = ''; }, true);
+    addEventListener('keydown', () => { delete document.documentElement.dataset.pointer; }, true);
+  </script>
   <script>
     import '../i18n/i18n.js';
   </script>
