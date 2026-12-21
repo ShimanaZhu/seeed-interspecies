@@ -32,7 +32,10 @@ test('every source is a direct Seeed article, including reports attached to exis
     assert.equal(url.search + url.hash, '');
   }
   assert.deepEqual(new Set(FIELD_NOTES.map(n => n.source)), new Set(Object.keys(READING)));
-  for (const topic of NOTE_TOPICS) if (topic.credit) assert.ok(READING[topic.credit]);
+  for (const topic of NOTE_TOPICS) {
+    assert.ok(READING[topic.credit], topic.id);
+    assert.ok(FIELD_NOTES.some(n => n.topic === topic.id && n.source === topic.credit), topic.id);
+  }
   for (const id of Object.keys(PROJECT_READING)) {
     assert.ok(PROJECT_BY_ID[id] && APPLICATIONS.some(a => a.project === id));
   }

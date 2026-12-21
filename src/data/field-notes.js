@@ -26,12 +26,12 @@ export const PROJECT_READING = {
 
 const text = (zh, en) => ({ zh, en });
 export const NOTE_TOPICS = [
-  { id: 'coast', ...text('海洋与海岸', 'Ocean and coasts'), photo: 'card-6-habitat',
-    caption: text('海岸生境示意图', 'Coastal habitat illustration') },
-  { id: 'water', ...text('河流与湖泊', 'Rivers and lakes'), photo: 'case-tnc',
-    caption: text('水域示意图，取自后海湾项目', 'Aquatic habitat shown for context, from the Deep Bay project') },
-  { id: 'wildlife', ...text('森林与野生动物', 'Forests and wildlife'), photo: 'liberia-installation', credit: 'liberia',
-    caption: text('利比里亚森林培训学院的设备安装现场', 'Installing equipment at the Forestry Training Institute in Liberia') },
+  { id: 'coast', ...text('海洋与海岸', 'Ocean and coasts'), photo: 'cliff-station', credit: 'cliff',
+    caption: text('英格兰南岸海崖上的气象站', 'A weather station on a cliff on the south coast of England') },
+  { id: 'water', ...text('河流与湖泊', 'Rivers and lakes'), photo: 'water-level-probe', credit: 'nepal',
+    caption: text('尼泊尔山地监测方案中的水位探头', 'A water level probe in the proposed monitoring system for Nepal') },
+  { id: 'wildlife', ...text('森林与野生动物', 'Forests and wildlife'), photo: 'liberia-sensors', credit: 'liberia',
+    caption: text('固定在树干上的两台 SenseCAP 传感器', 'Two SenseCAP sensors mounted on a tree trunk') },
   { id: 'farm', ...text('昆虫与农田', 'Insects and farms'), photo: 'ningxia-greenhouse', credit: 'ningxia',
     caption: text('宁夏番茄温室里的 SenseCAP', 'SenseCAP inside a tomato greenhouse in Ningxia') },
   { id: 'workshop', ...text('动手工作坊', 'Workshops'), photo: 'gosh-panama', credit: 'gosh',
@@ -147,7 +147,7 @@ export const FIELD_NOTES = [
   },
   {
     id: 'longhive', topic: 'farm', kind: 'prototype', theme: 'insects', source: 'hive',
-    name: 'LongHive · Antonio Scala, Evan Diewald, Nathan Pirhalla', kit: 'CNN · Helium',
+    name: 'LongHive · Antonio Scala, Evan Diewald, Nathan Pirhalla', kit: 'Raspberry Pi · reSpeaker · Helium',
     title: text('不打开蜂箱，能听见蜂群的变化吗？', 'What can you hear without opening a hive?'),
     body: text('LongHive 把传感器放在蜂箱下方，用卷积神经网络分类蜂箱声音。养蜂人可以在网页上查看声音特征随时间的变化。', 'LongHive places sensors beneath a hive and uses a convolutional neural network to classify its acoustic signatures. A dashboard lets beekeepers follow changes over time.'),
     check: text('把风雨和开箱操作标在声学记录上，再挑选需要现场观察的时段。声音类别本身不能诊断蜂群健康。', 'Mark storms and hive inspections on the recording before selecting periods to observe. A sound class alone cannot diagnose colony health.'),

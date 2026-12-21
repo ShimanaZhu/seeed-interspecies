@@ -23,7 +23,9 @@ import caseBuzzcam from '../assets/images/case-buzzcam.png';
 import caseCollarid from '../assets/images/case-collarid.png';
 import caseLifescience from '../assets/images/case-lifescience.png';
 
-import liberiaRainforest from '../assets/images/seeed-liberia-rainforest.jpg';
+import cliffStation from '../assets/images/seeed-cliff-station.jpg';
+import waterLevelProbe from '../assets/images/seeed-water-level-probe.png';
+import liberiaSensors from '../assets/images/seeed-liberia-sensors.jpg';
 import liberiaInstallation from '../assets/images/seeed-liberia-installation.jpg';
 import ningxiaGreenhouse from '../assets/images/seeed-ningxia-greenhouse.jpg';
 import goshPanama from '../assets/images/seeed-gosh-panama.jpg';
@@ -70,7 +72,9 @@ export const ASSETS = {
   'od-rk3576': odRk3576,
   'grove-sensors-row': groveSensorsRow,
 
-  'liberia-rainforest': liberiaRainforest,
+  'cliff-station': cliffStation,
+  'water-level-probe': waterLevelProbe,
+  'liberia-sensors': liberiaSensors,
   'liberia-installation': liberiaInstallation,
   'ningxia-greenhouse': ningxiaGreenhouse,
   'gosh-panama': goshPanama,

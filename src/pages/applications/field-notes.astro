@@ -11,17 +11,17 @@ const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
 <BaseLayout title="野外观测手记 | Open Datalogger" activeNav="applications" contentGroup="applications"
   description="Field notes and hands-on workshops adapted from Seeed Studio reports on wildlife, water and environmental sensing."
   next={{ href: base + '/network/topics/', zh: '和社区一起做一次观测', en: 'Join a community observation', cta: 'notes_topics' }}>
-  <PageHeader variant="detail" photo="liberia-rainforest"
-    crumbs={[{ href: base + '/applications/', zh: '应用', en: 'Applications' }, { zh: 'Seeed SDG 选读', en: 'Seeed SDG readings' }]}
+  <PageHeader variant="detail" photo="liberia-installation" photoPosition="center 35%"
+    crumbs={[{ href: base + '/applications/', zh: '应用', en: 'Applications' }, { zh: '项目选读', en: 'Selected reports' }]}
     title={{ zh: '野外观测手记', en: 'Field notes' }}
-    lead={{ zh: '一只企鹅经过了几次？一段录音里有几种声音？跟随 Seeed 的项目团队，看看他们如何用相机、麦克风和环境传感器观察生命。', en: 'How many times did a penguin pass? How many sounds overlap in a recording? See how teams featured by Seeed use cameras, microphones and environmental sensors to observe life.' }} />
+    lead={{ zh: '一只企鹅经过了几次？一段录音里有几种声音？跟随 Seeed 报道过的项目团队，看看他们如何用相机、麦克风和环境传感器观察生命。', en: 'How many times did a penguin pass? How many sounds overlap in a recording? See how teams featured by Seeed use cameras, microphones and environmental sensors to observe life.' }} />
 
   <div class="bg-band-white">
     <div class="mx-auto max-w-7xl px-5 sm:px-6 pb-10">
       <div class="flex flex-wrap items-baseline justify-between gap-2 py-4 text-sm text-muted">
         <p data-zh="展开手记，阅读项目原文或跟着工作坊动手试一试。" data-en="Open a note to read the original report or try a self-guided workshop.">展开手记，阅读项目原文或跟着工作坊动手试一试。</p>
         <a href={READING.liberia} class="link text-xs" target="_blank" rel="noopener noreferrer"
-          data-zh="封面 · 利比里亚雨林 / Seeed Studio" data-en="Cover · Liberia’s rainforest / Seeed Studio">封面 · 利比里亚雨林 / Seeed Studio</a>
+          data-zh="封面 · 利比里亚森林培训学院的设备安装现场" data-en="Cover · Installing sensors at the Forestry Training Institute in Liberia">封面 · 利比里亚森林培训学院的设备安装现场</a>
       </div>
       <div id="browse" class="scroll-mt-20 py-5 border-t border-line" hidden>
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -52,7 +52,7 @@ const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
                   class:list={['block rounded-2xl w-full', topic.id === 'workshop' ? 'h-auto' : 'aspect-[2.35/1] object-cover md:aspect-[4/3]']} />
                 <figcaption class="mt-2 text-xs text-muted leading-relaxed">
                   <span data-zh={topic.caption.zh} data-en={topic.caption.en}>{topic.caption.zh}</span>
-                  {topic.credit && <a href={READING[topic.credit]} target="_blank" rel="noopener noreferrer" class="link ml-2">Seeed Studio</a>}
+                  <a href={READING[topic.credit]} target="_blank" rel="noopener noreferrer" class="link ml-2" data-zh="Seeed 原文" data-en="Seeed article">Seeed 原文</a>
                 </figcaption>
               </figure>
             </div>
