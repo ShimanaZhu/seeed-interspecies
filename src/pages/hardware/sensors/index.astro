@@ -4,7 +4,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import { ASSETS } from '../../../data/images.js';
 import { PROJECT_BY_ID } from '../../../data/projects.js';
-import { SENSOR_CONFIGS, SENSOR_TYPES } from '../../../data/sensors.js';
+import { SENSOR_CONFIGS, SENSOR_TYPES, SENSOR_DIMENSIONS, DIMENSION_FIELDS, CONNECT_STEPS } from '../../../data/sensors.js';
+import { POD_CONFIGS } from '../../../data/hardware.js';
 import { statusBadge } from '../../../data/derived.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -13,8 +14,8 @@ const filters = [{ id: 'all', en: 'All', zh: '全部' }, ...SENSOR_TYPES];
 ---
 
 <BaseLayout
-  title="传感器库 · 硬件 — Open Datalogger"
-  description="Compare sensor combinations for field research, including deployed hardware, prototypes and lessons from unsuccessful trials."
+  title="传感器与扩展配置 · 硬件 — Open Datalogger"
+  description="Pick the S2110 pod configuration for what you want to observe, then pair it with the Open Datalogger Base or Pro and ecosystem devices."
   activeNav="hardware"
   contentGroup="hardware"
   next={{ href: href('/docs/sensors/'), en: 'Connect and test a sensor', zh: '接线、配置与读数验证', cta: 'sensors_guide' }}
@@ -23,18 +24,65 @@ const filters = [{ id: 'all', en: 'All', zh: '全部' }, ...SENSOR_TYPES];
     variant="detail"
     photo="card-4-acoustic"
     crumbs={[{ href: href('/hardware/'), en: 'Hardware', zh: '硬件' }, { en: 'Sensor library', zh: '传感器库' }]}
-    title={{ en: 'Sensor library', zh: '传感器库' }}
+    title={{ en: 'Sensors and expansion options', zh: '传感器与扩展配置' }}
     lead={{
-      en: 'Start with what you want to observe. Compare hardware from field projects and trials, including what each team still needs to test. Third-party devices are welcome.',
-      zh: '先想清楚要观察什么，再对照项目选设备。这里列出已部署的组合、试验中遇到的限制和待验证的方案，也欢迎接入第三方硬件。',
+      en: 'Pick the S2110 pod configuration for what you want to observe (one waterproof enclosure; swap the lid and sensor head, and it is recognised when plugged in), then pair it with the Base or Pro and ecosystem devices.',
+      zh: '按要观测的对象选 S2110 扩展舱配置（同一防水外壳，换盖子和传感头，插上即识别），再搭配基础版或 Pro 版和生态设备。',
     }}
     actions={[{ href: href('/join/?type=sensor'), en: 'Request a sensor', zh: '提交传感器需求', cta: 'sensors_request' }]}
   />
 
+  <section id="dimensions" class="bg-band-white py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <ul class="od-sense od-sense--lib list-none p-0 m-0">
+        {SENSOR_DIMENSIONS.map(d => {
+          const pod = POD_CONFIGS.find(c => c.id === d.pod);
+          return (
+            <li id={d.id} class="od-card od-sense-card">
+              <figure class="od-pod m-0">
+                <div class="od-pod-crop" style={`--x0:${pod.crop[0]};--cw:${pod.crop[1] - pod.crop[0]}`}>
+                  <Picture src={ASSETS['od-pod-configs']} alt="" widths={[640, 960]} sizes="640px" formats={['webp']} quality={82} loading="lazy" />
+                </div>
+                <figcaption data-en={pod.en} data-zh={pod.zh}>{pod.zh}</figcaption>
+              </figure>
+              <h2 class="t-card text-ink m-0" data-en={d.title.en} data-zh={d.title.zh}>{d.title.zh}</h2>
+              <dl class="od-sense-dl">
+                {DIMENSION_FIELDS.map(f => (
+                  <div><dt data-en={f.en} data-zh={f.zh}>{f.zh}</dt><dd data-en={d[f.key].en} data-zh={d[f.key].zh}>{d[f.key].zh}</dd></div>
+                ))}
+              </dl>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section id="connect" class="bg-band-green py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <h2 class="t-h2" data-en="Connect your own sensors" data-zh="接入你自己的传感器">接入你自己的传感器</h2>
+      <ol class="connect-steps list-none p-0 m-0 mt-6">
+        {CONNECT_STEPS.map((step, i) => (
+          <li class="od-card">
+            <span class="connect-step-n" aria-hidden="true">{i + 1}</span>
+            <p class="t-small text-ink/80 m-0"><strong class="text-ink" data-en={`${step.title.en}: `} data-zh={`${step.title.zh}：`}>{step.title.zh}：</strong><span data-en={step.body.en} data-zh={step.body.zh}>{step.body.zh}</span></p>
+          </li>
+        ))}
+      </ol>
+      <div class="flex flex-wrap items-center gap-5 mt-6">
+        <a class="btn btn--primary go" href={href('/docs/hardware/')} data-en="Check interfaces" data-zh="核对接口">核对接口</a>
+        <a class="link-go go" href={href('/join/?type=early')} data-en="Apply for hardware" data-zh="申请试用或赞助">申请试用或赞助</a>
+      </div>
+    </div>
+  </section>
+
   <section id="combinations" class="bg-band-white py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="flex flex-wrap items-center justify-between gap-5 mb-8">
-        <h2 class="t-h2" data-en="Field configurations" data-zh="项目里的硬件组合">项目里的硬件组合</h2>
+        <div class="max-w-3xl">
+          <h2 class="t-h2" data-en="Hardware setups used in projects" data-zh="项目里的实际硬件组合">项目里的实际硬件组合</h2>
+          <p class="t-body text-ink/75 mt-2 mb-0" data-en="The six projects below show how sensors and devices were actually combined for different monitoring goals." data-zh="下面 6 个项目是不同观测目标下传感器与设备的实际搭配。">下面 6 个项目是不同观测目标下传感器与设备的实际搭配。</p>
+        </div>
         <div class="chip-group" role="group" aria-label="传感器类型 / Sensor type">
           {filters.map(f => (
             <button type="button" class="chip" data-sensor-type={f.id} aria-pressed={String(f.id === 'all')} aria-controls="config-list" data-en={f.en} data-zh={f.zh}>{f.zh}</button>
@@ -65,23 +113,6 @@ const filters = [{ id: 'all', en: 'All', zh: '全部' }, ...SENSOR_TYPES];
           );
         })}
       </ul>
-    </div>
-  </section>
-
-  <section id="connect" class="bg-band-green py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-      <figure class="m-0 rounded-2xl p-5 bg-white border border-line">
-        <Picture src={ASSETS['grove-sensors-row']} alt="Grove sensor modules" widths={[640, 942]} sizes="(min-width: 1024px) 560px, 100vw" formats={['webp']} quality={85} loading="lazy" class="w-full h-auto block" />
-        <figcaption class="text-sm text-muted mt-4" data-en="Grove examples, left to right · soil moisture, touch, ultrasonic distance, color, gas, rain and pulse oximetry." data-zh="Grove 模块示例，从左到右依次为土壤湿度、触摸、超声波测距、颜色、气体、雨滴和血氧传感器。">Grove 模块示例，从左到右依次为土壤湿度、触摸、超声波测距、颜色、气体、雨滴和血氧传感器。</figcaption>
-      </figure>
-      <div>
-        <h2 class="t-h2" data-en="Using your own sensor" data-zh="接入自己的传感器">接入自己的传感器</h2>
-        <p class="mt-4 text-ink/80 leading-relaxed" data-en="Check the board and sensor manuals for matching voltage, pinout, protocol and driver support. A matching plug alone does not guarantee compatibility. Test one sensor indoors, check the units and timestamps, then plan field power and weather protection." data-zh="对照主板和传感器说明书，核对电压、引脚、通信协议和驱动支持。插头相同也可能不兼容。先在室内接一个传感器，核对读数单位与时间戳，再规划现场供电和防护。">对照主板和传感器说明书，核对电压、引脚、通信协议和驱动支持。插头相同也可能不兼容。先在室内接一个传感器，核对读数单位与时间戳，再规划现场供电和防护。</p>
-        <div class="flex flex-wrap items-center gap-5 mt-6">
-          <a class="btn btn--primary go" href={href('/docs/hardware/')} data-en="Check interfaces" data-zh="核对接口">核对接口</a>
-          <a class="link-go go" href={href('/join/?type=early')} data-en="Apply for hardware" data-zh="申请试用或赞助">申请试用或赞助</a>
-        </div>
-      </div>
     </div>
   </section>
 </BaseLayout>

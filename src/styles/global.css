@@ -770,6 +770,15 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .od-pod-crop { position: relative; width: auto; height: 8.5rem; aspect-ratio: calc(var(--cw) * 16) / 400; margin: 0 auto; overflow: hidden; --fade: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in; mask-image: var(--fade); mask-composite: intersect; }
 .od-pod-crop img { position: absolute; max-width: none; height: auto; width: calc(10000% / var(--cw)); left: calc(-100% * var(--x0) / var(--cw)); top: -7.5%; }
 .od-pod figcaption { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--color-ink); padding: 0.15rem 1rem 0.45rem; }
+/* Sensor library: same cards with a fourth field, two per row from tablet up so the longer copy stays readable */
+@media (min-width: 640px) { .od-sense--lib { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+.od-sense--lib .od-sense-card { grid-row: span 6; }
+.od-sense--lib .od-sense-dl { grid-row: span 4; }
+.connect-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+@media (min-width: 640px) { .connect-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .connect-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.connect-steps li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+.connect-step-n { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-brand-light); color: var(--sel-text); font-weight: 700; font-size: 0.85rem; }
 .od-mini { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; align-items: center; background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 0.6rem 0.75rem; }
 .od-mini-img, .od-mini picture img { width: 4rem; height: 4rem; object-fit: contain; display: block; }
 .od-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
