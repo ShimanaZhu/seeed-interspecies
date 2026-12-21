@@ -7,6 +7,8 @@ import { ASSETS } from '../../data/images.js';
 import { SOURCES } from '../../data/network.js';
 import { PROJECT_BY_ID } from '../../data/projects.js';
 import { SENSOR_CONFIGS } from '../../data/sensors.js';
+import { PROJECT_READING } from '../../data/field-notes.js';
+import FieldNotesShelf from '../../components/FieldNotesShelf.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const groups = [
@@ -23,6 +25,11 @@ const groups = [
     lead={{ en: 'See how field teams use observations to assess wetlands, recognise pollinators and study animal behaviour. Then explore ideas you could test with your community.', zh: '看看研究团队如何用观测记录评估湿地、辨认传粉昆虫、研究动物行为，再挑一个适合和社区一起试验的想法。' }}
     actions={[{ href: '#ideas', en: 'Explore ideas to test', zh: '看看待验证的构想', cta: 'applications_ideas' }]} />
 
+  <div class="bg-band-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 pt-8">
+      <FieldNotesShelf />
+    </div>
+  </div>
   {groups.map(group => (
     <section id={group.id} class:list={['py-12 sm:py-16', group.id === 'field' ? 'bg-band-white' : 'bg-band-green']}>
       <div class="max-w-7xl mx-auto px-5 sm:px-6">
@@ -44,6 +51,9 @@ const groups = [
                     <a href={`${base}/hardware/sensors/?type=${config.types[0]}#verified`} class="link" data-en={config.kit} data-zh={config.kitZh}>{config.kitZh}</a>
                     <div class="flex flex-wrap gap-x-6 gap-y-3 mt-3">
                       <a href={`${base}/projects/${p.id}/`} class="link-go go" data-en="Research project" data-zh="研究项目">研究项目</a>
+                      {PROJECT_READING[p.id] && (
+                        <a href={PROJECT_READING[p.id]} class="link-go go" target="_blank" rel="noopener noreferrer" data-zh="Seeed 项目报道" data-en="Seeed field report">Seeed 项目报道</a>
+                      )}
                       {sources.map(source => (
                         <a href={`${base}/network/data/?source=${source.id}#directory`} class="link-go go" data-en={source.name} data-zh={source.nameZh}>{source.nameZh}</a>
                       ))}

@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../data/images.js';
 import { BIRD_WORKSHOP } from '../data/docs.js';
+import FieldNotesShelf from './FieldNotesShelf.astro';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 
@@ -30,4 +31,5 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       <a href={`${base}/join/?type=node`} class="link-go go" data-odl-cta="news_node" data-en="Register a data source" data-zh="登记数据源">登记数据源</a>
     </div>
   </div>
+  <div class="md:col-span-2"><FieldNotesShelf workshops /></div>
 </section>

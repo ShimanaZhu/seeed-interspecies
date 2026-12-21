@@ -24,6 +24,13 @@ import caseBuzzcam from '../assets/images/case-buzzcam.png';
 import caseCollarid from '../assets/images/case-collarid.png';
 import caseLifescience from '../assets/images/case-lifescience.png';
 
+import cliffStation from '../assets/images/seeed-cliff-station.jpg';
+import waterLevelProbe from '../assets/images/seeed-water-level-probe.png';
+import liberiaSensors from '../assets/images/seeed-liberia-sensors.jpg';
+import liberiaInstallation from '../assets/images/seeed-liberia-installation.jpg';
+import ningxiaGreenhouse from '../assets/images/seeed-ningxia-greenhouse.jpg';
+import goshPanama from '../assets/images/seeed-gosh-panama.jpg';
+
 import whyDolphin from '../assets/images/why-dolphin-fishing.png';
 import whyCormorant from '../assets/images/why-cormorant-fishing.png';
 import whyEagle from '../assets/images/why-eagle-hunter.png';
@@ -66,6 +73,13 @@ export const ASSETS = {
   'od-recamera': odRecamera,
   'od-rk3576': odRk3576,
   'grove-sensors-row': groveSensorsRow,
+
+  'cliff-station': cliffStation,
+  'water-level-probe': waterLevelProbe,
+  'liberia-sensors': liberiaSensors,
+  'liberia-installation': liberiaInstallation,
+  'ningxia-greenhouse': ningxiaGreenhouse,
+  'gosh-panama': goshPanama,
 
   'card-1-identification': card1,
   'card-2-population': card2,
