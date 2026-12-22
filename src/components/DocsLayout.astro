@@ -6,7 +6,7 @@ import { BIRD_WORKSHOP, DOC_CHAPTERS } from '../data/docs.js';
 import { COUNTS } from '../data/derived.js';
 
 const {
-  title = '文档 — Seeed · Interspecies',
+  title = { en: 'Docs — Seeed · Interspecies', zh: '文档 — Seeed · Interspecies' },
   description = 'Step-by-step documentation for Open Datalogger: from 30-minute quick start to networking and edge AI training.',
   activeSlug = 'quick-start',
   currentChapter = DOC_CHAPTERS[0],
@@ -65,7 +65,7 @@ const searchCatalog = catalog.map(c => ({
 }));
 ---
 
-<BaseLayout title={isIndex ? 'Open Datalogger Wiki · 使用文档' : title} description={description} activeNav="docs" contentGroup="docs">
+<BaseLayout title={isIndex ? { en: 'Open Datalogger Wiki · Docs', zh: 'Open Datalogger Wiki · 使用文档' } : title} description={description} activeNav="docs" contentGroup="docs">
   <PageHeader
     variant={isIndex ? 'tab' : 'detail'}
     photo="case-collarid"

@@ -14,7 +14,7 @@ const { theme } = Astro.props;
 const network = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/network/';
 ---
 <CommunityLayout tab="topics">
-  <nav class="text-sm flex items-center flex-wrap gap-x-5 mb-5" aria-label="主题导航 / Theme navigation">
+  <nav class="text-sm flex items-center flex-wrap gap-x-5 mb-5" aria-label="主题导航" data-aria-label-en="Theme navigation" data-aria-label-zh="主题导航">
     <a href={network+'topics/'} class="link-go" data-en="All themes" data-zh="全部主题">全部主题</a>
     <a href={network+'topics/#following'} class="link-go" data-en="Following" data-zh="我的关注">我的关注</a>
   </nav>

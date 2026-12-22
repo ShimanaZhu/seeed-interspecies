@@ -30,10 +30,10 @@ const results = [
   ...TOPICS.map(t=>({ zh:t.zh, en:t.en, path: `${base}/network/topics/${themeForScene(t.id).id}/${t.id}/` })),
 ];
 ---
-<BaseLayout title={`${heading.zh} — Open Datalogger`} activeNav="network" contentGroup="network" navOverHero={false} joinBand="none"
-  description="Meet field researchers and makers, explore their builds, discuss observations, join a challenge and connect to field data.">
+<BaseLayout title={{ en: `${heading.en} — Open Datalogger`, zh: `${heading.zh} — Open Datalogger` }} activeNav="network" contentGroup="network" navOverHero={false} joinBand="none"
+  description={{ en: 'Meet field researchers and makers, explore their builds, discuss observations, join a challenge and connect to field data.', zh: '认识野外研究者与创客，浏览他们的作品，讨论观察，参加挑战，连接野外数据。' }}>
   <div class="community-shell">
-    <nav class="rail" aria-label="社区 / Community">
+    <nav class="rail" aria-label="社区" data-aria-label-en="Community" data-aria-label-zh="社区">
       <p class="micro" data-en="Community" data-zh="探索社区">探索社区</p>
       {tabs.map(item=>(
         <>
@@ -70,7 +70,7 @@ const results = [
         <span class="sr-only" id="find-label" data-en="Search community" data-zh="搜索社区">搜索社区</span>
         <input type="search" autofocus autocomplete="off" class="min-w-0 w-full min-h-11" placeholder="搜作品、团队、讨论题" data-placeholder-zh="搜作品、团队、讨论题" data-placeholder-en="Find projects, teams or prompts"/>
       </label>
-      <form method="dialog"><button class="chip" aria-label="关闭 / Close"><Icon name="close" size={16}/></button></form>
+      <form method="dialog"><button class="chip" aria-label="关闭" data-aria-label-en="Close" data-aria-label-zh="关闭"><Icon name="close" size={16}/></button></form>
     </div>
     <div class="nav-list mt-4">
       {results.map(item=>(

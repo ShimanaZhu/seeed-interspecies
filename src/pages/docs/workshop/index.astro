@@ -10,8 +10,8 @@ const href = (path) => `${base}${path}`;
 ---
 
 <BaseLayout
-  title="记录第一次鸟类观测 · 自学工作坊 — Open Datalogger"
-  description={BIRD_WORKSHOP.summary}
+  title={{ en: `${BIRD_WORKSHOP.title} · Self-guided workshop — Open Datalogger`, zh: `${BIRD_WORKSHOP.titleZh} · 自学工作坊 — Open Datalogger` }}
+  description={{ en: BIRD_WORKSHOP.summary, zh: BIRD_WORKSHOP.summaryZh || BIRD_WORKSHOP.summary }}
   activeNav="docs"
   contentGroup="docs"
   next={{ href: href('/join/?type=project'), en: 'Propose a bird survey', zh: '提交观鸟项目', cta: 'workshop_project' }}

@@ -8,8 +8,8 @@ import EventPrograms from '../../components/EventPrograms.astro';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 <BaseLayout
-  title="活动日历与历史活动 | Open Datalogger"
-  description="Explore the event calendar and Maker Faire Shenzhen talks. Watch recordings, follow a video tutorial or explore related projects."
+  title={{ en: 'Event calendar and past events | Open Datalogger', zh: '活动日历与历史活动 | Open Datalogger' }}
+  description={{ en: 'Explore the event calendar and Maker Faire Shenzhen talks. Watch recordings, follow a video tutorial or explore related projects.', zh: '查看活动日历与 Maker Faire Shenzhen 演讲：观看回放、跟着视频教程动手，或浏览相关项目。' }}
   activeNav="news"
   contentGroup="news"
   navOverHero={false}

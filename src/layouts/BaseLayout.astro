@@ -15,17 +15,29 @@ const {
   navOverHero = true,
   next,
 } = Astro.props;
+
+// title and description take { en, zh }; both follow the language switch (i18n.js). The static markup carries the
+// default language (zh). A plain string is accepted only when it has no Chinese, so every page keeps an English title.
+const pair = (v, name) => {
+  if (typeof v === 'string') {
+    if (/[\u4e00-\u9fff]/.test(v)) throw new Error(`BaseLayout ${name} needs { en, zh }: "${v}" (${Astro.url.pathname})`);
+    return { en: v, zh: v };
+  }
+  return v;
+};
+const t = pair(title, 'title');
+const d = pair(description, 'description');
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title}</title>
-  <meta name="description" content={description}>
+  <title data-en={t.en} data-zh={t.zh}>{t.zh}</title>
+  <meta name="description" content={d.zh} data-content-en={d.en} data-content-zh={d.zh}>
   <meta name="theme-color" content="#8FC31F">
-  <meta property="og:title" content={title}>
-  <meta property="og:description" content={description}>
+  <meta property="og:title" content={t.zh} data-content-en={t.en} data-content-zh={t.zh}>
+  <meta property="og:description" content={d.zh} data-content-en={d.en} data-content-zh={d.zh}>
   <meta property="og:type" content="website">
   <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href}>
   <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin>
@@ -64,7 +76,7 @@ const {
     <slot />
   </main>
   {next && (
-    <nav class="next-step bg-band-white border-t border-line" aria-label="Next page">
+    <nav class="next-step bg-band-white border-t border-line" aria-label="下一步" data-aria-label-en="Next page" data-aria-label-zh="下一步">
       <div class="max-w-7xl mx-auto px-5 sm:px-6 py-8 flex flex-wrap items-baseline justify-between gap-3">
         <span class="text-[11px] font-semibold tracking-[2px] uppercase text-muted" data-en="Next" data-zh="下一步">下一步</span>
         <a href={next.href} data-odl-cta={next.cta} class="hover-card inline-flex items-baseline gap-3">

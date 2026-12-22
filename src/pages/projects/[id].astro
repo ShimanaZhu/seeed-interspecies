@@ -64,8 +64,8 @@ const plain = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
 ---
 
 <BaseLayout
-  title={`${project.nameZh} — 项目 | Seeed · Interspecies`}
-  description={project.desc}
+  title={{ en: `${project.name} — Projects | Seeed · Interspecies`, zh: `${project.nameZh} — 项目 | Seeed · Interspecies` }}
+  description={{ en: project.desc, zh: project.descZh || project.desc }}
   activeNav="projects"
   contentGroup="project_detail"
 >

@@ -24,8 +24,8 @@ const relatedProjects = domain.relatedProjectIds
 ---
 
 <BaseLayout
-  title={`${domain.titleZh} — 六大研究领域 | Seeed · Interspecies`}
-  description={domain.problem}
+  title={{ en: `${domain.title} — Research domains | Seeed · Interspecies`, zh: `${domain.titleZh} — 六大研究领域 | Seeed · Interspecies` }}
+  description={{ en: domain.problem, zh: domain.problemZh || domain.problem }}
   activeNav="projects"
   contentGroup="domain_detail"
 >

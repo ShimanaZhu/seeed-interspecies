@@ -8,8 +8,8 @@ import { ASSETS } from '../../data/images.js';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
 ---
-<BaseLayout title="野外观测手记 | Open Datalogger" activeNav="applications" contentGroup="applications"
-  description="Field notes and hands-on workshops adapted from Seeed Studio reports on wildlife, water and environmental sensing."
+<BaseLayout title={{ en: 'Field notes | Open Datalogger', zh: '野外观测手记 | Open Datalogger' }} activeNav="applications" contentGroup="applications"
+  description={{ en: 'Field notes and hands-on workshops adapted from Seeed Studio reports on wildlife, water and environmental sensing.', zh: '根据 Seeed Studio 关于野生动物、水与环境监测的报告整理的野外手记与动手工作坊。' }}
   next={{ href: base + '/network/topics/', zh: '和社区一起做一次观测', en: 'Join a community observation', cta: 'notes_topics' }}>
   <PageHeader variant="detail" photo="liberia-installation" photoPosition="center 35%"
     crumbs={[{ href: base + '/applications/', zh: '应用', en: 'Applications' }, { zh: '项目选读', en: 'Selected reports' }]}
@@ -25,7 +25,7 @@ const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
       </div>
       <div id="browse" class="scroll-mt-20 py-5 border-t border-line" hidden>
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="chip-group" role="group" aria-label="筛选手记 / Filter notes">
+          <div class="chip-group" role="group" aria-label="筛选手记" data-aria-label-en="Filter notes" data-aria-label-zh="筛选手记">
             {filters.map(f => <button type="button" class="chip" data-filter={f.id} aria-pressed={String(!f.id)}
               data-zh={f.zh} data-en={f.en}>{f.zh}</button>)}
           </div>

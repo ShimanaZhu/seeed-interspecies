@@ -1,12 +1,15 @@
 /**
  * Interspecies i18n — language switcher driven by the list in ./langs.js
- * Swaps [data-<code>] text & [data-placeholder-<code>] placeholders, falling back to FALLBACK_LANG.
+ * Swaps [data-<code>] text (including <title>) and [data-<attr>-<code>] attributes (aria-label, alt, title,
+ * placeholder, content), falling back to FALLBACK_LANG.
  * Persists preference in localStorage across all multi-page routes.
  */
 import { LANGS, DEFAULT_LANG, FALLBACK_LANG } from './langs.js';
 
 const STORAGE_KEY = 'interspecies-lang';
 const CODES = LANGS.map(l => l.code);
+// Attributes that follow the language: write data-<attr>-en and data-<attr>-zh next to them.
+const SWAPPED_ATTRS = ['aria-label', 'alt', 'title', 'placeholder', 'content'];
 let currentLang = DEFAULT_LANG;
 
 function detectInitialLang() {
@@ -40,10 +43,12 @@ function applyLang(lang) {
     }
   });
 
-  document.querySelectorAll('[data-placeholder-en]').forEach(el => {
-    const ph = el.getAttribute('data-placeholder-' + currentLang) ?? el.getAttribute('data-placeholder-' + FALLBACK_LANG);
-    if (ph !== null) el.setAttribute('placeholder', ph);
-  });
+  for (const attr of SWAPPED_ATTRS) {
+    document.querySelectorAll(`[data-${attr}-en]`).forEach(el => {
+      const value = el.getAttribute(`data-${attr}-${currentLang}`) ?? el.getAttribute(`data-${attr}-${FALLBACK_LANG}`);
+      if (value !== null) el.setAttribute(attr, value);
+    });
+  }
 
   document.querySelectorAll('.lang-select').forEach(sel => { sel.value = currentLang; });
 

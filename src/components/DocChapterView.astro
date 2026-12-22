@@ -30,8 +30,8 @@ const sectionChips = [
 ---
 
 <DocsLayout
-  title={`${chapter.titleZh} — 使用文档 | Seeed · Interspecies`}
-  description={chapter.summary}
+  title={{ en: `${chapter.title} — Docs | Seeed · Interspecies`, zh: `${chapter.titleZh} — 使用文档 | Seeed · Interspecies` }}
+  description={{ en: chapter.summary, zh: chapter.summaryZh || chapter.summary }}
   activeSlug={chapter.slug}
   currentChapter={chapter}
   isIndex={isIndex}
