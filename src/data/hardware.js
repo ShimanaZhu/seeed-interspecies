@@ -31,9 +31,9 @@ export const DEMO_IDEAS = [
   {
     tag: 'Idea 3',
     part: { en: 'L · Mesh relay', zh: 'L · Mesh 中继' },
-    note: { en: 'Events go out over 4G or LoRa mesh', zh: '事件经 4G 或 LoRa Mesh 回传' },
-    title: 'Events go up over 4G where there is coverage, or hop across valleys over LoRa mesh through L nodes on ridges and shores, compatible with Meshtastic and MeshCore',
-    titleZh: '有蜂窝信号处经 4G 上传；跨山谷时经山脊、岸边的 L 节点以 LoRa Mesh 接力回传，兼容 Meshtastic 与 MeshCore',
+    note: { en: 'Events go out over LoRa or LoRa mesh', zh: '事件经 LoRa 或 LoRa Mesh 回传' },
+    title: 'Events, classifications and readings go out over LoRa (4G on M, and as an expansion on S); across valleys they hop over LoRa mesh through L nodes on ridges and shores, compatible with Meshtastic and MeshCore',
+    titleZh: '事件、分类结果与读数经 LoRa 回传（M 档带 4G，S 档可扩展 4G）；跨山谷时经山脊、岸边的 L 档节点以 LoRa Mesh 接力回传，兼容 Meshtastic 与 MeshCore',
   },
   {
     tag: 'Idea 4',
@@ -128,7 +128,7 @@ export const TIER_COMPARE = [
     { en: 'Two switched 5 V / 12 V outputs', zh: '两路可开关 5 V / 12 V' },
   ] },
   { row: { en: 'Connectivity', zh: '通信' }, cells: [
-    { en: '4G', zh: '4G' },
+    { en: 'LoRa; expandable to 4G', zh: 'LoRa，可扩展 4G' },
     { en: '4G and LoRa', zh: '4G 与 LoRa' },
     { en: 'LoRa mesh (Meshtastic, MeshCore)', zh: 'LoRa Mesh（Meshtastic、MeshCore）' },
   ] },
@@ -263,8 +263,8 @@ export const SCENES = [
 ];
 
 export const LINKS = [
-  { link: { en: '4G', zh: '4G' }, reach: { en: 'Wherever there is cellular coverage (S, M)', zh: '有蜂窝信号的点位（S、M）' }, carries: { en: 'Species events, on-device detections, sensor readings', zh: '物种事件、端侧识别结果、传感器数值' } },
-  { link: { en: 'LoRa mesh', zh: 'LoRa Mesh' }, reach: { en: 'Across valleys, forests and nearshore waters, hopping through L nodes (M, L)', zh: '跨山谷、林区与近海，经 L 档节点接力（M、L）' }, carries: { en: 'Alerts, detections and readings; compatible with Meshtastic and MeshCore', zh: '告警、识别结果与数值；兼容 Meshtastic 与 MeshCore' } },
+  { link: { en: '4G', zh: '4G' }, reach: { en: 'Wherever there is cellular coverage (M; S as an expansion)', zh: '有蜂窝信号的点位（M；S 档可扩展）' }, carries: { en: 'Species events, on-device detections, sensor readings', zh: '物种事件、端侧识别结果、传感器数值' } },
+  { link: { en: 'LoRa mesh', zh: 'LoRa Mesh' }, reach: { en: 'Across valleys, forests and nearshore waters, hopping through L nodes (S, M, L)', zh: '跨山谷、林区与近海，经 L 档节点接力（S、M、L）' }, carries: { en: 'Alerts, detections and readings; compatible with Meshtastic and MeshCore', zh: '告警、识别结果与数值；兼容 Meshtastic 与 MeshCore' } },
   { link: { en: 'Short-range high-speed (2.4 GHz)', zh: '近距高速（2.4 GHz）' }, reach: { en: 'When a person walks up or a drone flies over', zh: '人走近或无人机飞过时' }, carries: { en: 'Full-resolution photos and raw recordings; new firmware and AI models pushed down', zh: '完整原图、原始录音；下发新固件和 AI 模型' } },
 ];
 
@@ -272,7 +272,7 @@ export const STEPS = [
   { title: { en: 'Set up', zh: '配置' }, desc: { en: 'The S2110 Sensor Builder is recognised when plugged in; tap a phone to wake the unit over NFC, then send the sampling plan and model over Bluetooth, without opening it.', zh: 'S2110 Sensor Builder 扩展舱插上即识别；手机 NFC 唤醒，蓝牙下发采样计划和模型，不开盖。' } },
   { title: { en: 'Deploy', zh: '布设' }, desc: { en: 'L nodes go high on ridges and shores as mesh relays; S nodes and their Sensor Builders stay at the monitoring point.', zh: 'L 档节点放山脊和岸边高处做 Mesh 中继，S 档节点和 Sensor Builder 守监测点。' } },
   { title: { en: 'Run', zh: '运行' }, desc: { en: 'The unit sleeps until an event wakes it, then screens the data on site.', zh: '平时休眠，有事件才唤醒并在现场筛选。' } },
-  { title: { en: 'Retrieve', zh: '回传' }, desc: { en: 'Events go out over 4G or LoRa mesh; photos and recordings are collected when someone walks up or a drone flies over, with no card swaps.', zh: '事件经 4G 或 LoRa Mesh 回传；原图和录音走近或无人机飞过时收走，不用拆卡。' } },
+  { title: { en: 'Retrieve', zh: '回传' }, desc: { en: 'Events, classifications and readings go out over LoRa or LoRa mesh; raw photos and recordings stay on microSD and are collected when someone walks up or a drone flies over, with no card swaps.', zh: '事件、分类结果与读数经 LoRa 或 LoRa Mesh 回传；原图和录音存在 microSD 上，走近或无人机飞过时收走，不用拆卡。' } },
   { title: { en: 'Archive', zh: '入库' }, desc: { en: 'Export to Darwin Core, with connectors for EarthRanger and SMART.', zh: '导出 Darwin Core，可对接 EarthRanger 和 SMART。' } },
 ];
 

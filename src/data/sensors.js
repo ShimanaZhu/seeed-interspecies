@@ -68,7 +68,7 @@ export const SENSOR_CONFIGS = [
 // (seeedstudio.com/SenseCAP-XIAO-LoRaWAN-Controller-p-5474.html: "has one Grove and one RS485 connector").
 export const SENSOR_INTERFACES = [
   // S base: Grove 4-pin (I2C + power), polled by the base, no interrupt line. USB-C is a debug port, sealed in the
-  // field; data goes out over 4G. M and L follow the tier brief of 2026-12-22 (see TIERS in hardware.js).
+  // field; events, classifications and readings go out over LoRa (4G is an expansion); raw media stays on microSD. M and L follow the tier brief of 2026-12-22 (see TIERS in hardware.js).
   { port: { en: 'S · Base Grove I2C', zh: 'S · 底座 Grove I2C' }, use: { en: 'I2C sensors and the S2110 Sensor Builder over a Grove connector with power; the base polls connected boards. The USB-C port is for debugging and maintenance only and stays sealed in the field.', zh: '经 Grove 接口接 I2C 传感器和 S2110 Sensor Builder 扩展舱，同时供电，由底座轮询。USB-C 仅用于调试和维护，野外使用时用防水塞封住。' } },
   { port: { en: 'S · S2110 Sensor Builder', zh: 'S · S2110 Sensor Builder 扩展舱' }, use: { en: '12 V sensors connect through the S2110 Sensor Builder: RS485 probes with 12 V supply, for weather stations and water-quality probes; it also has one Grove connector', zh: '12 V 传感器经 S2110 Sensor Builder 扩展舱接入：RS485 探头和 12 V 供电，用于气象站、水质探头；另有 1 个 Grove 接口' } },
   { port: { en: 'M · Combo 5-in-1 RS485', zh: 'M · Combo 五合一 RS485' }, use: { en: 'Up to 10 Modbus-RTU RS485 sensors alongside the built-in temperature, humidity, pressure, light and CO2 sensing', zh: '最多接 10 个 Modbus-RTU RS485 传感器，另有内置温度、湿度、气压、光照与 CO2 测量' } },
