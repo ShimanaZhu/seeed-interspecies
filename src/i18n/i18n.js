@@ -5,32 +5,28 @@
  * Persists preference in localStorage across all multi-page routes.
  */
 import { LANGS, DEFAULT_LANG, FALLBACK_LANG } from './langs.js';
+import { detectLang, STORAGE_KEY } from './detect.js';
 
-const STORAGE_KEY = 'interspecies-lang';
 const CODES = LANGS.map(l => l.code);
 // Attributes that follow the language: write data-<attr>-en and data-<attr>-zh next to them.
 const SWAPPED_ATTRS = ['aria-label', 'alt', 'title', 'placeholder', 'content'];
 let currentLang = DEFAULT_LANG;
 
+// The <head> script in BaseLayout already decided (window.__odlLang); decide again only if it did not run.
 function detectInitialLang() {
-  // ?lang=<code> in the URL (e.g. /hardware/?lang=zh) overrides the saved choice, for shareable links.
-  try {
-    const q = new URLSearchParams(location.search).get('lang');
-    if (CODES.includes(q)) return q;
-  } catch (e) {}
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (CODES.includes(saved)) return saved;
-  } catch (e) {}
-  return DEFAULT_LANG;
+  if (window.__odlLang && CODES.includes(window.__odlLang.lang)) return window.__odlLang;
+  let saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+  return detectLang({ search: location.search, saved, languages: navigator.languages || [navigator.language], codes: CODES, fallback: DEFAULT_LANG });
+}
+
+function save(lang) {
+  try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
 }
 
 function applyLang(lang) {
   currentLang = CODES.includes(lang) ? lang : DEFAULT_LANG;
   document.documentElement.lang = LANGS.find(l => l.code === currentLang).htmlLang;
-  try {
-    localStorage.setItem(STORAGE_KEY, currentLang);
-  } catch (e) {}
 
   document.querySelectorAll('[data-en]').forEach(el => {
     const text = el.getAttribute('data-' + currentLang) ?? el.getAttribute('data-' + FALLBACK_LANG);
@@ -52,15 +48,19 @@ function applyLang(lang) {
 
   document.querySelectorAll('.lang-select').forEach(sel => { sel.value = currentLang; });
 
+  document.documentElement.classList.remove('i18n-pending');
   document.dispatchEvent(new CustomEvent('lang-change', { detail: { lang: currentLang } }));
 }
 
+// Only an explicit choice (?lang= or the switcher) is stored; a browser-language guess is not.
 function initLang() {
-  currentLang = detectInitialLang();
-  applyLang(currentLang);
+  const { lang, explicit } = detectInitialLang();
+  if (explicit) save(lang);
+  applyLang(lang);
 }
 
 function toggleLang(lang) {
+  if (lang && CODES.includes(lang)) save(lang);
   if (lang && lang !== currentLang) {
     applyLang(lang);
   }

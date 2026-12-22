@@ -7,5 +7,5 @@ export const LANGS = [
   { code: 'zh', label: '中文', htmlLang: 'zh-CN' },
   { code: 'en', label: 'English', htmlLang: 'en' },
 ];
-export const DEFAULT_LANG = 'zh';
+export const DEFAULT_LANG = 'en';
 export const FALLBACK_LANG = 'en';

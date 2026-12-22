@@ -5,6 +5,7 @@ import playfairDisplay from '../assets/fonts/playfair-display-latin.woff2?url';
 import SiteNav from '../components/SiteNav.astro';
 import Footer from '../components/Footer.astro';
 import JoinBand from '../components/JoinBand.astro';
+import { detectLang, STORAGE_KEY } from '../i18n/detect.js';
 
 const {
   title = 'Interspecies — Seeed Studio | Open Datalogger Platform',
@@ -16,8 +17,8 @@ const {
   next,
 } = Astro.props;
 
-// title and description take { en, zh }; both follow the language switch (i18n.js). The static markup carries the
-// default language (zh). A plain string is accepted only when it has no Chinese, so every page keeps an English title.
+// title and description take { en, zh }; both follow the language switch (i18n.js). The static markup is English
+// (src/middleware.js). A plain string is accepted only when it has no Chinese, so every page keeps an English title.
 const pair = (v, name) => {
   if (typeof v === 'string') {
     if (/[\u4e00-\u9fff]/.test(v)) throw new Error(`BaseLayout ${name} needs { en, zh }: "${v}" (${Astro.url.pathname})`);
@@ -27,17 +28,22 @@ const pair = (v, name) => {
 };
 const t = pair(title, 'title');
 const d = pair(description, 'description');
+// Runs before the body is parsed: picks the language and, for Chinese, hides the page until i18n.js has switched
+// the text, so Chinese visitors do not see the English static markup flash. A timeout shows the page regardless.
+const earlyLang = `(function(){var d=document.documentElement,r;try{var s=null;try{s=localStorage.getItem(${JSON.stringify(STORAGE_KEY)})}catch(e){}r=(${detectLang.toString()})({search:location.search,saved:s,languages:navigator.languages||[navigator.language]})}catch(e){r={lang:'en',explicit:false}}window.__odlLang=r;if(r.lang!=='en'){d.lang='zh-CN';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},3000)}})();`;
 ---
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-en={t.en} data-zh={t.zh}>{t.zh}</title>
-  <meta name="description" content={d.zh} data-content-en={d.en} data-content-zh={d.zh}>
+  <style is:inline>html.i18n-pending body{visibility:hidden}</style>
+  <script is:inline set:html={earlyLang}></script>
+  <title data-en={t.en} data-zh={t.zh}>{t.en}</title>
+  <meta name="description" content={d.en} data-content-en={d.en} data-content-zh={d.zh}>
   <meta name="theme-color" content="#8FC31F">
-  <meta property="og:title" content={t.zh} data-content-en={t.en} data-content-zh={t.zh}>
-  <meta property="og:description" content={d.zh} data-content-en={d.en} data-content-zh={d.zh}>
+  <meta property="og:title" content={t.en} data-content-en={t.en} data-content-zh={t.zh}>
+  <meta property="og:description" content={d.en} data-content-en={d.en} data-content-zh={d.zh}>
   <meta property="og:type" content="website">
   <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href}>
   <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin>
