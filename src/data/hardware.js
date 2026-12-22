@@ -44,78 +44,136 @@ export const DEMO_IDEAS = [
   },
 ];
 
-// Node tiers of the Interspecies Internet. Specs follow the owner brief of 2026-12-22. Images are official
-// Seeed product photos (`inset` adds a small second photo); the L card uses the official SenseCAP Solar Node P1-Pro product photo (owner decision 2026-12-22).
+// Node tiers of the Interspecies Internet (owner decisions 2026-12-22). Tiers differ by energy, not by interface:
+// all three connect sensors and devices through the expansion port (details on /hardware/sensors/#interfaces).
+// Energy figures follow the architecture review "OpenDatalogger架构选型复盘", section 3 (power budget):
+//   daily solar   = panel W × peak sun 2–4 h × system efficiency 0.6
+//   usable energy = nominal Wh × depth of discharge 0.8 × conversion efficiency 0.85
+//   3-day budget  = usable ÷ 3 (three days without sun)
+//   S (T2000-C): 0.5 W → 0.6–1.2 Wh/day; 4000 mAh × 3.7 V = 14.8 Wh → 10.1 Wh usable → 3.35 Wh/day
+//   L (Solar Node P2): ~10 W → 12–24 Wh/day; ≥ 20000 mAh × 3.7 V = 74 Wh (≤ 100 Wh) → 50.3 Wh usable → 16.8 Wh/day
+//   M (Combo 4G + LoRa): external 12 V supply, so its budget is set by that supply.
+// Images are official Seeed product photos; the L card uses the official SenseCAP Solar Node P1-Pro photo.
 export const TIERS = [
   {
-    // Main: official SenseCAP T2000-C photo (the Open Datalogger enclosure); inset: official S2110 Sensor Builder photo.
     id: 's', tier: 'S', imgKey: 'od-t2000c', inset: 'od-s2110',
+    status: { en: 'Nearly complete', zh: '即将完成' }, tone: 'active',
     name: { en: 'Open Datalogger (T2000-C)', zh: 'Open Datalogger（T2000-C）' },
-    line: { en: 'Single-point logger with AI screening at the sensor, extended with the S2110 Sensor Builder.', zh: '单点采集记录器，在传感器端完成 AI 筛选，可接 S2110 Sensor Builder 扩展舱扩展。' },
-    specs: [
-      { en: 'Battery with a solar top panel; 4G uplink', zh: '电池供电，顶部太阳能板；4G 上传' },
-      { en: 'AI screening on the WE2 board; only valid events are sent', zh: 'AI 筛选在 WE2 扩展板上完成，只发送有效事件' },
-      { en: 'Extend with the Sensor Builder over Grove I2C: acoustic, vision and hydrophone configurations', zh: '经 Grove I2C 接 Sensor Builder 扩展：声学、视觉、水听器配置' },
-      { en: '12 V sensors (water quality, weather) connect through the S2110 Sensor Builder', zh: '12 V 传感器（水质、气象）经 S2110 Sensor Builder 扩展舱接入' },
+    line: { en: 'Small battery and solar top panel, for low-power sampling, triggered capture and always-on audio.', zh: '小电池加顶部太阳能板，带周期采样、触发抓拍和常开声学这类低功耗负载。' },
+    energy: [
+      { en: '0.5 W', zh: '0.5 W' },
+      { en: '14.8 Wh (4000 mAh)', zh: '14.8 Wh（4000 mAh）' },
+      { en: '3.35 Wh/day', zh: '3.35 Wh/天' },
     ],
   },
   {
     id: 'm', tier: 'M', imgKey: 'od-combo',
+    status: { en: 'In development', zh: '开发中' }, tone: 'open',
     name: { en: 'SenseCAP Combo 5-in-1 with 4G + LoRa', zh: 'SenseCAP Combo 五合一传感器（4G + LoRa）' },
-    line: { en: 'Environment station on external 12 V power, with a built-in 5-in-1 sensor and up to 10 external 12 V RS485 sensors.', zh: '环境站：外接 12 V 供电，内置五合一传感器，可接最多 10 个外部 12 V RS485 传感器。' },
-    specs: [
-      { en: 'Temperature, humidity, air pressure, light and CO2 in one unit', zh: '一体测温度、湿度、气压、光照与 CO2' },
-      { en: 'Powers and reads up to 10 external 12 V RS485 (Modbus-RTU) sensors', zh: '为最多 10 个外部 12 V RS485（Modbus-RTU）传感器供电并读数' },
-      { en: '4G MQTT uplink, with LoRa', zh: '4G MQTT 上传，并加入 LoRa' },
-      { en: 'External 12 V supply (solar-battery box or mains); waterproof, UV-resistant enclosure', zh: '外接 12 V 供电（太阳能电池箱或市电）；防水、抗 UV 外壳' },
+    line: { en: 'Runs on an external 12 V supply, so its energy is set by that supply: a solar-battery box or mains.', zh: '外接 12 V 供电，能量由外部电源决定：太阳能电池箱或市电。' },
+    energy: [
+      { en: 'External', zh: '外接' },
+      { en: 'External', zh: '外接' },
+      { en: 'Set by the 12 V supply', zh: '由外部 12 V 电源决定' },
     ],
   },
   {
     id: 'l', tier: 'L', imgKey: 'od-p1pro',
+    status: { en: 'In development', zh: '开发中' }, tone: 'open',
     name: { en: 'SenseCAP Solar Node P2', zh: 'SenseCAP Solar Node P2' },
-    line: { en: 'Solar mesh node and 12 V hub for water-quality and weather probes.', zh: '太阳能 Mesh 节点，为水质探头和气象站提供 12 V 并读取数据。' },
-    specs: [
-      { en: 'LoRa mesh compatible with Meshtastic and MeshCore; built-in GPS', zh: 'LoRa Mesh，兼容 Meshtastic 与 MeshCore；内置 GPS' },
-      { en: 'Switched 5 V and 12 V output with RS485 Modbus-RTU on both sensor ports', zh: '两路传感器口均有可开关的 5 V、12 V 输出和 RS485 Modbus-RTU' },
-      { en: 'About 10 W replaceable solar panel with MPPT; battery of 20,000 mAh or more', zh: '约 10 W 可更换太阳能板，MPPT；电池 ≥ 20000 mAh' },
-      { en: 'IP66; pole or wall mount', zh: 'IP66；杆装或墙装' },
+    line: { en: 'Large battery and about 10 W of solar, enough for always-on vision and on-demand reCamera capture.', zh: '大电池加约 10 W 太阳能板，带得动常开视觉和按需唤醒的 reCamera。' },
+    energy: [
+      { en: 'About 10 W, MPPT', zh: '约 10 W，MPPT' },
+      { en: '≥ 74 Wh (≥ 20,000 mAh)', zh: '≥ 74 Wh（≥ 20000 mAh）' },
+      { en: '16.8 Wh/day', zh: '16.8 Wh/天' },
     ],
   },
 ];
+export const ENERGY_LABELS = [
+  { en: 'Solar', zh: '太阳能' },
+  { en: 'Battery', zh: '电池' },
+  { en: 'Daily budget', zh: '日均预算' },
+];
+export const TIER_INTERFACE = {
+  en: 'All three tiers connect sensors and devices through the expansion port.',
+  zh: '三档都经扩展口接入各类传感器与设备。',
+};
 
-// Compact S / M / L comparison on /hardware/ (#tiers). Cells follow TIERS order.
+// S / M / L comparison on /hardware/ (#tiers), energy first. Cells follow TIERS order.
 export const TIER_COMPARE = [
-  { row: { en: 'Connectivity', zh: '通信' }, cells: [
-    { en: '4G; close-range pickup by hand or drone', zh: '4G；手持或无人机近距取数' },
-    { en: '4G and LoRa', zh: '4G 与 LoRa' },
-    { en: 'LoRa mesh (Meshtastic, MeshCore)', zh: 'LoRa Mesh（Meshtastic、MeshCore）' },
+  { row: { en: 'Solar panel', zh: '太阳能板' }, cells: [
+    { en: '0.5 W top panel; 0.6–1.2 Wh/day', zh: '0.5 W 顶部面板；日发电 0.6–1.2 Wh' },
+    { en: 'Through the external 12 V supply', zh: '经外部 12 V 电源' },
+    { en: 'About 10 W, MPPT; 12–24 Wh/day', zh: '约 10 W，MPPT；日发电 12–24 Wh' },
   ] },
-  { row: { en: 'Power', zh: '供电' }, cells: [
-    { en: 'Battery with a solar top panel', zh: '电池加顶部太阳能板' },
-    { en: 'External 12 V supply (solar-battery box or mains)', zh: '外接 12 V（太阳能电池箱或市电）' },
-    { en: 'About 10 W solar, large replaceable battery; 12/24 V DC input', zh: '约 10 W 太阳能，大容量可换电池；可接 12/24 V 直流' },
+  { row: { en: 'Battery', zh: '电池' }, cells: [
+    { en: '4000 mAh, 14.8 Wh; 10.1 Wh usable', zh: '4000 mAh，14.8 Wh；可用 10.1 Wh' },
+    { en: 'Through the external 12 V supply', zh: '经外部 12 V 电源' },
+    { en: '≥ 20,000 mAh (≤ 100 Wh), taken as 74 Wh; 50.3 Wh usable', zh: '≥ 20000 mAh（≤ 100 Wh），按 74 Wh 计；可用 50.3 Wh' },
   ] },
-  { row: { en: 'Sensor interfaces', zh: '传感器接口' }, cells: [
-    { en: 'Grove I2C to the S2110 Sensor Builder, which adds RS485 and Grove', zh: 'Grove I2C 接 S2110 Sensor Builder 扩展舱，扩出 RS485 与 Grove' },
-    { en: 'Up to 10 external RS485 (Modbus-RTU) sensors', zh: '最多 10 个外部 RS485（Modbus-RTU）传感器' },
-    { en: 'Two ports (M12 and cable gland), RS485 Modbus-RTU', zh: '两路（M12 与格兰头），RS485 Modbus-RTU' },
+  { row: { en: 'Daily budget, 3 days without sun', zh: '3 天无日照日均预算' }, cells: [
+    { en: '3.35 Wh/day', zh: '3.35 Wh/天' },
+    { en: 'Set by the 12 V supply', zh: '由外部 12 V 电源决定' },
+    { en: '16.8 Wh/day', zh: '16.8 Wh/天' },
+  ] },
+  { row: { en: 'External power', zh: '外部供电' }, cells: [
+    { en: 'None', zh: '无' },
+    { en: '12 V (solar-battery box or mains)', zh: '12 V（太阳能电池箱或市电）' },
+    { en: '12/24 V DC input', zh: '可接 12/24 V 直流' },
   ] },
   { row: { en: '12 V output', zh: '12 V 输出' }, cells: [
     { en: 'Through the S2110 Sensor Builder', zh: '经 S2110 Sensor Builder 扩展舱' },
-    { en: 'Powers external 12 V RS485 sensors', zh: '为外部 12 V RS485 传感器供电' },
-    { en: 'Switched 5 V and 12 V on both ports', zh: '两路均可开关 5 V、12 V' },
+    { en: 'Powers external 12 V sensors', zh: '为外部 12 V 传感器供电' },
+    { en: 'Two switched 5 V / 12 V outputs', zh: '两路可开关 5 V / 12 V' },
   ] },
-  { row: { en: 'AI screening', zh: 'AI 筛选' }, cells: [
-    { en: 'On the WE2 board', zh: 'WE2 扩展板' },
-    { en: 'Readings reported directly', zh: '读数直接上报' },
-    { en: 'Readings reported directly', zh: '读数直接上报' },
-  ] },
-  { row: { en: 'Typical deployment', zh: '典型部署' }, cells: [
-    { en: 'Wildlife trails, acoustic and underwater monitoring points', zh: '兽道、声学与水下监测点' },
-    { en: 'Greenhouses, farmland and weather monitoring', zh: '温室、农田与气象监测' },
-    { en: 'Ridges and shores as mesh relays; water-quality and weather stations', zh: '山脊、岸边的 Mesh 中继；水质与气象站' },
+  { row: { en: 'Connectivity', zh: '通信' }, cells: [
+    { en: '4G', zh: '4G' },
+    { en: '4G and LoRa', zh: '4G 与 LoRa' },
+    { en: 'LoRa mesh (Meshtastic, MeshCore)', zh: 'LoRa Mesh（Meshtastic、MeshCore）' },
   ] },
 ];
+export const TIER_ENERGY_NOTE = {
+  en: 'Daily solar = panel power × 2–4 h of peak sun × system efficiency 0.6. Usable energy = nominal × depth of discharge 0.8 × conversion efficiency 0.85; daily budget = usable ÷ 3 days without sun. S: 14.8 × 0.8 × 0.85 = 10.1 Wh, ÷ 3 = 3.35 Wh/day. L: 20,000 mAh × 3.7 V = 74 Wh, × 0.8 × 0.85 = 50.3 Wh, ÷ 3 = 16.8 Wh/day.',
+  zh: '日发电 = 太阳能板功率 × 峰值日照 2–4 h × 系统效率 0.6。可用电量 = 标称 × 放电深度 0.8 × 转换效率 0.85；日均预算 = 可用电量 ÷ 3 天无日照。S：14.8 × 0.8 × 0.85 = 10.1 Wh，÷ 3 = 3.35 Wh/天。L：20000 mAh × 3.7 V = 74 Wh，× 0.8 × 0.85 = 50.3 Wh，÷ 3 = 16.8 Wh/天。',
+};
+
+// Load × tier matrix. Daily energy per load from the review's load tables (single load, sensor side).
+// Status per tier: ok = daily ≤ daily solar at 2 h of sun AND ≤ 3-day budget (S: 0.6 / 3.35; L: 12 / 16.8);
+// duty = above that, but fewer samples or wake-ups bring it back in range (or ≥ 4 h of sun);
+// over = the stated mode exceeds the daily solar at 4 h or the 3-day budget; ext = M, set by its external supply.
+export const LOAD_STATUS = {
+  ok: { en: 'Runs long-term', zh: '可长期运行' },
+  duty: { en: 'Wake or lower duty cycle', zh: '需唤醒或降占空比' },
+  over: { en: 'Over budget', zh: '超出预算' },
+  ext: { en: 'Set by the 12 V supply', zh: '由外部电源决定' },
+};
+const ext = { st: 'ext' };
+export const LOAD_MATRIX = [
+  { load: { en: 'Periodic RS485 / Grove probes (dissolved oxygen, turbidity; every 15 min)', zh: '周期采样的 RS485 / Grove 探头（溶解氧、浊度，15 min 一次）' }, daily: '0.24–0.48',
+    cells: [{ st: 'ok' }, ext, { st: 'ok' }] },
+  { load: { en: 'Wake-up camera (WE2 trigger, 100 × 5 s)', zh: '唤醒式相机（WE2 触发，100 次 × 5 s）' }, daily: '0.017–0.058',
+    cells: [{ st: 'ok' }, ext, { st: 'ok' }] },
+  { load: { en: 'Always-on audio (WE2)', zh: '常开声学（WE2）' }, daily: '0.41–0.48',
+    cells: [{ st: 'ok' }, ext, { st: 'ok' }] },
+  { load: { en: 'Always-on vision on the WE2 (incl. Grove Vision AI V2)', zh: 'WE2 常开视觉（含 Grove Vision AI V2）' }, daily: '2.8–9.9',
+    cells: [{ st: 'over' }, ext, { st: 'ok' }] },
+  { load: { en: 'reCamera, 50 wake-ups a day', zh: 'reCamera，每天唤醒 50 次' }, daily: '1.9–3.3',
+    cells: [{ st: 'duty', note: { en: 'about 9–31 a day', zh: '约 9–31 次/天' } }, ext, { st: 'ok' }] },
+  { load: { en: 'reCamera Pro, 20 wake-ups a day', zh: 'reCamera Pro，每天唤醒 20 次' }, daily: '3.1–6.7',
+    cells: [{ st: 'duty', note: { en: 'about 2–8 a day', zh: '约 2–8 次/天' } }, ext, { st: 'ok' }] },
+  { load: { en: '12 V water-quality probe (YSI EXO2, every 15 min)', zh: '12 V 水质探头（YSI EXO2，15 min 一次）' }, daily: '2.0',
+    cells: [{ st: 'duty' }, ext, { st: 'ok' }] },
+  { load: { en: '12 V weather station (WXT536, unheated)', zh: '12 V 气象站（WXT536，不加热）' }, daily: '1.0',
+    cells: [{ st: 'duty', note: { en: 'or ≥ 4 h of sun', zh: '或日照 ≥ 4 h' } }, ext, { st: 'ok' }] },
+  { load: { en: 'Weather station heating, 2 h a day', zh: '气象站加热，每天 2 h' }, daily: '19.2',
+    cells: [{ st: 'over' }, ext, { st: 'over' }] },
+  { load: { en: 'reCamera, continuous 24 h', zh: 'reCamera 连续 24 h' }, daily: '48',
+    cells: [{ st: 'over' }, ext, { st: 'over' }] },
+];
+export const LOAD_NOTE = {
+  en: 'Runs long-term: daily energy within the daily solar at 2 h of sun and within the 3-day budget (S 0.6 and 3.35 Wh; L 12 and 16.8 Wh). Wake or lower duty cycle: above that, but back in range with fewer samples or wake-ups, or with 4 h of sun. Over budget: the stated mode exceeds the daily solar at 4 h of sun or the 3-day budget. Single-load estimates on the sensor side; base, 4G and conversion losses are not included, and near 0 °C budgets drop by about 30%.',
+  zh: '可长期运行：日耗电不超过日照 2 h 的日发电，且不超过 3 天无日照日均预算（S 为 0.6 与 3.35 Wh，L 为 12 与 16.8 Wh）。需唤醒或降占空比：超出上述范围，减少采样或唤醒次数、或日照达 4 h 后可回到范围内。超出预算：该运行方式的日耗电高于日照 4 h 的日发电或 3 天无日照日均预算。按单一负载在传感器端估算，未计底座、4G 与转换损耗；0 °C 附近预算约降 30%。',
+};
 
 // Ecosystem devices that work alongside the tiers.
 export const FAMILY = [

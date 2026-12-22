@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_COMPARE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_COMPARE, TIER_ENERGY_NOTE, TIER_INTERFACE, ENERGY_LABELS, LOAD_MATRIX, LOAD_STATUS, LOAD_NOTE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
@@ -72,8 +72,8 @@ const startLinks = [
     title={{ en: 'Sensing nodes for the <span class="whitespace-nowrap">Interspecies Internet</span>', zh: '<span class="whitespace-nowrap">Interspecies Internet</span> <span class="whitespace-nowrap">的野外感知节点</span>' }}
     titleHtml
     lead={{
-      en: 'Open Datalogger nodes turn animal sounds, images and habitat readings into data at the sensor, screen it on site and relay it over 4G or LoRa mesh. Three tiers, S, M and L, cover single points, environment stations and solar mesh hubs.',
-      zh: 'Open Datalogger 节点在采集点把动物的声音、影像和栖息地读数转成数据，现场筛选后经 4G 或 LoRa Mesh 回传。S、M、L 三档分别对应单点采集、环境站和太阳能 Mesh 枢纽。',
+      en: 'Open Datalogger nodes turn animal sounds, images and habitat readings into data at the sensor, screen it on site and relay it over 4G or LoRa mesh. Three tiers, S, M and L, differ in battery and solar size, and so in the loads each can carry.',
+      zh: 'Open Datalogger 节点在采集点把动物的声音、影像和栖息地读数转成数据，现场筛选后经 4G 或 LoRa Mesh 回传。S、M、L 三档按电池与太阳能板大小区分，带得动的负载各不相同。',
     }}
     photo="od-scene-forest"
     photoAlt="A forest wildlife trail with a deer: an S-tier Open Datalogger on a tree trunk with S2110 Sensor Builders in vision and acoustic configurations, an L-tier mesh relay on the ridge, and a drone collecting data"
@@ -106,34 +106,38 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
       <h2 class="t-h2 text-ink m-0 mb-2" data-en="Three node tiers and an open device ecosystem" data-zh="S、M、L 三档节点与开放设备生态">S、M、L 三档节点与开放设备生态</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Each tier is a node of the Interspecies Internet: S for single points with AI screening at the sensor, M for environment stations, L for solar mesh hubs that power and read field probes. Standard interfaces connect loggers, AI cameras, edge computers and research probes." data-zh="每一档都是 Interspecies Internet 的节点：S 档做单点采集并在传感器端完成 AI 筛选，M 档做环境站，L 档做太阳能 Mesh 枢纽，为野外探头供电并读数。通过标准接口接入记录器、AI 相机、边缘计算机和各类科研探头。">每一档都是 Interspecies Internet 的节点：S 档做单点采集并在传感器端完成 AI 筛选，M 档做环境站，L 档做太阳能 Mesh 枢纽，为野外探头供电并读数。通过标准接口接入记录器、AI 相机、边缘计算机和各类科研探头。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Each tier is a node of the Interspecies Internet. The tiers differ in energy: the size of the battery and the solar panel sets how much power is available each day, and so which loads a node can carry." data-zh="每一档都是 Interspecies Internet 的节点。三档按能量区分：电池和太阳能板的大小决定每天能供多少电，从而决定能带动哪类负载。">每一档都是 Interspecies Internet 的节点。三档按能量区分：电池和太阳能板的大小决定每天能供多少电，从而决定能带动哪类负载。</p>
       <h3 class="t-label text-muted m-0 mb-2" data-en="Node tiers" data-zh="节点分档">节点分档</h3>
-      <ul id="tiers" class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
+      <ul id="tiers" class="tier-grid list-none p-0 m-0">
         {TIERS.map(d => (
-          <li class="hw-tile">
+          <li class="hw-tile tier-card">
             <div class="od-media relative">
               <Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
               {d.inset && <Picture src={ASSETS[d.inset]} alt="SenseCAP S2110 Sensor Builder" widths={[200]} sizes="96px" formats={['webp']} quality={80} loading="lazy" class="tier-inset" />}
             </div>
-            <div class="p-4">
-              <p class="text-xs font-semibold m-0 text-brand-deep" data-en={`Tier ${d.tier}`} data-zh={`${d.tier} 档`}>{d.tier} 档</p>
-              <p class="font-display font-bold text-base leading-snug m-0 mt-1" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
-              <p class="t-small text-ink/75 mt-1 mb-0" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
-              <ul class="tier-specs list-none p-0 m-0 mt-3">
-                {d.specs.map(sp => <li class="text-sm text-ink/80 leading-snug" data-en={sp.en} data-zh={sp.zh}>{sp.zh}</li>)}
-              </ul>
-              {d.caption && <p class="text-xs text-muted mt-2.5 mb-0" data-en={d.caption.en} data-zh={d.caption.zh}>{d.caption.zh}</p>}
+            <div class="tier-card-head">
+              <span class="tier-chip" aria-hidden="true">{d.tier}</span>
+              <span class={`badge tone-${d.tone}`} data-en={d.status.en} data-zh={d.status.zh}>{d.status.zh}</span>
             </div>
+            <p class="tier-card-name font-display font-bold text-base leading-snug m-0" data-en={`Tier ${d.tier} · ${d.name.en}`} data-zh={`${d.tier} 档 · ${d.name.zh}`}>{d.tier} 档 · {d.name.zh}</p>
+            <p class="tier-card-line t-small text-ink/75 m-0" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
+            {d.energy.map((e, k) => (
+              <div class="tier-card-energy">
+                <span data-en={ENERGY_LABELS[k].en} data-zh={ENERGY_LABELS[k].zh}>{ENERGY_LABELS[k].zh}</span>
+                <strong data-en={e.en} data-zh={e.zh}>{e.zh}</strong>
+              </div>
+            ))}
           </li>
         ))}
       </ul>
-      <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Compare S, M and L" data-zh="三档对比">三档对比</h3>
-      <!-- ≥ 640 px: one table in a card; < 640 px: one card per tier -->
-      <div class="tier-compare hidden sm:block">
-        <table>
+      <p class="t-small text-ink/80 m-0 mt-4"><span data-en={TIER_INTERFACE.en} data-zh={TIER_INTERFACE.zh}>{TIER_INTERFACE.zh}</span> <a class="link" href={href('/hardware/sensors/#interfaces')} data-en="Interface details" data-zh="接口详情">接口详情</a></p>
+
+      <h3 class="t-label text-muted m-0 mt-8 mb-2" data-en="Compare S, M and L by energy" data-zh="三档能量对比">三档能量对比</h3>
+      <div class="tier-table-wrap">
+        <table class="tier-table">
           <thead><tr>
             <th scope="col"><span class="sr-only" data-en="Item" data-zh="项目">项目</span></th>
-            {TIERS.map(d => <th scope="col"><span class="tier-chip">{d.tier}</span><span class="tier-compare-name" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</span></th>)}
+            {TIERS.map(d => <th scope="col"><span class="tier-th"><span class="tier-chip">{d.tier}</span><span data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</span></span></th>)}
           </tr></thead>
           <tbody>
             {TIER_COMPARE.map(r => (
@@ -145,23 +149,39 @@ const startLinks = [
           </tbody>
         </table>
       </div>
-      <ul class="list-none p-0 m-0 grid gap-3 sm:hidden">
-        {TIERS.map((d, k) => (
-          <li class="tier-compare">
-            <p class="tier-compare-head m-0"><span class="tier-chip">{d.tier}</span><span class="tier-compare-name" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</span></p>
-            <dl class="m-0">
-              {TIER_COMPARE.map(r => (
-                <div><dt data-en={r.row.en} data-zh={r.row.zh}>{r.row.zh}</dt><dd class="m-0" data-en={r.cells[k].en} data-zh={r.cells[k].zh}>{r.cells[k].zh}</dd></div>
-              ))}
-            </dl>
-          </li>
-        ))}
-      </ul>
+      <p class="text-xs text-muted leading-relaxed m-0 mt-2 max-w-4xl" data-en={TIER_ENERGY_NOTE.en} data-zh={TIER_ENERGY_NOTE.zh}>{TIER_ENERGY_NOTE.zh}</p>
+
+      <h3 class="t-label text-muted m-0 mt-8 mb-2" data-en="What each tier can carry" data-zh="各档带得动什么">各档带得动什么</h3>
+      <div class="tier-table-wrap">
+        <table class="tier-table tier-table--loads">
+          <thead><tr>
+            <th scope="col" data-en="Load" data-zh="负载">负载</th>
+            <th scope="col" class="tier-num" data-en="Wh/day" data-zh="日耗电 Wh">日耗电 Wh</th>
+            {TIERS.map(d => <th scope="col"><span class="tier-th"><span class="tier-chip">{d.tier}</span><span class="tier-th-budget" data-en={d.energy[2].en} data-zh={d.energy[2].zh}>{d.energy[2].zh}</span></span></th>)}
+          </tr></thead>
+          <tbody>
+            {LOAD_MATRIX.map(r => (
+              <tr>
+                <th scope="row" data-en={r.load.en} data-zh={r.load.zh}>{r.load.zh}</th>
+                <td class="tier-num">{r.daily}</td>
+                {r.cells.map(c => (
+                  <td>
+                    <span class={`load-st load-st--${c.st}`} data-en={LOAD_STATUS[c.st].en} data-zh={LOAD_STATUS[c.st].zh}>{LOAD_STATUS[c.st].zh}</span>
+                    {c.note && <span class="load-note" data-en={c.note.en} data-zh={c.note.zh}>{c.note.zh}</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-muted leading-relaxed m-0 mt-2 max-w-4xl" data-en={LOAD_NOTE.en} data-zh={LOAD_NOTE.zh}>{LOAD_NOTE.zh}</p>
+
       <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {FAMILY.map(d => (
           <li class="od-mini">
-            <Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[160]} sizes="64px" formats={['webp']} quality={75} loading="lazy" class="od-mini-img" />
+            <span class="od-mini-media"><Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[160]} sizes="64px" formats={['webp']} quality={75} loading="lazy" class="od-mini-img" /></span>
             <div class="min-w-0">
               <p class="text-[0.7rem] font-semibold text-muted m-0" data-en={KIND_LABEL.en} data-zh={KIND_LABEL.zh}>{KIND_LABEL.zh}</p>
               <p class="font-display font-bold text-sm leading-snug m-0" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
