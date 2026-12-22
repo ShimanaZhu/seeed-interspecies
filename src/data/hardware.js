@@ -6,7 +6,7 @@
  * TIERS         — the three node tiers S / M / L (owner decision 2026-12-22); TIER_COMPARE compares them
  * FAMILY        — ecosystem devices that work alongside the tiers
  * SENSING       — four sensing dimensions
- * POD_CONFIGS   — S2110 expansion pod configurations, left to right on the render
+ * POD_CONFIGS   — S2110 Sensor Builder configurations, left to right on the render
  * SCENES        — four deployment scenes; markers are % positions on the 1:1 renders
  * LINKS / STEPS — transmission links, install-to-data steps
  * OPEN_PROJECTS / DATA_TARGETS — open-source projects we draw on, data standards and platforms
@@ -25,8 +25,8 @@ export const DEMO_IDEAS = [
     tag: 'Idea 2',
     part: { en: 'S · Screening on the WE2', zh: 'S · WE2 端侧筛选' },
     note: { en: 'Drops empty frames and noise on site', zh: '现场滤掉空拍和杂音' },
-    title: 'AI screening runs on the WE2 board inside the S2110 pod; the base polls the pod over Grove I2C and sends only valid events',
-    titleZh: 'AI 筛选在 S2110 扩展舱内的 WE2 扩展板上完成，底座经 Grove I2C 轮询扩展舱，只发送有效事件',
+    title: 'AI screening runs on the WE2 board inside the S2110 Sensor Builder; the base polls the Sensor Builder over Grove I2C and sends only valid events',
+    titleZh: 'AI 筛选在 S2110 Sensor Builder 扩展舱内的 WE2 扩展板上完成，底座经 Grove I2C 轮询 Sensor Builder，只发送有效事件',
   },
   {
     tag: 'Idea 3',
@@ -51,12 +51,12 @@ export const TIERS = [
     // Main: official SenseCAP T2000-C photo (the Open Datalogger enclosure); inset: official S2110 Sensor Builder photo.
     id: 's', tier: 'S', imgKey: 'od-t2000c', inset: 'od-s2110',
     name: { en: 'Open Datalogger (T2000-C)', zh: 'Open Datalogger（T2000-C）' },
-    line: { en: 'Single-point logger with AI screening at the sensor, extended with the S2110 Sensor Builder.', zh: '单点采集记录器，在传感器端完成 AI 筛选，可用 S2110 Sensor Builder 扩展。' },
+    line: { en: 'Single-point logger with AI screening at the sensor, extended with the S2110 Sensor Builder.', zh: '单点采集记录器，在传感器端完成 AI 筛选，可接 S2110 Sensor Builder 扩展舱扩展。' },
     specs: [
       { en: 'Battery with a solar top panel; 4G uplink', zh: '电池供电，顶部太阳能板；4G 上传' },
       { en: 'AI screening on the WE2 board; only valid events are sent', zh: 'AI 筛选在 WE2 扩展板上完成，只发送有效事件' },
-      { en: 'Extend with the S2110 Sensor Builder over Grove I2C: acoustic, vision and hydrophone configurations', zh: '经 Grove I2C 接 S2110 Sensor Builder 扩展：声学、视觉、水听器配置' },
-      { en: '12 V sensors (water quality, weather) connect through the S2110 Sensor Builder', zh: '12 V 传感器（水质、气象）经 S2110 Sensor Builder 接入' },
+      { en: 'Extend with the Sensor Builder over Grove I2C: acoustic, vision and hydrophone configurations', zh: '经 Grove I2C 接 Sensor Builder 扩展：声学、视觉、水听器配置' },
+      { en: '12 V sensors (water quality, weather) connect through the S2110 Sensor Builder', zh: '12 V 传感器（水质、气象）经 S2110 Sensor Builder 扩展舱接入' },
     ],
   },
   {
@@ -96,12 +96,12 @@ export const TIER_COMPARE = [
     { en: 'About 10 W solar, large replaceable battery; 12/24 V DC input', zh: '约 10 W 太阳能，大容量可换电池；可接 12/24 V 直流' },
   ] },
   { row: { en: 'Sensor interfaces', zh: '传感器接口' }, cells: [
-    { en: 'Grove I2C to the S2110 Sensor Builder, which adds RS485 and Grove', zh: 'Grove I2C 接 S2110 Sensor Builder，扩出 RS485 与 Grove' },
+    { en: 'Grove I2C to the S2110 Sensor Builder, which adds RS485 and Grove', zh: 'Grove I2C 接 S2110 Sensor Builder 扩展舱，扩出 RS485 与 Grove' },
     { en: 'Up to 10 external RS485 (Modbus-RTU) sensors', zh: '最多 10 个外部 RS485（Modbus-RTU）传感器' },
     { en: 'Two ports (M12 and cable gland), RS485 Modbus-RTU', zh: '两路（M12 与格兰头），RS485 Modbus-RTU' },
   ] },
   { row: { en: '12 V output', zh: '12 V 输出' }, cells: [
-    { en: 'Through the S2110 Sensor Builder', zh: '经 S2110 Sensor Builder' },
+    { en: 'Through the S2110 Sensor Builder', zh: '经 S2110 Sensor Builder 扩展舱' },
     { en: 'Powers external 12 V RS485 sensors', zh: '为外部 12 V RS485 传感器供电' },
     { en: 'Switched 5 V and 12 V on both ports', zh: '两路均可开关 5 V、12 V' },
   ] },
@@ -141,37 +141,38 @@ export const SENSING = [
     id: 'land-acoustic', pod: 'acoustic',
     title: { en: 'Terrestrial acoustics', zh: '陆地声学' },
     what: { en: 'Calls of birds, frogs and bats, including bat ultrasound', zh: '鸟、蛙、蝙蝠的叫声，包括蝙蝠超声' },
-    screen: { en: 'The WE2 board in the acoustic pod recognises target calls, keeps only valid clips and sends species events', zh: '声学舱内的 WE2 扩展板识别目标叫声，只存有效片段，只发物种事件' },
+    screen: { en: 'The WE2 board in the S2110 Sensor Builder (acoustic configuration) recognises target calls, keeps only valid clips and sends species events', zh: 'S2110 Sensor Builder 扩展舱（声学配置）内的 WE2 扩展板识别目标叫声，只存有效片段，只发物种事件' },
   },
   {
     id: 'hydroacoustic', pod: 'hydro',
     title: { en: 'Underwater acoustics and ultrasound', zh: '水下声学与超声' },
     what: { en: 'Orca and dolphin calls, whistles and echolocation', zh: '虎鲸、海豚的叫声、哨音和回声定位' },
-    screen: { en: 'The signal is digitised in a waterproof pod next to the hydrophone; the pod’s WE2 chip recognises cetacean events', zh: '信号在水听器旁的防水舱内数字化，扩展舱的 WE2 芯片识别鲸豚事件' },
+    screen: { en: 'The signal is digitised in the S2110 Sensor Builder (hydrophone configuration) next to the hydrophone; the Sensor Builder’s WE2 chip recognises cetacean events', zh: '信号在水听器旁的 S2110 Sensor Builder 扩展舱（水听器配置）内数字化，Sensor Builder 的 WE2 芯片识别鲸豚事件' },
   },
   {
     id: 'vision', pod: 'vision',
     title: { en: 'Camera capture', zh: '视觉抓拍' },
     what: { en: 'Mammals and poachers, with infrared fill light for night shots', zh: '哺乳动物、盗猎人员，红外补光夜拍' },
     screen: { en: 'Infrared trigger → WE2 recognition → capture, so frames triggered by wind and moving grass are filtered out', zh: '红外感应 → WE2 识别 → 抓拍，过滤风吹草动造成的空拍' },
-    hw: { en: 'S tier with the S2110 vision configuration; the Grove Vision AI V2 camera module also works; reCamera is an option where mains power is available', zh: 'S 档配 S2110 视觉配置，也可用 Grove Vision AI V2 摄像头模块；有市电时可选 reCamera' },
+    hw: { en: 'S tier with the S2110 Sensor Builder in its vision configuration; the Grove Vision AI V2 camera module also works; reCamera is an option where mains power is available', zh: 'S 档配 S2110 Sensor Builder 扩展舱（视觉配置），也可用 Grove Vision AI V2 摄像头模块；有市电时可选 reCamera' },
   },
   {
     id: 'weather-water', pod: 'power',
     title: { en: 'Weather and water quality', zh: '气象与水质' },
     what: { en: 'Weather, soil and water quality (dissolved oxygen, pH, salinity) on a schedule', zh: '气象、土壤、水质（溶解氧、pH、盐度），定时采集' },
     screen: { en: 'No AI needed; readings are reported directly', zh: '无需 AI，直接上报' },
+    hw: { en: '12 V sensors connect through the S2110 Sensor Builder (12 V power configuration) on the S tier; M and L also power and read 12 V RS485 sensors', zh: 'S 档的 12 V 传感器经 S2110 Sensor Builder 扩展舱（12 V 供电配置）接入；M、L 档也可为 12 V RS485 传感器供电并读数' },
   },
 ];
 
-// crop: left and right edges of each pod on the od-pod-configs image (1600 × 439), in % of its width; each
-// sensing card shows its pod by cropping this one image. Weather and water quality use the power
-// configuration: water-quality probes reach the S base through it (see the cold-forest scene below).
+// crop: left and right edges of each S2110 Sensor Builder configuration on the od-pod-configs image (1600 × 439),
+// in % of its width; each sensing card shows its configuration by cropping this one image. Weather and water
+// quality use the 12 V power configuration: 12 V sensors connect through the Sensor Builder (cold-forest scene).
 export const POD_CONFIGS = [
-  { id: 'power', en: 'Power', zh: '电源配置', crop: [1.25, 25] },
-  { id: 'vision', en: 'Vision', zh: '视觉配置', crop: [25, 48.75] },
-  { id: 'acoustic', en: 'Acoustic', zh: '声学配置', crop: [48.75, 75.3] },
-  { id: 'hydro', en: 'Hydroacoustic', zh: '水声配置', crop: [75.3, 98.8] },
+  { id: 'power', en: 'Sensor Builder · 12 V power', zh: 'Sensor Builder · 12 V 供电配置', crop: [1.25, 25] },
+  { id: 'vision', en: 'Sensor Builder · Vision', zh: 'Sensor Builder · 视觉配置', crop: [25, 48.75] },
+  { id: 'acoustic', en: 'Sensor Builder · Acoustic', zh: 'Sensor Builder · 声学配置', crop: [48.75, 75.3] },
+  { id: 'hydro', en: 'Sensor Builder · Hydrophone', zh: 'Sensor Builder · 水听器配置', crop: [75.3, 98.8] },
 ];
 
 // Marker positions on the 2400 × 1350 scene images, as percentages. (x, y) is the anchor on the device or
@@ -186,16 +187,16 @@ export const SCENES = [
   {
     id: 'forest-trail', imgKey: 'od-scene-forest',
     title: { en: 'Forest wildlife trail', zh: '深山兽道' },
-    setup: { en: 'S · Open Datalogger + S2110 pods, L relay', zh: 'S 档 + S2110 扩展舱，L 档中继' },
+    setup: { en: 'S · Open Datalogger + S2110 Sensor Builder, L relay', zh: 'S 档 + S2110 Sensor Builder 扩展舱，L 档中继' },
     markers: [
       { ...at(1910, 372, 300, 0), en: 'S · Open Datalogger high on the trunk, solar panel facing the sky', zh: 'S 档主机抱在树干高处，太阳能板朝天' },
-      { ...at(1347, 1001, -190, 0), en: 'S · S2110 vision pod, cabled down to trail height', zh: 'S · S2110 视觉舱，用线缆放到兽道高度' },
-      { ...at(2027, 1019, 200, -70), en: 'S2110 acoustic configuration (optional)', zh: 'S2110 声学配置（可选）' },
+      { ...at(1347, 1001, -190, 0), en: 'S · S2110 Sensor Builder (vision configuration), cabled down to trail height', zh: 'S · S2110 Sensor Builder 扩展舱（视觉配置），用线缆放到兽道高度' },
+      { ...at(2027, 1019, 200, -70), en: 'Sensor Builder, acoustic configuration (optional)', zh: 'Sensor Builder 声学配置（可选）' },
       { ...at(130, 263, 170, -40), en: 'L · Solar Node mesh relay on the ridge', zh: 'L · 山脊上的 Solar Node Mesh 中继' },
       { ...at(1177, 362, 0, -175), en: 'Drone collecting images at close range', zh: '无人机近距收走原图' },
       { ...at(709, 535, -230, -110), en: 'Deer', zh: '鹿' },
     ],
-    summary: { en: 'The S node runs on solar on the trunk and its vision pod watches the trail; events hop out through the L relay on the ridge, and a drone collects full images.', zh: 'S 档节点抱树、太阳能自持，视觉舱守兽道；事件经山脊 L 档中继回传，无人机近距收原图。' },
+    summary: { en: 'The S node runs on solar on the trunk and its Sensor Builder in the vision configuration watches the trail; events hop out through the L relay on the ridge, and a drone collects full images.', zh: 'S 档节点抱树、太阳能自持，Sensor Builder 视觉配置守兽道；事件经山脊 L 档中继回传，无人机近距收原图。' },
   },
   {
     id: 'coastal-hydro', imgKey: 'od-scene-coast',
@@ -204,11 +205,11 @@ export const SCENES = [
     markers: [
       { ...at(780, 400, 140, -40), en: 'Onboard solar panel', zh: '船载太阳能板' },
       { ...at(1140, 740, -150, -60), en: 'S · Open Datalogger', zh: 'S · Open Datalogger' },
-      { ...at(1880, 880, 150, -90), en: 'S2110 hydroacoustic configuration', zh: 'S2110 水声配置' },
+      { ...at(1880, 880, 150, -90), en: 'S2110 Sensor Builder, hydrophone configuration', zh: 'S2110 Sensor Builder 扩展舱（水听器配置）' },
       { ...at(2075, 1206, -140, 70), en: 'Hydrophone (cable into the water)', zh: '水听器（线缆入水）' },
       { ...at(1790, 516, 156, -84), en: 'Orcas', zh: '虎鲸' },
     ],
-    summary: { en: 'Onboard solar and battery power the system; the hydroacoustic pod detects orcas, and recordings are collected on board over the short-range link.', zh: '船载太阳能和电瓶供电，水声舱识别鲸豚，录音在船上近距取回。' },
+    summary: { en: 'Onboard solar and battery power the system; the S2110 Sensor Builder in the hydrophone configuration detects orcas, and recordings are collected on board over the short-range link.', zh: '船载太阳能和电瓶供电，S2110 Sensor Builder 扩展舱（水听器配置）识别鲸豚，录音在船上近距取回。' },
   },
   {
     id: 'wetland', imgKey: 'od-scene-wetland',
@@ -226,17 +227,17 @@ export const SCENES = [
   {
     id: 'cold-forest', imgKey: 'od-scene-cold',
     title: { en: 'Underwater biodiversity study', zh: '水下生物多样性研究' },
-    setup: { en: 'S · Open Datalogger + S2110 power pod, L relay', zh: 'S 档 + S2110 电源舱，L 档中继' },
+    setup: { en: 'S · Open Datalogger + S2110 Sensor Builder, L relay', zh: 'S 档 + S2110 Sensor Builder 扩展舱，L 档中继' },
     markers: [
       { ...at(1040, 90, 160, -30), en: 'External solar panel', zh: '外置太阳能板' },
       { ...at(830, 250, 180, -50), en: 'S · Open Datalogger', zh: 'S · Open Datalogger' },
-      { ...at(790, 450, 200, 50), en: 'S2110 power configuration (protocol conversion)', zh: 'S2110 电源配置（协议转换）' },
+      { ...at(790, 450, 200, 50), en: 'S2110 Sensor Builder, 12 V power configuration (protocol conversion)', zh: 'S2110 Sensor Builder 扩展舱（12 V 供电配置，协议转换）' },
       { ...at(351, 979, 189, -79), en: 'Water-quality probe', zh: '水质探头' },
       { ...at(1062, 1023, 178, -143), en: 'Research probe', zh: '科研探头' },
       { ...at(1867, 530, 0, -140), en: 'L · Solar Node mesh relay on the far shore', zh: 'L · 远岸的 Solar Node Mesh 中继' },
       { ...at(1740, 1000, 20, -140), en: 'Fish', zh: '鱼群' },
     ],
-    summary: { en: 'Water-quality and research probes both reach the S node through the S2110 power configuration; data is relayed over LoRa mesh by the L node on shore.', zh: '水质探头和科研探头都经 S2110 电源配置接入 S 档节点，数据经岸上的 L 档节点以 LoRa Mesh 回传。' },
+    summary: { en: '12 V sensors connect through the S2110 Sensor Builder: water-quality and research probes reach the S node through it, and data is relayed over LoRa mesh by the L node on shore.', zh: '12 V 传感器经 S2110 Sensor Builder 扩展舱接入：水质探头和科研探头经它接入 S 档节点，数据经岸上的 L 档节点以 LoRa Mesh 回传。' },
   },
 ];
 
@@ -247,8 +248,8 @@ export const LINKS = [
 ];
 
 export const STEPS = [
-  { title: { en: 'Set up', zh: '配置' }, desc: { en: 'Expansion pods are recognised when plugged in; tap a phone to wake the unit over NFC, then send the sampling plan and model over Bluetooth, without opening it.', zh: '扩展舱插上即识别；手机 NFC 唤醒，蓝牙下发采样计划和模型，不开盖。' } },
-  { title: { en: 'Deploy', zh: '布设' }, desc: { en: 'L nodes go high on ridges and shores as mesh relays; S nodes and pods stay at the monitoring point.', zh: 'L 档节点放山脊和岸边高处做 Mesh 中继，S 档节点和扩展舱守监测点。' } },
+  { title: { en: 'Set up', zh: '配置' }, desc: { en: 'The S2110 Sensor Builder is recognised when plugged in; tap a phone to wake the unit over NFC, then send the sampling plan and model over Bluetooth, without opening it.', zh: 'S2110 Sensor Builder 扩展舱插上即识别；手机 NFC 唤醒，蓝牙下发采样计划和模型，不开盖。' } },
+  { title: { en: 'Deploy', zh: '布设' }, desc: { en: 'L nodes go high on ridges and shores as mesh relays; S nodes and their Sensor Builders stay at the monitoring point.', zh: 'L 档节点放山脊和岸边高处做 Mesh 中继，S 档节点和 Sensor Builder 守监测点。' } },
   { title: { en: 'Run', zh: '运行' }, desc: { en: 'The unit sleeps until an event wakes it, then screens the data on site.', zh: '平时休眠，有事件才唤醒并在现场筛选。' } },
   { title: { en: 'Retrieve', zh: '回传' }, desc: { en: 'Events go out over 4G or LoRa mesh; photos and recordings are collected when someone walks up or a drone flies over, with no card swaps.', zh: '事件经 4G 或 LoRa Mesh 回传；原图和录音走近或无人机飞过时收走，不用拆卡。' } },
   { title: { en: 'Archive', zh: '入库' }, desc: { en: 'Export to Darwin Core, with connectors for EarthRanger and SMART.', zh: '导出 Darwin Core，可对接 EarthRanger 和 SMART。' } },

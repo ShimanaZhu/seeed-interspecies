@@ -17,7 +17,7 @@ const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
 // Header callouts reuse the forest-trail scene markers, matching DEMO_IDEAS 1–4:
-// 1 S node (low power) · 2 S2110 vision pod (WE2 screening) · 3 L mesh relay · 4 drone (close-range collection).
+// 1 S node (low power) · 2 S2110 Sensor Builder, vision configuration (WE2 screening) · 3 L mesh relay · 4 drone (close-range collection).
 const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
 const MARKERS = [0, 1, 3, 4].map((i, k) => ({ n: k + 1, ...forestMarkers[i] }));
 
@@ -76,7 +76,7 @@ const startLinks = [
       zh: 'Open Datalogger 节点在采集点把动物的声音、影像和栖息地读数转成数据，现场筛选后经 4G 或 LoRa Mesh 回传。S、M、L 三档分别对应单点采集、环境站和太阳能 Mesh 枢纽。',
     }}
     photo="od-scene-forest"
-    photoAlt="A forest wildlife trail with a deer: an S-tier Open Datalogger on a tree trunk with vision and acoustic expansion pods, an L-tier mesh relay on the ridge, and a drone collecting data"
+    photoAlt="A forest wildlife trail with a deer: an S-tier Open Datalogger on a tree trunk with S2110 Sensor Builders in vision and acoustic configurations, an L-tier mesh relay on the ridge, and a drone collecting data"
     photoCaption={{ en: 'Forest wildlife trail.', zh: '深山兽道场景。' }}
     markers={MARKERS}
     notesFull
@@ -173,7 +173,7 @@ const startLinks = [
     </div>
   </section>
 
-  <!-- Four sensing dimensions, each with its S2110 pod configuration -->
+  <!-- Four sensing dimensions, each with its S2110 Sensor Builder configuration -->
   <section id="sensing" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="What it records" data-zh="采集维度">采集维度</p>
@@ -200,7 +200,7 @@ const startLinks = [
           );
         })}
       </ul>
-      <p class="text-xs text-muted m-0 mt-3" data-en="S2110 expansion pod in four configurations: the same enclosure with a different lid and sensor head for each use." data-zh="S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。">S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。</p>
+      <p class="text-xs text-muted m-0 mt-3" data-en="S2110 Sensor Builder in four configurations (12 V power, vision, acoustic, hydrophone): the same enclosure with a different lid and sensor head for each use." data-zh="S2110 Sensor Builder 扩展舱四种配置（12 V 供电、视觉、声学、水听器）：外壳相同，按用途换盖子和传感头。">S2110 Sensor Builder 扩展舱四种配置（12 V 供电、视觉、声学、水听器）：外壳相同，按用途换盖子和传感头。</p>
     </div>
   </section>
 
@@ -211,7 +211,7 @@ const startLinks = [
       <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
         <h2 class="t-h2 text-ink m-0" data-en="Field deployments from forest trails to underwater sites" data-zh="从深山兽道到水下的典型布设">从深山兽道到水下的典型布设</h2>
       </div>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="How S, M and L nodes, S2110 pods and ecosystem devices combine in forest, coastal, wetland and underwater settings." data-zh="S、M、L 节点、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。">S、M、L 节点、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="How S, M and L nodes, the S2110 Sensor Builder and ecosystem devices combine in forest, coastal, wetland and underwater settings." data-zh="S、M、L 节点、S2110 Sensor Builder 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。">S、M、L 节点、S2110 Sensor Builder 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。</p>
       <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
         {SCENES.map(sc => (
           <article id={`scene-${sc.id}`}>
