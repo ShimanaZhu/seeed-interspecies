@@ -16,31 +16,24 @@
 export const DEMO_IDEAS = [
   {
     tag: 'Idea 1',
-    part: { en: 'S · Low-power node', zh: 'S · 低功耗节点' },
-    note: { en: 'Sleeps until a trigger wakes the AI', zh: '休眠待机，触发后才唤醒 AI' },
-    title: 'Each node sleeps until a physical trigger, the AI checks the event, and only then captures and reports, so false triggers do not drain the battery',
-    titleZh: '节点低功耗休眠：物理触发 → AI 复核 → 确认后抓拍上报，减少误触发耗电',
+    part: { en: 'Open Datalogger S', zh: 'Open Datalogger S' },
+    note: { en: 'Sleeps until a trigger; sends events and classifications over LoRa', zh: '触发才唤醒；经 LoRa 回传事件与分类结果' },
+    title: 'Open Datalogger S sleeps until a physical trigger, wakes the AI to check the event, then sends events and classifications over LoRa (4G as an expansion), so false triggers do not drain the battery',
+    titleZh: 'Open Datalogger S 低功耗休眠：物理触发 → AI 复核 → 经 LoRa 回传事件与分类结果（可扩展 4G），减少误触发耗电',
   },
   {
     tag: 'Idea 2',
-    part: { en: 'S · Screening on the WE2', zh: 'S · WE2 端侧筛选' },
-    note: { en: 'Drops empty frames and noise on site', zh: '现场滤掉空拍和杂音' },
+    part: { en: 'Sensor Builder · vision', zh: 'Sensor Builder · 视觉' },
+    note: { en: 'The WE2 drops empty frames and noise on site', zh: 'WE2 现场滤掉空拍和杂音' },
     title: 'AI screening runs on the WE2 board inside the S2110 Sensor Builder; the base polls the Sensor Builder over Grove I2C and sends only valid events',
     titleZh: 'AI 筛选在 S2110 Sensor Builder 扩展舱内的 WE2 扩展板上完成，底座经 Grove I2C 轮询 Sensor Builder，只发送有效事件',
   },
   {
     tag: 'Idea 3',
-    part: { en: 'L · Mesh relay', zh: 'L · Mesh 中继' },
-    note: { en: 'Events go out over LoRa or LoRa mesh', zh: '事件经 LoRa 或 LoRa Mesh 回传' },
-    title: 'Events, classifications and readings go out over LoRa (4G on M, and as an expansion on S); across valleys they hop over LoRa mesh through L nodes on ridges and shores, compatible with Meshtastic and MeshCore',
-    titleZh: '事件、分类结果与读数经 LoRa 回传（M 档带 4G，S 档可扩展 4G）；跨山谷时经山脊、岸边的 L 档节点以 LoRa Mesh 接力回传，兼容 Meshtastic 与 MeshCore',
-  },
-  {
-    tag: 'Idea 4',
     part: { en: 'Close-range pickup', zh: '近距取数' },
-    note: { en: 'Set up by phone; full files collected up close', zh: '手机配置，原始数据近距取回' },
-    title: 'Upkeep without opening the case: set up by phone, collect full photos and recordings by hand or drone, and export in formats research databases accept',
-    titleZh: '不开盖运维：手机配置采样计划与模型，手持或无人机近距取回原图与录音，导出格式对齐科研数据库',
+    note: { en: 'A drone collects the raw files up close', zh: '无人机近距取回原始数据' },
+    title: 'Raw photos and recordings stay on microSD; a drone or a person nearby collects them at close range without opening the case, and exports follow research database formats',
+    titleZh: '原图与录音存在 microSD 上，无人机或人走近即可近距取回，不用开盖，导出格式对齐科研数据库',
   },
 ];
 
@@ -165,7 +158,7 @@ export const SENSING = [
 
 // crop: left and right edges of each S2110 Sensor Builder configuration on the od-pod-configs image (1600 × 439),
 // in % of its width; each sensing card shows its configuration by cropping this one image. Weather and water
-// quality use the 12 V power configuration: 12 V sensors connect through the Sensor Builder (cold-forest scene).
+// quality use the 12 V power configuration: 12 V sensors connect through the Sensor Builder.
 export const POD_CONFIGS = [
   { id: 'power', en: 'Sensor Builder · 12 V power', zh: 'Sensor Builder · 12 V 供电配置', crop: [1.25, 25] },
   { id: 'vision', en: 'Sensor Builder · Vision', zh: 'Sensor Builder · 视觉配置', crop: [25, 48.75] },
@@ -173,69 +166,57 @@ export const POD_CONFIGS = [
   { id: 'hydro', en: 'Sensor Builder · Hydrophone', zh: 'Sensor Builder · 水听器配置', crop: [75.3, 98.8] },
 ];
 
-// Marker positions on the 2400 × 1350 scene images, as percentages. (x, y) is the anchor on the device or
-// animal (from the image metadata); (dx, dy) offsets the numbered dot so it sits beside the device, joined
-// to the anchor by a short leader line.
-const at = (x, y, dx = 0, dy = 0) => ({
-  x: +(x / 24).toFixed(2), y: +(y / 13.5).toFixed(2),
-  mx: +((x + dx) / 24).toFixed(2), my: +((y + dy) / 13.5).toFixed(2),
-});
+// Marker positions on the scene images (1664 × 936, v2), in percent of the image. (x, y) is the device centre from
+// /tmp/od_scenes_v2/coords.json; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
+// the device by a leader line so the dot never covers it.
+const at = (x, y, mx = x, my = y) => ({ x, y, mx, my });
 
 export const SCENES = [
   {
     id: 'forest-trail', imgKey: 'od-scene-forest',
     title: { en: 'Forest wildlife trail', zh: '深山兽道' },
-    setup: { en: 'Open Datalogger S + S2110 Sensor Builder, Open Datalogger L relay', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱，Open Datalogger L 中继' },
+    setup: { en: 'Open Datalogger S + S2110 Sensor Builder (vision)', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱（视觉）' },
     markers: [
-      { ...at(1910, 372, 300, 0), en: 'Open Datalogger S high on the trunk, solar panel facing the sky', zh: 'Open Datalogger S 抱在树干高处，太阳能板朝天' },
-      { ...at(1347, 1001, -190, 0), en: 'S · S2110 Sensor Builder (vision configuration), cabled down to trail height', zh: 'S · S2110 Sensor Builder 扩展舱（视觉配置），用线缆放到兽道高度' },
-      { ...at(2027, 1019, 200, -70), en: 'Sensor Builder, acoustic configuration (optional)', zh: 'Sensor Builder 声学配置（可选）' },
-      { ...at(130, 263, 170, -40), en: 'Open Datalogger L mesh relay on the ridge', zh: '山脊上的 Open Datalogger L Mesh 中继' },
-      { ...at(1177, 362, 0, -175), en: 'Drone collecting images at close range', zh: '无人机近距收走原图' },
-      { ...at(709, 535, -230, -110), en: 'Deer', zh: '鹿' },
+      { ...at(59.5, 33.5, 50.5, 38), en: 'Open Datalogger S on the trunk, solar top panel facing the sky', zh: 'Open Datalogger S 绑在树干上，顶部太阳能板朝天' },
+      { ...at(59.2, 60.6, 50.5, 66), en: 'S2110 Sensor Builder, vision configuration, at trail height', zh: 'S2110 Sensor Builder 扩展舱（视觉配置），位于兽道高度' },
+      { ...at(48.3, 22.6, 40, 15), en: 'Drone collecting raw data at close range', zh: '无人机近距取回原始数据' },
     ],
-    summary: { en: 'The S node runs on solar on the trunk and its Sensor Builder in the vision configuration watches the trail; events hop out through the L relay on the ridge, and a drone collects full images.', zh: 'S 档节点抱树、太阳能自持，Sensor Builder 视觉配置守兽道；事件经山脊 L 档中继回传，无人机近距收原图。' },
+    summary: { en: 'Open Datalogger S runs on its solar top panel on the trunk, and the Sensor Builder in the vision configuration watches the trail. Events and classifications go out over LoRa; a drone collects the full images at close range.', zh: 'Open Datalogger S 绑在树干上、靠顶部太阳能板供电，Sensor Builder 视觉配置守兽道。事件与分类结果经 LoRa 回传，无人机近距取回原图。' },
   },
   {
     id: 'coastal-hydro', imgKey: 'od-scene-coast',
     title: { en: 'Offshore orca acoustics', zh: '海上鲸豚水声' },
-    setup: { en: 'Open Datalogger S + onboard power', zh: 'Open Datalogger S + 船载电源' },
+    setup: { en: 'Open Datalogger S + S2110 Sensor Builder (hydrophone)', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱（水听器）' },
     markers: [
-      { ...at(780, 400, 140, -40), en: 'Onboard solar panel', zh: '船载太阳能板' },
-      { ...at(1140, 740, -150, -60), en: 'Open Datalogger S', zh: 'Open Datalogger S' },
-      { ...at(1880, 880, 150, -90), en: 'S2110 Sensor Builder, hydrophone configuration', zh: 'S2110 Sensor Builder 扩展舱（水听器配置）' },
-      { ...at(2075, 1206, -140, 70), en: 'Hydrophone (cable into the water)', zh: '水听器（线缆入水）' },
-      { ...at(1790, 516, 156, -84), en: 'Orcas', zh: '虎鲸' },
+      { ...at(54.7, 62.2, 47, 49), en: 'Open Datalogger S on the rail', zh: '栏杆上的 Open Datalogger S' },
+      { ...at(81.2, 60.2, 91, 45), en: 'S2110 Sensor Builder, hydrophone configuration', zh: 'S2110 Sensor Builder 扩展舱（水听器配置）' },
+      { ...at(72.9, 93.4, 62, 88), en: 'Hydrophone cable entering the water', zh: '水听器线缆入水' },
     ],
-    summary: { en: 'Onboard solar and battery power the system; the S2110 Sensor Builder in the hydrophone configuration detects orcas, and recordings are collected on board over the short-range link.', zh: '船载太阳能和电瓶供电，S2110 Sensor Builder 扩展舱（水听器配置）识别鲸豚，录音在船上近距取回。' },
+    summary: { en: 'The Sensor Builder in the hydrophone configuration recognises orca calls; events go out over LoRa, and the recordings stay on microSD and are collected on board at close range.', zh: 'Sensor Builder 水听器配置识别鲸豚叫声；事件经 LoRa 回传，录音存在 microSD 上，在船上近距取回。' },
   },
   {
     id: 'wetland', imgKey: 'od-scene-wetland',
     title: { en: 'Wetlands, aquaculture and zoos', zh: '湿地、水产、动物园' },
-    setup: { en: 'reCamera + S2100', zh: 'reCamera + S2100' },
+    setup: { en: 'Open Datalogger S + S2110 Sensor Builder + reCamera, external solar panel and battery box', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱 + reCamera，外接太阳能板与电池箱' },
     markers: [
-      { ...at(700, 150, 160, -60), en: 'Solar panel (battery in the brace)', zh: '太阳能板（电池在斜撑内）' },
-      { ...at(1200, 300, 160, -50), en: 'reCamera continuous video', zh: 'reCamera 连续视频' },
-      { ...at(750, 620, 170, -40), en: 'SenseCAP S2100', zh: 'SenseCAP S2100' },
-      { ...at(733, 1186, 177, -26), en: 'Dissolved-oxygen probe', zh: '溶解氧探头' },
-      { ...at(1721, 344, 139, -144), en: 'Egrets', zh: '鹭' },
+      { ...at(22.5, 66.1, 12, 57), en: 'Open Datalogger S, the data node', zh: 'Open Datalogger S（数据节点）' },
+      { ...at(36.3, 67.8, 45, 78), en: 'S2110 Sensor Builder', zh: 'S2110 Sensor Builder 扩展舱' },
+      { ...at(40.6, 54.0, 50, 44), en: 'reCamera, video AI on the device', zh: 'reCamera，本机视频 AI' },
+      { ...at(28.4, 10.8, 54, 9), en: 'External solar panel, about 40 W', zh: '外接太阳能板，约 40 W' },
+      { ...at(34.6, 41.2, 23, 36), en: 'Battery box', zh: '电池箱' },
     ],
-    summary: { en: 'reCamera analyzes video on the device and the S2100 reads dissolved oxygen.', zh: 'reCamera 在本机分析视频，S2100 测溶解氧。' },
+    summary: { en: 'reCamera analyses video on the device, and Open Datalogger S is the data node. Round-the-clock video takes about 48 Wh a day, so it runs from an external solar panel of about 40 W with a battery box (48 ÷ 2 h of sun ÷ 0.6), or from mains. With only the battery and solar panel of an Open Datalogger L, reCamera can run part of the day, about 6 hours (12 Wh from 2 h of sun ÷ about 2 W). These are estimates and leave out the node’s own consumption.', zh: 'reCamera 在本机分析视频，Open Datalogger S 做数据节点。全天视频约 48 Wh/天，用约 40 W 的外接太阳能板加电池箱（48 ÷ 2 h 日照 ÷ 0.6），或接市电。只用 Open Datalogger L 自带的电池和太阳能板时，reCamera 可做部分时段检测，约每天 6 小时（日照 2 h 发电 12 Wh ÷ 约 2 W）。以上为估算，未计节点自身耗电。' },
   },
   {
     id: 'cold-forest', imgKey: 'od-scene-cold',
     title: { en: 'Underwater biodiversity study', zh: '水下生物多样性研究' },
-    setup: { en: 'Open Datalogger S + S2110 Sensor Builder, Open Datalogger L relay', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱，Open Datalogger L 中继' },
+    setup: { en: 'Open Datalogger L + two 12 V water-quality probes', zh: 'Open Datalogger L + 两支 12 V 水质探头' },
     markers: [
-      { ...at(1040, 90, 160, -30), en: 'External solar panel', zh: '外置太阳能板' },
-      { ...at(830, 250, 180, -50), en: 'Open Datalogger S', zh: 'Open Datalogger S' },
-      { ...at(790, 450, 200, 50), en: 'S2110 Sensor Builder, 12 V power configuration (protocol conversion)', zh: 'S2110 Sensor Builder 扩展舱（12 V 供电配置，协议转换）' },
-      { ...at(351, 979, 189, -79), en: 'Water-quality probe', zh: '水质探头' },
-      { ...at(1062, 1023, 178, -143), en: 'Research probe', zh: '科研探头' },
-      { ...at(1867, 530, 0, -140), en: 'Open Datalogger L mesh relay on the far shore', zh: '远岸的 Open Datalogger L Mesh 中继' },
-      { ...at(1740, 1000, 20, -140), en: 'Fish', zh: '鱼群' },
+      { ...at(30.1, 10.4, 41, 8), en: 'Open Datalogger L', zh: 'Open Datalogger L' },
+      { ...at(15.1, 74.8, 7, 64), en: '12 V water-quality probe', zh: '12 V 水质探头' },
+      { ...at(44.3, 75.3, 53, 66), en: '12 V water-quality probe', zh: '12 V 水质探头' },
     ],
-    summary: { en: '12 V sensors connect through the S2110 Sensor Builder: water-quality and research probes reach the S node through it, and data is relayed over LoRa mesh by the L node on shore.', zh: '12 V 传感器经 S2110 Sensor Builder 扩展舱接入：水质探头和科研探头经它接入 S 档节点，数据经岸上的 L 档节点以 LoRa Mesh 回传。' },
+    summary: { en: 'Open Datalogger L powers two 12 V water-quality probes directly from its switched 12 V outputs and reads them over RS485; data goes out over LoRa mesh.', zh: 'Open Datalogger L 用可开关的 12 V 输出直接为两支 12 V 水质探头供电，经 RS485 读数，数据经 LoRa Mesh 回传。' },
   },
 ];
 

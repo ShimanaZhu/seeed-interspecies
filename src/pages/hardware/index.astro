@@ -16,10 +16,9 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
-// Header callouts reuse the forest-trail scene markers, matching DEMO_IDEAS 1–4:
-// 1 S node (low power) · 2 S2110 Sensor Builder, vision configuration (WE2 screening) · 3 L mesh relay · 4 drone (close-range collection).
-const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
-const MARKERS = [0, 1, 3, 4].map((i, k) => ({ n: k + 1, ...forestMarkers[i] }));
+// Header callouts reuse the forest-trail scene markers, matching DEMO_IDEAS 1–3:
+// 1 Open Datalogger S · 2 S2110 Sensor Builder, vision configuration (WE2 screening) · 3 drone (close-range pickup).
+const MARKERS = SCENES.find(sc => sc.id === 'forest-trail').markers.map((m, k) => ({ n: k + 1, ...m }));
 
 const KIND_LABEL = { en: 'Ecosystem device', zh: '生态设备' };
 // Keep a number and its unit together when a card value wraps ("12 V", "0.5 W", "14.8 Wh").
@@ -78,13 +77,13 @@ const startLinks = [
       zh: 'Open Datalogger 节点在采集点把动物的声音、影像和栖息地读数转成数据，现场筛选后经 LoRa 或 LoRa Mesh 回传事件、分类结果与读数；M 档带 4G，S 档可扩展 4G。S、M、L 三档按电池与太阳能板大小区分，带得动的负载各不相同。',
     }}
     photo="od-scene-forest"
-    photoAlt="A forest wildlife trail with a deer: an S-tier Open Datalogger on a tree trunk with S2110 Sensor Builders in vision and acoustic configurations, an L-tier mesh relay on the ridge, and a drone collecting data"
+    photoAlt="A forest wildlife trail with a deer: Open Datalogger S on a tree trunk with an S2110 Sensor Builder in the vision configuration, and a drone collecting raw data at close range"
     photoCaption={{ en: 'Forest wildlife trail.', zh: '深山兽道场景。' }}
     markers={MARKERS}
     notesFull
   >
     <div slot="notes">
-    <ol id="design" class="od-points list-none p-0 m-0 pt-5 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-4">
+    <ol id="design" class="od-points list-none p-0 m-0 pt-5 border-t border-line grid grid-cols-1 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-4">
       {DEMO_IDEAS.map((item, i) => (
         <li class="min-w-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
