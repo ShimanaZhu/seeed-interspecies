@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_COMPARE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
@@ -17,16 +17,11 @@ const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
 // Header callouts reuse the forest-trail scene markers, matching DEMO_IDEAS 1–4:
-// 1 Pro unit (low power) · 2 vision pod (on-device screening) · 3 relay (long range) · 4 drone (close-range collection).
+// 1 S node (low power) · 2 S2110 vision pod (WE2 screening) · 3 L mesh relay · 4 drone (close-range collection).
 const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
 const MARKERS = [0, 1, 3, 4].map((i, k) => ({ n: k + 1, ...forestMarkers[i] }));
 
-const odFamily = FAMILY.filter(d => d.kind === 'od');
-const seeedFamily = FAMILY.filter(d => d.kind === 'seeed');
-const KIND_LABEL = {
-  od: { en: 'Core device', zh: '核心设备' },
-  seeed: { en: 'Ecosystem device', zh: '生态设备' },
-};
+const KIND_LABEL = { en: 'Ecosystem device', zh: '生态设备' };
 
 // Split "Name — description" (data text verbatim) into a title and a caption.
 const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
@@ -65,7 +60,7 @@ const startLinks = [
 
 <BaseLayout
   title="硬件 · Open Datalogger — Seeed · Interspecies"
-  description="Open Datalogger: modular open-source field data-collection hardware for ecologists and wildlife researchers. Current status, what comes next, and how to get started."
+  description="Open Datalogger: open-source sensing nodes of the Interspecies Internet in three tiers, S, M and L, for ecologists and wildlife researchers. Current status, what comes next, and how to get started."
   activeNav="hardware"
   contentGroup="hardware"
   navOverHero={false}
@@ -74,14 +69,14 @@ const startLinks = [
   <PageHeader
     variant="split"
     eyebrow={{ en: '01 · Hardware', zh: '01 · 硬件' }}
-    title={{ en: '<span class="whitespace-nowrap">Open-source</span> field recorders that screen wildlife data on site', zh: '<span class="whitespace-nowrap">为野外生态观测</span><span class="whitespace-nowrap">设计的</span><span class="whitespace-nowrap">开源事件记录器</span>' }}
+    title={{ en: 'Sensing nodes for the <span class="whitespace-nowrap">Interspecies Internet</span>', zh: '<span class="whitespace-nowrap">Interspecies Internet</span> <span class="whitespace-nowrap">的野外感知节点</span>' }}
     titleHtml
     lead={{
-      en: 'Open Datalogger screens sound and camera triggers on the device, sends alerts across valleys over long-range LoRa, and keeps full recordings for fast close-range pickup.',
-      zh: '在采集点先由端侧 AI 筛出有效的声音与影像，告警经远距无线跨山谷送出，原始数据在近处快速取回。',
+      en: 'Open Datalogger nodes turn animal sounds, images and habitat readings into data at the sensor, screen it on site and relay it over 4G or LoRa mesh. Three tiers, S, M and L, cover single points, environment stations and solar mesh hubs.',
+      zh: 'Open Datalogger 节点在采集点把动物的声音、影像和栖息地读数转成数据，现场筛选后经 4G 或 LoRa Mesh 回传。S、M、L 三档分别对应单点采集、环境站和太阳能 Mesh 枢纽。',
     }}
     photo="od-scene-forest"
-    photoAlt="A forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
+    photoAlt="A forest wildlife trail with a deer: an S-tier Open Datalogger on a tree trunk with vision and acoustic expansion pods, an L-tier mesh relay on the ridge, and a drone collecting data"
     photoCaption={{ en: 'Forest wildlife trail.', zh: '深山兽道场景。' }}
     markers={MARKERS}
     notesFull
@@ -106,35 +101,55 @@ const startLinks = [
     </div>
   </PageHeader>
 
-  <!-- Device family: Open Datalogger core devices + a selection of ecosystem devices -->
+  <!-- Node tiers S / M / L, their comparison, and a selection of ecosystem devices -->
   <section id="family" class="bg-band-light py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
-      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Core loggers, modular pods and an open device ecosystem" data-zh="核心底座、模块化扩展舱与开放设备生态">核心底座、模块化扩展舱与开放设备生态</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="The Base and Pro units and the S2110 pod in four configurations form the core hardware; standard interfaces connect relays, loggers, AI cameras, edge computers and research probes." data-zh="基础版、Pro 版和四种配置的 S2110 扩展舱组成核心硬件，通过标准接口接入中继、记录器、AI 相机、边缘计算机和各类科研探头。">基础版、Pro 版和四种配置的 S2110 扩展舱组成核心硬件，通过标准接口接入中继、记录器、AI 相机、边缘计算机和各类科研探头。</p>
-      <h3 class="t-label text-muted m-0 mb-2" data-en="Core devices" data-zh="核心设备">核心设备</h3>
-      <ul class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
-        {odFamily.map(d => (
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Three node tiers and an open device ecosystem" data-zh="S、M、L 三档节点与开放设备生态">S、M、L 三档节点与开放设备生态</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Each tier is a node of the Interspecies Internet: S for single points with AI screening at the sensor, M for environment stations, L for solar mesh hubs that power and read field probes. Standard interfaces connect loggers, AI cameras, edge computers and research probes." data-zh="每一档都是 Interspecies Internet 的节点：S 档做单点采集并在传感器端完成 AI 筛选，M 档做环境站，L 档做太阳能 Mesh 枢纽，为野外探头供电并读数。通过标准接口接入记录器、AI 相机、边缘计算机和各类科研探头。">每一档都是 Interspecies Internet 的节点：S 档做单点采集并在传感器端完成 AI 筛选，M 档做环境站，L 档做太阳能 Mesh 枢纽，为野外探头供电并读数。通过标准接口接入记录器、AI 相机、边缘计算机和各类科研探头。</p>
+      <h3 class="t-label text-muted m-0 mb-2" data-en="Node tiers" data-zh="节点分档">节点分档</h3>
+      <ul id="tiers" class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
+        {TIERS.map(d => (
           <li class="hw-tile">
             <div class="od-media">
               <Picture src={ASSETS[d.imgKey]} alt={d.caption ? `${d.name.en} (${d.caption.en})` : d.name.en} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
             </div>
             <div class="p-4">
-              <p class="text-xs font-semibold m-0 text-brand-deep" data-en={KIND_LABEL.od.en} data-zh={KIND_LABEL.od.zh}>{KIND_LABEL.od.zh}</p>
+              <p class="text-xs font-semibold m-0 text-brand-deep" data-en={`Tier ${d.tier}`} data-zh={`${d.tier} 档`}>{d.tier} 档</p>
               <p class="font-display font-bold text-base leading-snug m-0 mt-1" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
               <p class="t-small text-ink/75 mt-1 mb-0" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
-              {d.caption && <p class="text-xs text-muted mt-1.5 mb-0" data-en={d.caption.en} data-zh={d.caption.zh}>{d.caption.zh}</p>}
+              <ul class="tier-specs list-none p-0 m-0 mt-3">
+                {d.specs.map(sp => <li class="text-sm text-ink/80 leading-snug" data-en={sp.en} data-zh={sp.zh}>{sp.zh}</li>)}
+              </ul>
+              {d.caption && <p class="text-xs text-muted mt-2.5 mb-0" data-en={d.caption.en} data-zh={d.caption.zh}>{d.caption.zh}</p>}
             </div>
           </li>
         ))}
       </ul>
+      <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Compare S, M and L" data-zh="三档对比">三档对比</h3>
+      <div class="overflow-x-auto">
+        <table class="od-table od-table--tiers">
+          <thead><tr>
+            <th scope="col"><span class="sr-only" data-en="Item" data-zh="项目">项目</span></th>
+            {TIERS.map(d => <th scope="col" data-en={`${d.tier} · ${d.name.en}`} data-zh={`${d.tier} · ${d.name.zh}`}>{d.tier} · {d.name.zh}</th>)}
+          </tr></thead>
+          <tbody>
+            {TIER_COMPARE.map(r => (
+              <tr>
+                <th scope="row" class="font-semibold" data-en={r.row.en} data-zh={r.row.zh}>{r.row.zh}</th>
+                {r.cells.map(c => <td data-en={c.en} data-zh={c.zh}>{c.zh}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
-      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {seeedFamily.map(d => (
+      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {FAMILY.map(d => (
           <li class="od-mini">
             <Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[160]} sizes="64px" formats={['webp']} quality={75} loading="lazy" class="od-mini-img" />
             <div class="min-w-0">
-              <p class="text-[0.7rem] font-semibold text-muted m-0" data-en={KIND_LABEL.seeed.en} data-zh={KIND_LABEL.seeed.zh}>{KIND_LABEL.seeed.zh}</p>
+              <p class="text-[0.7rem] font-semibold text-muted m-0" data-en={KIND_LABEL.en} data-zh={KIND_LABEL.zh}>{KIND_LABEL.zh}</p>
               <p class="font-display font-bold text-sm leading-snug m-0" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
               <p class="text-sm text-ink/70 leading-snug m-0 mt-0.5" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
             </div>
@@ -182,7 +197,7 @@ const startLinks = [
       <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
         <h2 class="t-h2 text-ink m-0" data-en="Field deployments from forest trails to underwater sites" data-zh="从深山兽道到水下的典型布设">从深山兽道到水下的典型布设</h2>
       </div>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="How the Base, Pro, S2110 pods and ecosystem devices combine in forest, coastal, wetland and underwater settings." data-zh="基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。">基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="How S, M and L nodes, S2110 pods and ecosystem devices combine in forest, coastal, wetland and underwater settings." data-zh="S、M、L 节点、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。">S、M、L 节点、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。</p>
       <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
         {SCENES.map(sc => (
           <article id={`scene-${sc.id}`}>
@@ -207,7 +222,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Getting raw data back" data-zh="原始数据怎么拿回来">原始数据怎么拿回来</p>
       <h2 class="t-h2 text-ink m-0 mb-2" data-en="No more hikes to swap SD cards" data-zh="不用进山换卡，原始数据走近就能收">不用进山换卡，原始数据走近就能收</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Until now, raw data meant either a trip out to open each unit and pull its card, or waiting on a slow wireless link to trickle out photos and recordings. Here, alerts arrive in real time over long range, and full-resolution photos and raw recordings are pulled at high speed when a person walks up or a drone flies over, without opening the enclosure." data-zh="以前要么亲自进山出海拆机取卡，要么等低速无线慢慢传原图和录音。现在告警远距实时送达，完整原图和录音在人走近或无人机飞过时高速收走，全程不开盖。">以前要么亲自进山出海拆机取卡，要么等低速无线慢慢传原图和录音。现在告警远距实时送达，完整原图和录音在人走近或无人机飞过时高速收走，全程不开盖。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Until now, raw data meant either a trip out to open each unit and pull its card, or waiting on a slow wireless link to trickle out photos and recordings. Here, events arrive over 4G or LoRa mesh, and full-resolution photos and raw recordings are pulled at high speed when a person walks up or a drone flies over, without opening the enclosure." data-zh="以前要么亲自进山出海拆机取卡，要么等低速无线慢慢传原图和录音。现在事件经 4G 或 LoRa Mesh 送达，完整原图和录音在人走近或无人机飞过时高速收走，全程不开盖。">以前要么亲自进山出海拆机取卡，要么等低速无线慢慢传原图和录音。现在事件经 4G 或 LoRa Mesh 送达，完整原图和录音在人走近或无人机飞过时高速收走，全程不开盖。</p>
       <div class="overflow-x-auto">
         <table class="od-table">
           <thead><tr>
