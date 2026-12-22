@@ -3,7 +3,7 @@
  * Source: internal plan "跨物种 Open Datalogger 方案" v28 (2026-12-18). Public copy is qualitative only:
  * performance figures in that plan are design values not yet measured on prototypes, so none are shown here.
  * DEMO_IDEAS    — four design points (header callouts on the forest-trail render; home step 01)
- * TIERS         — the three node tiers S / M / L (owner decision 2026-12-22); TIER_COMPARE compares them
+ * TIERS         — the three node tiers Open Datalogger S / M / L (owner decisions 2026-12-22/23), six rows each
  * FAMILY        — ecosystem devices that work alongside the tiers
  * SENSING       — four sensing dimensions
  * POD_CONFIGS   — S2110 Sensor Builder configurations, left to right on the render
@@ -54,88 +54,65 @@ export const DEMO_IDEAS = [
 //   L (Solar Node P2): ~10 W → 12–24 Wh/day; ≥ 20000 mAh × 3.7 V = 74 Wh (≤ 100 Wh) → 50.3 Wh usable → 16.8 Wh/day
 //   M (Combo 5-in-1 4G, SKU 100035616; wiki sensecap_combo_introduction + product page p-6906): 1 W → 1.2–2.4 Wh/day;
 //     5200 mAh × 3.7 V = 19.24 Wh → 13.1 Wh usable → 4.36 Wh/day; outputs 12 V / 0.35 A (≈ 4.2 W) and 5 V / 0.35 A (≈ 1.75 W).
+// The bases named here (T2000-C, SenseCAP Combo 5-in-1 4G, SenseCAP Solar Node P2) are cited as spec sources only.
 // Images are official Seeed product photos; the L card uses the official SenseCAP Solar Node P1-Pro photo.
+// Public tier name is "Open Datalogger S / M / L"; the bases above are development bases, not product names.
 export const TIERS = [
   {
     id: 's', tier: 'S', imgKey: 'od-t2000c', inset: 'od-s2110',
-    status: { en: 'Nearly complete', zh: '即将完成' }, tone: 'active',
-    name: { en: 'Open Datalogger (T2000-C)', zh: 'Open Datalogger（T2000-C）' },
+    status: { en: 'In development', zh: '研发中' }, tone: 'active',
     line: { en: 'Small battery and solar top panel, for low-power sampling, triggered capture and always-on audio.', zh: '小电池加顶部太阳能板，带周期采样、触发抓拍和常开声学这类低功耗负载。' },
-    energy: [
+    rows: [
       { en: '0.5 W', zh: '0.5 W' },
       { en: '14.8 Wh (4000 mAh)', zh: '14.8 Wh（4000 mAh）' },
       { en: '3.35 Wh/day', zh: '3.35 Wh/天' },
+      { en: 'Via Sensor Builder', zh: '经 Sensor Builder 外接' },
+      { en: '12 V via Sensor Builder', zh: '经 Sensor Builder 输出 12 V' },
+      { en: 'LoRa; expandable to 4G', zh: 'LoRa，可扩展 4G' },
     ],
   },
   {
     id: 'm', tier: 'M', imgKey: 'od-combo',
-    status: { en: 'In development', zh: '开发中' }, tone: 'open',
-    name: { en: 'SenseCAP Combo 5-in-1 with 4G + LoRa', zh: 'SenseCAP Combo 五合一传感器（4G + LoRa）' },
+    status: { en: 'Coming soon', zh: '敬请期待' }, tone: 'planned',
     line: { en: 'Built-in 19.2 Wh battery and 1 W solar panel, a little more daily energy than S; runs over two weeks without sun.', zh: '内置 19.2 Wh 电池加 1 W 太阳能板，日均能量略高于 S；无太阳能时可运行两周以上。' },
-    energy: [
+    rows: [
       { en: '1 W', zh: '1 W' },
       { en: '19.2 Wh (5200 mAh)', zh: '19.2 Wh（5200 mAh）' },
       { en: '4.36 Wh/day', zh: '4.36 Wh/天' },
+      { en: 'USB-C 5 V', zh: 'USB-C 5 V' },
+      { en: '5 V, 12 V via Sensor Builder (12 V needs external power)', zh: '经 Sensor Builder 输出 5 V、12 V（12 V 需外接电源）' },
+      { en: '4G + LoRa', zh: '4G + LoRa' },
     ],
   },
   {
     id: 'l', tier: 'L', imgKey: 'od-p1pro',
-    status: { en: 'In development', zh: '开发中' }, tone: 'open',
-    name: { en: 'SenseCAP Solar Node P2', zh: 'SenseCAP Solar Node P2' },
+    status: { en: 'Coming soon', zh: '敬请期待' }, tone: 'planned',
     line: { en: 'Large battery and about 10 W of solar, enough for always-on vision and on-demand reCamera capture.', zh: '大电池加约 10 W 太阳能板，带得动常开视觉和按需唤醒的 reCamera。' },
-    energy: [
-      { en: 'About 10 W, MPPT', zh: '约 10 W，MPPT' },
+    rows: [
+      { en: 'About 10 W', zh: '约 10 W' },
       { en: '≥ 74 Wh (≥ 20,000 mAh)', zh: '≥ 74 Wh（≥ 20000 mAh）' },
       { en: '16.8 Wh/day', zh: '16.8 Wh/天' },
+      { en: '12–24 V DC', zh: '12–24 V 直流' },
+      { en: '5 V, 12 V switchable', zh: '5 V、12 V 可开关' },
+      { en: 'LoRa Mesh', zh: 'LoRa Mesh' },
     ],
   },
 ];
-export const ENERGY_LABELS = [
+export const TIER_ROW_LABELS = [
   { en: 'Solar', zh: '太阳能' },
   { en: 'Battery', zh: '电池' },
   { en: 'Daily budget', zh: '日均预算' },
+  { en: 'External power', zh: '外部供电' },
+  { en: 'Sensor power', zh: '传感器供电' },
+  { en: 'Connectivity', zh: '通信' },
 ];
-export const TIER_INTERFACE = {
-  en: 'All three tiers connect sensors and devices through the expansion port.',
-  zh: '三档都经扩展口接入各类传感器与设备。',
+export const TIER_NOTE = {
+  en: 'Daily budget assumes 3 days without sun and excludes the device’s own consumption.',
+  zh: '日均预算按连续 3 天无日照估算，未计设备自身耗电。',
 };
-
-// S / M / L comparison on /hardware/ (#tiers), energy first. Cells follow TIERS order.
-export const TIER_COMPARE = [
-  { row: { en: 'Solar panel', zh: '太阳能板' }, cells: [
-    { en: '0.5 W top panel; 0.6–1.2 Wh/day', zh: '0.5 W 顶部面板；日发电 0.6–1.2 Wh' },
-    { en: '1 W; 1.2–2.4 Wh/day', zh: '1 W；日发电 1.2–2.4 Wh' },
-    { en: 'About 10 W, MPPT; 12–24 Wh/day', zh: '约 10 W，MPPT；日发电 12–24 Wh' },
-  ] },
-  { row: { en: 'Battery', zh: '电池' }, cells: [
-    { en: '4000 mAh, 14.8 Wh; 10.1 Wh usable', zh: '4000 mAh，14.8 Wh；可用 10.1 Wh' },
-    { en: '5200 mAh, 19.2 Wh; 13.1 Wh usable', zh: '5200 mAh，19.2 Wh；可用 13.1 Wh' },
-    { en: '≥ 20,000 mAh (≤ 100 Wh), taken as 74 Wh; 50.3 Wh usable', zh: '≥ 20000 mAh（≤ 100 Wh），按 74 Wh 计；可用 50.3 Wh' },
-  ] },
-  { row: { en: 'Daily budget, 3 days without sun', zh: '3 天无日照日均预算' }, cells: [
-    { en: '3.35 Wh/day', zh: '3.35 Wh/天' },
-    { en: '4.36 Wh/day', zh: '4.36 Wh/天' },
-    { en: '16.8 Wh/day', zh: '16.8 Wh/天' },
-  ] },
-  { row: { en: 'External power', zh: '外部供电' }, cells: [
-    { en: 'None', zh: '无' },
-    { en: 'USB-C 5 V / 2 A', zh: 'USB-C 5 V / 2 A' },
-    { en: '12/24 V DC input', zh: '可接 12/24 V 直流' },
-  ] },
-  { row: { en: '12 V output', zh: '12 V 输出' }, cells: [
-    { en: 'Through the S2110 Sensor Builder', zh: '经 S2110 Sensor Builder 扩展舱' },
-    { en: '12 V / 0.35 A (about 4.2 W), with external power', zh: '12 V / 0.35 A（约 4.2 W），需外接电源' },
-    { en: 'Two switched 5 V / 12 V outputs', zh: '两路可开关 5 V / 12 V' },
-  ] },
-  { row: { en: 'Connectivity', zh: '通信' }, cells: [
-    { en: 'LoRa; expandable to 4G', zh: 'LoRa，可扩展 4G' },
-    { en: '4G and LoRa', zh: '4G 与 LoRa' },
-    { en: 'LoRa mesh (Meshtastic, MeshCore)', zh: 'LoRa Mesh（Meshtastic、MeshCore）' },
-  ] },
-];
-export const TIER_ENERGY_NOTE = {
-  en: 'Daily solar = panel power × 2–4 h of peak sun × system efficiency 0.6. Usable energy = nominal × depth of discharge 0.8 × conversion efficiency 0.85; daily budget = usable ÷ 3 days without sun. S: 14.8 × 0.8 × 0.85 = 10.1 Wh, ÷ 3 = 3.35 Wh/day. M: 5200 mAh × 3.7 V = 19.2 Wh, × 0.8 × 0.85 = 13.1 Wh, ÷ 3 = 4.36 Wh/day. L: 20,000 mAh × 3.7 V = 74 Wh, × 0.8 × 0.85 = 50.3 Wh, ÷ 3 = 16.8 Wh/day.',
-  zh: '日发电 = 太阳能板功率 × 峰值日照 2–4 h × 系统效率 0.6。可用电量 = 标称 × 放电深度 0.8 × 转换效率 0.85；日均预算 = 可用电量 ÷ 3 天无日照。S：14.8 × 0.8 × 0.85 = 10.1 Wh，÷ 3 = 3.35 Wh/天。M：5200 mAh × 3.7 V = 19.2 Wh，× 0.8 × 0.85 = 13.1 Wh，÷ 3 = 4.36 Wh/天。L：20000 mAh × 3.7 V = 74 Wh，× 0.8 × 0.85 = 50.3 Wh，÷ 3 = 16.8 Wh/天。',
+export const TIER_INTERFACE = {
+  en: 'All three tiers connect sensors and devices through the expansion port: S and M connect external sensors through the S2110 Sensor Builder, L connects them directly.',
+  zh: '三档都经扩展口接入各类传感器与设备：S、M 经 S2110 Sensor Builder 接外部传感器，L 可直接接入。',
 };
 
 // Ecosystem devices that work alongside the tiers.
@@ -208,12 +185,12 @@ export const SCENES = [
   {
     id: 'forest-trail', imgKey: 'od-scene-forest',
     title: { en: 'Forest wildlife trail', zh: '深山兽道' },
-    setup: { en: 'S · Open Datalogger + S2110 Sensor Builder, L relay', zh: 'S 档 + S2110 Sensor Builder 扩展舱，L 档中继' },
+    setup: { en: 'Open Datalogger S + S2110 Sensor Builder, Open Datalogger L relay', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱，Open Datalogger L 中继' },
     markers: [
-      { ...at(1910, 372, 300, 0), en: 'S · Open Datalogger high on the trunk, solar panel facing the sky', zh: 'S 档主机抱在树干高处，太阳能板朝天' },
+      { ...at(1910, 372, 300, 0), en: 'Open Datalogger S high on the trunk, solar panel facing the sky', zh: 'Open Datalogger S 抱在树干高处，太阳能板朝天' },
       { ...at(1347, 1001, -190, 0), en: 'S · S2110 Sensor Builder (vision configuration), cabled down to trail height', zh: 'S · S2110 Sensor Builder 扩展舱（视觉配置），用线缆放到兽道高度' },
       { ...at(2027, 1019, 200, -70), en: 'Sensor Builder, acoustic configuration (optional)', zh: 'Sensor Builder 声学配置（可选）' },
-      { ...at(130, 263, 170, -40), en: 'L · Solar Node mesh relay on the ridge', zh: 'L · 山脊上的 Solar Node Mesh 中继' },
+      { ...at(130, 263, 170, -40), en: 'Open Datalogger L mesh relay on the ridge', zh: '山脊上的 Open Datalogger L Mesh 中继' },
       { ...at(1177, 362, 0, -175), en: 'Drone collecting images at close range', zh: '无人机近距收走原图' },
       { ...at(709, 535, -230, -110), en: 'Deer', zh: '鹿' },
     ],
@@ -222,10 +199,10 @@ export const SCENES = [
   {
     id: 'coastal-hydro', imgKey: 'od-scene-coast',
     title: { en: 'Offshore orca acoustics', zh: '海上鲸豚水声' },
-    setup: { en: 'S · Open Datalogger + onboard power', zh: 'S 档 + 船载电源' },
+    setup: { en: 'Open Datalogger S + onboard power', zh: 'Open Datalogger S + 船载电源' },
     markers: [
       { ...at(780, 400, 140, -40), en: 'Onboard solar panel', zh: '船载太阳能板' },
-      { ...at(1140, 740, -150, -60), en: 'S · Open Datalogger', zh: 'S · Open Datalogger' },
+      { ...at(1140, 740, -150, -60), en: 'Open Datalogger S', zh: 'Open Datalogger S' },
       { ...at(1880, 880, 150, -90), en: 'S2110 Sensor Builder, hydrophone configuration', zh: 'S2110 Sensor Builder 扩展舱（水听器配置）' },
       { ...at(2075, 1206, -140, 70), en: 'Hydrophone (cable into the water)', zh: '水听器（线缆入水）' },
       { ...at(1790, 516, 156, -84), en: 'Orcas', zh: '虎鲸' },
@@ -248,14 +225,14 @@ export const SCENES = [
   {
     id: 'cold-forest', imgKey: 'od-scene-cold',
     title: { en: 'Underwater biodiversity study', zh: '水下生物多样性研究' },
-    setup: { en: 'S · Open Datalogger + S2110 Sensor Builder, L relay', zh: 'S 档 + S2110 Sensor Builder 扩展舱，L 档中继' },
+    setup: { en: 'Open Datalogger S + S2110 Sensor Builder, Open Datalogger L relay', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱，Open Datalogger L 中继' },
     markers: [
       { ...at(1040, 90, 160, -30), en: 'External solar panel', zh: '外置太阳能板' },
-      { ...at(830, 250, 180, -50), en: 'S · Open Datalogger', zh: 'S · Open Datalogger' },
+      { ...at(830, 250, 180, -50), en: 'Open Datalogger S', zh: 'Open Datalogger S' },
       { ...at(790, 450, 200, 50), en: 'S2110 Sensor Builder, 12 V power configuration (protocol conversion)', zh: 'S2110 Sensor Builder 扩展舱（12 V 供电配置，协议转换）' },
       { ...at(351, 979, 189, -79), en: 'Water-quality probe', zh: '水质探头' },
       { ...at(1062, 1023, 178, -143), en: 'Research probe', zh: '科研探头' },
-      { ...at(1867, 530, 0, -140), en: 'L · Solar Node mesh relay on the far shore', zh: 'L · 远岸的 Solar Node Mesh 中继' },
+      { ...at(1867, 530, 0, -140), en: 'Open Datalogger L mesh relay on the far shore', zh: '远岸的 Open Datalogger L Mesh 中继' },
       { ...at(1740, 1000, 20, -140), en: 'Fish', zh: '鱼群' },
     ],
     summary: { en: '12 V sensors connect through the S2110 Sensor Builder: water-quality and research probes reach the S node through it, and data is relayed over LoRa mesh by the L node on shore.', zh: '12 V 传感器经 S2110 Sensor Builder 扩展舱接入：水质探头和科研探头经它接入 S 档节点，数据经岸上的 L 档节点以 LoRa Mesh 回传。' },

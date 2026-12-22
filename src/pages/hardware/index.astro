@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_COMPARE, TIER_ENERGY_NOTE, TIER_INTERFACE, ENERGY_LABELS, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_ROW_LABELS, TIER_NOTE, TIER_INTERFACE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
@@ -22,6 +22,8 @@ const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
 const MARKERS = [0, 1, 3, 4].map((i, k) => ({ n: k + 1, ...forestMarkers[i] }));
 
 const KIND_LABEL = { en: 'Ecosystem device', zh: '生态设备' };
+// Keep a number and its unit together when a card value wraps ("12 V", "0.5 W", "14.8 Wh").
+const nb = (t) => t.replace(/(\d) (V|W|Wh|mAh|A)\b/g, '$1\u00a0$2');
 
 // Split "Name — description" (data text verbatim) into a title and a caption.
 const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
@@ -112,47 +114,30 @@ const startLinks = [
         {TIERS.map(d => (
           <li class="hw-tile tier-card">
             <div class="od-media relative">
-              <Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
+              <Picture src={ASSETS[d.imgKey]} alt={`Open Datalogger ${d.tier}`} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
               {d.inset && <Picture src={ASSETS[d.inset]} alt="SenseCAP S2110 Sensor Builder" widths={[200]} sizes="96px" formats={['webp']} quality={80} loading="lazy" class="tier-inset" />}
             </div>
-            <div class="tier-card-head">
-              <span class="tier-chip" aria-hidden="true">{d.tier}</span>
+            <p class="tier-card-head m-0">
+              <span class="tier-chip" role="img" aria-label={`${d.tier} 档`} data-aria-label-en={`Tier ${d.tier}`} data-aria-label-zh={`${d.tier} 档`}>{d.tier}</span>
+              <span class="tier-card-name font-display font-bold text-base leading-snug">Open Datalogger</span>
               <span class={`badge tone-${d.tone}`} data-en={d.status.en} data-zh={d.status.zh}>{d.status.zh}</span>
-            </div>
-            <p class="tier-card-name font-display font-bold text-base leading-snug m-0" data-en={`Tier ${d.tier} · ${d.name.en}`} data-zh={`${d.tier} 档 · ${d.name.zh}`}>{d.tier} 档 · {d.name.zh}</p>
+            </p>
             <p class="tier-card-line t-small text-ink/75 m-0" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
-            {d.energy.map((e, k) => (
-              <div class="tier-card-energy">
-                <span data-en={ENERGY_LABELS[k].en} data-zh={ENERGY_LABELS[k].zh}>{ENERGY_LABELS[k].zh}</span>
-                <strong data-en={e.en} data-zh={e.zh}>{e.zh}</strong>
+            {d.rows.map((v, k) => (
+              <div class="tier-card-row">
+                <span data-en={TIER_ROW_LABELS[k].en} data-zh={TIER_ROW_LABELS[k].zh}>{TIER_ROW_LABELS[k].zh}</span>
+                <strong data-en={nb(v.en)} data-zh={nb(v.zh)}>{nb(v.zh)}</strong>
               </div>
             ))}
           </li>
         ))}
       </ul>
-      <p class="t-small text-ink/80 m-0 mt-4"><span data-en={TIER_INTERFACE.en} data-zh={TIER_INTERFACE.zh}>{TIER_INTERFACE.zh}</span> <a class="link" href={href('/hardware/sensors/#interfaces')} data-en="Interface details" data-zh="接口详情">接口详情</a></p>
+      <p class="text-xs text-muted m-0 mt-3" data-en={TIER_NOTE.en} data-zh={TIER_NOTE.zh}>{TIER_NOTE.zh}</p>
+      <p class="t-small text-ink/80 m-0 mt-3"><span data-en={TIER_INTERFACE.en} data-zh={TIER_INTERFACE.zh}>{TIER_INTERFACE.zh}</span> <a class="link" href={href('/hardware/sensors/#interfaces')} data-en="Interface details" data-zh="接口详情">接口详情</a></p>
 
-      <h3 class="t-label text-muted m-0 mt-8 mb-2" data-en="Compare S, M and L by energy" data-zh="三档能量对比">三档能量对比</h3>
-      <div class="tier-table-wrap">
-        <table class="tier-table">
-          <thead><tr>
-            <th scope="col"><span class="sr-only" data-en="Item" data-zh="项目">项目</span></th>
-            {TIERS.map(d => <th scope="col"><span class="tier-th"><span class="tier-chip">{d.tier}</span><span data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</span></span></th>)}
-          </tr></thead>
-          <tbody>
-            {TIER_COMPARE.map(r => (
-              <tr>
-                <th scope="row" data-en={r.row.en} data-zh={r.row.zh}>{r.row.zh}</th>
-                {r.cells.map(c => <td data-en={c.en} data-zh={c.zh}>{c.zh}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="text-xs text-muted leading-relaxed m-0 mt-2 max-w-4xl" data-en={TIER_ENERGY_NOTE.en} data-zh={TIER_ENERGY_NOTE.zh}>{TIER_ENERGY_NOTE.zh}</p>
 
       <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
-      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 md:grid-cols-3 gap-3">
         {FAMILY.map(d => (
           <li class="od-mini">
             <span class="od-mini-media"><Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[160]} sizes="64px" formats={['webp']} quality={75} loading="lazy" class="od-mini-img" /></span>

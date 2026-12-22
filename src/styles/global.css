@@ -757,36 +757,24 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .od-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
 .od-table th { text-align: left; font-size: 0.8rem; font-weight: 600; color: var(--color-muted); padding: 0.6rem 1rem 0.6rem 0; border-bottom: 2px solid var(--color-line); }
 .od-table td { vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); }
-/* S / M / L tiers: cards share row tracks (subgrid) so every section lines up across the three columns */
+/* Open Datalogger S / M / L cards: rows share tracks (subgrid) so every row lines up across the three columns */
 .tier-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-.tier-card { display: grid; grid-template-rows: subgrid; grid-row: span 7; row-gap: 0; }
+.tier-card { display: grid; grid-template-rows: subgrid; grid-row: span 9; row-gap: 0; }
 @media (min-width: 640px) { .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem; row-gap: 0; } }
 .tier-card > :not(.od-media) { margin-inline: 1rem; }
-.tier-card-head { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.9rem; }
-.tier-card-name { padding-top: 0.5rem; }
-.tier-card-line { padding: 0.35rem 0 0.75rem; }
-.tier-card-energy { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--color-line); font-size: 0.875rem; line-height: 1.4; }
-.tier-card-energy span { color: var(--color-muted); }
-.tier-card-energy strong { font-weight: 600; color: var(--color-ink); text-align: right; }
-.tier-card > .tier-card-energy:last-child { padding-bottom: 0.9rem; }
-.tier-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--color-brand); color: var(--on-brand, #fff); font-family: var(--font-display, inherit); font-weight: 700; font-size: 0.85rem; line-height: 1; flex: none; }
-/* Comparison table: white card, fixed label column, sticky on narrow screens */
-.tier-table-wrap { background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); overflow-x: auto; }
-.tier-table { width: 100%; min-width: 46rem; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 0.875rem; line-height: 1.45; }
-.tier-table th, .tier-table td { text-align: left; vertical-align: top; padding: 0.7rem 1rem; }
-.tier-table thead th { vertical-align: middle; background: var(--color-brand-light); border-bottom: 1px solid var(--color-line); font-weight: 600; color: var(--color-ink); }
-.tier-table thead th:first-child, .tier-table tbody th { width: 11rem; padding-right: 1.5rem; }
-.tier-table tbody th { font-weight: 600; color: var(--color-ink); background: #fff; }
-.tier-table td { color: color-mix(in srgb, var(--color-ink) 82%, transparent); }
-.tier-table tbody tr + tr > * { border-top: 1px solid var(--color-line); }
-.tier-table tr > :first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--color-line); }
-.tier-table thead tr > :first-child { background: var(--color-brand-light); }
-.tier-th { display: flex; align-items: center; gap: 0.5rem; line-height: 1.3; }
-@media (max-width: 639px) {
-  .tier-table { min-width: 40rem; font-size: 0.8125rem; }
-  .tier-table th, .tier-table td { padding: 0.6rem 0.75rem; }
-  .tier-table thead th:first-child, .tier-table tbody th { width: 7.5rem; padding-right: 1rem; }
+/* marker · name · status on one row; between 640 and 1099 px all three cards put the status on its own row */
+.tier-card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.5rem; row-gap: 0.4rem; padding-top: 0.9rem; }
+.tier-card-head .badge { justify-self: end; white-space: nowrap; }
+@media (min-width: 640px) and (max-width: 1099px) {
+  .tier-card-head { grid-template-columns: auto minmax(0, 1fr); }
+  .tier-card-head .badge { grid-column: 1 / -1; justify-self: start; }
 }
+.tier-card-line { padding: 0.4rem 0 0.75rem; }
+.tier-card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--color-line); font-size: 0.875rem; line-height: 1.4; }
+.tier-card-row span { color: var(--color-muted); flex: none; }
+.tier-card-row strong { font-weight: 600; color: var(--color-ink); text-align: right; }
+.tier-card > .tier-card-row:last-child { padding-bottom: 0.9rem; }
+.tier-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--color-brand); color: var(--on-brand, #fff); font-family: var(--font-display, inherit); font-weight: 700; font-size: 0.85rem; line-height: 1; flex: none; }
 .od-media img.tier-inset { position: absolute; right: 0.6rem; bottom: 0.6rem; width: 26%; height: auto; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-sm, 0.5rem); padding: 0.2rem; object-fit: contain; box-shadow: var(--sh-1, none); }
 /* Sensing cards: rows are shared across a row of cards (subgrid), so titles and the Records / Screening /
    Hardware blocks line up. Each card crops its pod from od-pod-configs (1600 × 439): --x0 and --cw are the
