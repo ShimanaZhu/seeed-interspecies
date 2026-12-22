@@ -111,10 +111,9 @@ const startLinks = [
       <ul id="tiers" class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
         {TIERS.map(d => (
           <li class="hw-tile">
-            <div class={`od-media${d.imgKeys ? ' od-media--pair' : ''}`}>
-              {(d.imgKeys || [d.imgKey]).map(k => (
-                <Picture src={ASSETS[k]} alt={d.name.en} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
-              ))}
+            <div class="od-media relative">
+              <Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
+              {d.inset && <Picture src={ASSETS[d.inset]} alt="SenseCAP S2110 Sensor Builder" widths={[200]} sizes="96px" formats={['webp']} quality={80} loading="lazy" class="tier-inset" />}
             </div>
             <div class="p-4">
               <p class="text-xs font-semibold m-0 text-brand-deep" data-en={`Tier ${d.tier}`} data-zh={`${d.tier} 档`}>{d.tier} 档</p>
@@ -129,22 +128,35 @@ const startLinks = [
         ))}
       </ul>
       <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Compare S, M and L" data-zh="三档对比">三档对比</h3>
-      <div class="overflow-x-auto">
-        <table class="od-table od-table--tiers">
+      <!-- ≥ 640 px: one table in a card; < 640 px: one card per tier -->
+      <div class="tier-compare hidden sm:block">
+        <table>
           <thead><tr>
             <th scope="col"><span class="sr-only" data-en="Item" data-zh="项目">项目</span></th>
-            {TIERS.map(d => <th scope="col" data-en={`${d.tier} · ${d.name.en}`} data-zh={`${d.tier} · ${d.name.zh}`}>{d.tier} · {d.name.zh}</th>)}
+            {TIERS.map(d => <th scope="col"><span class="tier-chip">{d.tier}</span><span class="tier-compare-name" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</span></th>)}
           </tr></thead>
           <tbody>
             {TIER_COMPARE.map(r => (
               <tr>
-                <th scope="row" class="font-semibold" data-en={r.row.en} data-zh={r.row.zh}>{r.row.zh}</th>
+                <th scope="row" data-en={r.row.en} data-zh={r.row.zh}>{r.row.zh}</th>
                 {r.cells.map(c => <td data-en={c.en} data-zh={c.zh}>{c.zh}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <ul class="list-none p-0 m-0 grid gap-3 sm:hidden">
+        {TIERS.map((d, k) => (
+          <li class="tier-compare">
+            <p class="tier-compare-head m-0"><span class="tier-chip">{d.tier}</span><span class="tier-compare-name" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</span></p>
+            <dl class="m-0">
+              {TIER_COMPARE.map(r => (
+                <div><dt data-en={r.row.en} data-zh={r.row.zh}>{r.row.zh}</dt><dd class="m-0" data-en={r.cells[k].en} data-zh={r.cells[k].zh}>{r.cells[k].zh}</dd></div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
       <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {FAMILY.map(d => (

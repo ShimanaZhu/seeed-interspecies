@@ -45,29 +45,29 @@ export const DEMO_IDEAS = [
 ];
 
 // Node tiers of the Interspecies Internet. Specs follow the owner brief of 2026-12-22. Images are official
-// Seeed product photos (`imgKeys` shows several side by side); the L card uses the official SenseCAP Solar Node P1-Pro product photo (owner decision 2026-12-22).
+// Seeed product photos (`inset` adds a small second photo); the L card uses the official SenseCAP Solar Node P1-Pro product photo (owner decision 2026-12-22).
 export const TIERS = [
   {
-    // Base: official SenseCAP T2000-C product photo (the base uses the T2000-C enclosure); pod: official S2110 photo.
-    id: 's', tier: 'S', imgKeys: ['od-t2000c', 'od-s2110'],
-    name: { en: 'Open Datalogger + S2110 expansion pod', zh: 'Open Datalogger + S2110 扩展舱' },
-    line: { en: 'Single-point node with AI screening at the sensor.', zh: '单点采集节点，在传感器端完成 AI 筛选。' },
+    // Main: official SenseCAP T2000-C photo (the Open Datalogger enclosure); inset: official S2110 Sensor Builder photo.
+    id: 's', tier: 'S', imgKey: 'od-t2000c', inset: 'od-s2110',
+    name: { en: 'Open Datalogger (T2000-C)', zh: 'Open Datalogger（T2000-C）' },
+    line: { en: 'Single-point logger with AI screening at the sensor, extended with the S2110 Sensor Builder.', zh: '单点采集记录器，在传感器端完成 AI 筛选，可用 S2110 Sensor Builder 扩展。' },
     specs: [
-      { en: 'S2110 pod in four configurations: acoustic, vision, hydrophone and power', zh: 'S2110 扩展舱四种配置：声学、视觉、水听器、电源' },
-      { en: 'AI screening on the WE2 board inside the pod; the base polls it over Grove I2C', zh: 'AI 筛选在扩展舱内的 WE2 扩展板完成，底座经 Grove I2C 轮询' },
-      { en: '4G uplink; also works as a handheld or drone-mounted collector', zh: '4G 上传；也可手持或挂无人机收数' },
-      { en: 'Power pod supplies 12/24 V water-quality and weather sensors', zh: '电源舱为 12/24 V 水质、气象传感器供电' },
+      { en: 'Battery with a solar top panel; 4G uplink', zh: '电池供电，顶部太阳能板；4G 上传' },
+      { en: 'AI screening on the WE2 board; only valid events are sent', zh: 'AI 筛选在 WE2 扩展板上完成，只发送有效事件' },
+      { en: 'Extend with the S2110 Sensor Builder over Grove I2C: acoustic, vision and hydrophone configurations', zh: '经 Grove I2C 接 S2110 Sensor Builder 扩展：声学、视觉、水听器配置' },
+      { en: '12 V sensors (water quality, weather) connect through the S2110 Sensor Builder', zh: '12 V 传感器（水质、气象）经 S2110 Sensor Builder 接入' },
     ],
   },
   {
     id: 'm', tier: 'M', imgKey: 'od-combo',
     name: { en: 'SenseCAP Combo 5-in-1 with 4G + LoRa', zh: 'SenseCAP Combo 五合一传感器（4G + LoRa）' },
-    line: { en: 'Environment station with a built-in 5-in-1 sensor and up to 10 RS485 sensors.', zh: '环境站：内置五合一传感器，可接最多 10 个 RS485 传感器。' },
+    line: { en: 'Environment station on external 12 V power, with a built-in 5-in-1 sensor and up to 10 external 12 V RS485 sensors.', zh: '环境站：外接 12 V 供电，内置五合一传感器，可接最多 10 个外部 12 V RS485 传感器。' },
     specs: [
       { en: 'Temperature, humidity, air pressure, light and CO2 in one unit', zh: '一体测温度、湿度、气压、光照与 CO2' },
-      { en: 'Up to 10 Modbus-RTU RS485 sensors', zh: '最多接 10 个 Modbus-RTU RS485 传感器' },
+      { en: 'Powers and reads up to 10 external 12 V RS485 (Modbus-RTU) sensors', zh: '为最多 10 个外部 12 V RS485（Modbus-RTU）传感器供电并读数' },
       { en: '4G MQTT uplink, with LoRa', zh: '4G MQTT 上传，并加入 LoRa' },
-      { en: 'Solar power with backup battery; waterproof, UV-resistant enclosure', zh: '太阳能供电加备用电池；防水、抗 UV 外壳' },
+      { en: 'External 12 V supply (solar-battery box or mains); waterproof, UV-resistant enclosure', zh: '外接 12 V 供电（太阳能电池箱或市电）；防水、抗 UV 外壳' },
     ],
   },
   {
@@ -91,22 +91,22 @@ export const TIER_COMPARE = [
     { en: 'LoRa mesh (Meshtastic, MeshCore)', zh: 'LoRa Mesh（Meshtastic、MeshCore）' },
   ] },
   { row: { en: 'Power', zh: '供电' }, cells: [
-    { en: 'Battery with solar', zh: '电池加太阳能' },
-    { en: 'Solar with backup battery', zh: '太阳能加备用电池' },
+    { en: 'Battery with a solar top panel', zh: '电池加顶部太阳能板' },
+    { en: 'External 12 V supply (solar-battery box or mains)', zh: '外接 12 V（太阳能电池箱或市电）' },
     { en: 'About 10 W solar, large replaceable battery; 12/24 V DC input', zh: '约 10 W 太阳能，大容量可换电池；可接 12/24 V 直流' },
   ] },
   { row: { en: 'Sensor interfaces', zh: '传感器接口' }, cells: [
-    { en: 'Grove I2C to the S2110 pod; RS485 and Grove on the pod', zh: 'Grove I2C 接 S2110 扩展舱；扩展舱带 RS485 与 Grove' },
-    { en: 'Up to 10 RS485 (Modbus-RTU) sensors', zh: '最多 10 个 RS485（Modbus-RTU）传感器' },
+    { en: 'Grove I2C to the S2110 Sensor Builder, which adds RS485 and Grove', zh: 'Grove I2C 接 S2110 Sensor Builder，扩出 RS485 与 Grove' },
+    { en: 'Up to 10 external RS485 (Modbus-RTU) sensors', zh: '最多 10 个外部 RS485（Modbus-RTU）传感器' },
     { en: 'Two ports (M12 and cable gland), RS485 Modbus-RTU', zh: '两路（M12 与格兰头），RS485 Modbus-RTU' },
   ] },
   { row: { en: '12 V output', zh: '12 V 输出' }, cells: [
-    { en: 'Through the S2110 power pod (12/24 V)', zh: '经 S2110 电源舱（12/24 V）' },
-    { en: '—', zh: '—' },
+    { en: 'Through the S2110 Sensor Builder', zh: '经 S2110 Sensor Builder' },
+    { en: 'Powers external 12 V RS485 sensors', zh: '为外部 12 V RS485 传感器供电' },
     { en: 'Switched 5 V and 12 V on both ports', zh: '两路均可开关 5 V、12 V' },
   ] },
   { row: { en: 'AI screening', zh: 'AI 筛选' }, cells: [
-    { en: 'On the WE2 board in the pod', zh: '扩展舱内 WE2 扩展板' },
+    { en: 'On the WE2 board', zh: 'WE2 扩展板' },
     { en: 'Readings reported directly', zh: '读数直接上报' },
     { en: 'Readings reported directly', zh: '读数直接上报' },
   ] },
