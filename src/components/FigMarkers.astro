@@ -2,7 +2,8 @@
 /**
  * Numbered callouts over an image. Each marker: { n, x, y, mx?, my? } in percent of the image.
  * (x, y) is the point on the device; when (mx, my) is given the numbered dot sits there and a short
- * leader line runs back to a small anchor dot, so the dot does not cover the device.
+ * leader line runs back to a small anchor dot, so the dot does not cover the device. `small` shrinks the anchor
+ * for tiny devices; place its (x, y) on the device edge.
  * The parent must be `position: relative` and sized to the image.
  */
 const { markers = [] } = Astro.props;
@@ -13,7 +14,7 @@ const led = markers.filter(m => m.mx !== undefined && (m.mx !== m.x || m.my !== 
     {led.map(m => <line x1={m.x} y1={m.y} x2={m.mx} y2={m.my} vector-effect="non-scaling-stroke" />)}
   </svg>
 )}
-{led.map(m => <span class="fig-anchor" style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true"></span>)}
+{led.map(m => <span class={`fig-anchor${m.small ? ' fig-anchor--sm' : ''}`} style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true"></span>)}
 {markers.map(m => (
   <span class="fig-marker" style={`left:${m.mx ?? m.x}%;top:${m.my ?? m.y}%`} aria-hidden="true">{m.n}</span>
 ))}

@@ -726,6 +726,10 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .fig-leaders line { stroke: #fff; stroke-width: 1.6; }
 .fig-anchor { position: absolute; transform: translate(-50%, -50%); width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px var(--color-brand), 0 1px 4px rgba(10, 15, 10, .6); pointer-events: none; }
 @media (max-width: 639px) { .fig-anchor { width: 0.4rem; height: 0.4rem; } }
+.fig-anchor--sm { width: 0.3rem; height: 0.3rem; }
+@media (max-width: 639px) { .fig-anchor--sm { width: 0.25rem; height: 0.25rem; } }
+/* Scene cards: title, setup label and text share row tracks across a row (md+), so the text starts level */
+@media (min-width: 768px) { .scene-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; } }
 @media (max-width: 639px) { .od-points .callout-num { width: 1.5rem; height: 1.5rem; font-size: 0.8rem; } }
 /* Thin vertical dividers between the header design points: columns 2-4 on wide screens, the right column of each 2 x 2 row on phones */
 @media (min-width: 640px) { .od-points > li:not(:first-child) { border-left: 1px solid var(--color-line); padding-left: 1.25rem; } }

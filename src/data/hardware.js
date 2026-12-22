@@ -201,11 +201,13 @@ export const SCENES = [
     markers: [
       { ...at(22.5, 66.1, 12, 57), en: 'Open Datalogger S, the data node', zh: 'Open Datalogger S（数据节点）' },
       { ...at(36.3, 67.8, 45, 78), en: 'S2110 Sensor Builder', zh: 'S2110 Sensor Builder 扩展舱' },
-      { ...at(40.6, 54.0, 50, 44), en: 'reCamera, video AI on the device', zh: 'reCamera，本机视频 AI' },
+      // reCamera is small: the anchor sits on its top-right edge (small dot) so the camera stays visible
+      { ...at(42.3, 51.4, 50, 44), small: true, en: 'reCamera, video AI on the device', zh: 'reCamera，本机视频 AI' },
       { ...at(28.4, 10.8, 54, 9), en: 'External solar panel, about 40 W', zh: '外接太阳能板，约 40 W' },
       { ...at(34.6, 41.2, 23, 36), en: 'Battery box', zh: '电池箱' },
     ],
-    summary: { en: 'reCamera analyses video on the device, and Open Datalogger S is the data node. Round-the-clock video takes about 48 Wh a day, so it runs from an external solar panel of about 40 W with a battery box (48 ÷ 2 h of sun ÷ 0.6), or from mains. With only the battery and solar panel of an Open Datalogger L, reCamera can run part of the day, about 6 hours (12 Wh from 2 h of sun ÷ about 2 W). These are estimates and leave out the node’s own consumption.', zh: 'reCamera 在本机分析视频，Open Datalogger S 做数据节点。全天视频约 48 Wh/天，用约 40 W 的外接太阳能板加电池箱（48 ÷ 2 h 日照 ÷ 0.6），或接市电。只用 Open Datalogger L 自带的电池和太阳能板时，reCamera 可做部分时段检测，约每天 6 小时（日照 2 h 发电 12 Wh ÷ 约 2 W）。以上为估算，未计节点自身耗电。' },
+    summary: { en: 'reCamera analyses video on the device, and Open Datalogger S is the data node. Round-the-clock video runs from an external solar panel of about 40 W or from mains; on the built-in power of an Open Datalogger L alone, it can run for about 6 hours a day.', zh: 'reCamera 在本机分析视频，Open Datalogger S 做数据节点。全天视频用约 40 W 外接太阳能板或市电；只用 Open Datalogger L 自带供电时，每天可检测约 6 小时。' },
+    note: { en: 'Estimates; the node’s own consumption is not included.', zh: '估算值，未计节点自身耗电' },
   },
   {
     id: 'cold-forest', imgKey: 'od-scene-cold',
