@@ -45,10 +45,11 @@ export const DEMO_IDEAS = [
 ];
 
 // Node tiers of the Interspecies Internet. Specs follow the owner brief of 2026-12-22. Images are official
-// Seeed product photos; the L card uses the official SenseCAP Solar Node P1-Pro product photo (owner decision 2026-12-22).
+// Seeed product photos (`imgKeys` shows several side by side); the L card uses the official SenseCAP Solar Node P1-Pro product photo (owner decision 2026-12-22).
 export const TIERS = [
   {
-    id: 's', tier: 'S', imgKey: 'od-s2110',
+    // Base: official SenseCAP T2000-C product photo (the base uses the T2000-C enclosure); pod: official S2110 photo.
+    id: 's', tier: 'S', imgKeys: ['od-t2000c', 'od-s2110'],
     name: { en: 'Open Datalogger + S2110 expansion pod', zh: 'Open Datalogger + S2110 扩展舱' },
     line: { en: 'Single-point node with AI screening at the sensor.', zh: '单点采集节点，在传感器端完成 AI 筛选。' },
     specs: [

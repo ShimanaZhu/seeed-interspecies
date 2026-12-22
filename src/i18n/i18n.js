@@ -10,6 +10,11 @@ const CODES = LANGS.map(l => l.code);
 let currentLang = DEFAULT_LANG;
 
 function detectInitialLang() {
+  // ?lang=<code> in the URL (e.g. /hardware/?lang=zh) overrides the saved choice, for shareable links.
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (CODES.includes(q)) return q;
+  } catch (e) {}
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (CODES.includes(saved)) return saved;

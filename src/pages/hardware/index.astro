@@ -111,8 +111,10 @@ const startLinks = [
       <ul id="tiers" class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
         {TIERS.map(d => (
           <li class="hw-tile">
-            <div class="od-media">
-              <Picture src={ASSETS[d.imgKey]} alt={d.caption ? `${d.name.en} (${d.caption.en})` : d.name.en} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
+            <div class={`od-media${d.imgKeys ? ' od-media--pair' : ''}`}>
+              {(d.imgKeys || [d.imgKey]).map(k => (
+                <Picture src={ASSETS[k]} alt={d.name.en} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
+              ))}
             </div>
             <div class="p-4">
               <p class="text-xs font-semibold m-0 text-brand-deep" data-en={`Tier ${d.tier}`} data-zh={`${d.tier} 档`}>{d.tier} 档</p>

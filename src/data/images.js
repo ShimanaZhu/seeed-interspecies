@@ -50,6 +50,7 @@ import odProTree from '../assets/images/od-pro-tree.jpg';
 import odS2110 from '../assets/images/od-s2110.jpg';
 import odP1pro from '../assets/images/od-p1pro.jpg';
 import odCombo from '../assets/images/od-combo.jpg';
+import odT2000c from '../assets/images/od-t2000c.jpg';
 import odS2100 from '../assets/images/od-s2100.jpg';
 import odRecamera from '../assets/images/od-recamera.jpg';
 import odRk3576 from '../assets/images/od-rk3576.jpg';
@@ -71,6 +72,7 @@ export const ASSETS = {
   'od-s2110': odS2110,
   'od-p1pro': odP1pro,
   'od-combo': odCombo,
+  'od-t2000c': odT2000c,
   'od-s2100': odS2100,
   'od-recamera': odRecamera,
   'od-rk3576': odRk3576,

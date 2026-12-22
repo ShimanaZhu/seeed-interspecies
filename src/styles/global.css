@@ -757,9 +757,11 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .od-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
 .od-table th { text-align: left; font-size: 0.8rem; font-weight: 600; color: var(--color-muted); padding: 0.6rem 1rem 0.6rem 0; border-bottom: 2px solid var(--color-line); }
 .od-table td { vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); }
-.od-table--tiers { min-width: 40rem; table-layout: fixed; }
-.od-table--tiers thead th:first-child { width: 7rem; }
-.od-table--tiers tbody th { font-size: 0.85rem; color: var(--color-ink); vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+.od-table--tiers { min-width: 42rem; table-layout: fixed; }
+.od-table--tiers thead th:first-child { width: 9.5rem; }
+.od-table--tiers tbody th { font-size: 0.85rem; color: var(--color-ink); vertical-align: top; padding: 0.55rem 1.5rem 0.55rem 0; border-bottom: 1px solid var(--color-line); overflow-wrap: anywhere; }
+.od-media--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.od-media--pair picture, .od-media--pair img { min-width: 0; }
 .tier-specs { border-top: 1px solid var(--color-line); }
 .tier-specs li { position: relative; padding: 0.4rem 0 0 0.9rem; }
 .tier-specs li::before { content: ''; position: absolute; left: 0.1rem; top: 0.85rem; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--color-brand-deep, currentColor); }
