@@ -770,7 +770,7 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .tier-card-energy strong { font-weight: 600; color: var(--color-ink); text-align: right; }
 .tier-card > .tier-card-energy:last-child { padding-bottom: 0.9rem; }
 .tier-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--color-brand); color: var(--on-brand, #fff); font-family: var(--font-display, inherit); font-weight: 700; font-size: 0.85rem; line-height: 1; flex: none; }
-/* Comparison and load tables: white card, fixed label column, sticky on narrow screens */
+/* Comparison table: white card, fixed label column, sticky on narrow screens */
 .tier-table-wrap { background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); overflow-x: auto; }
 .tier-table { width: 100%; min-width: 46rem; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 0.875rem; line-height: 1.45; }
 .tier-table th, .tier-table td { text-align: left; vertical-align: top; padding: 0.7rem 1rem; }
@@ -782,25 +782,10 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .tier-table tr > :first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--color-line); }
 .tier-table thead tr > :first-child { background: var(--color-brand-light); }
 .tier-th { display: flex; align-items: center; gap: 0.5rem; line-height: 1.3; }
-.tier-table--loads { min-width: 48rem; }
-.tier-table--loads thead th:first-child, .tier-table--loads tbody th { width: 15rem; }
-.tier-table--loads .tier-num { width: 6.5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tier-th-budget { font-weight: 600; }
-.load-st { display: inline-flex; align-items: flex-start; gap: 0.35rem; font-weight: 600; font-size: 0.8rem; line-height: 1.35; }
-.load-st::before { content: ''; width: 0.5rem; height: 0.5rem; margin-top: 0.3em; border-radius: 50%; flex: none; background: currentColor; }
-.load-st--ok { color: #4f7d0b; }
-.load-st--duty { color: #a35f08; }
-.load-st--over { color: #b3261e; }
-.load-st--port { color: #b3261e; }
-.load-st--ext { color: #2c6e9e; }
-.load-note { display: block; font-size: 0.78rem; color: var(--color-muted); margin-top: 0.15rem; padding-left: 0.85rem; }
 @media (max-width: 639px) {
   .tier-table { min-width: 40rem; font-size: 0.8125rem; }
   .tier-table th, .tier-table td { padding: 0.6rem 0.75rem; }
   .tier-table thead th:first-child, .tier-table tbody th { width: 7.5rem; padding-right: 1rem; }
-  .tier-table--loads { min-width: 42rem; }
-  .tier-table--loads thead th:first-child, .tier-table--loads tbody th { width: 9rem; }
-  .tier-table--loads .tier-num { width: 5.5rem; }
 }
 .od-media img.tier-inset { position: absolute; right: 0.6rem; bottom: 0.6rem; width: 26%; height: auto; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-sm, 0.5rem); padding: 0.2rem; object-fit: contain; box-shadow: var(--sh-1, none); }
 /* Sensing cards: rows are shared across a row of cards (subgrid), so titles and the Records / Screening /

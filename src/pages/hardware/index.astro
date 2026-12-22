@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_COMPARE, TIER_ENERGY_NOTE, TIER_INTERFACE, ENERGY_LABELS, LOAD_MATRIX, LOAD_STATUS, LOAD_NOTE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_COMPARE, TIER_ENERGY_NOTE, TIER_INTERFACE, ENERGY_LABELS, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
@@ -59,8 +59,8 @@ const startLinks = [
 ---
 
 <BaseLayout
-  title="硬件 · Open Datalogger — Seeed · Interspecies"
-  description="Open Datalogger: open-source sensing nodes of the Interspecies Internet in three tiers, S, M and L, for ecologists and wildlife researchers. Current status, what comes next, and how to get started."
+  title={{ en: 'Hardware · Open Datalogger — Seeed · Interspecies', zh: '硬件 · Open Datalogger — Seeed · Interspecies' }}
+  description={{ en: 'Open Datalogger: open-source sensing nodes of the Interspecies Internet in three tiers, S, M and L, for ecologists and wildlife researchers. Current status, what comes next, and how to get started.', zh: 'Open Datalogger：Interspecies Internet 的开源感知节点，分 S、M、L 三档，面向生态与野生动物研究者。介绍当前进展、后续计划与上手方式。' }}
   activeNav="hardware"
   contentGroup="hardware"
   navOverHero={false}
@@ -150,32 +150,6 @@ const startLinks = [
         </table>
       </div>
       <p class="text-xs text-muted leading-relaxed m-0 mt-2 max-w-4xl" data-en={TIER_ENERGY_NOTE.en} data-zh={TIER_ENERGY_NOTE.zh}>{TIER_ENERGY_NOTE.zh}</p>
-
-      <h3 class="t-label text-muted m-0 mt-8 mb-2" data-en="What each tier can carry" data-zh="各档带得动什么">各档带得动什么</h3>
-      <div class="tier-table-wrap">
-        <table class="tier-table tier-table--loads">
-          <thead><tr>
-            <th scope="col" data-en="Load" data-zh="负载">负载</th>
-            <th scope="col" class="tier-num" data-en="Wh/day" data-zh="日耗电 Wh">日耗电 Wh</th>
-            {TIERS.map(d => <th scope="col"><span class="tier-th"><span class="tier-chip">{d.tier}</span><span class="tier-th-budget" data-en={d.energy[2].en} data-zh={d.energy[2].zh}>{d.energy[2].zh}</span></span></th>)}
-          </tr></thead>
-          <tbody>
-            {LOAD_MATRIX.map(r => (
-              <tr>
-                <th scope="row" data-en={r.load.en} data-zh={r.load.zh}>{r.load.zh}</th>
-                <td class="tier-num">{r.daily}</td>
-                {r.cells.map(c => (
-                  <td>
-                    <span class={`load-st load-st--${c.st}`} data-en={LOAD_STATUS[c.st].en} data-zh={LOAD_STATUS[c.st].zh}>{LOAD_STATUS[c.st].zh}</span>
-                    {c.note && <span class="load-note" data-en={c.note.en} data-zh={c.note.zh}>{c.note.zh}</span>}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="text-xs text-muted leading-relaxed m-0 mt-2 max-w-4xl" data-en={LOAD_NOTE.en} data-zh={LOAD_NOTE.zh}>{LOAD_NOTE.zh}</p>
 
       <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">

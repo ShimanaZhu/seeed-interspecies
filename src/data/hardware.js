@@ -138,53 +138,6 @@ export const TIER_ENERGY_NOTE = {
   zh: '日发电 = 太阳能板功率 × 峰值日照 2–4 h × 系统效率 0.6。可用电量 = 标称 × 放电深度 0.8 × 转换效率 0.85；日均预算 = 可用电量 ÷ 3 天无日照。S：14.8 × 0.8 × 0.85 = 10.1 Wh，÷ 3 = 3.35 Wh/天。M：5200 mAh × 3.7 V = 19.2 Wh，× 0.8 × 0.85 = 13.1 Wh，÷ 3 = 4.36 Wh/天。L：20000 mAh × 3.7 V = 74 Wh，× 0.8 × 0.85 = 50.3 Wh，÷ 3 = 16.8 Wh/天。',
 };
 
-// Load × tier matrix. Daily energy per load from the review's load tables (single load, sensor side).
-// Status per tier: ok = daily ≤ daily solar at 2 h of sun AND ≤ 3-day budget (S: 0.6 / 3.35; M: 1.2 / 4.36; L: 12 / 16.8);
-// duty = above that, but fewer samples or wake-ups bring it back in range (or ≥ 4 h of sun);
-// over = the stated mode exceeds the daily solar at 4 h or the 3-day budget; port = the load's power exceeds M's output
-// ports (12 V / 0.35 A ≈ 4.2 W, 5 V / 0.35 A ≈ 1.75 W) and needs its own supply; ext = M needs its external
-// USB-C 5 V / 2 A adapter: per the Combo user guide (wiring table, note in 4.2) 12 V sensors and the 12 V port run
-// only on external power, not on the internal battery or solar panel.
-export const LOAD_STATUS = {
-  ok: { en: 'Runs long-term', zh: '可长期运行' },
-  duty: { en: 'Wake or lower duty cycle', zh: '需唤醒或降占空比' },
-  over: { en: 'Over budget', zh: '超出预算' },
-  ext: { en: 'Needs external power', zh: '需外接电源' },
-  port: { en: 'Exceeds port power; needs its own supply', zh: '超出端口供电，需独立电源' },
-};
-export const LOAD_MATRIX = [
-  // 5 V / 3.3 V probes (Seeed datasheets, current at 24 V): pH S-pH-01 35 mA, start-up < 2 s; EC/TDS S-EC-01 40 mA idle,
-  // 80 mA max, start-up < 2 s; light S-Light-01 7 mA; air T/H S-TH-01 4 mA. Power taken at 24 V as an upper bound;
-  // each reading powers the probe 2–10 s (2 s start-up + an assumed 8 s read margin), 96 readings a day:
-  // light 0.168 W → 0.009–0.045 Wh; T/H 0.096 W → 0.005–0.026 Wh; pH 0.84 W → 0.045–0.224 Wh; EC 1.92 W → 0.102–0.512 Wh.
-  { load: { en: 'Periodic 5 V / 3.3 V probes (pH, EC, air temperature and humidity, light; every 15 min)', zh: '5 V / 3.3 V 周期探头（pH、EC、空气温湿度、光照，15 min 一次）' }, daily: '0.005–0.51',
-    cells: [{ st: 'ok' }, { st: 'ok' }, { st: 'ok' }] },
-  { load: { en: 'Periodic 12 V probes (dissolved oxygen, turbidity; every 15 min)', zh: '12 V 周期探头（溶解氧、浊度，15 min 一次）' }, daily: '0.24–0.48',
-    cells: [{ st: 'ok' }, { st: 'ext' }, { st: 'ok' }] },
-  { load: { en: 'Wake-up camera (WE2 trigger, 100 × 5 s)', zh: '唤醒式相机（WE2 触发，100 次 × 5 s）' }, daily: '0.017–0.058',
-    cells: [{ st: 'ok' }, { st: 'ok' }, { st: 'ok' }] },
-  { load: { en: 'Always-on audio (WE2)', zh: '常开声学（WE2）' }, daily: '0.41–0.48',
-    cells: [{ st: 'ok' }, { st: 'ok' }, { st: 'ok' }] },
-  { load: { en: 'Always-on vision on the WE2 (incl. Grove Vision AI V2)', zh: 'WE2 常开视觉（含 Grove Vision AI V2）' }, daily: '2.8–9.9',
-    cells: [{ st: 'over' }, { st: 'ext' }, { st: 'ok' }] },
-  { load: { en: 'reCamera, 50 wake-ups a day', zh: 'reCamera，每天唤醒 50 次' }, daily: '1.9–3.3',
-    cells: [{ st: 'duty', note: { en: 'about 9–31 a day', zh: '约 9–31 次/天' } }, { st: 'ext', note: { en: 'from the 12 V port', zh: '经 12 V 口降压' } }, { st: 'ok' }] },
-  { load: { en: 'reCamera Pro, 20 wake-ups a day', zh: 'reCamera Pro，每天唤醒 20 次' }, daily: '3.1–6.7',
-    cells: [{ st: 'duty', note: { en: 'about 2–8 a day', zh: '约 2–8 次/天' } }, { st: 'port' }, { st: 'ok' }] },
-  { load: { en: '12 V water-quality probe (YSI EXO2, every 15 min)', zh: '12 V 水质探头（YSI EXO2，15 min 一次）' }, daily: '2.0',
-    cells: [{ st: 'duty' }, { st: 'ext' }, { st: 'ok' }] },
-  { load: { en: '12 V weather station (WXT536, unheated)', zh: '12 V 气象站（WXT536，不加热）' }, daily: '1.0',
-    cells: [{ st: 'duty', note: { en: 'or ≥ 4 h of sun', zh: '或日照 ≥ 4 h' } }, { st: 'ext' }, { st: 'ok' }] },
-  { load: { en: 'Weather station heating, 2 h a day', zh: '气象站加热，每天 2 h' }, daily: '19.2',
-    cells: [{ st: 'over' }, { st: 'port' }, { st: 'over' }] },
-  { load: { en: 'reCamera, continuous 24 h', zh: 'reCamera 连续 24 h' }, daily: '48',
-    cells: [{ st: 'over' }, { st: 'ext' }, { st: 'over' }] },
-];
-export const LOAD_NOTE = {
-  en: 'Runs long-term: daily energy within the daily solar at 2 h of sun and within the 3-day budget (S 0.6 and 3.35 Wh; M 1.2 and 4.36 Wh; L 12 and 16.8 Wh). Wake or lower duty cycle: above that, but back in range with fewer samples or wake-ups, or with 4 h of sun. Over budget: the stated mode exceeds the daily solar at 4 h of sun or the 3-day budget. Needs external power: M runs 12 V sensors and its 12 V port only on its external USB-C 5 V / 2 A adapter, not on the internal battery or solar panel. M outputs 12 V / 0.35 A (about 4.2 W) and 5 V / 0.35 A (about 1.75 W): reCamera (about 2 W at full load) exceeds the 5 V port and runs from the 12 V port through a step-down; reCamera Pro (8–10 W) and weather-station heating (9.6 W) exceed the 12 V port and need their own supply. With external power connected, M’s budget rises above these figures. 5 V / 3.3 V probes: Seeed datasheets give current at 24 V (pH 35 mA, EC up to 80 mA, light 7 mA, air temperature and humidity 4 mA); power is taken at 24 V as an upper bound, with each reading powering the probe 2–10 s (start-up under 2 s per the datasheets, plus an assumed 8 s read margin), 96 times a day. Single-load estimates on the sensor side; base, 4G and conversion losses are not included, and near 0 °C budgets drop by about 30%.',
-  zh: '可长期运行：日耗电不超过日照 2 h 的日发电，且不超过 3 天无日照日均预算（S 为 0.6 与 3.35 Wh，M 为 1.2 与 4.36 Wh，L 为 12 与 16.8 Wh）。需唤醒或降占空比：超出上述范围，减少采样或唤醒次数、或日照达 4 h 后可回到范围内。超出预算：该运行方式的日耗电高于日照 4 h 的日发电或 3 天无日照日均预算。需外接电源：M 接 12 V 传感器或从 12 V 口取电时，必须由外部 USB-C 5 V / 2 A 电源适配器供电，内置电池和太阳能板不能带 12 V 负载。M 对外输出 12 V / 0.35 A（约 4.2 W）与 5 V / 0.35 A（约 1.75 W）：reCamera 满载约 2 W，超过 5 V 口，需从 12 V 口降压供电；reCamera Pro 满载 8–10 W、气象站加热 9.6 W 超过 12 V 口，需独立电源。M 接外部供电后，预算可高于上述数值。5 V / 3.3 V 探头：Seeed 手册给出 24 V 下的电流（pH 35 mA、EC 最大 80 mA、光照 7 mA、空气温湿度 4 mA），按 24 V 计功率作为上限；每次读数上电 2–10 s（手册启动时间 < 2 s，另按 8 s 读数余量假设），每天 96 次。按单一负载在传感器端估算，未计底座、4G 与转换损耗；0 °C 附近预算约降 30%。',
-};
-
 // Ecosystem devices that work alongside the tiers.
 export const FAMILY = [
   {
