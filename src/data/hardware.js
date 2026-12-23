@@ -232,7 +232,7 @@ export const FIELD_TOOLS = [
     name: { en: 'Mission Pack', zh: 'Mission Pack' },
     tag: { en: 'Field kit', zh: '野外套装' },
     line: { en: 'A portable case that brings nodes, sensors and data together, and opens into a small field workbench.', zh: '把节点、传感器和数据汇总在一只便携箱里，打开就是一个小型野外工作台。' },
-    alt: { en: 'Mission Pack, open: the lid screen shows a node map and today’s data summary, and the case below is a small workbench with a handheld and sensors', zh: '打开的 Mission Pack：箱盖屏幕显示节点地图和当日数据汇总，下方箱体是放着手持设备和传感器的小工作台' },
+    alt: { en: 'Mission Pack, open: the lid screen shows a node map and today’s counts, the case below is a small workbench with sensors, and a rePhone stands beside it', zh: '打开的 Mission Pack：箱盖屏幕显示节点地图和当日计数，下方箱体是放着传感器的小工作台，旁边立着一台 rePhone' },
     link: { href: '/hardware/#field-videos', en: 'Watch EP01 and EP02', zh: '观看 EP01、EP02' },
   },
   {
