@@ -166,8 +166,8 @@ export const POD_CONFIGS = [
   { id: 'hydro', en: 'Sensor Builder · Hydrophone', zh: 'Sensor Builder · 水听器配置', crop: [75.3, 98.8] },
 ];
 
-// Marker positions on the scene images (1664 × 936, v2), in percent of the image. (x, y) is the device centre from
-// /tmp/od_scenes_v2/coords.json; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
+// Marker positions on the scene images (1664 × 936; forest v2, the others v3), in percent of the image. (x, y) is the device
+// centre from /tmp/od_scenes_v2/coords.json and coords-v3.json; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
 // the device by a leader line so the dot never covers it.
 const at = (x, y, mx = x, my = y) => ({ x, y, mx, my });
 
@@ -186,25 +186,27 @@ export const SCENES = [
   {
     id: 'coastal-hydro', imgKey: 'od-scene-coast',
     title: { en: 'Offshore orca acoustics', zh: '海上鲸豚水声' },
-    setup: { en: 'Open Datalogger S + S2110 Sensor Builder (hydrophone)', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱（水听器）' },
+    setup: { en: 'Open Datalogger S + S2110 Sensor Builder (hydrophone), boat power', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱（水听器），船载供电' },
     markers: [
-      { ...at(54.7, 62.2, 47, 49), en: 'Open Datalogger S on the rail', zh: '栏杆上的 Open Datalogger S' },
-      { ...at(81.2, 60.2, 91, 45), en: 'S2110 Sensor Builder, hydrophone configuration', zh: 'S2110 Sensor Builder 扩展舱（水听器配置）' },
-      { ...at(72.9, 93.4, 62, 88), en: 'Hydrophone cable entering the water', zh: '水听器线缆入水' },
+      { ...at(53.4, 61.5, 50, 44), en: 'Open Datalogger S on the rail', zh: '栏杆上的 Open Datalogger S' },
+      { ...at(75.2, 69.4, 86, 53), en: 'S2110 Sensor Builder, hydrophone configuration', zh: 'S2110 Sensor Builder 扩展舱（水听器配置）' },
+      { ...at(75.2, 93.1, 64, 89), en: 'Hydrophone cable entering the water', zh: '水听器线缆入水' },
+      { ...at(19.1, 34.0, 9, 17), en: 'Boat solar panel', zh: '船载太阳能板' },
     ],
-    summary: { en: 'The Sensor Builder in the hydrophone configuration recognises orca calls; events go out over LoRa, and the recordings stay on microSD and are collected on board at close range.', zh: 'Sensor Builder 水听器配置识别鲸豚叫声；事件经 LoRa 回传，录音存在 microSD 上，在船上近距取回。' },
+    summary: { en: 'Powered by the boat’s solar panel and connected through the Sensor Builder; events go out over LoRa, and recordings stay on microSD and are collected on board.', zh: '由船载太阳能供电，经 Sensor Builder 接入；事件经 LoRa 回传，录音存 microSD，在船上取回。' },
   },
+
   {
     id: 'wetland', imgKey: 'od-scene-wetland',
     title: { en: 'Wetlands, aquaculture and zoos', zh: '湿地、水产、动物园' },
     setup: { en: 'Open Datalogger S + S2110 Sensor Builder + reCamera, external solar panel and battery box', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱 + reCamera，外接太阳能板与电池箱' },
     markers: [
-      { ...at(22.5, 66.1, 12, 57), en: 'Open Datalogger S, the data node', zh: 'Open Datalogger S（数据节点）' },
-      { ...at(36.3, 67.8, 45, 78), en: 'S2110 Sensor Builder', zh: 'S2110 Sensor Builder 扩展舱' },
+      { ...at(22.2, 66.5, 12, 57), en: 'Open Datalogger S, the data node', zh: 'Open Datalogger S（数据节点）' },
+      { ...at(36.3, 68.1, 45, 79), en: 'S2110 Sensor Builder', zh: 'S2110 Sensor Builder 扩展舱' },
       // reCamera is small: the anchor sits on its top-right edge (small dot) so the camera stays visible
-      { ...at(42.3, 51.4, 50, 44), small: true, en: 'reCamera, video AI on the device', zh: 'reCamera，本机视频 AI' },
-      { ...at(28.4, 10.8, 54, 9), en: 'External solar panel, about 40 W', zh: '外接太阳能板，约 40 W' },
-      { ...at(34.6, 41.2, 23, 36), en: 'Battery box', zh: '电池箱' },
+      { ...at(41.9, 53.6, 50, 45), small: true, en: 'reCamera, video AI on the device', zh: 'reCamera，本机视频 AI' },
+      { ...at(30.4, 10.3, 57, 9), en: 'External solar panel, about 40 W', zh: '外接太阳能板，约 40 W' },
+      { ...at(34.6, 41.2, 23, 35), en: 'Battery box', zh: '电池箱' },
     ],
     summary: { en: 'reCamera analyses video on the device, and Open Datalogger S is the data node. Round-the-clock video runs from an external solar panel of about 40 W or from mains; on the built-in power of an Open Datalogger L alone, it can run for about 6 hours a day.', zh: 'reCamera 在本机分析视频，Open Datalogger S 做数据节点。全天视频用约 40 W 外接太阳能板或市电；只用 Open Datalogger L 自带供电时，每天可检测约 6 小时。' },
     note: { en: 'Estimates; the node’s own consumption is not included.', zh: '估算值，未计节点自身耗电' },
@@ -214,11 +216,31 @@ export const SCENES = [
     title: { en: 'Underwater biodiversity study', zh: '水下生物多样性研究' },
     setup: { en: 'Open Datalogger L + two 12 V water-quality probes', zh: 'Open Datalogger L + 两支 12 V 水质探头' },
     markers: [
-      { ...at(30.1, 10.4, 41, 8), en: 'Open Datalogger L', zh: 'Open Datalogger L' },
-      { ...at(15.1, 74.8, 7, 64), en: '12 V water-quality probe', zh: '12 V 水质探头' },
-      { ...at(44.3, 75.3, 53, 66), en: '12 V water-quality probe', zh: '12 V 水质探头' },
+      { ...at(30.5, 17.6, 15, 9), en: 'Open Datalogger L (about 10 W solar panel, unit behind the panel)', zh: 'Open Datalogger L（约 10 W 太阳能板，主机在板后）' },
+      { ...at(19.9, 79.6, 10, 66), en: 'Water-quality probe', zh: '水质探头' },
+      { ...at(47.4, 79.6, 56, 68), en: 'Water-quality probe', zh: '水质探头' },
     ],
     summary: { en: 'Open Datalogger L powers two 12 V water-quality probes directly from its switched 12 V outputs and reads them over RS485; data goes out over LoRa mesh.', zh: 'Open Datalogger L 用可开关的 12 V 输出直接为两支 12 V 水质探头供电，经 RS485 读数，数据经 LoRa Mesh 回传。' },
+  },
+];
+
+// Companion field tools on /hardware/ (#field-tools): renders from the Mission Pack v3 b34 model and the rePhone concept model.
+export const FIELD_TOOLS = [
+  {
+    id: 'mission-pack', imgKey: 'kit-mission-pack', tone: 'active',
+    name: { en: 'Mission Pack', zh: 'Mission Pack' },
+    tag: { en: 'Field kit', zh: '野外套装' },
+    line: { en: 'A portable case that brings nodes, sensors and data together, and opens into a small field workbench.', zh: '把节点、传感器和数据汇总在一只便携箱里，打开就是一个小型野外工作台。' },
+    alt: { en: 'Mission Pack, open: the lid holds a screen and the case below is a small workbench with a handheld and sensors', zh: '打开的 Mission Pack：箱盖内是屏幕，下方箱体是放着手持设备和传感器的小工作台' },
+    link: { href: '/hardware/#field-videos', en: 'Watch EP01 and EP02', zh: '观看 EP01、EP02' },
+  },
+  {
+    id: 'rephone', imgKey: 'kit-rephone', tone: 'planned',
+    name: { en: 'rePhone', zh: 'rePhone' },
+    tag: { en: 'Concept', zh: '概念设计' },
+    line: { en: 'A handheld for exploring communication between people and animals, starting with on-site scouting and recording.', zh: '探索人与动物沟通的手持设备，从现场初访和记录开始。' },
+    alt: { en: 'rePhone concept handheld with a screen, a keyboard and an antenna', zh: 'rePhone 概念手持设备，带屏幕、键盘和天线' },
+    link: { href: '/hardware/#ep-vid-mission-pack-vision-ai', en: 'Watch EP01', zh: '观看 EP01' },
   },
 ];
 

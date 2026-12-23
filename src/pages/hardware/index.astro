@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_ROW_LABELS, TIER_NOTE, TIER_INTERFACE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_ROW_LABELS, FIELD_TOOLS, TIER_NOTE, TIER_INTERFACE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
@@ -234,9 +234,9 @@ const startLinks = [
           </tbody>
         </table>
       </div>
-      <div class="grid md:grid-cols-2 gap-5 lg:gap-6 mt-6">
+      <div id="field-videos" class="grid md:grid-cols-2 gap-5 lg:gap-6 mt-6 scroll-mt-24">
         {linkVideos.map(v => (
-          <figure class="m-0 min-w-0">
+          <figure id={`ep-${v.videoId}`} class="m-0 min-w-0 scroll-mt-24">
             <VideoPlayer source={v.source} title={v.title.en} poster={v.poster} labelledby={`link-video-${v.videoId}`} />
             <figcaption class="mt-3">
               <p class="text-xs font-semibold tracking-[0.04em] text-brand-deep m-0" data-en={v.tag.en} data-zh={v.tag.zh}>{v.tag.zh}</p>
@@ -338,6 +338,28 @@ const startLinks = [
           ))}
         </ul>
       </div>
+    </div>
+  </section>
+  <!-- Companion field tools: lighter than the Open Datalogger sections above -->
+  <section id="field-tools" class="bg-band-light py-12 sm:py-14 border-t border-line scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+      <h2 class="t-h3 text-ink m-0" data-en="Complete the field setup" data-zh="配套现场工具">配套现场工具</h2>
+      <p class="max-w-2xl text-base text-ink/75 leading-relaxed m-0 mt-2 mb-6" data-en="Open Datalogger stays at the site; these two tools cover work at camp and in the hand." data-zh="Open Datalogger 长期驻守点位采集；这两件工具负责营地汇总与现场手持。">Open Datalogger 长期驻守点位采集；这两件工具负责营地汇总与现场手持。</p>
+      <ul class="kit-grid list-none p-0 m-0">
+        {FIELD_TOOLS.map(t => (
+          <li class="kit-card">
+            <Picture src={ASSETS[t.imgKey]} alt={t.alt.zh} data-alt-en={t.alt.en} data-alt-zh={t.alt.zh} widths={[480, 800]} sizes="(min-width: 768px) 460px, 100vw" formats={['webp']} quality={82} loading="lazy" class="kit-img" />
+            <div class="kit-body">
+              <p class="kit-head m-0">
+                <span class="font-display font-bold text-base text-ink" data-en={t.name.en} data-zh={t.name.zh}>{t.name.zh}</span>
+                <span class={`badge tone-${t.tone}`} data-en={t.tag.en} data-zh={t.tag.zh}>{t.tag.zh}</span>
+              </p>
+              <p class="t-small text-ink/75 m-0 mt-1.5" data-en={t.line.en} data-zh={t.line.zh}>{t.line.zh}</p>
+              <a class="link-go go inline-block mt-3 text-sm" href={href(t.link.href)} data-odl-cta={`hardware_kit_${t.id}`} data-en={t.link.en} data-zh={t.link.zh}>{t.link.zh}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </BaseLayout>
