@@ -1,9 +1,8 @@
 /**
  * Open Datalogger hardware facts (Home + Hardware page).
- * Source: internal plan "跨物种 Open Datalogger 方案" v28 (2026-12-18). Public copy is qualitative only:
- * performance figures in that plan are design values not yet measured on prototypes, so none are shown here.
+ * Public copy stays qualitative for design values that have not been measured on prototypes.
  * DEMO_IDEAS    — four design points (header callouts on the forest-trail render; home step 01)
- * TIERS         — the three node tiers Open Datalogger S / M / L (owner decisions 2026-12-22/23), six rows each
+ * TIERS         — the three node tiers Open Datalogger S / M / L, seven rows each
  * FAMILY        — ecosystem devices that work alongside the tiers
  * SENSING       — four sensing dimensions
  * POD_CONFIGS   — S2110 Sensor Builder configurations, left to right on the render
@@ -39,21 +38,20 @@ export const DEMO_IDEAS = [
   },
 ];
 
-// Node tiers of the Interspecies Internet (owner decisions 2026-12-22). Tiers differ by energy, not by interface:
-// all three connect sensors and devices through the expansion port (details on /hardware/sensors/#interfaces).
-// Energy figures follow the architecture review "OpenDatalogger架构选型复盘", section 3 (power budget):
+// Node tiers of the Interspecies Internet. Tiers differ by energy, not by interface: all three connect sensors and
+// devices through the expansion port (details on /hardware/sensors/#interfaces).
+// Daily energy budget:
 //   daily solar   = panel W × peak sun 2–4 h × system efficiency 0.6
 //   usable energy = nominal Wh × depth of discharge 0.8 × conversion efficiency 0.85
 //   3-day budget  = usable ÷ 3 (three days without sun)
-//   S (T2000-C): 0.5 W → 0.6–1.2 Wh/day; 4000 mAh × 3.7 V = 14.8 Wh → 10.1 Wh usable → 3.35 Wh/day
-//   L (Solar Node P2): ~10 W → 12–24 Wh/day; ≥ 20000 mAh × 3.7 V = 74 Wh (≤ 100 Wh) → 50.3 Wh usable → 16.8 Wh/day
-//   M (Combo 5-in-1 4G, SKU 100035616; wiki sensecap_combo_introduction + product page p-6906): 1 W → 1.2–2.4 Wh/day;
-//     5200 mAh × 3.7 V = 19.24 Wh → 13.1 Wh usable → 4.36 Wh/day; outputs 12 V / 0.35 A (≈ 4.2 W) and 5 V / 0.35 A (≈ 1.75 W).
-// The bases named here (T2000-C, SenseCAP Combo 5-in-1 4G, SenseCAP Solar Node P2) are cited as spec sources only.
-// Images are official Seeed product photos; the L card uses the official SenseCAP Solar Node P1-Pro photo.
+//   S: 0.5 W → 0.6–1.2 Wh/day; 4000 mAh × 3.7 V = 14.8 Wh → 10.1 Wh usable → 3.35 Wh/day
+//   M: 1 W → 1.2–2.4 Wh/day; 5200 mAh × 3.7 V = 19.24 Wh → 13.1 Wh usable → 4.36 Wh/day;
+//      outputs 12 V / 0.35 A (≈ 4.2 W) and 5 V / 0.35 A (≈ 1.75 W)
+//   L: ~10 W → 12–24 Wh/day; ≥ 20000 mAh × 3.7 V = 74 Wh (≤ 100 Wh) → 50.3 Wh usable → 16.8 Wh/day
+// M figures: wiki.seeedstudio.com/sensecap_combo_introduction and the SenseCAP Combo 5-in-1 Sensor with 4G product page.
 // Protection ratings: S IP67 (SenseCAP T2000 series wiki), Sensor Builder IP66 (S2110 product page),
-// M IPX5 (SenseCAP Combo 5-in-1 user guide), L IP66 (Solar Node P2 spec).
-// Public tier name is "Open Datalogger S / M / L"; the bases above are development bases, not product names.
+// M IPX5 (SenseCAP Combo 5-in-1 user guide), L IP66.
+// Images are official Seeed product photos; the L card uses the SenseCAP Solar Node P1-Pro photo.
 export const TIERS = [
   {
     id: 's', tier: 'S', imgKey: 'od-t2000c', inset: 'od-s2110',
@@ -177,8 +175,7 @@ export const POD_CONFIGS = [
   { id: 'hydro', en: 'Sensor Builder · Hydrophone', zh: 'Sensor Builder · 水听器配置', crop: [75.3, 98.8] },
 ];
 
-// Marker positions on the scene images (1664 × 936; forest v5, cold v4, the others v3), in percent of the image. (x, y) is the device
-// centre from /tmp/od_scenes_v2/coords-v3.json, coords-v4.json and coords-v5.json; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
+// Marker positions on the scene images (1664 × 936), in percent of the image. (x, y) is the device centre; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
 // the device by a leader line so the dot never covers it.
 const at = (x, y, mx = x, my = y) => ({ x, y, mx, my });
 
@@ -236,7 +233,7 @@ export const SCENES = [
 ];
 
 // Companion field tools on /hardware/ (#field-tools): renders from the Mission Pack v3 b34 model and the rePhone concept model,
-// with screen UIs drawn in HTML (/tmp/od_kit/ui) and the rePhone in the concept's clear-shell colours.
+// with screen UIs drawn in HTML and the rePhone in the concept's clear-shell colours.
 export const FIELD_TOOLS = [
   {
     id: 'mission-pack', imgKey: 'kit-mission-pack', tone: 'active',

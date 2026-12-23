@@ -49,8 +49,6 @@ import videoPosterEp02 from '../assets/images/video-poster-ep02.jpg';
 import kitMissionPack from '../assets/images/kit-mission-pack-v5.jpg';
 import kitRephone from '../assets/images/kit-rephone-v4.jpg';
 import odPodConfigs from '../assets/images/od-pod-configs-v2.jpg';
-import odBase from '../assets/images/od-base.jpg';
-import odProTree from '../assets/images/od-pro-tree.jpg';
 import odS2110 from '../assets/images/od-s2110.jpg';
 import odP1pro from '../assets/images/od-p1pro.jpg';
 import odCombo from '../assets/images/od-combo.jpg';
@@ -75,8 +73,6 @@ export const ASSETS = {
   'kit-mission-pack': kitMissionPack,
   'kit-rephone': kitRephone,
   'od-pod-configs': odPodConfigs,
-  'od-base': odBase,
-  'od-pro-tree': odProTree,
   'od-s2110': odS2110,
   'od-p1pro': odP1pro,
   'od-combo': odCombo,
