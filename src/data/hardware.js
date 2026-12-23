@@ -224,14 +224,15 @@ export const SCENES = [
   },
 ];
 
-// Companion field tools on /hardware/ (#field-tools): renders from the Mission Pack v3 b34 model and the rePhone concept model.
+// Companion field tools on /hardware/ (#field-tools): renders from the Mission Pack v3 b34 model and the rePhone concept model,
+// with screen UIs drawn in HTML (/tmp/od_kit/ui) and the rePhone in the concept's clear-shell colours.
 export const FIELD_TOOLS = [
   {
     id: 'mission-pack', imgKey: 'kit-mission-pack', tone: 'active',
     name: { en: 'Mission Pack', zh: 'Mission Pack' },
     tag: { en: 'Field kit', zh: '野外套装' },
     line: { en: 'A portable case that brings nodes, sensors and data together, and opens into a small field workbench.', zh: '把节点、传感器和数据汇总在一只便携箱里，打开就是一个小型野外工作台。' },
-    alt: { en: 'Mission Pack, open: the lid holds a screen and the case below is a small workbench with a handheld and sensors', zh: '打开的 Mission Pack：箱盖内是屏幕，下方箱体是放着手持设备和传感器的小工作台' },
+    alt: { en: 'Mission Pack, open: the lid screen shows a node map and today’s data summary, and the case below is a small workbench with a handheld and sensors', zh: '打开的 Mission Pack：箱盖屏幕显示节点地图和当日数据汇总，下方箱体是放着手持设备和传感器的小工作台' },
     link: { href: '/hardware/#field-videos', en: 'Watch EP01 and EP02', zh: '观看 EP01、EP02' },
   },
   {
@@ -239,7 +240,7 @@ export const FIELD_TOOLS = [
     name: { en: 'rePhone', zh: 'rePhone' },
     tag: { en: 'Concept', zh: '概念设计' },
     line: { en: 'A handheld for exploring communication between people and animals, starting with on-site scouting and recording.', zh: '探索人与动物沟通的手持设备，从现场初访和记录开始。' },
-    alt: { en: 'rePhone concept handheld with a screen, a keyboard and an antenna', zh: 'rePhone 概念手持设备，带屏幕、键盘和天线' },
+    alt: { en: 'rePhone concept handheld in a clear shell, its screen showing a sound recording and recent detections', zh: 'rePhone 概念手持设备，透明外壳，屏幕显示录音波形和最近的识别记录' },
     link: { href: '/hardware/#ep-vid-mission-pack-vision-ai', en: 'Watch EP01', zh: '观看 EP01' },
   },
 ];
