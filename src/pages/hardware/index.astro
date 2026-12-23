@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_ROW_LABELS, FIELD_TOOLS, TIER_NOTE, TIER_INTERFACE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_ROW_LABELS, FIELD_TOOLS, SENSING_STATUS, TIER_NOTE, TIER_INTERFACE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
@@ -157,8 +157,8 @@ const startLinks = [
   <section id="sensing" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Devices · Sensing" data-zh="设备 · 采集维度">设备 · 采集维度</p>
-      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Four sensing modalities, screened before transmission" data-zh="四类野外监测，先筛选再回传">四类野外监测，先筛选再回传</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Four ways to listen and watch. AI on the Sensor Builder screens each one on site, so noise and empty frames stay out of your dataset." data-zh="四种听和看的方式，都由 Sensor Builder 上的 AI 在现场先过滤，减少混进数据集的杂音和空拍。">四种听和看的方式，都由 Sensor Builder 上的 AI 在现场先过滤，减少混进数据集的杂音和空拍。</p>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Four ways to observe, screened on site" data-zh="四类野外监测，现场先筛选">四类野外监测，现场先筛选</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="AI on the Sensor Builder screens sound and images on site." data-zh="声音和图像先在现场由 Sensor Builder 上的 AI 筛选。">声音和图像先在现场由 Sensor Builder 上的 AI 筛选。</p>
       <ul class="od-sense list-none p-0 m-0">
         {SENSING.map(d => {
           const pod = POD_CONFIGS.find(c => c.id === d.pod);
@@ -166,21 +166,20 @@ const startLinks = [
             <li class="od-card od-sense-card">
               <figure class="od-pod m-0">
                 <div class="od-pod-crop" style={`--x0:${pod.crop[0]};--cw:${pod.crop[1] - pod.crop[0]}`}>
-                  <Picture src={ASSETS['od-pod-configs']} alt="" widths={[640, 960]} sizes="640px" formats={['webp']} quality={82} loading="lazy" />
+                  <Picture src={ASSETS['od-pod-configs']} alt={`用于${d.title.zh}的 S2110 Sensor Builder 扩展舱`} data-alt-en={`S2110 Sensor Builder for ${d.title.en.toLowerCase()}`} data-alt-zh={`用于${d.title.zh}的 S2110 Sensor Builder 扩展舱`} widths={[640, 960]} sizes="640px" formats={['webp']} quality={82} loading="lazy" />
                 </div>
-                <figcaption data-en={pod.en} data-zh={pod.zh}>{pod.zh}</figcaption>
               </figure>
-              <p class="t-card text-ink m-0" data-en={d.title.en} data-zh={d.title.zh}>{d.title.zh}</p>
+              <p class="od-sense-head m-0"><span class="t-card text-ink" data-en={d.title.en} data-zh={d.title.zh}>{d.title.zh}</span><span class="badge tone-planned" data-en={SENSING_STATUS.en} data-zh={SENSING_STATUS.zh}>{SENSING_STATUS.zh}</span></p>
               <dl class="od-sense-dl">
                 <div><dt data-en="Records" data-zh="采什么">采什么</dt><dd data-en={d.what.en} data-zh={d.what.zh}>{d.what.zh}</dd></div>
                 <div><dt data-en="Screening" data-zh="怎么筛选">怎么筛选</dt><dd data-en={d.screen.en} data-zh={d.screen.zh}>{d.screen.zh}</dd></div>
-                <div>{d.hw && <><dt data-en="Hardware" data-zh="硬件">硬件</dt><dd data-en={d.hw.en} data-zh={d.hw.zh}>{d.hw.zh}</dd></>}</div>
+                <div><dt data-en="Hardware" data-zh="硬件">硬件</dt><dd data-en={d.hw.en} data-zh={d.hw.zh}>{d.hw.zh}</dd></div>
               </dl>
             </li>
           );
         })}
       </ul>
-      <p class="text-xs text-muted m-0 mt-3" data-en="S2110 Sensor Builder in four configurations (12 V power, vision, acoustic, hydrophone): the same IP66 enclosure with a different lid and sensor head for each use." data-zh="S2110 Sensor Builder 扩展舱四种配置（12 V 供电、视觉、声学、水听器）：同一 IP66 外壳，按用途换盖子和传感头。">S2110 Sensor Builder 扩展舱四种配置（12 V 供电、视觉、声学、水听器）：同一 IP66 外壳，按用途换盖子和传感头。</p>
+      <p class="text-xs text-muted m-0 mt-3" data-en="One IP66 enclosure, four configurations." data-zh="同一 IP66 外壳，四种配置。">同一 IP66 外壳，四种配置。</p>
     </div>
   </section>
 
@@ -314,10 +313,10 @@ const startLinks = [
             <a href={href(`/projects/${item.project.id}/`)} class="hw-tile-media media-zoom" tabindex="-1" aria-hidden="true">
               <Picture src={ASSETS[item.imgKey]} alt={item.title.en} widths={[400, 640]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw" formats={['webp']} quality={74} loading="lazy" class="w-full h-full object-cover" />
             </a>
-            <div class="p-4 sm:p-5">
+            <div class="p-4 sm:p-5 flex flex-col flex-1">
               <p class="hover-title font-display font-bold text-base leading-snug m-0" data-en={item.title.en} data-zh={item.title.zh}>{item.title.zh}</p>
               <p class="t-small text-ink/75 mt-1.5 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
-              <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go inline-block mt-3 text-sm" data-en={item.review ? 'Read the Mothbox trial retrospective' : `In use: ${item.project.name}`} data-zh={item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}>{item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}</a>
+              <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go self-start mt-auto pt-3 text-sm" data-en={item.review ? 'Read the Mothbox trial retrospective' : `In use: ${item.project.name}`} data-zh={item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}>{item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}</a>
             </div>
           </li>
         ))}

@@ -48,7 +48,7 @@ import videoPosterEp01 from '../assets/images/video-poster-ep01.jpg';
 import videoPosterEp02 from '../assets/images/video-poster-ep02.jpg';
 import kitMissionPack from '../assets/images/kit-mission-pack-v5.jpg';
 import kitRephone from '../assets/images/kit-rephone-v4.jpg';
-import odPodConfigs from '../assets/images/od-pod-configs.jpg';
+import odPodConfigs from '../assets/images/od-pod-configs-v2.jpg';
 import odBase from '../assets/images/od-base.jpg';
 import odProTree from '../assets/images/od-pro-tree.jpg';
 import odS2110 from '../assets/images/od-s2110.jpg';

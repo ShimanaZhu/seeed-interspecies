@@ -788,11 +788,15 @@ path.map-connection.pin-dim { opacity: 0.15; }
 @media (min-width: 640px) { .od-sense { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .od-sense { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .od-sense-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0.6rem; padding: 0 0 1rem; overflow: hidden; }
+/* title + status on one row; where the cards are narrow (four columns, or narrow two columns) every card puts the status under the title */
+.od-sense-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.od-sense-head .badge { flex: none; white-space: nowrap; }
+@media (max-width: 479px), (min-width: 1024px), (min-width: 640px) and (max-width: 759px) { .od-sense-head { flex-direction: column; align-items: flex-start; gap: 0.35rem; } }
 .od-sense-card > :not(.od-pod) { padding: 0 1rem; }
 .od-sense-dl { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0.6rem; margin: 0; }
 .od-sense-dl dt { font-size: 0.75rem; font-weight: 600; color: var(--color-brand-deep); }
 .od-sense-dl dd { margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.45; color: rgba(30, 35, 28, .8); }
-.od-pod { background: #f5f4f0; border-bottom: 1px solid var(--color-line); padding-top: 0.5rem; }
+.od-pod { background: #fff; border-bottom: 1px solid var(--color-line); padding: 0.5rem 0; }
 .od-pod-crop { position: relative; width: auto; height: 8.5rem; aspect-ratio: calc(var(--cw) * 16) / 400; margin: 0 auto; overflow: hidden; --fade: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in; mask-image: var(--fade); mask-composite: intersect; }
 .od-pod-crop img { position: absolute; max-width: none; height: auto; width: calc(10000% / var(--cw)); left: calc(-100% * var(--x0) / var(--cw)); top: -7.5%; }
 .od-pod figcaption { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--color-ink); padding: 0.15rem 1rem 0.45rem; }

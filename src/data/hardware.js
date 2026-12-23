@@ -139,30 +139,33 @@ export const SENSING = [
   {
     id: 'land-acoustic', pod: 'acoustic',
     title: { en: 'Terrestrial acoustics', zh: '陆地声学' },
-    what: { en: 'Calls of birds, frogs and other animals', zh: '鸟、蛙等动物的叫声' },
-    screen: { en: 'The WE2 board in the S2110 Sensor Builder (acoustic configuration) recognises target calls, keeps only valid clips and sends species events', zh: 'S2110 Sensor Builder 扩展舱（声学配置）内的 WE2 扩展板识别目标叫声，只存有效片段，只发物种事件' },
+    what: { en: 'Bird, frog and other animal calls', zh: '鸟、蛙等动物叫声' },
+    screen: { en: 'AI keeps target calls', zh: 'AI 只留目标叫声' },
+    hw: { en: 'Sensor Builder + microphone', zh: 'Sensor Builder + 麦克风' },
   },
   {
     id: 'hydroacoustic', pod: 'hydro',
     title: { en: 'Underwater acoustics', zh: '水下声学' },
-    what: { en: 'Orca and dolphin calls and whistles', zh: '虎鲸、海豚的叫声和哨音' },
-    screen: { en: 'The signal is digitised in the S2110 Sensor Builder (hydrophone configuration) next to the hydrophone; the Sensor Builder’s WE2 chip recognises cetacean events', zh: '信号在水听器旁的 S2110 Sensor Builder 扩展舱（水听器配置）内数字化，Sensor Builder 的 WE2 芯片识别鲸豚事件' },
+    what: { en: 'Orca and dolphin calls', zh: '虎鲸、海豚叫声' },
+    screen: { en: 'AI keeps cetacean calls', zh: 'AI 只留鲸豚叫声' },
+    hw: { en: 'Sensor Builder + hydrophone', zh: 'Sensor Builder + 水听器' },
   },
   {
     id: 'vision', pod: 'vision',
     title: { en: 'Camera capture', zh: '视觉抓拍' },
-    what: { en: 'Mammals and poachers, with infrared fill light for night shots', zh: '哺乳动物、盗猎人员，红外补光夜拍' },
-    screen: { en: 'Infrared trigger → WE2 recognition → capture, so frames triggered by wind and moving grass are filtered out', zh: '红外感应 → WE2 识别 → 抓拍，过滤风吹草动造成的空拍' },
-    hw: { en: 'S tier with the S2110 Sensor Builder in its vision configuration; the Grove Vision AI V2 camera module also works; reCamera is an option where mains power is available', zh: 'S 档配 S2110 Sensor Builder 扩展舱（视觉配置），也可用 Grove Vision AI V2 摄像头模块；有市电时可选 reCamera' },
+    what: { en: 'Wildlife and people, day and night', zh: '动物和人员，昼夜可拍' },
+    screen: { en: 'AI drops empty frames', zh: 'AI 滤掉空拍' },
+    hw: { en: 'Sensor Builder + camera, or reCamera', zh: 'Sensor Builder + 摄像头，或 reCamera' },
   },
   {
     id: 'weather-water', pod: 'power',
     title: { en: 'Weather and water quality', zh: '气象与水质' },
-    what: { en: 'Weather, soil and water quality (dissolved oxygen, pH, salinity) on a schedule', zh: '气象、土壤、水质（溶解氧、pH、盐度），定时采集' },
-    screen: { en: 'No AI needed; readings are reported directly', zh: '无需 AI，直接上报' },
-    hw: { en: '12 V sensors connect through the S2110 Sensor Builder (12 V power configuration) on the S tier; M and L also power and read 12 V RS485 sensors', zh: 'S 档的 12 V 传感器经 S2110 Sensor Builder 扩展舱（12 V 供电配置）接入；M、L 档也可为 12 V RS485 传感器供电并读数' },
+    what: { en: 'Weather, soil and water', zh: '气象、土壤、水质' },
+    screen: { en: 'Readings sent directly', zh: '读数直接上报' },
+    hw: { en: 'Sensor Builder, or direct to L', zh: '经 Sensor Builder，或直接接 L' },
   },
 ];
+export const SENSING_STATUS = { en: 'Coming soon', zh: '敬请期待' };
 
 // crop: left and right edges of each S2110 Sensor Builder configuration on the od-pod-configs image (1600 × 439),
 // in % of its width; each sensing card shows its configuration by cropping this one image. Weather and water
