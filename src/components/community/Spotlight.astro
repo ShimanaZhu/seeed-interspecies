@@ -5,7 +5,7 @@ import { SPOTLIGHTS } from '../../data/community.js';
 import Icon from './Icon.astro';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
-<section class="feature on-photo" aria-label="社区精选 / Featured" aria-roledescription="carousel">
+<section class="feature on-photo" aria-label="社区精选" data-aria-label-en="Featured" data-aria-label-zh="社区精选" aria-roledescription="carousel">
   <div class="slides" aria-live="polite">
     {SPOTLIGHTS.map((story,i)=>(
       <article hidden={i!==0}>
@@ -23,8 +23,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   </div>
   <div class="slide-actions">
     <span class="indicator" aria-hidden="true">{SPOTLIGHTS.map((_,i)=><i class:list={{selected:i===0}}></i>)}</span>
-    <button class="btn btn--secondary" data-slide="-1" aria-label="上一张 / Previous"><Icon name="prev"/></button>
-    <button class="btn btn--secondary" data-slide="1" aria-label="下一张 / Next"><Icon name="next"/></button>
+    <button class="btn btn--secondary" data-slide="-1" aria-label="上一张" data-aria-label-en="Previous" data-aria-label-zh="上一张"><Icon name="prev"/></button>
+    <button class="btn btn--secondary" data-slide="1" aria-label="下一张" data-aria-label-en="Next" data-aria-label-zh="下一张"><Icon name="next"/></button>
   </div>
 </section>
 <script>

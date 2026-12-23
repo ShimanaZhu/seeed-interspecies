@@ -726,10 +726,14 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .fig-leaders line { stroke: #fff; stroke-width: 1.6; }
 .fig-anchor { position: absolute; transform: translate(-50%, -50%); width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px var(--color-brand), 0 1px 4px rgba(10, 15, 10, .6); pointer-events: none; }
 @media (max-width: 639px) { .fig-anchor { width: 0.4rem; height: 0.4rem; } }
+.fig-anchor--sm { width: 0.3rem; height: 0.3rem; }
+@media (max-width: 639px) { .fig-anchor--sm { width: 0.25rem; height: 0.25rem; } }
+/* Scene cards: title, setup label and text share row tracks across a row (md+), so the text starts level */
+@media (min-width: 768px) { .scene-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; } }
 @media (max-width: 639px) { .od-points .callout-num { width: 1.5rem; height: 1.5rem; font-size: 0.8rem; } }
 /* Thin vertical dividers between the header design points: columns 2-4 on wide screens, the right column of each 2 x 2 row on phones */
 @media (min-width: 640px) { .od-points > li:not(:first-child) { border-left: 1px solid var(--color-line); padding-left: 1.25rem; } }
-@media (max-width: 639px) { .od-points > li:nth-child(even) { border-left: 1px solid var(--color-line); padding-left: 0.75rem; } }
+/* below 640 px the three design points stack in one column, without separators */
 .callout-list { list-style: none; margin: 0; padding: 0; }
 .callout-list li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: 0.75rem; padding: 0.8rem 0; border-top: 1px solid var(--color-line); }
 .callout-num { width: 1.9rem; height: 1.9rem; border-radius: 999px; background: var(--color-brand); color: #16200f; font-family: var(--font-display); font-weight: 700; display: flex; align-items: center; justify-content: center; }
@@ -757,6 +761,25 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .od-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
 .od-table th { text-align: left; font-size: 0.8rem; font-weight: 600; color: var(--color-muted); padding: 0.6rem 1rem 0.6rem 0; border-bottom: 2px solid var(--color-line); }
 .od-table td { vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); }
+/* Open Datalogger S / M / L cards: rows share tracks (subgrid) so every row lines up across the three columns */
+.tier-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.tier-card { display: grid; grid-template-rows: subgrid; grid-row: span 10; row-gap: 0; }
+@media (min-width: 640px) { .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem; row-gap: 0; } }
+.tier-card > :not(.od-media) { margin-inline: 1rem; }
+/* marker · name · status on one row; between 640 and 1099 px all three cards put the status on its own row */
+.tier-card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.5rem; row-gap: 0.4rem; padding-top: 0.9rem; }
+.tier-card-head .badge { justify-self: end; white-space: nowrap; }
+@media (min-width: 640px) and (max-width: 1099px) {
+  .tier-card-head { grid-template-columns: auto minmax(0, 1fr); }
+  .tier-card-head .badge { grid-column: 1 / -1; justify-self: start; }
+}
+.tier-card-line { padding: 0.4rem 0 0.75rem; }
+.tier-card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--color-line); font-size: 0.875rem; line-height: 1.4; }
+.tier-card-row span { color: var(--color-muted); flex: none; }
+.tier-card-row strong { font-weight: 600; color: var(--color-ink); text-align: right; }
+.tier-card > .tier-card-row:last-child { padding-bottom: 0.9rem; }
+.tier-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--color-brand); color: var(--on-brand, #fff); font-family: var(--font-display, inherit); font-weight: 700; font-size: 0.85rem; line-height: 1; flex: none; }
+.od-media img.tier-inset { position: absolute; right: 0.6rem; bottom: 0.6rem; width: 26%; height: auto; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-sm, 0.5rem); padding: 0.2rem; object-fit: contain; box-shadow: var(--sh-1, none); }
 /* Sensing cards: rows are shared across a row of cards (subgrid), so titles and the Records / Screening /
    Hardware blocks line up. Each card crops its pod from od-pod-configs (1600 × 439): --x0 and --cw are the
    crop's left edge and width in % of the image width; vertically every crop keeps y 30–430 px, so all four
@@ -765,11 +788,15 @@ path.map-connection.pin-dim { opacity: 0.15; }
 @media (min-width: 640px) { .od-sense { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .od-sense { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .od-sense-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0.6rem; padding: 0 0 1rem; overflow: hidden; }
+/* title + status on one row; where the cards are narrow (four columns, or narrow two columns) every card puts the status under the title */
+.od-sense-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.od-sense-head .badge { flex: none; white-space: nowrap; }
+@media (max-width: 479px), (min-width: 1024px), (min-width: 640px) and (max-width: 759px) { .od-sense-head { flex-direction: column; align-items: flex-start; gap: 0.35rem; } }
 .od-sense-card > :not(.od-pod) { padding: 0 1rem; }
 .od-sense-dl { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0.6rem; margin: 0; }
 .od-sense-dl dt { font-size: 0.75rem; font-weight: 600; color: var(--color-brand-deep); }
 .od-sense-dl dd { margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.45; color: rgba(30, 35, 28, .8); }
-.od-pod { background: #f5f4f0; border-bottom: 1px solid var(--color-line); padding-top: 0.5rem; }
+.od-pod { background: #fff; border-bottom: 1px solid var(--color-line); padding: 0.5rem 0; }
 .od-pod-crop { position: relative; width: auto; height: 8.5rem; aspect-ratio: calc(var(--cw) * 16) / 400; margin: 0 auto; overflow: hidden; --fade: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in; mask-image: var(--fade); mask-composite: intersect; }
 .od-pod-crop img { position: absolute; max-width: none; height: auto; width: calc(10000% / var(--cw)); left: calc(-100% * var(--x0) / var(--cw)); top: -7.5%; }
 .od-pod figcaption { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--color-ink); padding: 0.15rem 1rem 0.45rem; }
@@ -794,7 +821,9 @@ path.map-connection.pin-dim { opacity: 0.15; }
   .cell-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--color-muted); }
 }
 .od-mini { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; align-items: center; background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); padding: 0.6rem 0.75rem; }
-.od-mini-img, .od-mini picture img { width: 4rem; height: 4rem; object-fit: contain; display: block; }
+.od-mini-media { display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: var(--r-sm); background: #f4f5f3; overflow: hidden; padding: 0.3rem; }
+.od-mini-media picture { display: contents; }
+.od-mini-img, .od-mini picture img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .od-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
 .od-steps li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: 0.6rem; align-items: start; }
 @media (max-width: 1023px) { .od-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -852,3 +881,18 @@ path.map-connection.pin-dim { opacity: 0.15; }
 /* Headings break into lines of similar length, so a title never leaves one short word on its own line. */
 h1, h2, h3, .hero-serif-title, .page-head-title, .t-h1, .t-h2, .t-h3, .t-card { text-wrap: balance; }
 .hero-body, .page-head-lead { text-wrap: pretty; }
+
+/* Companion field tools (/hardware/#field-tools): two equal-height cards, lighter than the tier cards */
+.kit-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 640px) { .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kit-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-line); border-radius: var(--r-md); overflow: hidden; }
+.kit-card picture { display: block; }
+.kit-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e2e4e6; }
+.kit-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 0.9rem 1rem 1rem; }
+.kit-body .link-go { margin-top: auto; padding-top: 0.75rem; }
+.kit-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; width: 100%; }
+
+/* Scene card legend: numbered dots matching the image markers, device names only */
+.scene-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; font-size: 0.8rem; color: var(--color-muted); }
+.scene-legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.scene-legend-n { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; border-radius: 999px; background: var(--color-brand); color: var(--on-brand, #16200f); font-weight: 700; font-size: 0.7rem; line-height: 1; }

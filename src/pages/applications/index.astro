@@ -16,8 +16,8 @@ const groups = [
   { id: 'ideas', en: 'Ideas to test', zh: '待验证的构想', cases: APPLICATIONS.filter(a => !a.project) },
 ];
 ---
-<BaseLayout title="应用案例 — Open Datalogger" activeNav="applications" contentGroup="applications"
-  description="How field teams use water quality, weather, sound and image data, with proposals for new community applications."
+<BaseLayout title={{ en: 'Applications — Open Datalogger', zh: '应用案例 — Open Datalogger' }} activeNav="applications" contentGroup="applications"
+  description={{ en: 'How field teams use water quality, weather, sound and image data, with proposals for new community applications.', zh: '野外团队如何使用水质、气象、声音与影像数据，以及社区提出的新应用设想。' }}
   next={{ href: `${base}/join/?type=application`, en: 'Propose an application', zh: '提出应用方案', cta: 'next_application' }}>
   <PageHeader variant="detail" photo="card-2-population"
     eyebrow={{ en: '04 · Applications', zh: '04 · 应用' }}

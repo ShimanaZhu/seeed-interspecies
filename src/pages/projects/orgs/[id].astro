@@ -25,8 +25,8 @@ const headerPhoto = orgWorks[0]?.imgKey;
 ---
 
 <BaseLayout
-  title={`${org.nameZh} — 机构主页 | Seeed · Interspecies`}
-  description={org.focus}
+  title={{ en: `${org.name} — Organization | Seeed · Interspecies`, zh: `${org.nameZh} — 机构主页 | Seeed · Interspecies` }}
+  description={{ en: org.focus, zh: org.focusZh || org.focus }}
   activeNav="projects"
   contentGroup="org_detail"
 >

@@ -4,11 +4,11 @@ import PageHeader from '../../components/PageHeader.astro';
 import FigMarkers from '../../components/FigMarkers.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { DOC_BY_SLUG } from '../../data/docs.js';
-import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
+import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_ROW_LABELS, FIELD_TOOLS, SENSING_STATUS, TIER_NOTE, TIER_INTERFACE, FAMILY, SENSING, POD_CONFIGS, SCENES, LINKS, LINK_VIDEOS, STEPS, OPEN_PROJECTS, DATA_TARGETS } from '../../data/hardware.js';
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import { ASSETS } from '../../data/images.js';
 import { PROJECT_BY_ID } from '../../data/projects.js';
 
@@ -16,17 +16,14 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
-// Header callouts reuse the forest-trail scene markers, matching DEMO_IDEAS 1–4:
-// 1 Pro unit (low power) · 2 vision pod (on-device screening) · 3 relay (long range) · 4 drone (close-range collection).
+// Header callouts reuse the forest-trail scene markers in DEMO_IDEAS order:
+// 1 Sensor Builder (on-device AI) · 2 drone (simple data transfer) · 3 Open Datalogger L (reliable, low upkeep).
 const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
-const MARKERS = [0, 1, 3, 4].map((i, k) => ({ n: k + 1, ...forestMarkers[i] }));
+const MARKERS = DEMO_IDEAS.map((d, k) => ({ n: k + 1, ...forestMarkers[d.marker] }));
 
-const odFamily = FAMILY.filter(d => d.kind === 'od');
-const seeedFamily = FAMILY.filter(d => d.kind === 'seeed');
-const KIND_LABEL = {
-  od: { en: 'Core device', zh: '核心设备' },
-  seeed: { en: 'Ecosystem device', zh: '生态设备' },
-};
+const KIND_LABEL = { en: 'Ecosystem device', zh: '生态设备' };
+// Keep a number and its unit together when a card value wraps ("12 V", "0.5 W", "14.8 Wh").
+const nb = (t) => t.replace(/(\d) (V|W|Wh|mAh|A)\b/g, '$1\u00a0$2');
 
 // Split "Name — description" (data text verbatim) into a title and a caption.
 const split = (t) => { const i = t.indexOf('—'); return i < 0 ? [t, ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
@@ -55,6 +52,8 @@ const linkVideos = LINK_VIDEOS
   .map(lv => ({ ...lv, video: OUR_VIDEOS.find(v => v.id === lv.videoId) }))
   .filter(lv => lv.video)
   .map(lv => ({ ...lv, source: videoSource(lv.video), poster: lv.video.posterUrl }));
+// Posters are served from the site itself (local copies of the Seeed CDN covers), so the players never show black.
+for (const lv of linkVideos) if (lv.posterKey) lv.poster = (await getImage({ src: ASSETS[lv.posterKey], width: 1280, format: 'webp', quality: 80 })).src;
 const startLinks = [
   { href: href(`/docs/${quickStart.slug}/`), title: { en: quickStart.title, zh: quickStart.titleZh }, line: { en: quickStart.summary, zh: quickStart.summaryZh }, cta: 'hardware_start_quick' },
   { href: href(`/docs/${hardwareDoc.slug}/`), title: { en: hardwareDoc.title, zh: hardwareDoc.titleZh }, line: { en: hardwareDoc.summary, zh: hardwareDoc.summaryZh }, cta: 'hardware_start_doc' },
@@ -64,8 +63,8 @@ const startLinks = [
 ---
 
 <BaseLayout
-  title="硬件 · Open Datalogger — Seeed · Interspecies"
-  description="Open Datalogger: modular open-source field data-collection hardware for ecologists and wildlife researchers. Current status, what comes next, and how to get started."
+  title={{ en: 'Open Datalogger — An open hardware foundation for interspecies research networks', zh: 'Open Datalogger — 跨物种研究网络的开源设备基座' }}
+  description={{ en: 'Open Datalogger is an open hardware foundation for interspecies research networks: sensing nodes in three sizes, expandable sensor pods and field tools that record sound, imagery and habitat readings on site and send back the events that matter.', zh: 'Open Datalogger 是跨物种研究网络的开源设备基座：S、M、L 三档感知节点、可扩展的传感器舱和现场管理工具，在现场记录声音、影像和栖息地读数，把研究需要的事件传回来。' }}
   activeNav="hardware"
   contentGroup="hardware"
   navOverHero={false}
@@ -73,28 +72,28 @@ const startLinks = [
 >
   <PageHeader
     variant="split"
-    eyebrow={{ en: '01 · Hardware', zh: '01 · 硬件' }}
-    title={{ en: '<span class="whitespace-nowrap">Open-source</span> field recorders that screen wildlife data on site', zh: '<span class="whitespace-nowrap">为野外生态观测</span><span class="whitespace-nowrap">设计的</span><span class="whitespace-nowrap">开源事件记录器</span>' }}
+    eyebrow={{ en: 'Interspecies Internet · Open Datalogger', zh: 'Interspecies Internet · Open Datalogger' }}
+    title={{ en: 'An open hardware foundation for interspecies research networks', zh: '<span class="whitespace-nowrap">跨物种研究网络的</span><span class="whitespace-nowrap">开源设备基座</span>' }}
     titleHtml
     lead={{
-      en: 'Open Datalogger screens sound and camera triggers on the device, sends alerts across valleys over long-range LoRa, and keeps full recordings for fast close-range pickup.',
-      zh: '在采集点先由端侧 AI 筛出有效的声音与影像，告警经远距无线跨山谷送出，原始数据在近处快速取回。',
+      en: 'Sensing nodes in three sizes, expandable sensor pods, and field tools to manage them: Open Datalogger gives the Interspecies Internet a shared, open set of devices to build on. Filter on site, send back only events, and rely on field-grade hardware that is easy to maintain.',
+      zh: '从 S、M、L 三档感知节点、可扩展的传感器舱，到现场管理工具，Open Datalogger 为 Interspecies Internet 提供一整套开源设备。现场用 AI 筛选，只回传有效事件；设备按野外环境设计，可靠、好维护。',
     }}
     photo="od-scene-forest"
-    photoAlt="A forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
+    photoAlt="A forest wildlife trail with a deer. 1: S2110 Sensor Builder in the vision configuration, running on-device AI. 2: a drone collecting raw files at close range. 3: Open Datalogger L on the trunk with its ~10 W solar panel."
     photoCaption={{ en: 'Forest wildlife trail.', zh: '深山兽道场景。' }}
     markers={MARKERS}
     notesFull
   >
     <div slot="notes">
-    <ol id="design" class="od-points list-none p-0 m-0 pt-5 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-4">
+    <ol id="design" class="od-points list-none p-0 m-0 pt-5 border-t border-line grid grid-cols-1 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-4">
       {DEMO_IDEAS.map((item, i) => (
         <li class="min-w-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <span class="callout-num shrink-0" aria-hidden="true">{i + 1}</span>
-            <span class="text-sm sm:text-base font-semibold text-ink leading-snug" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
+            <span class="font-display text-lg sm:text-xl font-bold text-ink leading-snug" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
           </div>
-          <p class="text-sm text-muted leading-snug m-0 mt-1.5" data-en={item.note.en} data-zh={item.note.zh}>{item.note.zh}</p>
+          <p class="text-sm sm:text-base text-ink/70 leading-snug m-0 mt-2" data-en={item.note.en} data-zh={item.note.zh}>{item.note.zh}</p>
         </li>
       ))}
     </ol>
@@ -106,35 +105,45 @@ const startLinks = [
     </div>
   </PageHeader>
 
-  <!-- Device family: Open Datalogger core devices + a selection of ecosystem devices -->
+  <!-- Node tiers S / M / L, their comparison, and a selection of ecosystem devices -->
   <section id="family" class="bg-band-light py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <p class="eyebrow m-0 mb-2" data-en="Device family" data-zh="产品组成">产品组成</p>
-      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Core loggers, modular pods and an open device ecosystem" data-zh="核心底座、模块化扩展舱与开放设备生态">核心底座、模块化扩展舱与开放设备生态</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="The Base and Pro units and the S2110 pod in four configurations form the core hardware; standard interfaces connect relays, loggers, AI cameras, edge computers and research probes." data-zh="基础版、Pro 版和四种配置的 S2110 扩展舱组成核心硬件，通过标准接口接入中继、记录器、AI 相机、边缘计算机和各类科研探头。">基础版、Pro 版和四种配置的 S2110 扩展舱组成核心硬件，通过标准接口接入中继、记录器、AI 相机、边缘计算机和各类科研探头。</p>
-      <h3 class="t-label text-muted m-0 mb-2" data-en="Core devices" data-zh="核心设备">核心设备</h3>
-      <ul class="list-none p-0 m-0 grid sm:grid-cols-3 gap-4">
-        {odFamily.map(d => (
-          <li class="hw-tile">
-            <div class="od-media">
-              <Picture src={ASSETS[d.imgKey]} alt={d.caption ? `${d.name.en} (${d.caption.en})` : d.name.en} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
+      <p class="eyebrow m-0 mb-2" data-en="Devices · Nodes" data-zh="设备 · 节点">设备 · 节点</p>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Pick the node for your site" data-zh="按你的观测点选一台">按你的观测点选一台</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Every tier is a node of the Interspecies Internet and shares the same sensor ecosystem. Start from what you want to observe." data-zh="每一档都是 Interspecies Internet 的节点，共用同一套传感器生态。从你想观测什么开始选。">每一档都是 Interspecies Internet 的节点，共用同一套传感器生态。从你想观测什么开始选。</p>
+      <h3 class="t-label text-muted m-0 mb-2" data-en="Node tiers" data-zh="节点分档">节点分档</h3>
+      <ul id="tiers" class="tier-grid list-none p-0 m-0">
+        {TIERS.map(d => (
+          <li class="hw-tile tier-card">
+            <div class="od-media relative">
+              <Picture src={ASSETS[d.imgKey]} alt={`Open Datalogger ${d.tier}`} widths={[400, 640]} sizes="(min-width: 640px) 33vw, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-full object-contain" />
+              {d.inset && <Picture src={ASSETS[d.inset]} alt="SenseCAP S2110 Sensor Builder" widths={[200]} sizes="96px" formats={['webp']} quality={80} loading="lazy" class="tier-inset" />}
             </div>
-            <div class="p-4">
-              <p class="text-xs font-semibold m-0 text-brand-deep" data-en={KIND_LABEL.od.en} data-zh={KIND_LABEL.od.zh}>{KIND_LABEL.od.zh}</p>
-              <p class="font-display font-bold text-base leading-snug m-0 mt-1" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
-              <p class="t-small text-ink/75 mt-1 mb-0" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
-              {d.caption && <p class="text-xs text-muted mt-1.5 mb-0" data-en={d.caption.en} data-zh={d.caption.zh}>{d.caption.zh}</p>}
-            </div>
+            <p class="tier-card-head m-0">
+              <span class="tier-chip" role="img" aria-label={`${d.tier} 档`} data-aria-label-en={`Tier ${d.tier}`} data-aria-label-zh={`${d.tier} 档`}>{d.tier}</span>
+              <span class="tier-card-name font-display font-bold text-base leading-snug">Open Datalogger</span>
+              <span class={`badge tone-${d.tone}`} data-en={d.status.en} data-zh={d.status.zh}>{d.status.zh}</span>
+            </p>
+            <p class="tier-card-line t-small text-ink/75 m-0" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
+            {d.rows.map((v, k) => (
+              <div class="tier-card-row">
+                <span data-en={TIER_ROW_LABELS[k].en} data-zh={TIER_ROW_LABELS[k].zh}>{TIER_ROW_LABELS[k].zh}</span>
+                <strong data-en={nb(v.en)} data-zh={nb(v.zh)}>{nb(v.zh)}</strong>
+              </div>
+            ))}
           </li>
         ))}
       </ul>
+      <p class="text-xs text-muted m-0 mt-3" data-en={TIER_NOTE.en} data-zh={TIER_NOTE.zh}>{TIER_NOTE.zh}</p>
+      <p class="t-small text-ink/80 m-0 mt-3"><span data-en={TIER_INTERFACE.en} data-zh={TIER_INTERFACE.zh}>{TIER_INTERFACE.zh}</span> <a class="link" href={href('/hardware/sensors/#interfaces')} data-en="Interface details" data-zh="接口详情">接口详情</a></p>
+
       <h3 class="t-label text-muted m-0 mt-6 mb-2" data-en="Ecosystem devices (selection)" data-zh="生态设备（部分）">生态设备（部分）</h3>
-      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {seeedFamily.map(d => (
+      <ul class="list-none p-0 m-0 grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+        {FAMILY.map(d => (
           <li class="od-mini">
-            <Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[160]} sizes="64px" formats={['webp']} quality={75} loading="lazy" class="od-mini-img" />
+            <span class="od-mini-media"><Picture src={ASSETS[d.imgKey]} alt={d.name.en} widths={[160]} sizes="64px" formats={['webp']} quality={75} loading="lazy" class="od-mini-img" /></span>
             <div class="min-w-0">
-              <p class="text-[0.7rem] font-semibold text-muted m-0" data-en={KIND_LABEL.seeed.en} data-zh={KIND_LABEL.seeed.zh}>{KIND_LABEL.seeed.zh}</p>
+              <p class="text-[0.7rem] font-semibold text-muted m-0" data-en={KIND_LABEL.en} data-zh={KIND_LABEL.zh}>{KIND_LABEL.zh}</p>
               <p class="font-display font-bold text-sm leading-snug m-0" data-en={d.name.en} data-zh={d.name.zh}>{d.name.zh}</p>
               <p class="text-sm text-ink/70 leading-snug m-0 mt-0.5" data-en={d.line.en} data-zh={d.line.zh}>{d.line.zh}</p>
             </div>
@@ -144,12 +153,12 @@ const startLinks = [
     </div>
   </section>
 
-  <!-- Four sensing dimensions, each with its S2110 pod configuration -->
+  <!-- Four sensing dimensions, each with its S2110 Sensor Builder configuration -->
   <section id="sensing" class="bg-band-white py-9 sm:py-10 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <p class="eyebrow m-0 mb-2" data-en="What it records" data-zh="采集维度">采集维度</p>
-      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Four sensing modalities, screened before transmission" data-zh="四类野外监测，先筛选再回传">四类野外监测，先筛选再回传</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Terrestrial bioacoustics, underwater cetacean acoustics, wildlife camera capture, and weather and water monitoring, with empty triggers and background noise filtered on site so only relevant events are kept." data-zh="覆盖陆地声学、水下鲸豚声学、动物视觉抓拍与气象水质，在现场过滤空拍和背景干扰，只保留有效事件。">覆盖陆地声学、水下鲸豚声学、动物视觉抓拍与气象水质，在现场过滤空拍和背景干扰，只保留有效事件。</p>
+      <p class="eyebrow m-0 mb-2" data-en="Devices · Sensing" data-zh="设备 · 采集维度">设备 · 采集维度</p>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Four ways to observe, screened on site" data-zh="四类野外监测，现场先筛选">四类野外监测，现场先筛选</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="AI on the Sensor Builder screens sound and images on site." data-zh="声音和图像先在现场由 Sensor Builder 上的 AI 筛选。">声音和图像先在现场由 Sensor Builder 上的 AI 筛选。</p>
       <ul class="od-sense list-none p-0 m-0">
         {SENSING.map(d => {
           const pod = POD_CONFIGS.find(c => c.id === d.pod);
@@ -157,21 +166,44 @@ const startLinks = [
             <li class="od-card od-sense-card">
               <figure class="od-pod m-0">
                 <div class="od-pod-crop" style={`--x0:${pod.crop[0]};--cw:${pod.crop[1] - pod.crop[0]}`}>
-                  <Picture src={ASSETS['od-pod-configs']} alt="" widths={[640, 960]} sizes="640px" formats={['webp']} quality={82} loading="lazy" />
+                  <Picture src={ASSETS['od-pod-configs']} alt={`用于${d.title.zh}的 S2110 Sensor Builder 扩展舱`} data-alt-en={`S2110 Sensor Builder for ${d.title.en.toLowerCase()}`} data-alt-zh={`用于${d.title.zh}的 S2110 Sensor Builder 扩展舱`} widths={[640, 960]} sizes="640px" formats={['webp']} quality={82} loading="lazy" />
                 </div>
-                <figcaption data-en={pod.en} data-zh={pod.zh}>{pod.zh}</figcaption>
               </figure>
-              <p class="t-card text-ink m-0" data-en={d.title.en} data-zh={d.title.zh}>{d.title.zh}</p>
+              <p class="od-sense-head m-0"><span class="t-card text-ink" data-en={d.title.en} data-zh={d.title.zh}>{d.title.zh}</span><span class="badge tone-planned" data-en={SENSING_STATUS.en} data-zh={SENSING_STATUS.zh}>{SENSING_STATUS.zh}</span></p>
               <dl class="od-sense-dl">
                 <div><dt data-en="Records" data-zh="采什么">采什么</dt><dd data-en={d.what.en} data-zh={d.what.zh}>{d.what.zh}</dd></div>
                 <div><dt data-en="Screening" data-zh="怎么筛选">怎么筛选</dt><dd data-en={d.screen.en} data-zh={d.screen.zh}>{d.screen.zh}</dd></div>
-                <div>{d.hw && <><dt data-en="Hardware" data-zh="硬件">硬件</dt><dd data-en={d.hw.en} data-zh={d.hw.zh}>{d.hw.zh}</dd></>}</div>
+                <div><dt data-en="Hardware" data-zh="硬件">硬件</dt><dd data-en={d.hw.en} data-zh={d.hw.zh}>{d.hw.zh}</dd></div>
               </dl>
             </li>
           );
         })}
       </ul>
-      <p class="text-xs text-muted m-0 mt-3" data-en="S2110 expansion pod in four configurations: the same enclosure with a different lid and sensor head for each use." data-zh="S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。">S2110 扩展舱四种配置：外壳相同，按用途换盖子和传感头。</p>
+      <p class="text-xs text-muted m-0 mt-3" data-en="One IP66 enclosure, four configurations." data-zh="同一 IP66 外壳，四种配置。">同一 IP66 外壳，四种配置。</p>
+    </div>
+  </section>
+
+  <!-- Devices · Field tools: Mission Pack and rePhone, same layout as the nodes and sensing sections -->
+  <section id="field-tools" class="bg-band-light py-9 sm:py-10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <p class="eyebrow m-0 mb-2" data-en="Devices · Field tools" data-zh="设备 · 现场工具">设备 · 现场工具</p>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Complete the field setup" data-zh="配套现场工具">配套现场工具</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Nodes collect at the site. Mission Pack brings their data together at camp, and rePhone goes with you in the hand." data-zh="节点在点位采集，Mission Pack 在营地汇总数据，rePhone 随身带到现场。">节点在点位采集，Mission Pack 在营地汇总数据，rePhone 随身带到现场。</p>
+      <ul class="kit-grid list-none p-0 m-0 max-w-5xl">
+        {FIELD_TOOLS.map(t => (
+          <li class="kit-card">
+            <Picture src={ASSETS[t.imgKey]} alt={t.alt.zh} data-alt-en={t.alt.en} data-alt-zh={t.alt.zh} widths={[480, 800]} sizes="(min-width: 768px) 460px, 100vw" formats={['webp']} quality={82} loading="lazy" class="kit-img" />
+            <div class="kit-body">
+              <p class="kit-head m-0">
+                <span class="font-display font-bold text-base text-ink" data-en={t.name.en} data-zh={t.name.zh}>{t.name.zh}</span>
+                <span class={`badge tone-${t.tone}`} data-en={t.tag.en} data-zh={t.tag.zh}>{t.tag.zh}</span>
+              </p>
+              <p class="t-small text-ink/75 m-0 mt-1.5" data-en={t.line.en} data-zh={t.line.zh}>{t.line.zh}</p>
+              <a class="link-go go inline-block mt-3 text-sm" href={href(t.link.href)} data-odl-cta={`hardware_kit_${t.id}`} data-en={t.link.en} data-zh={t.link.zh}>{t.link.zh}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -180,22 +212,22 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Deployments" data-zh="场景">场景</p>
       <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
-        <h2 class="t-h2 text-ink m-0" data-en="Field deployments from forest trails to underwater sites" data-zh="从深山兽道到水下的典型布设">从深山兽道到水下的典型布设</h2>
+        <h2 class="t-h2 text-ink m-0" data-en="How the pieces work together in the field" data-zh="野外怎么搭">野外怎么搭</h2>
       </div>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="How the Base, Pro, S2110 pods and ecosystem devices combine in forest, coastal, wetland and underwater settings." data-zh="基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。">基础版、Pro 版、S2110 扩展舱和生态设备在森林、近海、湿地和水下的组合方式。</p>
-      <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Four typical Open Datalogger setups." data-zh="Open Datalogger 的四种典型布设。">Open Datalogger 的四种典型布设。</p>
+      <div class="scene-grid grid md:grid-cols-2 gap-x-6 gap-y-5">
         {SCENES.map(sc => (
-          <article id={`scene-${sc.id}`}>
+          <article id={`scene-${sc.id}`} class="scene-card">
             <div class="relative rounded-2xl overflow-hidden bg-[#e6e8ea]">
               <Picture src={ASSETS[sc.imgKey]} alt={`${sc.title.en}: ${sc.markers.map(m => m.en).join('; ')}`} widths={[640, 960]} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, 100vw" formats={['webp']} quality={82} loading="lazy" class="w-full h-auto block" />
               <FigMarkers markers={sc.markers.map((m, k) => ({ ...m, n: k + 1 }))} />
             </div>
-            <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 mt-3">
-              <h3 class="t-card text-ink m-0" data-en={sc.title.en} data-zh={sc.title.zh}>{sc.title.zh}</h3>
-              <p class="text-xs font-semibold text-brand-deep m-0" data-en={sc.setup.en} data-zh={sc.setup.zh}>{sc.setup.zh}</p>
-            </div>
+            <h3 class="t-card text-ink m-0 mt-3" data-en={sc.title.en} data-zh={sc.title.zh}>{sc.title.zh}</h3>
+            <p class="text-xs font-semibold text-brand-deep m-0 mt-0.5" data-en={sc.setup.en} data-zh={sc.setup.zh}>{sc.setup.zh}</p>
             <p class="t-small text-ink/80 m-0 mt-1" data-en={sc.summary.en} data-zh={sc.summary.zh}>{sc.summary.zh}</p>
-            <p class="text-xs text-muted leading-relaxed m-0 mt-1.5" data-en={sc.markers.map((m, k) => `${k + 1} ${m.en}`).join(', ')} data-zh={sc.markers.map((m, k) => `${k + 1} ${m.zh}`).join('，')}>{sc.markers.map((m, k) => `${k + 1} ${m.zh}`).join('，')}</p>
+            <ul class="scene-legend list-none p-0 m-0 mt-2" aria-hidden="true">
+              {sc.markers.map((m, k) => <li><span class="scene-legend-n">{k + 1}</span><span data-en={m.legend.en} data-zh={m.legend.zh}>{m.legend.zh}</span></li>)}
+            </ul>
           </article>
         ))}
       </div>
@@ -207,7 +239,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Getting raw data back" data-zh="原始数据怎么拿回来">原始数据怎么拿回来</p>
       <h2 class="t-h2 text-ink m-0 mb-2" data-en="No more hikes to swap SD cards" data-zh="不用进山换卡，原始数据走近就能收">不用进山换卡，原始数据走近就能收</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Until now, raw data meant either a trip out to open each unit and pull its card, or waiting on a slow wireless link to trickle out photos and recordings. Here, alerts arrive in real time over long range, and full-resolution photos and raw recordings are pulled at high speed when a person walks up or a drone flies over, without opening the enclosure." data-zh="以前要么亲自进山出海拆机取卡，要么等低速无线慢慢传原图和录音。现在告警远距实时送达，完整原图和录音在人走近或无人机飞过时高速收走，全程不开盖。">以前要么亲自进山出海拆机取卡，要么等低速无线慢慢传原图和录音。现在告警远距实时送达，完整原图和录音在人走近或无人机飞过时高速收走，全程不开盖。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="No cellular coverage needed: events and readings travel over LoRa or LoRa Mesh, while full photos and recordings wait on microSD for someone on foot or a drone." data-zh="点位不需要手机信号：事件和读数经 LoRa 或 LoRa Mesh 送达，完整照片和录音留在 microSD，等人走近或无人机来取。">点位不需要手机信号：事件和读数经 LoRa 或 LoRa Mesh 送达，完整照片和录音留在 microSD，等人走近或无人机来取。</p>
       <div class="overflow-x-auto">
         <table class="od-table">
           <thead><tr>
@@ -226,9 +258,9 @@ const startLinks = [
           </tbody>
         </table>
       </div>
-      <div class="grid md:grid-cols-2 gap-5 lg:gap-6 mt-6">
+      <div id="field-videos" class="grid md:grid-cols-2 gap-5 lg:gap-6 mt-6 scroll-mt-24">
         {linkVideos.map(v => (
-          <figure class="m-0 min-w-0">
+          <figure id={`ep-${v.videoId}`} class="m-0 min-w-0 scroll-mt-24">
             <VideoPlayer source={v.source} title={v.title.en} poster={v.poster} labelledby={`link-video-${v.videoId}`} />
             <figcaption class="mt-3">
               <p class="text-xs font-semibold tracking-[0.04em] text-brand-deep m-0" data-en={v.tag.en} data-zh={v.tag.zh}>{v.tag.zh}</p>
@@ -253,32 +285,43 @@ const startLinks = [
     </div>
   </section>
 
+  <!-- Open-source projects and data standards -->
+  <section id="open-source" class="bg-band-light py-8 sm:py-10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <p class="eyebrow m-0 mb-2" data-en="Open source and data standards" data-zh="开源与数据标准">开源与数据标准</p>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Open hardware, open research data" data-zh="开源硬件，开放科研数据">开源硬件，开放科研数据</h2>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-4" data-en="Hardware and firmware are developed openly on GitHub. Data exports as Darwin Core, works with EarthRanger and SMART, and can be published to GBIF, OBIS and Movebank." data-zh="硬件与固件在 GitHub 上开源开发。数据可导出为 Darwin Core，可对接 EarthRanger 和 SMART，也可发布到 GBIF、OBIS 和 Movebank。">硬件与固件在 GitHub 上开源开发。数据可导出为 Darwin Core，可对接 EarthRanger 和 SMART，也可发布到 GBIF、OBIS 和 Movebank。</p>
+      <p class="text-base text-ink leading-relaxed m-0"><span class="font-semibold" data-en="Draws on and connects to:" data-zh="借鉴与对接：">借鉴与对接：</span> {OPEN_PROJECTS.join(' · ')}</p>
+      <p class="text-base text-ink leading-relaxed m-0 mt-1.5"><span class="font-semibold" data-en="Data standards and platforms:" data-zh="数据标准与平台：">数据标准与平台：</span> {DATA_TARGETS.join(' · ')}</p>
+    </div>
+  </section>
+
   <!-- Working on now (photos of the hardware in use) / coming next (roadmap) -->
-  <section id="progress" class="bg-band-green py-16 sm:py-20">
+  <section id="progress" class="bg-band-green py-16 sm:py-20 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="flex flex-wrap items-baseline justify-between gap-3 mb-2">
-        <h2 class="t-h2 text-ink m-0" data-en="Active work and upcoming milestones" data-zh="正在推进的模块与后续计划">正在推进的模块与后续计划</h2>
+        <h2 class="t-h2 text-ink m-0" data-en="Where the hardware stands" data-zh="当前进展与下一步">当前进展与下一步</h2>
         <a href={href('/docs/changelog/')} class="link-go go text-base" data-en="Changelog" data-zh="更新记录">更新记录</a>
       </div>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="Below is what is being built now and what comes next." data-zh="这里列出正在开发的部分和后续方向。">这里列出正在开发的部分和后续方向。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="What is being built now, and what comes next." data-zh="正在做什么，接下来做什么。">正在做什么，接下来做什么。</p>
 
-      <h3 class="t-h3 text-brand-deep m-0 mb-4" data-en="Working On Now" data-zh="现在在做的">现在在做的</h3>
+      <h3 class="t-h3 text-brand-deep m-0 mb-4" data-en="In progress" data-zh="进行中">进行中</h3>
       <ul class="list-none p-0 m-0 grid sm:grid-cols-2 md:grid-cols-3 gap-5">
         {available.map(item => (
           <li class="hw-tile hover-card card-link">
             <a href={href(`/projects/${item.project.id}/`)} class="hw-tile-media media-zoom" tabindex="-1" aria-hidden="true">
               <Picture src={ASSETS[item.imgKey]} alt={item.title.en} widths={[400, 640]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw" formats={['webp']} quality={74} loading="lazy" class="w-full h-full object-cover" />
             </a>
-            <div class="p-4 sm:p-5">
+            <div class="p-4 sm:p-5 flex flex-col flex-1">
               <p class="hover-title font-display font-bold text-base leading-snug m-0" data-en={item.title.en} data-zh={item.title.zh}>{item.title.zh}</p>
               <p class="t-small text-ink/75 mt-1.5 mb-0" data-en={item.caption.en} data-zh={item.caption.zh}>{item.caption.zh}</p>
-              <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go inline-block mt-3 text-sm" data-en={item.review ? 'Read the Mothbox trial retrospective' : `In use: ${item.project.name}`} data-zh={item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}>{item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}</a>
+              <a href={href(`/projects/${item.project.id}/`)} class="stretch link-go go self-start mt-auto pt-3 text-sm" data-en={item.review ? 'Read the Mothbox trial retrospective' : `In use: ${item.project.name}`} data-zh={item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}>{item.review ? '查看 Mothbox 失败试验复盘' : `在用：${item.project.nameZh}`}</a>
             </div>
           </li>
         ))}
       </ul>
 
-      <h3 class="t-h3 text-amber-700 m-0 mt-12 mb-4" data-en="Coming Next" data-zh="接下来准备做">接下来准备做</h3>
+      <h3 class="t-h3 text-amber-700 m-0 mt-12 mb-4" data-en="Planned next" data-zh="后续规划">后续规划</h3>
       <ol class="roadmap list-none p-0 m-0">
         {coming.map((item) => (
           <li class="roadmap-step">
@@ -301,26 +344,15 @@ const startLinks = [
     </div>
   </section>
 
-  <!-- Open-source projects and data standards -->
-  <section id="open-source" class="bg-band-light py-8 sm:py-10 scroll-mt-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <p class="eyebrow m-0 mb-2" data-en="Open source and data standards" data-zh="开源与数据标准">开源与数据标准</p>
-      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Open hardware and firmware, aligned with research data standards" data-zh="开放硬件与固件，对齐科研数据标准">开放硬件与固件，对齐科研数据标准</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-4" data-en="Hardware and firmware are developed openly on GitHub; data exports as Darwin Core, connects to EarthRanger and SMART, and can be published to GBIF, OBIS and Movebank." data-zh="硬件与固件在 GitHub 开源协作；数据导出为 Darwin Core，可对接 EarthRanger、SMART，可进 GBIF、OBIS、Movebank。">硬件与固件在 GitHub 开源协作；数据导出为 Darwin Core，可对接 EarthRanger、SMART，可进 GBIF、OBIS、Movebank。</p>
-      <p class="text-base text-ink leading-relaxed m-0"><span class="font-semibold" data-en="Draws on and connects to:" data-zh="借鉴与对接：">借鉴与对接：</span> {OPEN_PROJECTS.join(' · ')}</p>
-      <p class="text-base text-ink leading-relaxed m-0 mt-1.5"><span class="font-semibold" data-en="Data standards and platforms:" data-zh="数据标准与平台：">数据标准与平台：</span> {DATA_TARGETS.join(' · ')}</p>
-    </div>
-  </section>
-
   <!-- Start -->
-  <section id="start" class="bg-band-white py-16 sm:py-20 border-t border-line">
+  <section id="start" class="bg-band-white py-16 sm:py-20 border-t border-line scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <a href={startLinks[0].href} data-odl-cta="hardware_start_quick_visual" class="lg:col-span-5 hover-card block rounded-2xl overflow-hidden border border-line bg-white p-4" aria-label={startLinks[0].title.en}>
         <span class="media-zoom"><Picture src={ASSETS['grove-sensors-row']} alt="Example Grove sensors: Soil, Touch, Ultrasonic, Color, Gas, Rain, and Oximeter" widths={[640, 942]} sizes="(min-width: 1024px) 460px, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-auto block" /></span>
-        <span class="block mt-3 text-sm text-muted" data-en={quickStart.prereqs?.[2] || ''} data-zh={quickStart.prereqsZh?.[2] || ''}>{quickStart.prereqsZh?.[2] || ''}</span>
+        <span class="block mt-3 text-sm text-muted" data-en="Seven example Grove sensors: soil moisture, touch, ultrasonic distance, colour, gas, rain and pulse oximeter." data-zh="七个 Grove 传感器示例：土壤湿度、触摸、超声波测距、颜色、气体、雨滴和血氧。">七个 Grove 传感器示例：土壤湿度、触摸、超声波测距、颜色、气体、雨滴和血氧。</span>
       </a>
       <div class="lg:col-span-7">
-        <h2 class="t-h2 text-ink m-0 mb-6" data-en="Build it from the docs" data-zh="按文档动手搭">按文档动手搭</h2>
+        <h2 class="t-h2 text-ink m-0 mb-6" data-en="Start building" data-zh="动手搭一台">动手搭一台</h2>
         <ul class="list-none p-0 m-0">
           {startLinks.map(l => (
             <li class="py-4 border-b border-line first:border-t">

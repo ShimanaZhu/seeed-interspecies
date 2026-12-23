@@ -39,8 +39,8 @@ const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
 ---
 
 <BaseLayout
-  title={`${interview.titleZh} — 合作方采访 | Seeed · Interspecies`}
-  description={interview.summary}
+  title={{ en: `${interview.title} — Partner interview | Seeed · Interspecies`, zh: `${interview.titleZh} — 合作方采访 | Seeed · Interspecies` }}
+  description={{ en: interview.summary, zh: interview.summaryZh || interview.summary }}
   activeNav="news"
   contentGroup="interview_detail"
 >

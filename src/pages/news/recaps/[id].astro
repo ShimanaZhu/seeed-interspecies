@@ -30,8 +30,8 @@ const linked = recap.linkedInterviewSlug ? INTERVIEW_BY_SLUG[recap.linkedIntervi
 ---
 
 <BaseLayout
-  title={`${recap.titleZh} — 活动回顾 | Seeed · Interspecies`}
-  description={recap.summary}
+  title={{ en: `${recap.title} — Event recap | Seeed · Interspecies`, zh: `${recap.titleZh} — 活动回顾 | Seeed · Interspecies` }}
+  description={{ en: recap.summary, zh: recap.summaryZh || recap.summary }}
   activeNav="news"
   contentGroup="recap_detail"
 >

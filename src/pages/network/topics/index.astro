@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const path = base + '/network/topics/';
 ---
 <CommunityLayout tab="topics">
-  <nav class="chip-group mb-4" aria-label="主题视图 / Theme views">
+  <nav class="chip-group mb-4" aria-label="主题视图" data-aria-label-en="Theme views" data-aria-label-zh="主题视图">
     <a class="chip" href="#all" id="all" data-mode="all" aria-current="page" data-en="All themes" data-zh="全部主题">全部主题</a>
     <a class="chip" href="#following" id="following" data-mode="following" hidden>
       <span data-en="Following" data-zh="我的关注">我的关注</span>

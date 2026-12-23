@@ -67,9 +67,12 @@ export const SENSOR_CONFIGS = [
 // Sensor library interfaces. The S2110 line follows the Seeed product page
 // (seeedstudio.com/SenseCAP-XIAO-LoRaWAN-Controller-p-5474.html: "has one Grove and one RS485 connector").
 export const SENSOR_INTERFACES = [
-  // The base USB-C is a debug port, sealed with a waterproof plug in the field; data goes out over 4G.
-  { port: { en: 'Base · I2C', zh: '底座 · I2C' }, use: { en: 'I2C sensors and expansion boards, with an interrupt line and power on the same connector. The USB-C port is for debugging and maintenance only and stays sealed in the field.', zh: '接 I2C 传感器和扩展板，同一接口提供中断线和供电。USB-C 仅用于调试和维护，野外使用时用防水塞封住。' } },
-  { port: { en: 'S2110 pod', zh: 'S2110 扩展舱' }, use: { en: 'RS485 probes and 12 V supply, for weather stations and water-quality probes; it also has one Grove connector', zh: 'RS485 探头和 12 V 供电，用于气象站、水质探头；另有 1 个 Grove 接口' } },
+  // S base: Grove 4-pin (I2C + power), polled by the base, no interrupt line. USB-C is a debug port, sealed in the
+  // field; events, classifications and readings go out over LoRa (4G is an expansion); raw media stays on microSD. M and L: see TIERS in hardware.js.
+  { port: { en: 'Open Datalogger S · Grove I2C', zh: 'Open Datalogger S · 底座 Grove I2C' }, use: { en: 'I2C sensors and the S2110 Sensor Builder over a Grove connector with power; the base polls connected boards. The USB-C port is for debugging and maintenance only and stays sealed in the field.', zh: '经 Grove 接口接 I2C 传感器和 S2110 Sensor Builder 扩展舱，同时供电，由底座轮询。USB-C 仅用于调试和维护，野外使用时用防水塞封住。' } },
+  { port: { en: 'Open Datalogger S · S2110 Sensor Builder', zh: 'Open Datalogger S · S2110 Sensor Builder 扩展舱' }, use: { en: '12 V sensors connect through the S2110 Sensor Builder: RS485 probes with 12 V supply, for weather stations and water-quality probes; it also has one Grove connector', zh: '12 V 传感器经 S2110 Sensor Builder 扩展舱接入：RS485 探头和 12 V 供电，用于气象站、水质探头；另有 1 个 Grove 接口' } },
+  { port: { en: 'Open Datalogger M · RS485', zh: 'Open Datalogger M · RS485' }, use: { en: 'Up to 10 Modbus-RTU RS485 sensors through the S2110 Sensor Builder, alongside the built-in temperature, humidity, pressure, light and CO2 sensing', zh: '经 S2110 Sensor Builder 扩展舱最多接 10 个 Modbus-RTU RS485 传感器，另有内置温度、湿度、气压、光照与 CO2 测量' } },
+  { port: { en: 'Open Datalogger L · sensor ports', zh: 'Open Datalogger L · 传感器口' }, use: { en: 'Two ports (M12 and cable gland), each with RS485 Modbus-RTU and switched 5 V / 12 V output, for weather stations and water-quality probes', zh: '两路（M12 与格兰头），均带 RS485 Modbus-RTU 和可开关的 5 V / 12 V 输出，接气象站与水质探头' } },
 ];
 
 // Verified sensors: devices actually deployed in projects. Model names are read from projects.js

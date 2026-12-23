@@ -2,7 +2,7 @@
 import { STAGES } from '../data/navigation.js';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
-<nav id="pathways" aria-label="参与路径 / Ways to participate">
+<nav id="pathways" aria-label="参与路径" data-aria-label-en="Ways to participate" data-aria-label-zh="参与路径">
   <ol>
     {STAGES.map(s => (
       <li>

@@ -33,19 +33,19 @@ const moreNews = selectHomeNews(keynoteSource ? TECHSMITH_KEYNOTE.posterImgKey :
 ---
 
 <BaseLayout
-  title="Open Datalogger — 跨物种观测与开源硬件 | Seeed · Interspecies"
-  description="Open Datalogger for Interspecies: using open hardware and AI to sense real life, not just simulate it."
+  title={{ en: 'Open Datalogger — Interspecies observation and open hardware | Seeed · Interspecies', zh: 'Open Datalogger — 跨物种观测与开源硬件 | Seeed · Interspecies' }}
+  description={{ en: 'Open Datalogger for Interspecies: using open hardware and AI to sense real life, not just simulate it.', zh: 'Open Datalogger 跨物种观测计划：用开源硬件与 AI 感知真实的生命，而不只是模拟它。' }}
   activeNav="home"
   contentGroup="home"
   joinBand="full"
 >
   <PageHeader
     variant="hero"
-    eyebrow={{ en: 'Seeed · Open Datalogger for Interspecies', zh: 'Seeed · Open Datalogger 跨物种观测计划' }}
+    eyebrow={{ en: 'Interspecies Internet · Open Datalogger', zh: 'Interspecies Internet · Open Datalogger 跨物种观测计划' }}
     title={{ en: 'Use technology to sense real life — not just simulate it.', zh: '用技术去感知真实的生命，\n而不只是模拟它。' }}
     lead={{
-      en: 'Open Datalogger is open hardware for field observations. Choose a sensor, record birdsong or water quality and join a research team.',
-      zh: 'Open Datalogger 是一套开源野外数据采集硬件。从一段鸟鸣、一次水质变化出发，选好传感器，和研究团队一起记录身边的生命。',
+      en: 'Open Datalogger builds the sensing nodes of the Interspecies Internet: open hardware that turns birdsong, animal movement and water quality into data and relays it from the field. Choose a node, record the life around you and join a research team.',
+      zh: 'Open Datalogger 是 Interspecies Internet 的感知节点：开源硬件把鸟鸣、动物活动和水质变化转成数据，从野外回传。选好节点，记录身边的生命，和研究团队一起观测。',
     }}
     actions={[
       { href: href('/join/?type=early'), en: 'Apply for hardware', zh: '申请硬件试用', primary: true, cta: 'home_early' },
@@ -106,12 +106,12 @@ const moreNews = selectHomeNews(keynoteSource ? TECHSMITH_KEYNOTE.posterImgKey :
         <section id="hardware" class="story-step">
           <span class="story-node" aria-hidden="true">01</span>
           <p class="eyebrow mb-3 m-0" data-en="01 · Hardware" data-zh="01 · 硬件">01 · 硬件</p>
-          <p class="t-h2 story-bridge" data-en="An open-source set of field hardware for ecologists and wildlife researchers." data-zh="一套开源的野外硬件设备，面向野外生态与动物研究者。">一套开源的野外硬件设备，面向野外生态与动物研究者。</p>
+          <p class="t-h2 story-bridge" data-en="An open hardware foundation for interspecies research networks." data-zh="跨物种研究网络的开源设备基座。">跨物种研究网络的开源设备基座。</p>
           <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-8">
             <figure class="lg:col-span-6 m-0 rounded-3xl bg-[#f4f5f3] px-4 sm:px-6 py-3 sm:py-4">
               <Picture
                 src={ASSETS['od-scene-forest']}
-                alt="A forest wildlife trail with a deer: Open Datalogger Pro on a tree trunk with vision and acoustic expansion pods, a P1-Pro relay in the distance, and a drone collecting data"
+                alt="A forest wildlife trail with a deer: an S2110 Sensor Builder in the vision configuration running on-device AI, a drone collecting raw files at close range, and Open Datalogger L on the trunk with its solar panel"
                 widths={[640, 1024, 1400]}
                 sizes="(min-width: 1024px) 640px, 100vw"
                 formats={['webp']}
@@ -120,7 +120,8 @@ const moreNews = selectHomeNews(keynoteSource ? TECHSMITH_KEYNOTE.posterImgKey :
               />
             </figure>
             <div class="lg:col-span-6">
-              <h2 class="t-h3 text-ink m-0" data-en="Sleep in the field, screen events on device, send alerts far, and collect full files up close" data-zh="平时休眠，触发后在端侧筛出有效事件；告警远传，原图与录音近距取回">平时休眠，触发后在端侧筛出有效事件；告警远传，原图与录音近距取回</h2>
+              <h2 class="t-h3 text-ink m-0" data-en="Records sound, imagery and habitat readings on site, filters out noise and empty frames, and sends events over LoRa; raw files stay on microSD for close-range pickup" data-zh="在现场记录声音、影像和栖息地读数，先滤掉杂音和空拍，有效事件经 LoRa 回传；原始文件存在 microSD，等近距取回">在现场记录声音、影像和栖息地读数，先滤掉杂音和空拍，有效事件经 LoRa 回传；原始文件存在 microSD，等近距取回</h2>
+              <p class="t-small text-ink/80 mt-3 mb-0" data-en="Three tiers that differ in energy: S runs on a small battery and a 0.5 W solar panel, M on a 19.2 Wh battery and a 1 W panel, L on a large battery and about 10 W of solar." data-zh="三档按能量区分：S 档是小电池加 0.5 W 太阳能板，M 档是 19.2 Wh 电池加 1 W 太阳能板，L 档是大电池加约 10 W 太阳能板。">三档按能量区分：S 档是小电池加 0.5 W 太阳能板，M 档是 19.2 Wh 电池加 1 W 太阳能板，L 档是大电池加约 10 W 太阳能板。</p>
               <ol class="list-none p-0 mt-7 mb-0 space-y-3">
                 {DEMO_IDEAS.map(item => (
                   <li class="grid grid-cols-[4.25rem_1fr] gap-3 items-baseline border-t border-line pt-3">
@@ -140,7 +141,7 @@ const moreNews = selectHomeNews(keynoteSource ? TECHSMITH_KEYNOTE.posterImgKey :
         <section id="projects" class="story-step">
           <span class="story-node" aria-hidden="true">02</span>
           <p class="eyebrow mb-3 m-0" data-en="02 · Projects" data-zh="02 · 项目">02 · 项目</p>
-          <p class="t-h2 story-bridge" data-en={`Explore ${COUNTS.projects} research projects, including ${COUNTS.running} field deployments.`} data-zh={`这里收录了 ${COUNTS.projects} 个研究项目，其中 ${COUNTS.running} 个在野外运行。`}>这里收录了 {COUNTS.projects} 个研究项目，其中 {COUNTS.running} 个在野外运行。</p>
+          <p class="t-h2 story-bridge" data-en={`Explore ${COUNTS.projects} research projects on the network, including ${COUNTS.running} field deployments.`} data-zh={`网络上收录了 ${COUNTS.projects} 个研究项目，其中 ${COUNTS.running} 个在野外运行。`}>网络上收录了 {COUNTS.projects} 个研究项目，其中 {COUNTS.running} 个在野外运行。</p>
           <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start mt-8">
             <ProjectMap id="home-map" class="lg:col-span-8" />
             <div class="lg:col-span-4 flex flex-col">

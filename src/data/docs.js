@@ -97,7 +97,7 @@ export const DOC_CHAPTERS = [
         titleZh: '2. 对照接口定义表完成接线规划',
         body: 'Use this example to sketch your wiring plan. Check pin assignments, voltage, drivers and connector types in the manuals for your exact board and sensor before connecting them.',
         bodyZh: '下表为接线规划示例。接入前请按实际主板和传感器型号核对说明书中的引脚定义、电压、驱动和连接器类型。',
-        code: `Base I2C + INT + power    -> I2C sensors and expansion boards (Temp/Humidity, Light, Barometer, VOC)\nBase I2C (expansion)      -> Grove Vision AI V2 camera module\nBase USB-C                -> Debugging and maintenance only, sealed in the field\nS2110 pod RS485 + 12V     -> SenseCAP S700-C Weather, Industrial Water Probes\nS2110 pod Grove           -> One additional Grove sensor\nS2110 vision pod          -> Infrared-triggered camera capture (with the Pro unit)\nLAN / network             -> reCamera video AI node (separate unit, mains or large solar)\nSMA-Female                -> 868/915MHz LoRa or LTE 4G External Antenna\nXT30 / Solar IN (6-18V)   -> 10W-20W Solar Panel + MPPT Charge Controller`,
+        code: `S · Base Grove I2C + power  -> S2110 Sensor Builder and I2C sensors, polled by the base (Temp/Humidity, Light, Barometer, VOC)\nS · Base Grove I2C          -> Grove Vision AI V2 camera module\nS · Base USB-C              -> Debugging and maintenance only, sealed in the field\nS · Sensor Builder RS485+12V -> SenseCAP S700-C Weather, Industrial Water Probes\nS · Sensor Builder Grove    -> One additional Grove sensor\nS · Sensor Builder (vision) -> Infrared-triggered capture, screened on the WE2 board\nM · RS485                   -> Up to 10 Modbus-RTU sensors via the S2110 Sensor Builder\nL · M12 / gland ports       -> RS485 Modbus-RTU + switched 5V/12V (weather stations, water probes)\nLAN / network               -> reCamera video AI node (separate unit, mains or large solar)\nSMA-Female                  -> 868/915MHz LoRa or LTE 4G External Antenna\nXT30 / Solar IN (6-18V)     -> 10W-20W Solar Panel + MPPT Charge Controller`,
       },
       {
         title: '3. Select enclosure & weatherproofing rating',
@@ -109,11 +109,11 @@ export const DOC_CHAPTERS = [
     expected: 'A verified Bill of Materials (BOM) and port wiring sheet where every sensor voltage (3.3V / 5V / 12V) and bus protocol matches its assigned board header.',
     expectedZh: '完成一份核对无误的硬件 BOM 清单与端口接线图，所有传感器的供电电压（3.3V/5V/12V）和通信协议均与主板接口一一匹配。',
     pitfalls: [
-      'Mixing 12V RS485 industrial probes directly into 3.3V Grove pins — route RS485 probes through the RS485 port on the S2110 pod.',
+      'Mixing 12V RS485 industrial probes directly into 3.3V Grove pins — route RS485 probes through the RS485 port on the S2110 Sensor Builder.',
       'Skipping desiccant packs inside sealed camera enclosures causes condensation overnight in humid forests.'
     ],
     pitfallsZh: [
-      '切勿将 12V RS485 工业探头直接误接至 3.3V Grove 引脚，工业探头应接 S2110 扩展舱的 RS485 接口。',
+      '切勿将 12V RS485 工业探头直接误接至 3.3V Grove 引脚，工业探头应接 S2110 Sensor Builder 扩展舱的 RS485 接口。',
       '高湿地区密封外壳内若未放置干燥剂与防凝露透气阀，夜间温差极易导致镜头内部起雾。'
     ],
   },

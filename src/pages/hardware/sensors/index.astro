@@ -17,8 +17,8 @@ const filters = [{ id: 'all', en: 'All', zh: '全部' }, ...SENSOR_TYPES.filter(
 ---
 
 <BaseLayout
-  title="传感器库 · 硬件 — Open Datalogger"
-  description="Open Datalogger takes sensors through standard interfaces, and its firmware is open source, so you can add any sensor you need. Below are the available interfaces and the sensors already verified."
+  title={{ en: 'Sensor library · Hardware — Open Datalogger', zh: '传感器库 · 硬件 — Open Datalogger' }}
+  description={{ en: 'Open Datalogger takes sensors through standard interfaces, and its firmware is open source, so you can add any sensor you need. Below are the available interfaces and the sensors already verified.', zh: 'Open Datalogger 用通用接口接传感器，固件开源，可以接入任何你需要的传感器。下面是可用的接口，以及已验证过的传感器。' }}
   activeNav="hardware"
   contentGroup="hardware"
   next={{ href: href('/docs/sensors/'), en: 'Connect and test a sensor', zh: '接线、配置与读数验证', cta: 'sensors_guide' }}
@@ -62,13 +62,13 @@ const filters = [{ id: 'all', en: 'All', zh: '全部' }, ...SENSOR_TYPES.filter(
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <div class="flex flex-wrap items-center justify-between gap-5 mb-6">
         <h2 class="t-h2 m-0" data-en="Verified sensors" data-zh="已验证的传感器">已验证的传感器</h2>
-        <div class="chip-group" role="group" aria-label="传感器类型 / Sensor type">
+        <div class="chip-group" role="group" aria-label="传感器类型" data-aria-label-en="Sensor type" data-aria-label-zh="传感器类型">
           {filters.map(f => (
             <button type="button" class="chip" data-sensor-type={f.id} aria-pressed={String(f.id === 'all')} aria-controls="sensor-table" data-en={f.en} data-zh={f.zh}>{f.zh}</button>
           ))}
         </div>
       </div>
-      <div class="sensor-table-wrap" tabindex="0" role="region" aria-label="已验证的传感器 / Verified sensors">
+      <div class="sensor-table-wrap" tabindex="0" role="region" aria-label="已验证的传感器" data-aria-label-en="Verified sensors" data-aria-label-zh="已验证的传感器">
         <table id="sensor-table" class="sensor-table" aria-live="polite">
           <thead>
             <tr>

@@ -38,9 +38,9 @@ const explanations = [
   { zh:'带回什么',en:'What to share',value:brief.evidence },
 ];
 ---
-<BaseLayout activeNav="network" contentGroup="network" title={scene.zh+' — Open Datalogger'} description={scene.hint} navOverHero={false} joinBand="none">
+<BaseLayout activeNav="network" contentGroup="network" title={{ en: `${scene.en} — Open Datalogger`, zh: `${scene.zh} — Open Datalogger` }} description={{ en: scene.hint, zh: scene.hintZh || scene.hint }} navOverHero={false} joinBand="none">
   <div id="forum" data-topic={scene.id} data-network={network} class="max-w-7xl mx-auto px-5 sm:px-6 pb-16">
-    <nav class="nav-list text-sm text-muted flex flex-wrap gap-2 items-center py-6" aria-label="当前位置 / Breadcrumbs">
+    <nav class="nav-list text-sm text-muted flex flex-wrap gap-2 items-center py-6" aria-label="当前位置" data-aria-label-en="Breadcrumbs" data-aria-label-zh="当前位置">
       <a href={network} data-zh="社区" data-en="Community">社区</a><span>/</span>
       <a href={network+'topics/'} data-zh="主题与场景" data-en="Topics">主题与场景</a><span>/</span>
       <a href={network+'topics/'+theme.id+'/'} data-zh={theme.zh} data-en={theme.en}>{theme.zh}</a>
@@ -64,7 +64,7 @@ const explanations = [
     </header>
     <div class="scene-body grid gap-5 mt-6 lg:gap-7 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">
       <div class="min-w-0">
-        <nav class="chip-group mb-4" aria-label="场景内容 / Challenge sections">
+        <nav class="chip-group mb-4" aria-label="场景内容" data-aria-label-en="Challenge sections" data-aria-label-zh="场景内容">
           {tabs.map((t,i)=><a class="chip" data-panel-link={t.id} href={'#'+t.id} aria-current={i===0?'location':undefined} data-en={t.en} data-zh={t.zh}>{t.zh}</a>)}
         </nav>
         <section class="panel" id="brief" data-panel>
