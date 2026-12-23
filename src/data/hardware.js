@@ -13,7 +13,7 @@
  * AVAILABLE_NOW — modules and kits being worked on now (shown as "In progress", three cards)
  * COMING_NEXT   — work in progress; `icon` picks the roadmap icon on /hardware/ (relay, collar, waveform)
  */
-// Three page-wide themes, in the order of the hero callouts: 1 Sensor Builder, 2 drone, 3 Open Datalogger S.
+// Three page-wide themes, in the order of the hero callouts: 1 Sensor Builder, 2 drone, 3 Open Datalogger L.
 // `marker` is the index of the matching forest-trail scene marker.
 export const DEMO_IDEAS = [
   {
@@ -26,16 +26,16 @@ export const DEMO_IDEAS = [
   {
     tag: 'Idea 2', marker: 2,
     part: { en: 'Simple data transfer', zh: '传输省事' },
-    note: { en: 'Events arrive over LoRa, with no cellular coverage needed at the site. Collect raw files on foot or by drone.', zh: '事件经 LoRa 回传，点位没有手机信号也能用；原始文件由人走近或无人机取回。' },
-    title: 'Simple data transfer: events arrive over LoRa with no cellular coverage needed at the site; raw files are collected on foot or by drone',
-    titleZh: '传输省事：事件经 LoRa 回传，点位没有手机信号也能用；原始文件由人走近或无人机取回',
+    note: { en: 'Events arrive over LoRa Mesh, with no cellular coverage needed at the site. Collect raw files on foot or by drone.', zh: '事件经 LoRa Mesh 回传，点位没有手机信号也能用；原始文件由人走近或无人机取回。' },
+    title: 'Simple data transfer: events arrive over LoRa Mesh with no cellular coverage needed at the site; raw files are collected on foot or by drone',
+    titleZh: '传输省事：事件经 LoRa Mesh 回传，点位没有手机信号也能用；原始文件由人走近或无人机取回',
   },
   {
     tag: 'Idea 3', marker: 0,
     part: { en: 'Reliable, low upkeep', zh: '可靠、好维护' },
-    note: { en: 'IP67 node and IP66 Sensor Builder enclosures, solar and battery power, plug-in modules that swap in the field.', zh: '节点外壳 IP67，Sensor Builder 外壳 IP66；太阳能加电池供电，模块插接，现场就能换。' },
-    title: 'Reliable, low upkeep: IP67 node and IP66 Sensor Builder enclosures, solar and battery power, and plug-in modules that swap in the field',
-    titleZh: '可靠、好维护：节点外壳 IP67，Sensor Builder 外壳 IP66；太阳能加电池供电，模块插接，现场就能换',
+    note: { en: 'IP66 enclosures on both the node and the Sensor Builder, solar and battery power, plug-in modules that swap in the field.', zh: '节点和 Sensor Builder 外壳均为 IP66；太阳能加电池供电，模块插接，现场就能换。' },
+    title: 'Reliable, low upkeep: IP66 enclosures on both the node and the Sensor Builder, solar and battery power, and plug-in modules that swap in the field',
+    titleZh: '可靠、好维护：节点和 Sensor Builder 外壳均为 IP66；太阳能加电池供电，模块插接，现场就能换',
   },
 ];
 
@@ -174,8 +174,8 @@ export const POD_CONFIGS = [
   { id: 'hydro', en: 'Sensor Builder · Hydrophone', zh: 'Sensor Builder · 水听器配置', crop: [75.3, 98.8] },
 ];
 
-// Marker positions on the scene images (1664 × 936; forest v2, cold v4, the others v3), in percent of the image. (x, y) is the device
-// centre from /tmp/od_scenes_v2/coords.json, coords-v3.json and coords-v4.json; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
+// Marker positions on the scene images (1664 × 936; forest v5, cold v4, the others v3), in percent of the image. (x, y) is the device
+// centre from /tmp/od_scenes_v2/coords-v3.json, coords-v4.json and coords-v5.json; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
 // the device by a leader line so the dot never covers it.
 const at = (x, y, mx = x, my = y) => ({ x, y, mx, my });
 
@@ -183,13 +183,13 @@ export const SCENES = [
   {
     id: 'forest-trail', imgKey: 'od-scene-forest',
     title: { en: 'Forest wildlife trail', zh: '深山兽道' },
-    setup: { en: 'Open Datalogger S + S2110 Sensor Builder (vision)', zh: 'Open Datalogger S + S2110 Sensor Builder 扩展舱（视觉）' },
+    setup: { en: 'Open Datalogger L + S2110 Sensor Builder (vision)', zh: 'Open Datalogger L + S2110 Sensor Builder 扩展舱（视觉）' },
     markers: [
-      { ...at(59.5, 33.5, 50.5, 38), en: 'Open Datalogger S on the trunk, solar top panel facing the sky', zh: 'Open Datalogger S 绑在树干上，顶部太阳能板朝天' },
-      { ...at(59.2, 60.6, 50.5, 66), en: 'S2110 Sensor Builder, vision configuration, at trail height', zh: 'S2110 Sensor Builder 扩展舱（视觉配置），位于兽道高度' },
-      { ...at(48.3, 22.6, 40, 15), en: 'Drone collecting raw data at close range', zh: '无人机近距取回原始数据' },
+      { ...at(63.6, 25.3, 49, 34), en: 'Open Datalogger L on the trunk, powered by its ~10 W solar panel', zh: 'Open Datalogger L 绑在树干上，约 10 W 太阳能板供电' },
+      { ...at(60.6, 63.6, 50, 71), en: 'S2110 Sensor Builder, vision configuration, at trail height', zh: 'S2110 Sensor Builder 扩展舱（视觉配置），位于兽道高度' },
+      { ...at(48.3, 22.4, 40, 13), en: 'Drone collecting raw data at close range', zh: '无人机近距取回原始数据' },
     ],
-    summary: { en: 'Open Datalogger S runs on its solar top panel on the trunk, and the Sensor Builder in the vision configuration watches the trail. Events and classifications go out over LoRa; a drone collects the full images at close range.', zh: 'Open Datalogger S 绑在树干上、靠顶部太阳能板供电，Sensor Builder 视觉配置守兽道。事件与分类结果经 LoRa 回传，无人机近距取回原图。' },
+    summary: { en: 'Open Datalogger L is strapped to the trunk and powered by its ~10 W solar panel; the Sensor Builder in the vision configuration watches the trail. Events and classifications go out over LoRa Mesh, and a drone collects the full images at close range.', zh: 'Open Datalogger L 绑在树干上，约 10 W 太阳能板供电；Sensor Builder 视觉配置守兽道。事件与分类结果经 LoRa Mesh 回传，无人机近距取回原图。' },
   },
   {
     id: 'coastal-hydro', imgKey: 'od-scene-coast',

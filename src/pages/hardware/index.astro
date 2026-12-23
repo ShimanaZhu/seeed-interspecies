@@ -17,7 +17,7 @@ const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
 // Header callouts reuse the forest-trail scene markers in DEMO_IDEAS order:
-// 1 Sensor Builder (on-device AI) · 2 drone (simple data transfer) · 3 Open Datalogger S (reliable, low upkeep).
+// 1 Sensor Builder (on-device AI) · 2 drone (simple data transfer) · 3 Open Datalogger L (reliable, low upkeep).
 const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
 const MARKERS = DEMO_IDEAS.map((d, k) => ({ n: k + 1, ...forestMarkers[d.marker] }));
 
@@ -80,7 +80,7 @@ const startLinks = [
       zh: '从 S、M、L 三档感知节点、可扩展的传感器舱，到现场管理工具，Open Datalogger 为 Interspecies Internet 提供一整套开源设备。现场用 AI 筛选，只回传有效事件；设备按野外环境设计，可靠、好维护。',
     }}
     photo="od-scene-forest"
-    photoAlt="A forest wildlife trail with a deer. 1: S2110 Sensor Builder in the vision configuration, running on-device AI. 2: a drone collecting raw files at close range. 3: Open Datalogger S on the trunk with its solar top panel."
+    photoAlt="A forest wildlife trail with a deer. 1: S2110 Sensor Builder in the vision configuration, running on-device AI. 2: a drone collecting raw files at close range. 3: Open Datalogger L on the trunk with its ~10 W solar panel."
     photoCaption={{ en: 'Forest wildlife trail.', zh: '深山兽道场景。' }}
     markers={MARKERS}
     notesFull

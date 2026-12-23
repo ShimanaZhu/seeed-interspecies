@@ -40,7 +40,7 @@ import interspeciesLogo from '../assets/logos/interspecies-internet.png';
 import dinaLogo from '../assets/logos/dina-lab.png';
 import sensorStripBanner from '../assets/images/sensor-strip-banner.jpg';
 // Open Datalogger (v28 plan): unlabeled 1:1 renders and product photos
-import odSceneForest from '../assets/images/od-scene-forest-v2.jpg';
+import odSceneForest from '../assets/images/od-scene-forest-v5.jpg';
 import odSceneCoast from '../assets/images/od-scene-coast-v3.jpg';
 import odSceneWetland from '../assets/images/od-scene-wetland-v3.jpg';
 import odSceneCold from '../assets/images/od-scene-cold-v4.jpg';
