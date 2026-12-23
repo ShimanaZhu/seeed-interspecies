@@ -8,7 +8,7 @@ import { DEMO_IDEAS, AVAILABLE_NOW, COMING_NEXT, TIERS, TIER_ROW_LABELS, FIELD_T
 import { OUR_VIDEOS } from '../../data/content.js';
 import { videoSource } from '../../lib/media.js';
 import { COUNTS } from '../../data/derived.js';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import { ASSETS } from '../../data/images.js';
 import { PROJECT_BY_ID } from '../../data/projects.js';
 
@@ -52,6 +52,8 @@ const linkVideos = LINK_VIDEOS
   .map(lv => ({ ...lv, video: OUR_VIDEOS.find(v => v.id === lv.videoId) }))
   .filter(lv => lv.video)
   .map(lv => ({ ...lv, source: videoSource(lv.video), poster: lv.video.posterUrl }));
+// Posters are served from the site itself (local copies of the Seeed CDN covers), so the players never show black.
+for (const lv of linkVideos) if (lv.posterKey) lv.poster = (await getImage({ src: ASSETS[lv.posterKey], width: 1280, format: 'webp', quality: 80 })).src;
 const startLinks = [
   { href: href(`/docs/${quickStart.slug}/`), title: { en: quickStart.title, zh: quickStart.titleZh }, line: { en: quickStart.summary, zh: quickStart.summaryZh }, cta: 'hardware_start_quick' },
   { href: href(`/docs/${hardwareDoc.slug}/`), title: { en: hardwareDoc.title, zh: hardwareDoc.titleZh }, line: { en: hardwareDoc.summary, zh: hardwareDoc.summaryZh }, cta: 'hardware_start_doc' },
@@ -349,7 +351,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <a href={startLinks[0].href} data-odl-cta="hardware_start_quick_visual" class="lg:col-span-5 hover-card block rounded-2xl overflow-hidden border border-line bg-white p-4" aria-label={startLinks[0].title.en}>
         <span class="media-zoom"><Picture src={ASSETS['grove-sensors-row']} alt="Example Grove sensors: Soil, Touch, Ultrasonic, Color, Gas, Rain, and Oximeter" widths={[640, 942]} sizes="(min-width: 1024px) 460px, 100vw" formats={['webp']} quality={80} loading="lazy" class="w-full h-auto block" /></span>
-        <span class="block mt-3 text-sm text-muted" data-en={quickStart.prereqs?.[2] || ''} data-zh={quickStart.prereqsZh?.[2] || ''}>{quickStart.prereqsZh?.[2] || ''}</span>
+        <span class="block mt-3 text-sm text-muted" data-en="Seven example Grove sensors: soil moisture, touch, ultrasonic distance, colour, gas, rain and pulse oximeter." data-zh="七个 Grove 传感器示例：土壤湿度、触摸、超声波测距、颜色、气体、雨滴和血氧。">七个 Grove 传感器示例：土壤湿度、触摸、超声波测距、颜色、气体、雨滴和血氧。</span>
       </a>
       <div class="lg:col-span-7">
         <h2 class="t-h2 text-ink m-0 mb-6" data-en="Start building" data-zh="动手搭一台">动手搭一台</h2>

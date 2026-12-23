@@ -44,6 +44,8 @@ import odSceneForest from '../assets/images/od-scene-forest-v2.jpg';
 import odSceneCoast from '../assets/images/od-scene-coast-v3.jpg';
 import odSceneWetland from '../assets/images/od-scene-wetland-v3.jpg';
 import odSceneCold from '../assets/images/od-scene-cold-v4.jpg';
+import videoPosterEp01 from '../assets/images/video-poster-ep01.jpg';
+import videoPosterEp02 from '../assets/images/video-poster-ep02.jpg';
 import kitMissionPack from '../assets/images/kit-mission-pack-v5.jpg';
 import kitRephone from '../assets/images/kit-rephone-v4.jpg';
 import odPodConfigs from '../assets/images/od-pod-configs.jpg';
@@ -68,6 +70,8 @@ export const ASSETS = {
   'od-scene-coast': odSceneCoast,
   'od-scene-wetland': odSceneWetland,
   'od-scene-cold': odSceneCold,
+  'video-poster-ep01': videoPosterEp01,
+  'video-poster-ep02': videoPosterEp02,
   'kit-mission-pack': kitMissionPack,
   'kit-rephone': kitRephone,
   'od-pod-configs': odPodConfigs,

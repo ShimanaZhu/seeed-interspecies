@@ -139,13 +139,13 @@ export const SENSING = [
   {
     id: 'land-acoustic', pod: 'acoustic',
     title: { en: 'Terrestrial acoustics', zh: '陆地声学' },
-    what: { en: 'Calls of birds, frogs and bats, including bat ultrasound', zh: '鸟、蛙、蝙蝠的叫声，包括蝙蝠超声' },
+    what: { en: 'Calls of birds, frogs and other animals', zh: '鸟、蛙等动物的叫声' },
     screen: { en: 'The WE2 board in the S2110 Sensor Builder (acoustic configuration) recognises target calls, keeps only valid clips and sends species events', zh: 'S2110 Sensor Builder 扩展舱（声学配置）内的 WE2 扩展板识别目标叫声，只存有效片段，只发物种事件' },
   },
   {
     id: 'hydroacoustic', pod: 'hydro',
-    title: { en: 'Underwater acoustics and ultrasound', zh: '水下声学与超声' },
-    what: { en: 'Orca and dolphin calls, whistles and echolocation', zh: '虎鲸、海豚的叫声、哨音和回声定位' },
+    title: { en: 'Underwater acoustics', zh: '水下声学' },
+    what: { en: 'Orca and dolphin calls and whistles', zh: '虎鲸、海豚的叫声和哨音' },
     screen: { en: 'The signal is digitised in the S2110 Sensor Builder (hydrophone configuration) next to the hydrophone; the Sensor Builder’s WE2 chip recognises cetacean events', zh: '信号在水听器旁的 S2110 Sensor Builder 扩展舱（水听器配置）内数字化，Sensor Builder 的 WE2 芯片识别鲸豚事件' },
   },
   {
@@ -271,13 +271,13 @@ export const STEPS = [
 // Copy is local to the hardware page; the shared desc in content.js is used elsewhere.
 export const LINK_VIDEOS = [
   {
-    videoId: 'vid-mission-pack-acoustic-alert',
+    videoId: 'vid-mission-pack-acoustic-alert', posterKey: 'video-poster-ep02',
     tag: { en: 'LoRa mesh', zh: 'LoRa Mesh' },
     title: { en: 'Acoustic alerts', zh: '声学告警' },
     line: { en: 'No cell signal in the valley: the unit identifies the sound on site and the alert goes out through relays on the ridge.', zh: '山谷里没有手机信号，设备在现场识别声音，告警经山脊中继传出。' },
   },
   {
-    videoId: 'vid-mission-pack-vision-ai',
+    videoId: 'vid-mission-pack-vision-ai', posterKey: 'video-poster-ep01',
     tag: { en: 'Short-range high-speed', zh: '近距高速' },
     title: { en: 'Vision AI loop', zh: '视觉 AI 闭环' },
     line: { en: 'A drone flying over collects the full-resolution photos; after labelling and retraining, the new model is pushed back to the units.', zh: '无人机飞过时取回原图，标注、重训后把新模型下发回设备。' },
