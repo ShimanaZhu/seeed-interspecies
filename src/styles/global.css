@@ -891,3 +891,8 @@ h1, h2, h3, .hero-serif-title, .page-head-title, .t-h1, .t-h2, .t-h3, .t-card { 
 .kit-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 0.9rem 1rem 1rem; }
 .kit-body .link-go { margin-top: auto; padding-top: 0.75rem; }
 .kit-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; width: 100%; }
+
+/* Scene card legend: numbered dots matching the image markers, device names only */
+.scene-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; font-size: 0.8rem; color: var(--color-muted); }
+.scene-legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.scene-legend-n { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; border-radius: 999px; background: var(--color-brand); color: var(--on-brand, #16200f); font-weight: 700; font-size: 0.7rem; line-height: 1; }
