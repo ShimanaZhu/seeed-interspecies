@@ -16,9 +16,10 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
-// Header callouts reuse the forest-trail scene markers, matching DEMO_IDEAS 1–3:
-// 1 Open Datalogger S · 2 S2110 Sensor Builder, vision configuration (WE2 screening) · 3 drone (close-range pickup).
-const MARKERS = SCENES.find(sc => sc.id === 'forest-trail').markers.map((m, k) => ({ n: k + 1, ...m }));
+// Header callouts reuse the forest-trail scene markers in DEMO_IDEAS order:
+// 1 Sensor Builder (on-device AI) · 2 drone (simple data transfer) · 3 Open Datalogger S (low upkeep).
+const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
+const MARKERS = DEMO_IDEAS.map((d, k) => ({ n: k + 1, ...forestMarkers[d.marker] }));
 
 const KIND_LABEL = { en: 'Ecosystem device', zh: '生态设备' };
 // Keep a number and its unit together when a card value wraps ("12 V", "0.5 W", "14.8 Wh").
@@ -73,11 +74,11 @@ const startLinks = [
     title={{ en: 'An open hardware foundation for interspecies research networks', zh: '<span class="whitespace-nowrap">跨物种研究网络的</span><span class="whitespace-nowrap">开源设备基座</span>' }}
     titleHtml
     lead={{
-      en: 'Sensing nodes in three sizes, expandable sensor pods, and field tools to manage them: Open Datalogger gives the Interspecies Internet a shared, open set of devices to build on. Record sound, imagery and habitat readings on site, and send back the events that matter to your study.',
-      zh: '从 S、M、L 三档感知节点、可扩展的传感器舱，到现场管理工具，Open Datalogger 为 Interspecies Internet 提供一整套开源设备。在现场记录声音、影像和栖息地读数，把研究需要的事件传回来。',
+      en: 'Sensing nodes in three sizes, expandable sensor pods, and field tools to manage them: Open Datalogger gives the Interspecies Internet a shared, open set of devices to build on. Filter on site, send back only events, and keep upkeep low.',
+      zh: '从 S、M、L 三档感知节点、可扩展的传感器舱，到现场管理工具，Open Datalogger 为 Interspecies Internet 提供一整套开源设备。现场用 AI 筛选，只回传有效事件，日常运维也简单。',
     }}
     photo="od-scene-forest"
-    photoAlt="A forest wildlife trail with a deer: Open Datalogger S on a tree trunk with an S2110 Sensor Builder in the vision configuration, and a drone collecting raw data at close range"
+    photoAlt="A forest wildlife trail with a deer. 1: S2110 Sensor Builder in the vision configuration, running on-device AI. 2: a drone collecting raw files at close range. 3: Open Datalogger S on the trunk with its solar top panel."
     photoCaption={{ en: 'Forest wildlife trail.', zh: '深山兽道场景。' }}
     markers={MARKERS}
     notesFull
@@ -88,9 +89,9 @@ const startLinks = [
         <li class="min-w-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <span class="callout-num shrink-0" aria-hidden="true">{i + 1}</span>
-            <span class="text-sm sm:text-base font-semibold text-ink leading-snug" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
+            <span class="font-display text-lg sm:text-xl font-bold text-ink leading-snug" data-en={item.part.en} data-zh={item.part.zh}>{item.part.zh}</span>
           </div>
-          <p class="text-sm text-muted leading-snug m-0 mt-1.5" data-en={item.note.en} data-zh={item.note.zh}>{item.note.zh}</p>
+          <p class="text-sm sm:text-base text-ink/70 leading-snug m-0 mt-2" data-en={item.note.en} data-zh={item.note.zh}>{item.note.zh}</p>
         </li>
       ))}
     </ol>
@@ -156,7 +157,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="What it records" data-zh="采集维度">采集维度</p>
       <h2 class="t-h2 text-ink m-0 mb-2" data-en="Four sensing modalities, screened before transmission" data-zh="四类野外监测，先筛选再回传">四类野外监测，先筛选再回传</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Four ways to listen and watch, each filtered on site to keep noise and empty frames out of your dataset." data-zh="四种听和看的方式，都先在现场过滤，减少混进数据集的杂音和空拍。">四种听和看的方式，都先在现场过滤，减少混进数据集的杂音和空拍。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Four ways to listen and watch. AI on the Sensor Builder screens each one on site, so noise and empty frames stay out of your dataset." data-zh="四种听和看的方式，都由 Sensor Builder 上的 AI 在现场先过滤，减少混进数据集的杂音和空拍。">四种听和看的方式，都由 Sensor Builder 上的 AI 在现场先过滤，减少混进数据集的杂音和空拍。</p>
       <ul class="od-sense list-none p-0 m-0">
         {SENSING.map(d => {
           const pod = POD_CONFIGS.find(c => c.id === d.pod);
@@ -215,7 +216,7 @@ const startLinks = [
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
       <p class="eyebrow m-0 mb-2" data-en="Getting raw data back" data-zh="原始数据怎么拿回来">原始数据怎么拿回来</p>
       <h2 class="t-h2 text-ink m-0 mb-2" data-en="No more hikes to swap SD cards" data-zh="不用进山换卡，原始数据走近就能收">不用进山换卡，原始数据走近就能收</h2>
-      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="Events and readings arrive over LoRa or LoRa Mesh. Full photos and recordings stay on microSD until someone walks up or a drone comes to collect them." data-zh="事件和读数经 LoRa 或 LoRa Mesh 送达；完整照片和录音留在 microSD，等人走近或无人机来取。">事件和读数经 LoRa 或 LoRa Mesh 送达；完整照片和录音留在 microSD，等人走近或无人机来取。</p>
+      <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-5" data-en="No cellular coverage needed: events and readings travel over LoRa or LoRa Mesh, while full photos and recordings wait on microSD for someone on foot or a drone." data-zh="点位不需要手机信号：事件和读数经 LoRa 或 LoRa Mesh 送达，完整照片和录音留在 microSD，等人走近或无人机来取。">点位不需要手机信号：事件和读数经 LoRa 或 LoRa Mesh 送达，完整照片和录音留在 microSD，等人走近或无人机来取。</p>
       <div class="overflow-x-auto">
         <table class="od-table">
           <thead><tr>

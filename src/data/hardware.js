@@ -13,27 +13,29 @@
  * AVAILABLE_NOW — modules and kits being worked on now (shown as "In progress", three cards)
  * COMING_NEXT   — work in progress; `icon` picks the roadmap icon on /hardware/ (relay, collar, waveform)
  */
+// Three page-wide themes, in the order of the hero callouts: 1 Sensor Builder, 2 drone, 3 Open Datalogger S.
+// `marker` is the index of the matching forest-trail scene marker.
 export const DEMO_IDEAS = [
   {
-    tag: 'Idea 1',
-    part: { en: 'Open Datalogger S', zh: 'Open Datalogger S' },
-    note: { en: 'Wakes on events and reports results over LoRa.', zh: '有动静才唤醒，经 LoRa 回传结果。' },
-    title: 'Open Datalogger S sleeps until a physical trigger, wakes the AI to check the event, then sends events and classifications over LoRa (4G as an expansion), so false triggers do not drain the battery',
-    titleZh: 'Open Datalogger S 低功耗休眠：物理触发 → AI 复核 → 经 LoRa 回传事件与分类结果（可扩展 4G），减少误触发耗电',
+    tag: 'Idea 1', marker: 1,
+    part: { en: 'On-device AI', zh: '端侧 AI' },
+    note: { en: 'AI runs on the Sensor Builder and filters out noise and empty frames on site.', zh: 'AI 在 Sensor Builder 上运行，现场滤掉杂音和空拍。' },
+    title: 'On-device AI: AI runs on the Sensor Builder and filters out noise and empty frames on site, so only valid events are sent',
+    titleZh: '端侧 AI：AI 在 Sensor Builder 上运行，现场滤掉杂音和空拍，只发送有效事件',
   },
   {
-    tag: 'Idea 2',
-    part: { en: 'Sensor Builder · Vision', zh: 'Sensor Builder · 视觉' },
-    note: { en: 'Filters out empty frames before anything is sent.', zh: '回传之前，先在现场滤掉空拍。' },
-    title: 'AI screening runs on the WE2 board inside the S2110 Sensor Builder; the base polls the Sensor Builder over Grove I2C and sends only valid events',
-    titleZh: 'AI 筛选在 S2110 Sensor Builder 扩展舱内的 WE2 扩展板上完成，底座经 Grove I2C 轮询 Sensor Builder，只发送有效事件',
+    tag: 'Idea 2', marker: 2,
+    part: { en: 'Simple data transfer', zh: '传输省事' },
+    note: { en: 'Events arrive over LoRa, with no cellular coverage needed at the site. Collect raw files on foot or by drone.', zh: '事件经 LoRa 回传，点位没有手机信号也能用；原始文件由人走近或无人机取回。' },
+    title: 'Simple data transfer: events arrive over LoRa with no cellular coverage needed at the site; raw files are collected on foot or by drone',
+    titleZh: '传输省事：事件经 LoRa 回传，点位没有手机信号也能用；原始文件由人走近或无人机取回',
   },
   {
-    tag: 'Idea 3',
-    part: { en: 'Close-range pickup', zh: '近距取数' },
-    note: { en: 'Walk up or send a drone to collect the raw files.', zh: '人走近或派无人机，取回原始文件。' },
-    title: 'Raw photos and recordings stay on microSD; a drone or a person nearby collects them at close range without opening the case, and exports follow research database formats',
-    titleZh: '原图与录音存在 microSD 上，无人机或人走近即可近距取回，不用开盖，导出格式对齐科研数据库',
+    tag: 'Idea 3', marker: 0,
+    part: { en: 'Low upkeep', zh: '运维简单' },
+    note: { en: 'Solar and battery powered, with plug-in modules: swap one part and keep the rest running.', zh: '太阳能加电池供电，模块插接，哪块坏了换哪块。' },
+    title: 'Low upkeep: solar and battery powered, with plug-in modules, so one part can be swapped while the rest keeps running',
+    titleZh: '运维简单：太阳能加电池供电，模块插接，哪块坏了换哪块',
   },
 ];
 
