@@ -5,7 +5,7 @@ import { HIGHLIGHTS } from '../data/event-guide.js';
 import Icon from './community/Icon.astro';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
-<section id="top" aria-labelledby="events-title" aria-roledescription="carousel" class="spotlight on-photo">
+<section id="top" aria-labelledby="events-title" aria-roledescription={HIGHLIGHTS.length > 1 ? 'carousel' : undefined} class="spotlight on-photo">
   <h1 class="sr-only" id="events-title" data-zh="社区活动" data-en="Community events">社区活动</h1>
   <div aria-live="polite" aria-atomic="true" class="features">
     {HIGHLIGHTS.map((ev, i) => (
@@ -35,46 +35,50 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       </article>
     ))}
   </div>
-  <div class="pager" hidden>
-    <span aria-hidden="true" class="steps"><b>01</b><span class="track"></span>{String(HIGHLIGHTS.length).padStart(2, '0')}</span>
-    {[-1,1].map(n => (
-      <button class="btn btn--secondary" type="button" data-shift={n}>
-        <span class="sr-only" data-zh={n < 0 ? '上一场精选活动' : '下一场精选活动'} data-en={n < 0 ? 'Previous feature' : 'Next feature'}>{n < 0 ? '上一场精选活动' : '下一场精选活动'}</span>
-        <Icon name={n < 0 ? 'prev' : 'next'}/>
-      </button>
-    ))}
-  </div>
+  {HIGHLIGHTS.length > 1 && (
+    <div class="pager" hidden>
+      <span aria-hidden="true" class="steps"><b>01</b><span class="track"></span>{String(HIGHLIGHTS.length).padStart(2, '0')}</span>
+      {[-1,1].map(n => (
+        <button class="btn btn--secondary" type="button" data-shift={n}>
+          <span class="sr-only" data-zh={n < 0 ? '上一场精选活动' : '下一场精选活动'} data-en={n < 0 ? 'Previous feature' : 'Next feature'}>{n < 0 ? '上一场精选活动' : '下一场精选活动'}</span>
+          <Icon name={n < 0 ? 'prev' : 'next'}/>
+        </button>
+      ))}
+    </div>
+  )}
 </section>
 <script>
   const deck = document.querySelector<HTMLElement>('.spotlight');
   const slides = Array.from(deck.querySelectorAll<HTMLElement>('[data-slide]'));
   const pager = deck.querySelector<HTMLElement>('.pager');
-  let index = 0;
-  function change(step: number) {
-    index = (index + step + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.inert = i !== index; });
-    pager.querySelector('b').textContent = String(index + 1).padStart(2,'0');
-    pager.style.setProperty('--progress', (index + 1) / slides.length + '');
+  if (pager) {
+    let index = 0;
+    function change(step: number) {
+      index = (index + step + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.inert = i !== index; });
+      pager.querySelector('b').textContent = String(index + 1).padStart(2,'0');
+      pager.style.setProperty('--progress', (index + 1) / slides.length + '');
+    }
+    pager.hidden = false;
+    change(0);
+    pager.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.addEventListener('click', () => change(+b.dataset.shift)));
+    deck.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const inside = (e.target as HTMLElement).closest('article');
+      change(e.key === 'ArrowLeft' ? -1 : 1);
+      if (inside) slides[index].querySelector('a').focus({preventScroll:true});
+    });
+    let start: Touch | undefined;
+    deck.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : undefined; }, {passive:true});
+    deck.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = start.clientX - e.changedTouches[0].clientX;
+      const dy = start.clientY - e.changedTouches[0].clientY;
+      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) change(Math.sign(dx));
+      start = undefined;
+    }, {passive:true});
   }
-  pager.hidden = slides.length < 2;
-  change(0);
-  pager.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.addEventListener('click', () => change(+b.dataset.shift)));
-  deck.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    const inside = (e.target as HTMLElement).closest('article');
-    change(e.key === 'ArrowLeft' ? -1 : 1);
-    if (inside) slides[index].querySelector('a').focus({preventScroll:true});
-  });
-  let start: Touch | undefined;
-  deck.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : undefined; }, {passive:true});
-  deck.addEventListener('touchend', e => {
-    if (!start) return;
-    const dx = start.clientX - e.changedTouches[0].clientX;
-    const dy = start.clientY - e.changedTouches[0].clientY;
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) change(Math.sign(dx));
-    start = undefined;
-  }, {passive:true});
 </script>
 <style>
   .spotlight { position:relative; isolation:isolate; color:white; border-radius:var(--r-lg); overflow:hidden; outline:1px solid #163d2a15; outline-offset:-1px; }
@@ -118,6 +122,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   @media (max-width:760px) {
     .spotlight { border-radius:var(--r-md); }
     .copy { min-height:26rem; padding:2rem 1.35rem 5.5rem; justify-content:end; }
+    article:only-child .copy { padding-bottom:2rem; }
     article:not(.keynote) .copy { height:100%; }
     .pager { bottom:1.1rem; left:1.35rem; right:1.35rem; }
     .steps { margin-right:auto; }

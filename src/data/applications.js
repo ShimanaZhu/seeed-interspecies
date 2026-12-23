@@ -25,10 +25,10 @@ export const APPLICATIONS = [
   {
     id: 'city', photo: 'card-6-habitat', category: 'Urban biodiversity', categoryZh: '城市生物多样性',
     title: 'Where do birds and pollinators visit the same green space?', titleZh: '鸟类和传粉昆虫常去同一片绿地吗？',
-    inputs: 'Local bird counts + flower visits', inputsZh: '本地观鸟记录 + 昆虫访花次数',
-    body: 'Volunteers could survey the same parks for equal periods, recording birds and flower visits. Comparing counts per hour could help park teams choose places for repeat surveys. Start with a local bird record.',
-    bodyZh: '志愿者可以约好在同一片绿地、同一时段分别记录鸟类和昆虫访花次数。将记录换算为每小时的观察次数，帮助公园团队挑选下一轮复查地点。先从一条本地观鸟记录开始。',
-    href: '/docs/workshop/', action: 'Try the bird survey', actionZh: '跟着课程记录一次观鸟',
+    inputs: 'Urban bird surveys + flower visits', inputsZh: '城市鸟类调查数据 + 昆虫访花次数',
+    body: 'Volunteers could survey the same parks for equal periods, recording birds and flower visits. Comparing counts per hour could help park teams choose places for repeat surveys.',
+    bodyZh: '志愿者可以约好在同一片绿地、同一时段分别记录鸟类和昆虫访花次数。将记录换算为每小时的观察次数，帮助公园团队挑选下一轮复查地点。',
+    href: '/join/?type=application', action: 'Propose a trial', actionZh: '提出试验方案',
   },
   {
     id: 'shelter', photo: 'case-lifescience', category: 'Animal care', categoryZh: '动物照护',

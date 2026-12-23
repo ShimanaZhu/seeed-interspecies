@@ -47,29 +47,6 @@ export const SCENE_BRIEFS = {
       { zh: '标出了细线开始模糊的位置', en: 'I marked where the lines merge' },
     ],
   },
-  bird: {
-    goal: {
-      zh: '一只鸟离开树枝，几秒后又有一只落在原处。怎样记录这次折返，才不会把同一只鸟算上两遍？',
-      en: 'A bird leaves a branch. Seconds later, a bird lands in the same spot. How can you record both visits without counting one individual twice?',
-    },
-    contribution: {
-      zh: '从窗边选定一棵树，静静观察五分钟。记下每次鸟数变化，再圈出同一时刻看到的最大数量。',
-      en: 'Choose one tree visible from a window and watch quietly for five minutes. Log each change in bird count and circle the highest number visible at once.',
-    },
-    tools: {
-      zh: '计时器、一张纸，或观鸟工作坊里的 CSV 观测表。',
-      en: 'A timer and paper, or the CSV field sheet in the bird workshop.',
-    },
-    evidence: {
-      zh: '记录观察时长、相对时间和同时出现的鸟数。看满五分钟没见到鸟就填零，中途离开则注明观察中断。',
-      en: 'Record duration, elapsed time and simultaneous counts. Log zero after a full session with no birds. Mark a session cut short as incomplete.',
-    },
-    checks: [
-      { zh: '全程观察同一范围', en: 'I kept the same view' },
-      { zh: '区分了到访次数和最高同时计数', en: 'I separated visits from the peak count' },
-      { zh: '隐去了住址、巢址和坐标', en: 'I omitted addresses, nests and coordinates' },
-    ],
-  },
   challenge: {
     goal: {
       zh: '画面里最显眼的主角，有时会把注意力从监测设备上引开。哪一处小细节能帮下一位玩家找到真正的观测线索？',

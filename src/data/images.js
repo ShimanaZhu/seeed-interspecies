@@ -29,7 +29,6 @@ import waterLevelProbe from '../assets/images/seeed-water-level-probe.png';
 import liberiaSensors from '../assets/images/seeed-liberia-sensors.jpg';
 import liberiaInstallation from '../assets/images/seeed-liberia-installation.jpg';
 import ningxiaGreenhouse from '../assets/images/seeed-ningxia-greenhouse.jpg';
-import goshPanama from '../assets/images/seeed-gosh-panama.jpg';
 
 import whyDolphin from '../assets/images/why-dolphin-fishing.png';
 import whyCormorant from '../assets/images/why-cormorant-fishing.png';
@@ -87,7 +86,6 @@ export const ASSETS = {
   'liberia-sensors': liberiaSensors,
   'liberia-installation': liberiaInstallation,
   'ningxia-greenhouse': ningxiaGreenhouse,
-  'gosh-panama': goshPanama,
 
   'card-1-identification': card1,
   'card-2-population': card2,

@@ -480,35 +480,6 @@ export const DOC_CHAPTERS = [
 
 export const DOC_BY_SLUG = Object.fromEntries(DOC_CHAPTERS.map(d => [d.slug, d]));
 
-// The workshop is a standalone field exercise, separate from the technical chapters.
-export const BIRD_WORKSHOP = {
-  slug: 'workshop',
-  title: 'Record your first bird observation',
-  titleZh: '记录第一次鸟类观测',
-  summary: 'All you need is a timer and a window or a spot in a park. Count birds, check the record, and save it as a CSV without a sensor or an account.',
-  summaryZh: '准备一个计时器，在窗边或公园找个位置。无需传感器或账号，就能完成一次计数、核对结果并保存 CSV 文件。',
-  steps: [
-    {
-      title: 'Choose a fixed view',
-      titleZh: '固定一块观察范围',
-      body: 'Choose a tree or a patch of water you can watch from a distance. Call the spot Site A. Note the start time and set a five-minute timer. Leave nests undisturbed and omit precise locations.',
-      bodyZh: '选一棵树或一小片水面，远远观察，记作样点 A。记下开始时间，设定五分钟倒计时。不要靠近巢穴，也不用填写精确位置。',
-    },
-    {
-      title: 'Keep the highest simultaneous count',
-      titleZh: '只记同一时刻的最大值',
-      body: 'If you see two birds, then four, then one, enter 4. Enter 0 if you watched for all five minutes and saw none. If interrupted, start a new session.',
-      bodyZh: '如果先看到两只，后来看到四只，最后只剩一只，就填 4。看满五分钟，一只也没出现就填 0。中途离开则重新计时。',
-    },
-    {
-      title: 'Compare two visits',
-      titleZh: '复查并比较两次观测',
-      body: 'Download the private record and check the time and count. Return at another hour and use the same view and duration. Compare both counts before proposing a project. Two visits alone cannot establish a population trend.',
-      bodyZh: '下载私人记录并核对时间和数量。换个时段，在相同范围再看五分钟，对比两次结果。可以据此提出研究问题，仅凭两次观测还无法判断种群趋势。',
-    },
-  ],
-};
-
 // Entry points for newcomers, each with one task and an observable result.
 export const LEARNING_PATH = [
   {
@@ -519,11 +490,11 @@ export const LEARNING_PATH = [
     link: '/hardware/sensors/', action: 'Compare sensors', actionZh: '对照传感器库',
   },
   {
-    title: 'Run a small project',
-    titleZh: '做一次小实验',
-    task: 'Try a five-minute bird count. Use a timer and save one observation as a CSV before setting up a device.',
-    taskZh: '还没有设备也可以开始。跟着工作坊做五分钟鸟类计数，保存第一份 CSV 观测表。',
-    link: '/docs/workshop/', action: 'Start the workshop', actionZh: '开始自学工作坊',
+    title: 'Choose a research method',
+    titleZh: '选择研究方法',
+    task: 'Compare ways to recognise calls, classify behaviour and check the reliability of model predictions.',
+    taskZh: '对照野外研究中的采样方式、识别方法和验证结果，选择适合你的实验方案。',
+    link: '/docs/literature/', action: 'Browse papers', actionZh: '浏览学术文献',
   },
   {
     title: 'Register a source',

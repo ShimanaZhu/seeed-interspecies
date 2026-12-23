@@ -4,17 +4,17 @@ import { ASSETS } from '../data/images.js';
 import { LEARNING_PATH } from '../data/docs.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-// Chinese title: keep each phrase on one line so a narrow column never splits 计数.
-const zhTitle = '<span class="inline-block">从第一次计数</span><span class="inline-block">到野外研究</span>';
+// Keep each phrase together on narrow screens.
+const zhTitle = '<span class="inline-block">从选择设备</span><span class="inline-block">到野外研究</span>';
 ---
 
 <section id="learning-path" class="bg-band-white py-12 sm:py-16">
   <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-12 gap-6 lg:gap-14 items-center">
     <div class="lg:col-span-4">
-      <h2 class="t-h2 text-ink" data-en="From a first count to a field study" data-zh={zhTitle} set:html={zhTitle} />
+      <h2 class="t-h2 text-ink" data-en="From field equipment to a study" data-zh={zhTitle} set:html={zhTitle} />
       <p class="mt-3 text-ink/75 leading-relaxed" data-en="Pick a task below or open the guide if you have a kit." data-zh="从适合你的任务开始。设备已到手，可以直接看技术指南。">从适合你的任务开始。设备已到手，可以直接看技术指南。</p>
       <a class="link-go go go--down inline-block mt-3 mb-5" href="#guide" data-odl-cta="docs_quick_start" data-en="Quick start and chapter index" data-zh="快速上手和章节目录">快速上手和章节目录</a>
-      <Picture src={ASSETS['honeyguide-hero']} alt="" widths={[480, 720, 960]} sizes="(min-width: 1024px) 400px, 100vw" formats={['webp']} quality={78} loading="lazy" class="block rounded-2xl w-full aspect-[2/1] lg:aspect-[4/3] object-cover" />
+      <Picture src={ASSETS['case-bhutan']} alt="" widths={[480, 720, 960]} sizes="(min-width: 1024px) 400px, 100vw" formats={['webp']} quality={78} loading="lazy" class="block rounded-2xl w-full aspect-[2/1] lg:aspect-[4/3] object-cover" />
     </div>
     <ol class="lg:col-span-8 list-none m-0 p-0 border-b border-line">
       {LEARNING_PATH.map((step, i) => (

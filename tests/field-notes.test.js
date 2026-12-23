@@ -16,7 +16,7 @@ test('editorial records have unique anchors, project names and resolvable biling
     assert.ok(!('ai' in note || 'review' in note), note.id);
     const topic = NOTE_TOPICS.find(topic => topic.id === note.topic);
     assert.ok(THEMES.some(theme => theme.id === note.theme), note.id);
-    for (const pair of [topic, topic.caption, NOTE_KINDS[note.kind], note.title, note.body, note.check, ...note.steps || []]) {
+    for (const pair of [topic, topic.caption, NOTE_KINDS[note.kind], note.title, note.body, note.check]) {
       for (const lang of ['zh', 'en']) assert.ok(pair[lang]?.trim(), note.id);
     }
   }
@@ -46,10 +46,8 @@ test('editorial items do not create live data sources, research projects or cale
     assert.ok(!PROJECT_BY_ID[note.id]);
     assert.ok(!SOURCES.some(source => source.id === note.id));
     assert.ok(!UPCOMING_EVENTS.some(event => event.id === note.id));
-    assert.equal(note.kind === 'workshop', note.topic === 'workshop');
-    if (note.kind === 'workshop') {
-      assert.ok(note.steps.length >= 3);
-      for (const key of ['start', 'end', 'registration']) assert.ok(!(key in note));
-    }
+    assert.notEqual(note.kind, 'workshop');
+    assert.notEqual(note.topic, 'workshop');
+    assert.ok(!('steps' in note));
   }
 });

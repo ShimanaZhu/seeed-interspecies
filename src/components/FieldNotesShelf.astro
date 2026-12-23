@@ -3,26 +3,17 @@ import { Picture } from 'astro:assets';
 import { FIELD_NOTES } from '../data/field-notes.js';
 import { ASSETS } from '../data/images.js';
 
-const { workshops = false } = Astro.props;
 const url = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/applications/field-notes/';
-const featured = workshops
-  ? FIELD_NOTES.filter(note => note.kind === 'workshop')
-  : ['rainforest-air', 'penguin-passages', 'smart-lake'].map(id => FIELD_NOTES.find(note => note.id === id));
-const title = workshops
-  ? { zh: '自己动手做一次观测', en: 'Try an observation yourself' }
-  : { zh: '野外观测手记', en: 'Field notes' };
-const label = workshops
-  ? { zh: '自学工作坊', en: 'Self-guided workshops' }
-  : { zh: '项目选读', en: 'Selected reports' };
+const featured = ['rainforest-air', 'penguin-passages', 'smart-lake'].map(id => FIELD_NOTES.find(note => note.id === id));
 ---
 <section id="field-notes" class="bg-band-green rounded-2xl overflow-hidden grid md:grid-cols-[35%_1fr] items-center scroll-mt-20">
-  <Picture src={ASSETS[workshops ? 'gosh-panama' : 'liberia-installation']} formats={['webp']} alt="" widths={[360,620,900]}
+  <Picture src={ASSETS['liberia-installation']} formats={['webp']} alt="" widths={[360,620,900]}
     sizes="(min-width: 768px) 35vw, 96vw" loading="lazy" quality={79}
-    pictureAttributes={{ class: workshops ? 'block p-5 pb-0 md:pb-5 md:pl-8' : 'relative block aspect-[2.4] md:aspect-auto md:self-stretch' }}
-    class={workshops ? 'block w-full h-auto rounded-xl' : 'absolute inset-0 w-full h-full object-cover'} />
+    pictureAttributes={{ class: 'relative block aspect-[2.4] md:aspect-auto md:self-stretch' }}
+    class="absolute inset-0 w-full h-full object-cover" />
   <div class="p-5 sm:p-8 md:px-10">
-    <p class="text-sm font-semibold text-brand-deep" data-en={label.en} data-zh={label.zh}>{label.zh}</p>
-    <h2 class="t-h3 mt-2" data-en={title.en} data-zh={title.zh}>{title.zh}</h2>
+    <p class="text-sm font-semibold text-brand-deep" data-en="Selected reports" data-zh="项目选读">项目选读</p>
+    <h2 class="t-h3 mt-2" data-en="Field notes" data-zh="野外观测手记">野外观测手记</h2>
     <ul class="my-4 divide-y divide-ink/10">
       {featured.map(note => (
         <li>
@@ -32,9 +23,6 @@ const label = workshops
         </li>
       ))}
     </ul>
-    <a class="link-go go" href={url + (workshops ? '?topic=workshop#browse' : '')}
-      data-zh={workshops ? '浏览自学工作坊' : '浏览全部手记'} data-en={workshops ? 'Browse workshops' : 'Browse all field notes'}>
-      {workshops ? '浏览自学工作坊' : '浏览全部手记'}
-    </a>
+    <a class="link-go go" href={url} data-zh="浏览全部手记" data-en="Browse all field notes">浏览全部手记</a>
   </div>
 </section>

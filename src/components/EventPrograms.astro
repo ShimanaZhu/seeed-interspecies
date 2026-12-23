@@ -1,29 +1,15 @@
 ---
 import { Picture } from 'astro:assets';
 import { ASSETS } from '../data/images.js';
-import { BIRD_WORKSHOP } from '../data/docs.js';
-import FieldNotesShelf from './FieldNotesShelf.astro';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 
-<section id="programs" class="grid md:grid-cols-2 gap-9 lg:gap-14 py-12 border-t border-line scroll-mt-20">
-  <div>
-    <div class="aspect-[3/1] rounded-2xl overflow-hidden">
-      <Picture src={ASSETS['honeyguide-hero']} alt="" widths={[480, 800, 1200]} sizes="(min-width: 768px) 50vw, 100vw" formats={['webp']} quality={76} loading="lazy" class="w-full h-full object-cover" />
-    </div>
-    <p class="mt-5 text-sm text-brand-deep font-semibold" data-en="Self-guided workshop · 15 min" data-zh="自学工作坊 · 约 15 分钟">自学工作坊 · 约 15 分钟</p>
-    <h2 class="t-h3 mt-2" data-en={BIRD_WORKSHOP.title} data-zh={BIRD_WORKSHOP.titleZh}>{BIRD_WORKSHOP.titleZh}</h2>
-    <p class="mt-3 text-base leading-relaxed text-ink/80" data-en={BIRD_WORKSHOP.summary} data-zh={BIRD_WORKSHOP.summaryZh}>{BIRD_WORKSHOP.summaryZh}</p>
-    <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4">
-      <a href={`${base}/docs/workshop/`} class="link-go go" data-odl-cta="news_workshop" data-en="Start the bird count" data-zh="开始观鸟练习">开始观鸟练习</a>
-      <a href={base + '/network/events/'} class="link-go go" data-en="Community challenges" data-zh="社区挑战">社区挑战</a>
-    </div>
+<section id="programs" class="grid md:grid-cols-2 items-center gap-6 lg:gap-14 py-12 border-t border-line scroll-mt-20">
+  <div class="aspect-[2/1] rounded-2xl overflow-hidden">
+    <Picture src={ASSETS['card-4-acoustic']} alt="" widths={[480, 800, 1200]} sizes="(min-width: 768px) 50vw, 100vw" formats={['webp']} quality={76} loading="lazy" class="w-full h-full object-cover" />
   </div>
   <div>
-    <div class="aspect-[3/1] rounded-2xl overflow-hidden">
-      <Picture src={ASSETS['card-4-acoustic']} alt="" widths={[480, 800, 1200]} sizes="(min-width: 768px) 50vw, 100vw" formats={['webp']} quality={76} loading="lazy" class="w-full h-full object-cover" />
-    </div>
-    <p class="mt-5 text-sm text-brand-deep font-semibold" data-en="Hackathon · Share your results" data-zh="黑客松 · 分享成果">黑客松 · 分享成果</p>
+    <p class="text-sm text-brand-deep font-semibold" data-en="Hackathon · Share your results" data-zh="黑客松 · 分享成果">黑客松 · 分享成果</p>
     <h2 class="t-h3 mt-2" data-en="Help another team repeat your experiment" data-zh="让下一个团队也能复现实验">让下一个团队也能复现实验</h2>
     <p class="mt-3 text-base leading-relaxed text-ink/80" data-en="Include the event name, equipment, steps and what failed. If other teams repeated your experiment, used the data or connected a project, tell us how." data-zh="提交时写明活动名称、设备、实验步骤和失败经验。如果已有团队复现、调用数据或接入其他项目，也请记录次数和具体做法。">提交时写明活动名称、设备、实验步骤和失败经验。如果已有团队复现、调用数据或接入其他项目，也请记录次数和具体做法。</p>
     <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4">
@@ -31,5 +17,4 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
       <a href={`${base}/join/?type=node`} class="link-go go" data-odl-cta="news_node" data-en="Register a data source" data-zh="登记数据源">登记数据源</a>
     </div>
   </div>
-  <div class="md:col-span-2"><FieldNotesShelf workshops /></div>
 </section>

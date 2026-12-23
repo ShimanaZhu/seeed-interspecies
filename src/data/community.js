@@ -19,12 +19,6 @@ export const TOPICS = [
     hint: 'The original Mothbox resolves 15 pixels per millimetre. How would you compare lenses or shooting distances?',
   },
   {
-    id: 'bird', kind: 'field', zh: '同一只鸟飞回来，观鸟记录该怎么算？', en: 'A bird comes back. Would you count it twice?',
-    hintZh: '试试 15 分钟的观鸟工作坊。分享你怎样记录停留、离开和折返，以及哪些地方拿不准。',
-    hint: 'Try the 15-minute bird workshop. How do you record arrivals, departures and uncertain sightings?',
-    image: 'honeyguide-hero', path: '/docs/workshop/',
-  },
-  {
     id: 'challenge', kind: 'event', zh: '哪条线索让你认出了镜头里的主角？', en: 'Which clue gave the animal away?',
     hintZh: '玩过三道观察题后，写下一处你一开始没注意到的细节。也欢迎提出下一道题。',
     hint: 'After the three questions, share a detail you initially missed or suggest a new question.',
@@ -83,11 +77,5 @@ export const SPOTLIGHTS = [
     title: 'Look closer at moth wings', titleZh: '看清一只蛾，有多难？',
     text: 'Explore a camera trial with Dina Lab and suggest a better way to capture wing patterns.', textZh: 'Dina Lab 的相机拍到了飞蛾，翅纹却不够清晰。你会怎么改装？',
     action: 'Join the discussion', actionZh: '一起想办法',
-  },
-  {
-    image: 'case-tnc', path: '/docs/workshop/', label: 'Bird count', labelZh: '观鸟工作坊',
-    title: 'A 15-minute bird workshop', titleZh: '给窗外的鸟点个名',
-    text: 'Pick one spot, do a five-minute bird count and take home a field log.', textZh: '选一个固定位置，用五分钟数数身边的鸟，带走一份自己的观测记录。',
-    action: 'Start counting', actionZh: '开始观鸟',
   },
 ];
