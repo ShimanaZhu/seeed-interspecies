@@ -17,7 +17,7 @@ const href = (path) => `${base}${path}`;
 const GITHUB = 'https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies';
 
 // Header callouts reuse the forest-trail scene markers in DEMO_IDEAS order:
-// 1 Sensor Builder (on-device AI) · 2 drone (simple data transfer) · 3 Open Datalogger S (low upkeep).
+// 1 Sensor Builder (on-device AI) · 2 drone (simple data transfer) · 3 Open Datalogger S (reliable, low upkeep).
 const forestMarkers = SCENES.find(sc => sc.id === 'forest-trail').markers;
 const MARKERS = DEMO_IDEAS.map((d, k) => ({ n: k + 1, ...forestMarkers[d.marker] }));
 
@@ -74,8 +74,8 @@ const startLinks = [
     title={{ en: 'An open hardware foundation for interspecies research networks', zh: '<span class="whitespace-nowrap">跨物种研究网络的</span><span class="whitespace-nowrap">开源设备基座</span>' }}
     titleHtml
     lead={{
-      en: 'Sensing nodes in three sizes, expandable sensor pods, and field tools to manage them: Open Datalogger gives the Interspecies Internet a shared, open set of devices to build on. Filter on site, send back only events, and keep upkeep low.',
-      zh: '从 S、M、L 三档感知节点、可扩展的传感器舱，到现场管理工具，Open Datalogger 为 Interspecies Internet 提供一整套开源设备。现场用 AI 筛选，只回传有效事件，日常运维也简单。',
+      en: 'Sensing nodes in three sizes, expandable sensor pods, and field tools to manage them: Open Datalogger gives the Interspecies Internet a shared, open set of devices to build on. Filter on site, send back only events, and rely on field-grade hardware that is easy to maintain.',
+      zh: '从 S、M、L 三档感知节点、可扩展的传感器舱，到现场管理工具，Open Datalogger 为 Interspecies Internet 提供一整套开源设备。现场用 AI 筛选，只回传有效事件；设备按野外环境设计，可靠、好维护。',
     }}
     photo="od-scene-forest"
     photoAlt="A forest wildlife trail with a deer. 1: S2110 Sensor Builder in the vision configuration, running on-device AI. 2: a drone collecting raw files at close range. 3: Open Datalogger S on the trunk with its solar top panel."
@@ -179,7 +179,7 @@ const startLinks = [
           );
         })}
       </ul>
-      <p class="text-xs text-muted m-0 mt-3" data-en="S2110 Sensor Builder in four configurations (12 V power, vision, acoustic, hydrophone): the same enclosure with a different lid and sensor head for each use." data-zh="S2110 Sensor Builder 扩展舱四种配置（12 V 供电、视觉、声学、水听器）：外壳相同，按用途换盖子和传感头。">S2110 Sensor Builder 扩展舱四种配置（12 V 供电、视觉、声学、水听器）：外壳相同，按用途换盖子和传感头。</p>
+      <p class="text-xs text-muted m-0 mt-3" data-en="S2110 Sensor Builder in four configurations (12 V power, vision, acoustic, hydrophone): the same IP66 enclosure with a different lid and sensor head for each use." data-zh="S2110 Sensor Builder 扩展舱四种配置（12 V 供电、视觉、声学、水听器）：同一 IP66 外壳，按用途换盖子和传感头。">S2110 Sensor Builder 扩展舱四种配置（12 V 供电、视觉、声学、水听器）：同一 IP66 外壳，按用途换盖子和传感头。</p>
     </div>
   </section>
 

@@ -32,10 +32,10 @@ export const DEMO_IDEAS = [
   },
   {
     tag: 'Idea 3', marker: 0,
-    part: { en: 'Low upkeep', zh: '运维简单' },
-    note: { en: 'Solar and battery powered, with plug-in modules: swap one part and keep the rest running.', zh: '太阳能加电池供电，模块插接，哪块坏了换哪块。' },
-    title: 'Low upkeep: solar and battery powered, with plug-in modules, so one part can be swapped while the rest keeps running',
-    titleZh: '运维简单：太阳能加电池供电，模块插接，哪块坏了换哪块',
+    part: { en: 'Reliable, low upkeep', zh: '可靠、好维护' },
+    note: { en: 'IP67 node and IP66 Sensor Builder enclosures, solar and battery power, plug-in modules that swap in the field.', zh: '节点外壳 IP67，Sensor Builder 外壳 IP66；太阳能加电池供电，模块插接，现场就能换。' },
+    title: 'Reliable, low upkeep: IP67 node and IP66 Sensor Builder enclosures, solar and battery power, and plug-in modules that swap in the field',
+    titleZh: '可靠、好维护：节点外壳 IP67，Sensor Builder 外壳 IP66；太阳能加电池供电，模块插接，现场就能换',
   },
 ];
 
@@ -51,6 +51,8 @@ export const DEMO_IDEAS = [
 //     5200 mAh × 3.7 V = 19.24 Wh → 13.1 Wh usable → 4.36 Wh/day; outputs 12 V / 0.35 A (≈ 4.2 W) and 5 V / 0.35 A (≈ 1.75 W).
 // The bases named here (T2000-C, SenseCAP Combo 5-in-1 4G, SenseCAP Solar Node P2) are cited as spec sources only.
 // Images are official Seeed product photos; the L card uses the official SenseCAP Solar Node P1-Pro photo.
+// Protection ratings: S IP67 (SenseCAP T2000 series wiki), Sensor Builder IP66 (S2110 product page),
+// M IPX5 (SenseCAP Combo 5-in-1 user guide), L IP66 (Solar Node P2 spec).
 // Public tier name is "Open Datalogger S / M / L"; the bases above are development bases, not product names.
 export const TIERS = [
   {
@@ -63,6 +65,7 @@ export const TIERS = [
       { en: '3.35 Wh/day', zh: '3.35 Wh/天' },
       { en: 'Via Sensor Builder', zh: '经 Sensor Builder 外接' },
       { en: '12 V via Sensor Builder', zh: '经 Sensor Builder 输出 12 V' },
+      { en: 'IP67', zh: 'IP67' },
       { en: 'LoRa; expandable to 4G', zh: 'LoRa，可扩展 4G' },
     ],
   },
@@ -76,6 +79,7 @@ export const TIERS = [
       { en: '4.36 Wh/day', zh: '4.36 Wh/天' },
       { en: 'USB-C 5 V', zh: 'USB-C 5 V' },
       { en: '5 V, 12 V via Sensor Builder (12 V needs external power)', zh: '经 Sensor Builder 输出 5 V、12 V（12 V 需外接电源）' },
+      { en: 'IPX5', zh: 'IPX5' },
       { en: '4G + LoRa', zh: '4G + LoRa' },
     ],
   },
@@ -89,6 +93,7 @@ export const TIERS = [
       { en: '16.8 Wh/day', zh: '16.8 Wh/天' },
       { en: '12–24 V DC', zh: '12–24 V 直流' },
       { en: '5 V, 12 V switchable', zh: '5 V、12 V 可开关' },
+      { en: 'IP66', zh: 'IP66' },
       { en: 'LoRa Mesh', zh: 'LoRa Mesh' },
     ],
   },
@@ -99,6 +104,7 @@ export const TIER_ROW_LABELS = [
   { en: 'Daily budget', zh: '日均预算' },
   { en: 'External power', zh: '外部供电' },
   { en: 'Sensor power', zh: '传感器供电' },
+  { en: 'Protection', zh: '防护等级' },
   { en: 'Connectivity', zh: '通信' },
 ];
 export const TIER_NOTE = {

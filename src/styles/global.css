@@ -763,7 +763,7 @@ path.map-connection.pin-dim { opacity: 0.15; }
 .od-table td { vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); }
 /* Open Datalogger S / M / L cards: rows share tracks (subgrid) so every row lines up across the three columns */
 .tier-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-.tier-card { display: grid; grid-template-rows: subgrid; grid-row: span 9; row-gap: 0; }
+.tier-card { display: grid; grid-template-rows: subgrid; grid-row: span 10; row-gap: 0; }
 @media (min-width: 640px) { .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem; row-gap: 0; } }
 .tier-card > :not(.od-media) { margin-inline: 1rem; }
 /* marker · name · status on one row; between 640 and 1099 px all three cards put the status on its own row */
