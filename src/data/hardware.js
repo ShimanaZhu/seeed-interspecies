@@ -174,8 +174,8 @@ export const POD_CONFIGS = [
   { id: 'hydro', en: 'Sensor Builder · Hydrophone', zh: 'Sensor Builder · 水听器配置', crop: [75.3, 98.8] },
 ];
 
-// Marker positions on the scene images (1664 × 936; forest v2, the others v3), in percent of the image. (x, y) is the device
-// centre from /tmp/od_scenes_v2/coords.json and coords-v3.json; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
+// Marker positions on the scene images (1664 × 936; forest v2, cold v4, the others v3), in percent of the image. (x, y) is the device
+// centre from /tmp/od_scenes_v2/coords.json, coords-v3.json and coords-v4.json; (mx, my) is where the numbered dot sits, in open space beside the device, joined to
 // the device by a leader line so the dot never covers it.
 const at = (x, y, mx = x, my = y) => ({ x, y, mx, my });
 
@@ -224,9 +224,9 @@ export const SCENES = [
     title: { en: 'Underwater biodiversity study', zh: '水下生物多样性研究' },
     setup: { en: 'Open Datalogger L + two 12 V water-quality probes', zh: 'Open Datalogger L + 两支 12 V 水质探头' },
     markers: [
-      { ...at(30.5, 17.6, 15, 9), en: 'Open Datalogger L (about 10 W solar panel, unit behind the panel)', zh: 'Open Datalogger L（约 10 W 太阳能板，主机在板后）' },
-      { ...at(19.9, 79.6, 10, 66), en: 'Water-quality probe', zh: '水质探头' },
-      { ...at(47.4, 79.6, 56, 68), en: 'Water-quality probe', zh: '水质探头' },
+      { ...at(25.8, 17.9, 6, 7), en: 'Open Datalogger L (about 10 W solar panel)', zh: 'Open Datalogger L（约 10 W 太阳能板）' },
+      { ...at(19.9, 79.5, 10, 66), en: 'Water-quality probe', zh: '水质探头' },
+      { ...at(47.4, 79.5, 56, 68), en: 'Water-quality probe', zh: '水质探头' },
     ],
     summary: { en: 'Open Datalogger L powers two 12 V water-quality probes directly from its switched 12 V outputs and reads them over RS485; data goes out over LoRa mesh.', zh: 'Open Datalogger L 用可开关的 12 V 输出直接为两支 12 V 水质探头供电，经 RS485 读数，数据经 LoRa Mesh 回传。' },
   },

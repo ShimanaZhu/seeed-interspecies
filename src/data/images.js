@@ -43,7 +43,7 @@ import sensorStripBanner from '../assets/images/sensor-strip-banner.jpg';
 import odSceneForest from '../assets/images/od-scene-forest-v2.jpg';
 import odSceneCoast from '../assets/images/od-scene-coast-v3.jpg';
 import odSceneWetland from '../assets/images/od-scene-wetland-v3.jpg';
-import odSceneCold from '../assets/images/od-scene-cold-v3.jpg';
+import odSceneCold from '../assets/images/od-scene-cold-v4.jpg';
 import kitMissionPack from '../assets/images/kit-mission-pack-v5.jpg';
 import kitRephone from '../assets/images/kit-rephone-v4.jpg';
 import odPodConfigs from '../assets/images/od-pod-configs.jpg';
