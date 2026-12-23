@@ -10,28 +10,28 @@
  * SCENES        — four deployment scenes; markers are % positions on the 1:1 renders
  * LINKS / STEPS — transmission links, install-to-data steps
  * OPEN_PROJECTS / DATA_TARGETS — open-source projects we draw on, data standards and platforms
- * AVAILABLE_NOW — modules and kits being worked on now (shown as "Working On Now", three cards)
+ * AVAILABLE_NOW — modules and kits being worked on now (shown as "In progress", three cards)
  * COMING_NEXT   — work in progress; `icon` picks the roadmap icon on /hardware/ (relay, collar, waveform)
  */
 export const DEMO_IDEAS = [
   {
     tag: 'Idea 1',
     part: { en: 'Open Datalogger S', zh: 'Open Datalogger S' },
-    note: { en: 'Sleeps until a trigger; sends events and classifications over LoRa', zh: '触发才唤醒；经 LoRa 回传事件与分类结果' },
+    note: { en: 'Wakes on events and reports results over LoRa.', zh: '有动静才唤醒，经 LoRa 回传结果。' },
     title: 'Open Datalogger S sleeps until a physical trigger, wakes the AI to check the event, then sends events and classifications over LoRa (4G as an expansion), so false triggers do not drain the battery',
     titleZh: 'Open Datalogger S 低功耗休眠：物理触发 → AI 复核 → 经 LoRa 回传事件与分类结果（可扩展 4G），减少误触发耗电',
   },
   {
     tag: 'Idea 2',
-    part: { en: 'Sensor Builder · vision', zh: 'Sensor Builder · 视觉' },
-    note: { en: 'The WE2 drops empty frames and noise on site', zh: 'WE2 现场滤掉空拍和杂音' },
+    part: { en: 'Sensor Builder · Vision', zh: 'Sensor Builder · 视觉' },
+    note: { en: 'Filters out empty frames before anything is sent.', zh: '回传之前，先在现场滤掉空拍。' },
     title: 'AI screening runs on the WE2 board inside the S2110 Sensor Builder; the base polls the Sensor Builder over Grove I2C and sends only valid events',
     titleZh: 'AI 筛选在 S2110 Sensor Builder 扩展舱内的 WE2 扩展板上完成，底座经 Grove I2C 轮询 Sensor Builder，只发送有效事件',
   },
   {
     tag: 'Idea 3',
     part: { en: 'Close-range pickup', zh: '近距取数' },
-    note: { en: 'A drone collects the raw files up close', zh: '无人机近距取回原始数据' },
+    note: { en: 'Walk up or send a drone to collect the raw files.', zh: '人走近或派无人机，取回原始文件。' },
     title: 'Raw photos and recordings stay on microSD; a drone or a person nearby collects them at close range without opening the case, and exports follow research database formats',
     titleZh: '原图与录音存在 microSD 上，无人机或人走近即可近距取回，不用开盖，导出格式对齐科研数据库',
   },
@@ -54,7 +54,7 @@ export const TIERS = [
   {
     id: 's', tier: 'S', imgKey: 'od-t2000c', inset: 'od-s2110',
     status: { en: 'In development', zh: '研发中' }, tone: 'active',
-    line: { en: 'Small battery and solar top panel, for low-power sampling, triggered capture and always-on audio.', zh: '小电池加顶部太阳能板，带周期采样、触发抓拍和常开声学这类低功耗负载。' },
+    line: { en: 'For remote listening points and camera traps: periodic sampling, triggered capture and always-on audio.', zh: '适合偏远的声学点位和触发抓拍：周期采样、触发拍摄、常开声学。' },
     rows: [
       { en: '0.5 W', zh: '0.5 W' },
       { en: '14.8 Wh (4000 mAh)', zh: '14.8 Wh（4000 mAh）' },
@@ -67,7 +67,7 @@ export const TIERS = [
   {
     id: 'm', tier: 'M', imgKey: 'od-combo',
     status: { en: 'Coming soon', zh: '敬请期待' }, tone: 'planned',
-    line: { en: 'Built-in 19.2 Wh battery and 1 W solar panel, a little more daily energy than S; runs over two weeks without sun.', zh: '内置 19.2 Wh 电池加 1 W 太阳能板，日均能量略高于 S；无太阳能时可运行两周以上。' },
+    line: { en: 'For habitat stations: temperature, humidity, pressure, light and CO₂ sensors are built in.', zh: '适合栖息地环境站：内置温湿度、气压、光照和 CO₂ 传感器。' },
     rows: [
       { en: '1 W', zh: '1 W' },
       { en: '19.2 Wh (5200 mAh)', zh: '19.2 Wh（5200 mAh）' },
@@ -80,7 +80,7 @@ export const TIERS = [
   {
     id: 'l', tier: 'L', imgKey: 'od-p1pro',
     status: { en: 'Coming soon', zh: '敬请期待' }, tone: 'planned',
-    line: { en: 'Large battery and about 10 W of solar, enough for always-on vision and on-demand reCamera capture.', zh: '大电池加约 10 W 太阳能板，带得动常开视觉和按需唤醒的 reCamera。' },
+    line: { en: 'For continuous vision and 12 V probes: runs always-on vision and wakes a reCamera on demand.', zh: '适合持续视觉监测和 12 V 探头：带得动常开视觉，也能按需唤醒 reCamera。' },
     rows: [
       { en: 'About 10 W', zh: '约 10 W' },
       { en: '≥ 74 Wh (≥ 20,000 mAh)', zh: '≥ 74 Wh（≥ 20000 mAh）' },
@@ -104,8 +104,8 @@ export const TIER_NOTE = {
   zh: '日均预算按连续 3 天无日照估算，未计设备自身耗电。',
 };
 export const TIER_INTERFACE = {
-  en: 'All three tiers connect sensors and devices through the expansion port: S and M connect external sensors through the S2110 Sensor Builder, L connects them directly.',
-  zh: '三档都经扩展口接入各类传感器与设备：S、M 经 S2110 Sensor Builder 接外部传感器，L 可直接接入。',
+  en: 'All three tiers connect sensors and devices through the expansion port: S and M connect external sensors through the S2110 Sensor Builder, L connects them directly. AI screening runs on the Sensor Builder.',
+  zh: '三档都经扩展口接入各类传感器与设备：S、M 经 S2110 Sensor Builder 接外部传感器，L 可直接接入。AI 筛选在 Sensor Builder 上完成。',
 };
 
 // Ecosystem devices that work alongside the tiers.
@@ -286,8 +286,8 @@ export const AVAILABLE_NOW = [
     zh: 'reCamera 边缘 AI 视觉节点 — 支持端侧运行自定义 YOLO 模型，实现自动物种计数与行为识别。',
   },
   {
-    en: 'SenseCAP 4G Data Logger & S700-C Weather Station — proven 24/7 in Deep Bay tidal wetlands.',
-    zh: 'SenseCAP 4G Data Logger 与 S700-C 七合一气象站 — 已在香港后海湾潮汐湿地 24/7 稳定运行。',
+    en: 'SenseCAP 4G Data Logger & S700-C Weather Station — water and weather monitoring at the Deep Bay tidal wetlands.',
+    zh: 'SenseCAP 4G Data Logger 与 S700-C 七合一气象站 — 用于香港后海湾潮汐湿地的水质与气象监测。',
   },
   {
     en: 'Moth 8-Class Detector App Package (4.9 MB) — RKNN edge-AI package for reCamera Pro (mAP50 ≈ 0.72), WebUI local import with auto-crop & dedup.',
