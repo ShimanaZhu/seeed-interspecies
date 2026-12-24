@@ -13,9 +13,6 @@ export const READING = {
   hive: article('2021/04/22/earth-day-2021-make-a-difference-to-restore-the-earth-with-seeed-community'),
   tanga: article('2023/04/14/smart-black-soldier-fly-farming-in-tanzania-using-sensecap-sensors-and-outdoor-gateway-for-sustainable-livestock-feed-production'),
   ningxia: article('2026/10/27/from-experience-to-evidence-how-growers-in-ningxia-use-sensecap-sensors-to-help-prevent-cherry-tomato-cracking'),
-  dina: article('2022/11/29/digital-naturalism-conference-3-in-sri-lanka-seeed-facilitated-an-aiot2wild-workshop-and-hands-on-project-using-sensecap-k1100-kit-for-smart-luffa-farming'),
-  gosh: article('2022/11/17/gosh-2022-in-panama-seeed-organized-aiot2wild-and-custom-electronic-design-workshops-using-sensecap-k1100-kit'),
-  farmbeats: article('2022/01/04/farmbeats-for-students-smart-agriculture-education-kit-for-individuals-schooles-local-communities-and-sdgs'),
 };
 
 // These projects are already in Applications. Add attribution there instead of another entry.
@@ -34,15 +31,12 @@ export const NOTE_TOPICS = [
     caption: text('固定在树干上的两台 SenseCAP 传感器', 'Two SenseCAP sensors mounted on a tree trunk') },
   { id: 'farm', ...text('昆虫与农田', 'Insects and farms'), photo: 'ningxia-greenhouse', credit: 'ningxia',
     caption: text('宁夏番茄温室里的 SenseCAP', 'SenseCAP inside a tomato greenhouse in Ningxia') },
-  { id: 'workshop', ...text('动手工作坊', 'Workshops'), photo: 'gosh-panama', credit: 'gosh',
-    caption: text('巴拿马 GOSH 2022 活动海报', 'GOSH 2022 event poster, Panama') },
 ];
 
 export const NOTE_KINDS = {
   field: text('现场报道', 'Field report'),
   prototype: text('项目原型', 'Prototype'),
   design: text('设计方案', 'Design'),
-  workshop: text('改编练习', 'Adapted exercise'),
 };
 
 // "body" summarises the source. "check" and "steps" are editorial prompts.
@@ -165,41 +159,5 @@ export const FIELD_NOTES = [
     title: text('番茄裂果前，温室里发生了什么？', 'What changed in the greenhouse before tomatoes split?'),
     body: text('宁夏的种植团队把棚内环境读数和棚外降雨记录放在一起，由 AI 整理成每日观察报告，帮助种植者决定接下来要去哪里检查果实。', 'In Ningxia, growers combined greenhouse readings with outdoor rain measurements. Daily AI reports helped them decide where to inspect cherry tomatoes for cracking.'),
     check: text('把报告与种植者当天的巡查笔记逐条对照。哪些提示得到现场印证，哪些还缺证据？', 'Compare each report with the grower’s notes for that day. Which suggestions were confirmed on site, and which still lack evidence?'),
-  },
-  {
-    id: 'sand-moisture', topic: 'workshop', kind: 'workshop', theme: 'field', source: 'dina',
-    name: 'Dinacon 3 · Sri Lanka', kit: 'Wio Terminal · Grove',
-    title: text('用杯子模拟沙漠土壤，沙和园土谁先变干？', 'Which soil dries first in a tabletop desert model?'),
-    body: text('斯里兰卡 Dinacon 的丝瓜田项目把土壤水分和空气温湿度传到网关。这里借用它的测量思路，做一次室内对照练习。', 'A luffa farm project at Dinacon in Sri Lanka relayed soil moisture and air readings to a gateway. This indoor comparison borrows its measurement approach.'),
-    steps: [
-      text('在两个有相同排水孔的杯子里分别装等体积的沙和园土，放在同一处。准备水分探头、量杯和秤。', 'Fill matching drained cups with equal volumes of sand and potting soil. Keep them together and prepare a moisture probe, measuring cup and scale.'),
-      text('记录初始重量和探头读数，加等量水。排水结束后再称重，此后每小时在相同深度测一次并称重。', 'Record starting weights and readings. Add equal amounts of water. Weigh again after draining, then weigh and probe at the same depth each hour.'),
-      text('各画一条排水后的失重曲线，标上对应读数。不同介质的原始读数不能直接换算成同一含水率。', 'Plot weight loss since drainage for each cup and annotate the sensor readings. Raw readings across materials need separate calibration.'),
-    ],
-    check: text('提交两条曲线和一个可能影响结果的变量。杯中结果能解释哪些现象，又缺少哪些沙漠野外条件？', 'Share both curves and one factor that could affect the outcome. Which conditions of a real desert are missing from the cups?'),
-  },
-  {
-    id: 'packet-diary', topic: 'workshop', kind: 'workshop', theme: 'field', source: 'gosh',
-    name: 'GOSH 2022 · Panama', kit: 'SenseCAP K1100 · The Things Network',
-    title: text('一条温度记录是在哪里丢失的？', 'Where did the missing temperature reading go?'),
-    body: text('巴拿马 GOSH 工作坊用 K1100 练习无线传输。这次把注意力放在设备和看板之间，追踪一条记录走过的路径。', 'At GOSH in Panama, participants tried wireless data transfer with the K1100. This exercise follows one reading from a device to a dashboard.'),
-    steps: [
-      text('准备一台已联网的温度记录器和有权查看的接收日志。也可以用同一设备导出的两份历史记录。', 'Use a connected temperature logger and a receiver log you can access, or two archived exports from the same setup.'),
-      text('挑十条连续的设备记录，抄下序号、时间和单位。统一时区，再按序号配对接收记录。', 'Select ten consecutive readings. Write down the sequence, time and units, align time zones and match received entries by sequence.'),
-      text('圈出重复、迟到或缺失的条目。查看网关日志，标明每条记录最后出现的位置。', 'Circle duplicates, delays and gaps. Use the gateway log to mark the last place each reading was seen.'),
-    ],
-    check: text('提交一张去掉设备标识的对照表。如果只能看到看板，你能确定哪一步出了问题吗？', 'Share a comparison table without device identifiers. What could you establish if you had only the dashboard?'),
-  },
-  {
-    id: 'leaf-light', topic: 'workshop', kind: 'workshop', theme: 'field', source: 'farmbeats',
-    name: 'FarmBeats for Students · Microsoft · Seeed', kit: 'Grove · Raspberry Pi · Excel',
-    title: text('换个背景，模型还能认出这片叶子吗？', 'Can the model recognise a leaf against a different background?'),
-    body: text('FarmBeats for Students 把传感器数据、电子表格和图像分类引入种植课堂。这次用两种植物测试背景对模型判断的影响。', 'FarmBeats for Students combines sensor data, spreadsheets and image classification. This exercise tests how background changes affect a model of two plants.'),
-    steps: [
-      text('给两种盆栽分别配一块不同颜色的背景板。在相同光照下各拍十张，记录照度和植物名称。', 'Give each plant a different coloured backdrop. Take ten photos of each under the same lighting and record light levels and plant names.'),
-      text('用这些照片训练一个两类图像模型。再各拍五张新照片用于测试，随后只交换背景板，重复测试。', 'Train a two-class image model. Take five fresh test photos per plant. Swap only the backdrops and repeat the test.'),
-      text('并排列出两轮答对的张数和误判样本。补入两种背景的照片重新训练，另拍新照片复测。', 'Compare correct counts and mistakes side by side. Retrain with both backgrounds for each plant and test with fresh images.'),
-    ],
-    check: text('分享一组换背景前后的预测。只有两盆植物，这次试验还不能说明模型能认出整个物种。', 'Share one pair of predictions before and after the swap. Two plants cannot establish performance across an entire species.'),
   },
 ];

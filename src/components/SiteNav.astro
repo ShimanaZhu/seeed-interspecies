@@ -1,5 +1,5 @@
 ---
-import { NAV_ITEMS, SITE_LINKS } from '../data/navigation.js';
+import { NAV_ITEMS, JOIN_LINK, SITE_LINKS } from '../data/navigation.js';
 import { LANGS } from '../i18n/langs.js';
 const { activeNav = 'home', overHero = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -12,12 +12,12 @@ const menuItems = SITE_LINKS.map(item => ({ ...item, href: href(item.path) }));
 
 <header id="site-nav" class={`site-nav ${overHero ? 'over-hero' : ''}`}>
   <div class="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-2">
-    <!-- Left: menu toggle (below lg) + brand -->
+    <!-- Left: menu toggle (below 72rem) + brand -->
     <div class="flex items-center gap-1 sm:gap-2 min-w-0">
       <button
         type="button"
         id="mobile-menu-btn"
-        class="nav-menu-btn lg:hidden -ml-2"
+        class="nav-menu-btn min-[72rem]:hidden -ml-2"
         aria-label="Menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -40,22 +40,25 @@ const menuItems = SITE_LINKS.map(item => ({ ...item, href: href(item.path) }));
     </a>
     </div>
 
-    <!-- Center: four stages plus supporting resources -->
-    <nav class="hidden lg:flex items-center gap-3 xl:gap-6 whitespace-nowrap" aria-label="Primary Navigation">
+    <!-- Primary destinations, with Join displayed as the final action -->
+    <nav class="hidden min-[72rem]:flex items-center gap-3 xl:gap-4 whitespace-nowrap" aria-label="Primary Navigation">
       {navItems.map((item) => (
         <a
           href={item.href}
           class={`site-nav-link ${activeNav === item.id ? 'active' : ''}`}
           aria-current={activeNav === item.id ? 'page' : undefined}
         >
-          {item.num && <span class="nav-num" aria-hidden="true">{item.num}</span>}<span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
+          <span class="nav-num" aria-hidden="true">{item.num}</span><span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
         </a>
       ))}
     </nav>
 
     <!-- Right: Get started + GitHub + EN/中文 -->
-    <div class="hidden lg:flex items-center gap-3 shrink-0">
-      <a href={href('/join/')} aria-current={activeNav === 'join' ? 'page' : undefined} class="btn btn--primary btn--sm" data-odl-cta="nav_join" data-en="Get started" data-zh="参与">参与</a>
+    <div class="hidden min-[72rem]:flex items-center gap-3 shrink-0">
+      <a href={href(JOIN_LINK.path)} aria-current={activeNav === 'join' ? 'page' : undefined} class="btn btn--primary btn--sm" data-odl-cta="nav_join">
+        <span class="nav-num" aria-hidden="true">{JOIN_LINK.num}</span>
+        <span data-en={JOIN_LINK.en} data-zh={JOIN_LINK.zh}>{JOIN_LINK.zh}</span>
+      </a>
       <a
         href="https://github.com/Seeed-Solution/Open-Datalogger-For-Interspecies"
         target="_blank"
@@ -77,22 +80,24 @@ const menuItems = SITE_LINKS.map(item => ({ ...item, href: href(item.path) }));
     </div>
 
     <!-- Mobile: Join stays on the right; the menu toggle sits left of the brand -->
-    <div class="lg:hidden flex items-center gap-1">
-    <a href={href('/join/')} aria-current={activeNav === 'join' ? 'page' : undefined} class="btn btn--primary btn--sm" data-odl-cta="nav_join_mobile" data-en="Join" data-zh="参与">参与</a>
+    <div class="min-[72rem]:hidden flex items-center gap-1">
+      <a href={href(JOIN_LINK.path)} aria-current={activeNav === 'join' ? 'page' : undefined} class="btn btn--primary btn--sm" data-odl-cta="nav_join_mobile">
+        <span class="nav-num" aria-hidden="true">{JOIN_LINK.num}</span>
+        <span data-en="Join" data-zh="参与">参与</span>
+      </a>
     </div>
   </div>
 
   <!-- Mobile Dropdown -->
-  <div id="mobile-menu" class="mobile-menu max-h-[calc(100dvh-4rem)] overflow-y-auto hidden lg:hidden bg-white border-t border-line px-5 sm:px-6 py-3 text-left">
+  <div id="mobile-menu" class="mobile-menu max-h-[calc(100dvh-4rem)] overflow-y-auto hidden min-[72rem]:hidden bg-white border-t border-line px-5 sm:px-6 py-3 text-left">
     {menuItems.map(item => (
       <a
         href={item.href}
         class="mobile-menu-link"
         aria-current={activeNav === item.id ? 'page' : undefined}
-        data-en={item.en}
-        data-zh={item.zh}
       >
-        {item.zh}
+        {item.num && <span class="nav-num" aria-hidden="true">{item.num}</span>}
+        <span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
       </a>
     ))}
     <div class="flex items-center justify-between gap-3 mt-2 pt-3 border-t border-line">
@@ -145,7 +150,7 @@ const menuItems = SITE_LINKS.map(item => ({ ...item, href: href(item.path) }));
     btn.addEventListener('click', () => setOpen(!isOpen()));
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false, { returnFocus: true }); });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    window.matchMedia('(min-width: 72rem)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
   // Reveal observer across all pages
   const revealEls = document.querySelectorAll('.reveal');

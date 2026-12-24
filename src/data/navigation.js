@@ -1,4 +1,4 @@
-// The four stages are numbered consistently in navigation and on the home page.
+// The four stages retain their numbers on the home page.
 export const STAGES = [
   {
     id: 'hardware', en: 'Hardware', zh: '硬件', num: '01',
@@ -21,17 +21,19 @@ export const STAGES = [
     icon: 'M3 3h7v7H3z M14 14h7v7h-7z M3 14h7v7H3z M17.5 3v7M14 6.5h7',
   },
 ];
-export const NAV_ITEMS = [
+export const PRIMARY_LINKS = [
   { id: 'home', path: '/', en: 'Home', zh: '首页' },
   ...STAGES.map(stage => ({ ...stage, path: `/${stage.id}/` })),
   { id: 'news', path: '/news/', en: 'Events', zh: '活动' },
   { id: 'docs', path: '/docs/', en: 'Docs', zh: '文档' },
-];
+  { id: 'join', path: '/join/', en: 'Get started', zh: '参与' },
+].map((item, i) => ({ ...item, num: String(i).padStart(2, '0') }));
+export const NAV_ITEMS = PRIMARY_LINKS.filter(item => item.id !== 'join');
+export const JOIN_LINK = PRIMARY_LINKS.find(item => item.id === 'join');
 // Full site link list: the footer "Platform" column and the mobile menu show the same links in this order.
 export const SITE_LINKS = [
-  ...NAV_ITEMS,
+  ...PRIMARY_LINKS,
   { id: 'forum', path: '/network/forum/', en: 'Forum', zh: '讨论区' },
   { id: 'data', path: '/network/data/', en: 'Data network', zh: '数据网络' },
   { id: 'orgs', path: '/projects/orgs/', en: 'Organizations', zh: '合作机构' },
-  { id: 'join', path: '/join/', en: 'Get started', zh: '参与' },
 ];

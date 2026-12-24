@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
 ---
 <BaseLayout title={{ en: 'Field notes | Open Datalogger', zh: '野外观测手记 | Open Datalogger' }} activeNav="applications" contentGroup="applications"
-  description={{ en: 'Field notes and hands-on workshops adapted from Seeed Studio reports on wildlife, water and environmental sensing.', zh: '根据 Seeed Studio 关于野生动物、水与环境监测的报告整理的野外手记与动手工作坊。' }}
+  description={{ en: 'Field notes based on Seeed Studio reports on wildlife, water and environmental sensing.', zh: '根据 Seeed Studio 关于野生动物、水与环境监测的报告整理的野外手记。' }}
   next={{ href: base + '/network/topics/', zh: '和社区一起做一次观测', en: 'Join a community observation', cta: 'notes_topics' }}>
   <PageHeader variant="detail" photo="liberia-installation" photoPosition="center 35%"
     crumbs={[{ href: base + '/applications/', zh: '应用', en: 'Applications' }, { zh: '项目选读', en: 'Selected reports' }]}
@@ -19,7 +19,7 @@ const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
   <div class="bg-band-white">
     <div class="mx-auto max-w-7xl px-5 sm:px-6 pb-10">
       <div class="flex flex-wrap items-baseline justify-between gap-2 py-4 text-sm text-muted">
-        <p data-zh="展开手记，阅读项目原文或跟着工作坊动手试一试。" data-en="Open a note to read the original report or try a self-guided workshop.">展开手记，阅读项目原文或跟着工作坊动手试一试。</p>
+        <p data-zh="展开手记，了解观测方法并查阅项目原文。" data-en="Open a note to explore field methods and read the original report.">展开手记，了解观测方法并查阅项目原文。</p>
         <a href={READING.liberia} class="link text-xs" target="_blank" rel="noopener noreferrer"
           data-zh="封面 · 利比里亚森林培训学院的设备安装现场" data-en="Cover · Installing sensors at the Forestry Training Institute in Liberia">封面 · 利比里亚森林培训学院的设备安装现场</a>
       </div>
@@ -49,7 +49,7 @@ const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
               <h2 class="t-h2 mb-5" data-zh={topic.zh} data-en={topic.en}>{topic.zh}</h2>
               <figure>
                 <Picture src={ASSETS[topic.photo]} widths={[360,640,880]} sizes="(min-width:768px) 34vw, 96vw" formats={['webp']} loading="lazy" alt=""
-                  class:list={['block rounded-2xl w-full', topic.id === 'workshop' ? 'h-auto' : 'aspect-[2.35/1] object-cover md:aspect-[4/3]']} />
+                  class="block rounded-2xl w-full aspect-[2.35/1] object-cover md:aspect-[4/3]" />
                 <figcaption class="mt-2 text-xs text-muted leading-relaxed">
                   <span data-zh={topic.caption.zh} data-en={topic.caption.en}>{topic.caption.zh}</span>
                   <a href={READING[topic.credit]} target="_blank" rel="noopener noreferrer" class="link ml-2" data-zh="Seeed 原文" data-en="Seeed article">Seeed 原文</a>
@@ -75,14 +75,6 @@ const filters = [{ zh: '全部', en: 'All', id: '' }, ...NOTE_TOPICS];
                     <div class="pt-5 max-w-prose leading-relaxed">
                       <p class="text-sm font-semibold wrap-anywhere">{note.name}</p>
                       <p class="mt-2" data-zh={note.body.zh} data-en={note.body.en}>{note.body.zh}</p>
-                      {note.steps && (
-                        <>
-                          <h3 class="mt-5 font-semibold" data-zh="动手步骤 · 本站改编" data-en="Try it · Our adaptation">动手步骤 · 本站改编</h3>
-                          <ol class="list-decimal pl-5 marker:font-semibold space-y-2 mt-2">
-                            {note.steps.map(step => <li data-zh={step.zh} data-en={step.en}>{step.zh}</li>)}
-                          </ol>
-                        </>
-                      )}
                       <div class="my-5 border-l-3 border-brand pl-4">
                         <h3 class="text-sm font-semibold text-brand-deep" data-zh="留给你的问题" data-en="A question to explore">留给你的问题</h3>
                         <p class="mt-1" data-zh={note.check.zh} data-en={note.check.en}>{note.check.zh}</p>

@@ -1,8 +1,6 @@
 import { UPCOMING_EVENTS, EVENT_RECAPS } from './content.js';
-import { BIRD_WORKSHOP } from './docs.js';
 
-// All dates are inclusive calendar dates. A missing range means a self-guided
-// activity, which stays available when no gatherings are scheduled.
+// Dates are inclusive. The field challenge is available at any time.
 export const COMMUNITY_EVENTS = [
   ...UPCOMING_EVENTS.map(ev => ({
     id: ev.id, topic: 'events', path: `/news/#${ev.id}`,
@@ -19,14 +17,6 @@ export const COMMUNITY_EVENTS = [
     detail: 'Look closely at the field images and try three questions.',
     detailZh: '仔细看野外影像，试试三道观察题。',
     action: 'Take the challenge', actionZh: '开始挑战',
-  },
-  {
-    id: 'bird', topic: 'bird', path: '/docs/workshop/',
-    title: BIRD_WORKSHOP.title, titleZh: BIRD_WORKSHOP.titleZh, imgKey: 'honeyguide-hero',
-    category: 'Bird workshop', categoryZh: '观鸟工作坊',
-    detail: 'Count birds for five minutes and save your observation as a CSV.',
-    detailZh: '在窗边或公园数五分钟鸟，把观测记录存成 CSV。',
-    action: 'Start counting', actionZh: '开始观鸟',
   },
   ...EVENT_RECAPS.map(recap => ({
     id: recap.id, topic: 'events', path: `/news/recaps/${recap.id}/`,

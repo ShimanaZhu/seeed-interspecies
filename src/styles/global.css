@@ -328,7 +328,7 @@ a.hover-card { text-decoration: none; color: inherit; }
 }
 .site-nav.over-hero:not(.scrolled):not(.menu-open) .site-nav-link:hover { color: #fff; }
 .site-nav.over-hero:not(.scrolled):not(.menu-open) .site-nav-link.active::after { background: #fff; }
-.site-nav.over-hero:not(.scrolled):not(.menu-open) .nav-num { color: #b8e06a; }
+.site-nav.over-hero:not(.scrolled):not(.menu-open) .site-nav-link .nav-num { color: #b8e06a; }
 .site-nav.over-hero:not(.scrolled):not(.menu-open) .btn--secondary { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .6); color: #fff; }
 .site-nav.over-hero:not(.scrolled):not(.menu-open) .btn--secondary:hover { background: rgba(255, 255, 255, .22); border-color: #fff; }
 .site-nav.over-hero:not(.scrolled):not(.menu-open) .chip { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .45); color: #fff; }
@@ -344,6 +344,8 @@ a.hover-card { text-decoration: none; color: inherit; }
   margin-right: 4px;
   letter-spacing: 1px;
 }
+.site-nav .btn .nav-num { color: inherit; margin: 0; }
+.mobile-menu-link .nav-num { min-width: 1.45rem; color: var(--color-brand-deep); }
 .site-nav-link {
   position: relative;
   color: #4a5246;
@@ -372,7 +374,7 @@ a.hover-card { text-decoration: none; color: inherit; }
   transition: background-color var(--dur-1) var(--ease);
 }
 .nav-menu-btn:hover { background: var(--color-surface-dim); }
-@media (min-width: 1024px) { .nav-menu-btn { display: none; } }
+@media (min-width: 72rem) { .nav-menu-btn { display: none; } }
 .nav-menu-btn .icon-close { display: none; }
 .nav-menu-btn[aria-expanded="true"] .icon-open { display: none; }
 .nav-menu-btn[aria-expanded="true"] .icon-close { display: block; }
@@ -453,9 +455,8 @@ a.hover-card { text-decoration: none; color: inherit; }
   .site-nav .btn--sm { padding-inline: .65rem; }
   .site-nav > div:first-child { padding-inline: .7rem; }
 }
-@media (min-width: 1024px) and (max-width: 1180px) {
-  :lang(en) .site-nav .nav-num { display: none; }
-  :lang(en) .site-nav nav { gap: .4rem; }
+@media (min-width: 72rem) and (max-width: 82rem) {
+  :lang(en) .site-nav nav { gap: .42rem; }
 }
 /* ===== Home hero: quiet numbers row at the foot of the photo ===== */
 .hero-stats { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.75rem; margin: 0 auto; padding: 0 1.25rem; list-style: none; display: flex; justify-content: center; gap: 2rem; color: #fff; }

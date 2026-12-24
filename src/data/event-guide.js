@@ -43,14 +43,4 @@ export const HIGHLIGHTS = [
     recording: videoSource(TECHSMITH_KEYNOTE), path: TECHSMITH_KEYNOTE.watchUrl,
     action: 'Watch the talk', actionZh: '观看完整演讲',
   },
-  {
-    id: 'bird-workshop', cover: 'case-tnc', path: '/docs/workshop/',
-    zh: '从窗边开始观鸟', en: 'Count birds from your window',
-    labelZh: '自学工作坊', label: 'Self-guided workshop',
-    lineZh: '选一扇窗，花五分钟观察飞过的鸟，整理出自己的第一份观测表。',
-    line: 'Watch the birds passing your window for five minutes and save your first field observations.',
-    placeZh: '家中或公园', place: 'At home or in a park',
-    periodZh: '随时参加 · 约 15 分钟', period: 'Anytime · 15 min',
-    action: 'Start the workshop', actionZh: '开始观鸟练习',
-  },
 ];
