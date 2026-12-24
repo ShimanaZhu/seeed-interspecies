@@ -143,7 +143,9 @@ export const PAPERS = [
   },
   {
     slug: 'animal-kingdom', topic: 'datasets', basis: 'partial',
-    species: ['birds', 'mammals', 'fish', 'insects', 'multispecies'],
+    species: ['cats-dogs', 'birds', 'mammals', 'fish', 'insects', 'multispecies'],
+    speciesExamples: { zh: '狗、鸟类、鱼类、昆虫', en: 'Dogs, birds, fish, insects' },
+    resource: { url: 'https://github.com/sutdcv/Animal-Kingdom/tree/master/Animal_Kingdom/pose_estimation/annotation/ak_P3_mammal', zh: '查看哺乳动物姿态标注', en: 'View mammal pose annotations' },
     title: "Animal Kingdom: A Large and Diverse Dataset for Animal Behavior Understanding",
     authors: ["Xun Long Ng", "Kian Eng Ong", "Qichen Zheng", "Yun Ni", "Si Yong Yeo", "Jun Liu"],
     venue: "IEEE/CVF CVPR", date: '2022-06', url: 'https://doi.org/10.1109/CVPR52688.2022.01844',

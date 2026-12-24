@@ -5,14 +5,14 @@ import DocsPath from './DocsPath.astro';
 import LiteratureBanner from './LiteratureBanner.astro';
 import { DOC_CHAPTERS } from '../data/docs.js';
 import { LIBRARY, PAPER_SEARCH } from '../data/literature.js';
-import { COUNTS } from '../data/derived.js';
 
 const {
   title = { en: 'Docs — Seeed · Interspecies', zh: '文档 — Seeed · Interspecies' },
-  description = 'Step-by-step documentation for Open Datalogger: from 30-minute quick start to networking and edge AI training.',
+  description,
   activeSlug = 'quick-start',
   currentChapter = DOC_CHAPTERS[0],
   isIndex = false,
+  hasContent,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -62,8 +62,8 @@ const searchCatalog = [...catalog.map(c => ({
   num: c.num || '',
   title: c.title,
   titleZh: c.titleZh,
-  summary: c.summary,
-  summaryZh: c.summaryZh,
+  summary: c.summary || '',
+  summaryZh: c.summaryZh || '',
 })), ...PAPER_SEARCH];
 ---
 
@@ -78,14 +78,14 @@ const searchCatalog = [...catalog.map(c => ({
     eyebrow={{ en: 'Docs', zh: '文档' }}
     title={{ en: 'Open Datalogger Wiki', zh: 'Open Datalogger Wiki' }}
     lead={isIndex ? {
-      en: `Explore ${COUNTS.docChapters} technical guides on field equipment and data collection, or browse research papers by species.`,
-      zh: `跟着 ${COUNTS.docChapters} 章技术指南搭建设备、采集数据，也可以按物种查阅学术文献。`,
-    } : { en: currentChapter.summary, zh: currentChapter.summaryZh }}
+      en: 'Use the quick start guide to set up your device and collect data, or browse research papers by species.',
+      zh: '跟着快速上手指南搭建设备、采集数据，也可以按物种查阅学术文献。',
+    } : hasContent ? { en: currentChapter.summary, zh: currentChapter.summaryZh } : undefined}
     actions={isIndex ? [
       { href: '#guide', en: 'Open technical guides', zh: '查看技术指南', cta: 'docs_quick_start' },
-    ] : [
+    ] : hasContent ? [
       { href: '#sec-goal', en: 'Read this chapter', zh: '阅读本章', cta: 'docs_chapter' },
-    ]}
+    ] : []}
   />
   {isIndex && <LiteratureBanner />}
   {isIndex && <DocsPath />}
@@ -174,14 +174,14 @@ const searchCatalog = [...catalog.map(c => ({
         </div>
 
         <!-- 2-Column Inner Split: Center Prose | Right "本页目录" -->
-        <div class="docs-inner-grid">
+        <div class:list={{ 'docs-inner-grid': hasContent }}>
           <!-- Center Editorial Content -->
           <article class="px-6 sm:px-10 lg:px-12 py-9 sm:py-11 min-w-0">
             <slot />
           </article>
 
           <!-- Column 3: Right Sticky On-This-Page TOC -->
-          <aside class="hidden xl:block bg-[#f8f8f8]/65 border-l border-[#eceeec] px-6 py-9 self-stretch">
+          {hasContent && <aside class="hidden xl:block bg-[#f8f8f8]/65 border-l border-[#eceeec] px-6 py-9 self-stretch">
             <div class="sticky top-24">
               <div class="text-xs font-medium text-[#7c8276] mb-3.5" data-en="On This Page" data-zh="本页目录">本页目录</div>
               <nav id="docs-toc" class="border-l border-[#e3e5e2] space-y-1" aria-label="On This Page">
@@ -198,7 +198,7 @@ const searchCatalog = [...catalog.map(c => ({
                 ))}
               </nav>
             </div>
-          </aside>
+          </aside>}
         </div>
       </div>
     </div>

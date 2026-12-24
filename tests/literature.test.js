@@ -29,6 +29,16 @@ test('Docs links to literature and omits self-guided workshops', () => {
   assert.ok(LEARNING_PATH.some(s => s.link === '/docs/literature/'));
 });
 
+test('cats and dogs are the first named species filter in both languages', () => {
+  const [first] = Object.keys(PAPER_SPECIES);
+  assert.equal(first, 'cats-dogs');
+  assert.deepEqual(PAPER_SPECIES[first], { zh: '猫狗', en: 'Cats and dogs' });
+  const matches = PAPERS.filter(p => p.species.includes(first));
+  assert.ok(matches.some(p => p.slug === 'animal-kingdom'));
+  assert.ok(matches.every(p => p.species.includes('mammals')));
+  assert.ok(!matches.some(p => p.slug === 'lote-animal'), 'panda names containing 猫 do not qualify');
+});
+
 test('every paper uses known species filters searchable in both languages', () => {
   assert.deepEqual(new Set(PAPERS.flatMap(p => p.species)), new Set(Object.keys(PAPER_SPECIES)));
   for (const paper of PAPERS) {

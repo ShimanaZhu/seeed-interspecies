@@ -12,6 +12,7 @@ export const TOPICS = [
 // Tag study subjects from the paper or dataset, not proposed applications.
 // Mixed wildlife covers broad surveys. General methods have no target species.
 export const PAPER_SPECIES = {
+  'cats-dogs': { zh: '猫狗', en: 'Cats and dogs' },
   birds: SPECIES.birds,
   mammals: SPECIES.mammals,
   deer: { zh: '鹿类', en: 'Deer' },

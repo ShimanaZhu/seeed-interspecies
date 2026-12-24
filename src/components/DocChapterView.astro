@@ -7,6 +7,7 @@ import { ORG_BY_ID } from '../data/organizations.js';
 import { ASSETS } from '../data/images.js';
 
 const { chapter, isIndex = false } = Astro.props;
+const hasContent = Boolean(chapter.steps?.length);
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const href = (path) => `${base}${path}`;
 
@@ -31,11 +32,15 @@ const sectionChips = [
 
 <DocsLayout
   title={{ en: `${chapter.title} — Docs | Seeed · Interspecies`, zh: `${chapter.titleZh} — 使用文档 | Seeed · Interspecies` }}
-  description={{ en: chapter.summary, zh: chapter.summaryZh || chapter.summary }}
+  description={{ en: chapter.summary || chapter.title, zh: chapter.summaryZh || chapter.titleZh }}
   activeSlug={chapter.slug}
   currentChapter={chapter}
   isIndex={isIndex}
+  hasContent={hasContent}
 >
+  {!hasContent ? (
+    <h2 class="t-h2" data-en={chapter.title} data-zh={chapter.titleZh}>{chapter.titleZh}</h2>
+  ) : (
   <div class="space-y-10 max-w-3xl">
     <!-- Hero Editorial Title + Subtitle + Step Chips (Ref: image_2.png) -->
     <header class="space-y-4">
@@ -192,4 +197,5 @@ const sectionChips = [
       ) : <span />}
     </nav>
   </div>
+  )}
 </DocsLayout>
