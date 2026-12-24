@@ -422,8 +422,8 @@ export const PAPERS = [
       en: "SigLIP replaces globally normalised contrastive loss with a pairwise sigmoid objective. The authors varied batch size and measured zero-shot performance.",
     },
     findings: {
-      zh: "研究团队冻结预训练的视觉编码器，只训练文本编码器。这一配置称为 SigLiT，在 4 块 TPUv4 芯片上训练约两天后，ImageNet 零样本分类准确率达到 84.5%（第 4.4 节）。从头训练 SigLIP 的结果另见第 4.5 节。",
-      en: "With SigLiT, the authors froze a pretrained image encoder and trained the text encoder. After about two days on four TPUv4 chips, SigLiT reached 84.5% zero-shot accuracy on ImageNet (Section 4.4). Section 4.5 reports the separate SigLIP experiments trained from scratch.",
+      zh: "研究团队冻结预训练的视觉编码器，只训练文本编码器。这一配置称为 SigLiT，在 4 块 TPUv4 芯片上训练约两天后，ImageNet 零样本分类准确率达到 84.5%（第 4.4 节）。从头训练 SigLIP 的结果另见第 4.2 节。",
+      en: "With SigLiT, the authors froze a pretrained image encoder and trained the text encoder. After about two days on four TPUv4 chips, SigLiT reached 84.5% zero-shot accuracy on ImageNet (Section 4.4). Section 4.2 reports the separate SigLIP experiments trained from scratch.",
     },
     limits: {
       zh: "训练效率与野外设备的推理能耗是不同问题，ImageNet 成绩也不足以说明能区分近似物种。",
