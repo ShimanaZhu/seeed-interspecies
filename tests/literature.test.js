@@ -5,7 +5,7 @@ import { DOC_CHAPTERS, LEARNING_PATH } from '../src/data/docs.js';
 import { TOPICS, SPOTLIGHTS } from '../src/data/community.js';
 import { COMMUNITY_EVENTS } from '../src/data/community-events.js';
 import { HIGHLIGHTS } from '../src/data/event-guide.js';
-import { LIBRARY_GROUPS, LIBRARY_SECTIONS, PAPER_SEARCH, paperPath } from '../src/data/literature.js';
+import { LIBRARY_GROUPS, LIBRARY_SECTIONS, PAPER_SEARCH, READING_BASIS, paperPath } from '../src/data/literature.js';
 import { PAPERS } from '../src/data/papers.js';
 
 test('all eight primary destinations use the same sequence in the mobile menu', () => {
@@ -29,6 +29,16 @@ test('Docs links to literature and omits self-guided workshops', () => {
   assert.ok(LEARNING_PATH.some(s => s.link === '/docs/literature/'));
 });
 
+test('reading notes distinguish selected sections from abstracts and full texts in both languages', () => {
+  for (const lang of ['zh', 'en']) {
+    const labels = ['abstract', 'partial', 'full'].map(key => READING_BASIS[key][lang]);
+    assert.equal(new Set(labels).size, 3);
+  }
+  for (const slug of ['swift-maroon', 'wildclip', 'animal-kingdom', 'lote-animal', 'ecological-inference', 'megadetector', 'siglip']) {
+    assert.equal(PAPERS.find(p => p.slug === slug)?.basis, 'partial', slug);
+  }
+});
+
 test('each paper has one topic, one stable detail path and a searchable source', () => {
   assert.equal(PAPERS.length, 22);
   assert.equal(new Set(PAPERS.map(p => p.url)).size, PAPERS.length);
@@ -40,7 +50,7 @@ test('each paper has one topic, one stable detail path and a searchable source',
     assert.ok(p.authors.length && p.venue && Date.parse(p.date));
     const hit = PAPER_SEARCH.find(s => '/docs/' + s.slug + '/' === paperPath(p));
     for (const keyword of [p.title, p.authors[0], p.url, p.name.zh]) assert.ok(hit.keywords.includes(keyword));
-    assert.ok(['abstract','full'].includes(p.basis));
+    assert.ok(READING_BASIS[p.basis]?.zh && READING_BASIS[p.basis]?.en, p.slug);
     for (const key of ['name', 'summary', ...LIBRARY_SECTIONS.map(s => s.key)]) {
       assert.match(p[key].zh, /[\u4e00-\u9fff]/);
       assert.doesNotMatch(p[key].zh, /待读全文|待补充/);

@@ -11,20 +11,20 @@ export const PAPERS = [
       en: "An ESP32-S3 identifies 18 bird species on site and sends a two-byte prediction over LoRaWAN.",
     },
     method: {
-      zh: "研究团队用 BirdNET 核对 Xeno-canto 录音的标签，按原始录音划分数据，避免同一录音的片段跨越训练集和测试集。节点提取 PCEN 梅尔特征，交给 74.8 KB 的 INT8 DS-CNN 分类。RFM95 模块只回传类别和置信度。",
-      en: "The team checked Xeno-canto labels with BirdNET and split the data by recording to prevent leakage between training and testing. The node extracts PCEN mel features for a 74.8 KB INT8 DS-CNN. An RFM95 radio transmits only the class and confidence.",
+      zh: "声音触发节点后，ESP32-S3 录制 3 秒音频，提取 PCEN 梅尔特征，再用 74.8 KB 的 INT8 DS-CNN 分类。RFM95 模块只回传类别和置信度。研究团队用 BirdNET 核对 Xeno-canto 标签，按原始录音划分训练集和测试集，避免同一录音的片段跨集。",
+      en: "Sound triggers a three-second recording. The ESP32-S3 extracts PCEN mel features and classifies the clip with a 74.8 KB INT8 DS-CNN. An RFM95 radio transmits only the class and confidence. The team checked Xeno-canto labels with BirdNET and kept clips from each recording in the same data split.",
     },
     findings: {
-      zh: "三秒片段的分类准确率为 89.3%，INT8 量化后为 87.2%。按录音汇总时，537 段含鸟叫的录音中有 516 段分类正确。按每天识别 500 次估算，全天耗能约 495 J。",
-      en: "Accuracy on three-second clips was 89.3% before quantisation and 87.2% with INT8. At recording level, 516 of 537 recordings containing calls were classified correctly. The energy model estimates about 495 J per day for 500 decisions.",
+      zh: "三秒片段的分类准确率在 INT8 量化前为 89.3%，量化后为 87.2%。按整段录音汇总，537 段含鸟叫的录音中有 516 段分类正确。单次检测周期实测耗能 0.60 J，其中录音占 79%（表 II）。",
+      en: "Accuracy on three-second clips was 89.3% before quantisation and 87.2% with INT8. At recording level, the model classified 516 of 537 recordings containing calls correctly. A measured detection cycle used 0.60 J, with 79% spent recording audio (Table II).",
     },
     limits: {
-      zh: "功耗来自设计估算，尚无长期野外实测。持续录音占用了大部分能量，换到鸟种不同的地区也需要重新训练。",
-      en: "The energy budget is an estimate. Continuous recording consumes much of the power, and the fixed set of species limits transfer to other sites. Long-term outdoor operation remains untested.",
+      zh: "每天约 495 J 是按每天触发 500 次、使用声音唤醒麦克风估算的。样机尚未安装这种麦克风，仍由主控监听声音。按每天持续监听 15 小时估算，仅监听就需要约 8.3 kJ。长期野外续航仍待验证。",
+      en: "The estimate of 495 J per day assumes 500 detections and a wake-on-sound microphone. The prototype lacks that microphone, so its microcontroller listens for triggers. Listening alone would use about 8.3 kJ over a 15-hour daily window. Long-term field endurance remains untested.",
     },
     application: {
-      zh: "先在目标样地同时保存录音和两字节结果，抽查误报。对比持续录音与定时采样的实测耗电，再确定太阳能板和电池容量。",
-      en: "Keep local recordings alongside the two-byte messages during a pilot. Audit false alarms and measure continuous versus scheduled sampling before sizing the battery and panel.",
+      zh: "在目标样地记录每天的触发次数并抽查误报。分别测量主控监听和麦克风唤醒两种方案的待机与检测耗电，再确定电池和太阳能板的容量。",
+      en: "Log daily triggers and audit false alarms at the target site. Compare standby and detection energy for microcontroller listening and microphone wake-up before sizing the battery and solar panel.",
     },
   },
   {
@@ -55,7 +55,7 @@ export const PAPERS = [
     },
   },
   {
-    slug: 'wildclip', topic: 'vision', basis: 'abstract',
+    slug: 'wildclip', topic: 'vision', basis: 'partial',
     title: "WildCLIP: Scene and Animal Attribute Retrieval from Camera Trap Data with Domain-Adapted Vision-Language Models",
     authors: ["Valentin Gabeff", "Marc Rußwurm", "Devis Tuia", "Alexander Mathis"],
     venue: "International Journal of Computer Vision", date: '2024-04-24', url: 'https://doi.org/10.1007/s11263-024-02026-6',
@@ -70,8 +70,8 @@ export const PAPERS = [
       en: "WildCLIP adapts CLIP to captioned wildlife images. An adapter learns additional attributes from a few examples. Tests on Snapshot Serengeti separate familiar terms from unseen vocabulary.",
     },
     findings: {
-      zh: "在论文的检索评价中，WildCLIP-LwF 对已学词汇的得分比 CLIP 高 0.31，对新词高 0.12。已学词汇上，专门训练的封闭类别模型仍有优势。",
-      en: "On the reported retrieval measure, WildCLIP-LwF improved on CLIP by 0.31 for familiar terms and 0.12 for new terms. A closed-set visual model still scored higher on familiar attributes.",
+      zh: "与 CLIP 相比，WildCLIP-LwF 在已学词汇上的平均精度均值（mAP）提高了 0.31，在新词上的 mAP 提高了 0.12。两项都是 mAP 的绝对增量（表 1）。",
+      en: "Compared with CLIP, WildCLIP-LwF increased mean average precision (mAP) by 0.31 on the base vocabulary and by 0.12 on novel terms. Both values are absolute gains in mAP (Table 1).",
     },
     limits: {
       zh: "微调需要带描述的图片。细微的环境差异可能比物种特征更难检索。",
@@ -137,7 +137,7 @@ export const PAPERS = [
     },
   },
   {
-    slug: 'animal-kingdom', topic: 'datasets', basis: 'abstract',
+    slug: 'animal-kingdom', topic: 'datasets', basis: 'partial',
     title: "Animal Kingdom: A Large and Diverse Dataset for Animal Behavior Understanding",
     authors: ["Xun Long Ng", "Kian Eng Ong", "Qichen Zheng", "Yun Ni", "Si Yong Yeo", "Jun Liu"],
     venue: "IEEE/CVF CVPR", date: '2022-06', url: 'https://doi.org/10.1109/CVPR52688.2022.01844',
@@ -164,15 +164,15 @@ export const PAPERS = [
     },
   },
   {
-    slug: 'lote-animal', topic: 'datasets', basis: 'abstract',
+    slug: 'lote-animal', topic: 'datasets', basis: 'partial',
     title: "LoTE-Animal: A Long Time-span Dataset for Endangered Animal Behavior Understanding",
     authors: ["Dan Liu", "Jin Hou", "Shaoli Huang", "Jing Liu", "Yuxin He", "Bochuan Zheng", "Jifeng Ning", "Jindong Zhang"],
     venue: "IEEE/CVF ICCV", date: '2023-10', url: 'https://doi.org/10.1109/ICCV51070.2023.01836',
     resource: { url: 'https://lote-animal.github.io/', zh: '查看数据集', en: 'Explore dataset' },
-    name: { zh: "卧龙保护区的长期红外监测", en: "LoTE-Animal" },
+    name: { zh: "四川两处自然保护区的长期红外监测", en: "LoTE-Animal" },
     summary: {
-      zh: "借助四川卧龙 12 年的红外相机资料，研究季节和栖息地变化对识别效果的影响。",
-      en: "Explore how season and habitat affect recognition using 12 years of camera-trap data from Wolong, China.",
+      zh: "用四川两个自然保护区跨度 12 年的红外相机资料，研究季节和栖息地变化对识别效果的影响。",
+      en: "Explore how seasons and habitats affect recognition using 12 years of camera-trap data from two nature reserves in Sichuan, China.",
     },
     method: {
       zh: "数据覆盖 11 种濒危动物，约有 1 万段动作视频、2.8 万张检测、分割和姿态图像，另有 7 千张网络图片用于比较不同图像来源。",
@@ -183,8 +183,8 @@ export const PAPERS = [
       en: "The authors benchmarked multiple vision models. Season, weather, time of day and habitat annotations support comparisons across environmental conditions.",
     },
     limits: {
-      zh: "长期记录集中在一个保护区。其他地区的背景和物种组成可能截然不同。",
-      en: "The continuous field records come from one reserve. Backgrounds and species composition may differ elsewhere.",
+      zh: "野外数据约 95% 来自卧龙自然保护区，约 5% 来自马边大风顶自然保护区。两地样本量相差很大，评估跨地区表现时应分别查看各地的结果。",
+      en: "About 95% of the field data comes from Wolong Nature Reserve and 5% from Mabian Dafengding Nature Reserve. Given the imbalance, check results for each reserve separately when assessing transfer across sites.",
     },
     application: {
       zh: "按年份或季节留出测试数据，比较同一模型在雨季、旱季和不同光照条件下的漏检率。",
@@ -192,7 +192,7 @@ export const PAPERS = [
     },
   },
   {
-    slug: 'swift-maroon', topic: 'datasets', basis: 'abstract',
+    slug: 'swift-maroon', topic: 'datasets', basis: 'partial',
     title: "Action Detection for Wildlife Monitoring with Camera Traps Based on Segmentation with Filtering of Tracklets (SWIFT) and Mask-Guided Action Recognition (MAROON)",
     authors: ["Frank Schindler", "Volker Steinhage", "Suzanne T. S. van Beeck Calkoen", "Marco Heurich"],
     venue: "Applied Sciences", date: '2024-01-06', url: 'https://doi.org/10.3390/app14020514',
@@ -225,20 +225,20 @@ export const PAPERS = [
     venue: "Ecological Informatics", date: '2021-03', url: 'https://doi.org/10.1016/j.ecoinf.2021.101215',
     name: { zh: "红外夜拍中的物种与动作", en: "Species and actions after dark" },
     summary: {
-      zh: "在每秒 8 帧的红外视频里，让两个网络同时处理动物检测与行为识别。",
-      en: "Two networks process species and behaviour in infrared video recorded at eight frames per second.",
+      zh: "红外相机拍下动物后，怎样从视频里分辨它在做什么？",
+      en: "How can infrared video reveal what an animal is doing after it enters the frame?",
     },
     method: {
-      zh: "研究使用德国巴伐利亚一座公路桥附近六台相机的影像，拍摄时间从 2013 年底延续至 2016 年春。一个网络负责检测和物种分类，另一个判断动作。",
-      en: "Six cameras near a road bridge in Bavaria supplied footage from late 2013 to spring 2016. One network detects and identifies animals while a second recognises actions.",
+      zh: "研究将视频分析分成两项任务。一个网络定位动物并识别物种，另一个网络根据视频中的动作判断行为。",
+      en: "The researchers split video analysis into two tasks. One network locates animals and identifies their species. A second network recognises actions in the video.",
     },
     findings: {
-      zh: "检测和物种识别的平均精度为 63.8%，动作识别准确率为 88.4% 至 94.1%。这两组数字衡量的任务不同。",
-      en: "Detection and identification achieved 63.8% average precision. Action recognition accuracy ranged from 88.4% to 94.1%. These metrics describe different tasks.",
+      zh: "论文报告的行为识别准确率为 88.4%–94.1%，仅对应进食、移动和观望三种行为。这一范围不能用来衡量动物检测或物种识别的效果。",
+      en: "The reported action recognition accuracy of 88.4%–94.1% covers only feeding, moving and looking around. It does not measure animal detection or species identification.",
     },
     limits: {
-      zh: "样本以夜间画面为主，主要涉及鹿、野猪、狐狸和野兔。检测阶段遗漏的动物不会进入后续行为统计。",
-      en: "Footage was mostly nocturnal and centred on deer, boar, foxes and hares. Missed detections can remove animals from the resulting activity counts.",
+      zh: "如果检测阶段漏掉一只动物，后续行为统计也会漏掉它。要评估整套系统，还需单独核对漏检情况。",
+      en: "An animal missed by the detector may also be missing from the behaviour counts. Evaluating the full system requires a separate check for missed detections.",
     },
     application: {
       zh: "保存触发前后的视频片段，对照独立计数检查漏检，再评估已经检出的动物的行为标签。",
@@ -273,7 +273,7 @@ export const PAPERS = [
     },
   },
   {
-    slug: 'ecological-inference', topic: 'validation', basis: 'abstract',
+    slug: 'ecological-inference', topic: 'validation', basis: 'partial',
     title: "Robust ecological analysis of camera trap data labelled by a machine learning model",
     authors: ["Robin C. Whytock", "Jędrzej Świeżewski", "Joeri A. Zwerts", "Tadeusz Bara‐Słupski", "Aurélie Flore Koumba Pambo", "Marek Rogala", "Laila Bahaa‐el‐din", "Kelly Boekee", "Stephanie Brittain", "Anabelle W. Cardoso", "Philipp Henschel", "David Lehmann", "Brice Momboua", "Cisquet Kiebou Opepa", "Christopher Orbell", "Ross T. Pitman", "Hugh S. Robinson", "Katharine A. Abernethy"],
     venue: "Methods in Ecology and Evolution", date: '2021-03-10', url: 'https://doi.org/10.1111/2041-210X.13576',
@@ -314,8 +314,8 @@ export const PAPERS = [
       en: "More than 50 French organisations pooled camera-trap images to train a classifier for 26 animal classes and made it available in desktop software.",
     },
     findings: {
-      zh: "验证准确率为 0.97，多数类别的精确率与召回率超过 0.95。研究者还在合作方独立数据上评估了合并连拍信息的效果。",
-      en: "Validation accuracy reached 0.97. Precision and recall exceeded 0.95 for most classes. The team also tested burst-level predictions on independent partner data.",
+      zh: "验证准确率为 0.97，许多类别的精确率与召回率超过 0.95。研究者还在合作方的独立数据上评估了合并连拍信息的效果。",
+      en: "Validation accuracy reached 0.97. Precision and recall exceeded 0.95 for many classes. The team also tested burst-level predictions on independent partner data.",
     },
     limits: {
       zh: "类别以欧洲哺乳动物为主。其他地区的物种和背景可能超出训练范围。",
@@ -327,7 +327,7 @@ export const PAPERS = [
     },
   },
   {
-    slug: 'megadetector', topic: 'validation', basis: 'abstract',
+    slug: 'megadetector', topic: 'validation', basis: 'partial',
     title: "Automated visitor and wildlife monitoring with camera traps and machine learning",
     authors: ["Veronika Mitterwallner", "Anne Peters", "Hendrik Edelhoff", "Gregor Mathes", "Hien Nguyen", "Wibke Peters", "Marco Heurich", "Manuel J. Steinbauer"],
     venue: "Remote Sensing in Ecology and Conservation", date: '2023-08-30', url: 'https://doi.org/10.1002/rse2.367',
@@ -408,7 +408,7 @@ export const PAPERS = [
     },
   },
   {
-    slug: 'siglip', topic: 'models', basis: 'abstract',
+    slug: 'siglip', topic: 'models', basis: 'partial',
     title: "Sigmoid Loss for Language Image Pre-Training",
     authors: ["Xiaohua Zhai", "Basil Mustafa", "Alexander Kolesnikov", "Lucas Beyer"],
     venue: "arXiv", date: '2023-03-27', url: 'https://arxiv.org/abs/2303.15343',
@@ -422,8 +422,8 @@ export const PAPERS = [
       en: "SigLIP replaces globally normalised contrastive loss with a pairwise sigmoid objective. The authors varied batch size and measured zero-shot performance.",
     },
     findings: {
-      zh: "论文报告在四块 TPUv4 芯片上训练两天后，ImageNet 零样本准确率达到 84.5%。在更大的批量下，继续扩大的收益逐渐减小。",
-      en: "The paper reports 84.5% zero-shot ImageNet accuracy after two days on four TPUv4 chips. Further increases in batch size showed diminishing returns.",
+      zh: "研究团队冻结预训练的视觉编码器，只训练文本编码器。这一配置称为 SigLiT，在 4 块 TPUv4 芯片上训练约两天后，ImageNet 零样本分类准确率达到 84.5%（第 4.4 节）。从头训练 SigLIP 的结果另见第 4.5 节。",
+      en: "With SigLiT, the authors froze a pretrained image encoder and trained the text encoder. After about two days on four TPUv4 chips, SigLiT reached 84.5% zero-shot accuracy on ImageNet (Section 4.4). Section 4.5 reports the separate SigLIP experiments trained from scratch.",
     },
     limits: {
       zh: "训练效率与野外设备的推理能耗是不同问题，ImageNet 成绩也不足以说明能区分近似物种。",

@@ -374,7 +374,7 @@ a.hover-card { text-decoration: none; color: inherit; }
   transition: background-color var(--dur-1) var(--ease);
 }
 .nav-menu-btn:hover { background: var(--color-surface-dim); }
-@media (min-width: 1024px) { .nav-menu-btn { display: none; } }
+@media (min-width: 72rem) { .nav-menu-btn { display: none; } }
 .nav-menu-btn .icon-close { display: none; }
 .nav-menu-btn[aria-expanded="true"] .icon-open { display: none; }
 .nav-menu-btn[aria-expanded="true"] .icon-close { display: block; }

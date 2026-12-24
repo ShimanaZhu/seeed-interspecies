@@ -14,6 +14,21 @@ export const LIBRARY = {
   summaryZh: '从野外传感器到生态分析，按研究方向查阅 ' + PAPERS.length + ' 篇论文的方法、结果与局限。',
 };
 
+export const READING_BASIS = {
+  abstract: {
+    zh: '导读依据论文摘要及公开出版资料整理。',
+    en: 'This reading note draws on the abstract and public publication record.',
+  },
+  partial: {
+    zh: '导读依据论文摘要及正文部分章节整理。',
+    en: 'This reading note draws on the abstract and selected sections of the paper.',
+  },
+  full: {
+    zh: '导读依据论文全文整理。',
+    en: 'This reading note draws on the full paper.',
+  },
+};
+
 export const LIBRARY_SECTIONS = [
   { key: 'method', zh: '研究方法', en: 'Methods' },
   { key: 'findings', zh: '主要结果', en: 'Findings' },

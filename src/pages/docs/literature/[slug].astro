@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import { PAPERS } from '../../../data/papers.js';
-import { LIBRARY, TOPICS, LIBRARY_SECTIONS, authorLine, paperPath } from '../../../data/literature.js';
+import { LIBRARY, TOPICS, LIBRARY_SECTIONS, READING_BASIS, authorLine, paperPath } from '../../../data/literature.js';
 
 export function getStaticPaths() {
   return PAPERS.map((paper, index) => ({ params: { slug: paper.slug }, props: { paper, index } }));
@@ -16,9 +16,7 @@ const format = locale => date.toLocaleDateString(locale, {
   year: 'numeric', month: 'long', day: paper.date.length === 7 ? undefined : 'numeric', timeZone: 'UTC',
 });
 const citation = paper.authors.join(', ') + ' (' + paper.date.slice(0,4) + '). ' + paper.title + '. ' + paper.venue + '. ' + paper.url;
-const basis = paper.basis === 'full'
-  ? { zh: '导读依据论文全文整理。', en: 'This reading note draws on the full paper.' }
-  : { zh: '导读依据论文摘要及公开出版资料整理。', en: 'This reading note draws on the abstract and public publication record.' };
+const basis = READING_BASIS[paper.basis];
 const neighbours = [
   { item: PAPERS[index-1], en: 'Previous paper', zh: '上一篇' },
   { item: PAPERS[index+1], en: 'Next paper', zh: '下一篇' },
