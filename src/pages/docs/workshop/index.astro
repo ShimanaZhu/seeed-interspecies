@@ -72,6 +72,8 @@ const href = (path) => `${base}${path}`;
 </BaseLayout>
 
 <script>
+  import { track } from '../../../scripts/analytics.js';
+
   const form = document.querySelector<HTMLFormElement>('#observation-form')!;
   const start = document.querySelector<HTMLInputElement>('#obs-start')!;
   const count = document.querySelector<HTMLInputElement>('#obs-count')!;
@@ -95,6 +97,7 @@ const href = (path) => `${base}${path}`;
     file.download = 'bird-observation.csv';
     file.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
     file.click();
+    track('workshop_export');
     result.querySelector('code')!.textContent = row;
     result.hidden = false;
   });

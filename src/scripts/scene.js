@@ -1,4 +1,5 @@
 import { loadThreads } from '../lib/forum.js';
+import { track } from './analytics.js';
 
 const root = document.getElementById('forum');
 const { topic, network } = root.dataset;
@@ -45,6 +46,7 @@ function restore() {
 for (const input of checks) {
   input.addEventListener('change', () => {
     updateProgress();
+    if (checks.every(item => item.checked)) track('checklist_complete', { content_id: topic });
     try { localStorage.setItem(key, JSON.stringify(checks.map(item => item.checked))); }
     catch {
       const note = document.getElementById('local-progress');

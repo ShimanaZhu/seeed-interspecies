@@ -35,7 +35,7 @@ const requests = Object.entries(JOIN_REQUESTS);
           <h2 class="t-h3" data-zh="已经收到 Demo 设备？" data-en="Already have a demo kit?">已经收到 Demo 设备？</h2>
           <p class="text-sm mt-1" data-zh="写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。" data-en="Share your setup and results. Your blog will appear under its topic after editorial approval.">写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。</p>
         </div>
-        <a href={`${base}/network/write/`} class="btn btn--secondary go" data-en="Write a demo blog" data-zh="写试用博客">写试用博客</a>
+        <a href={`${base}/network/write/`} class="btn btn--secondary go" data-odl-cta="join_demo_blog" data-en="Write a demo blog" data-zh="写试用博客">写试用博客</a>
       </aside>
       <div id="join-options" class="grid lg:grid-cols-12 gap-6 lg:gap-16" hidden>
         <aside class="lg:col-span-4">
@@ -128,6 +128,8 @@ const requests = Object.entries(JOIN_REQUESTS);
 </style>
 
 <script>
+  import { track } from '../../scripts/analytics.js';
+
   const options = document.querySelector<HTMLElement>('#join-options')!;
   const form = document.querySelector<HTMLFormElement>('#join-form')!;
   const picker = document.querySelector<HTMLSelectElement>('#join-type')!;
@@ -140,6 +142,7 @@ const requests = Object.entries(JOIN_REQUESTS);
   const status = document.querySelector('#join-status')!;
   const params = new URLSearchParams(location.search);
   const english = () => document.documentElement.lang.startsWith('en');
+  const started = new Set<string>();
 
   function clearPreview() {
     preview.hidden = true;
@@ -148,6 +151,7 @@ const requests = Object.entries(JOIN_REQUESTS);
   }
 
   function choose(type: string, initial = false) {
+    const changed = !initial && !Array.from(groups).some(group => !group.disabled && group.dataset.request === type);
     picker.value = type;
     if (!picker.value) picker.value = 'early';
     for (const group of groups) {
@@ -157,6 +161,7 @@ const requests = Object.entries(JOIN_REQUESTS);
       button.setAttribute('aria-pressed', String(button.dataset.type === picker.value));
     }
     clearPreview();
+    if (initial || changed) track(initial ? 'join_view' : 'join_select', { join_type: picker.value });
     if (!initial) {
       history.replaceState(null, '', '?type=' + picker.value);
       if (options.getBoundingClientRect().top < 0) options.scrollIntoView({ block: 'start' });
@@ -224,6 +229,10 @@ const requests = Object.entries(JOIN_REQUESTS);
   }
 
   form.addEventListener('input', event => {
+    if (!started.has(picker.value) && (event.target as Answer).value.trim()) {
+      started.add(picker.value);
+      track('join_start', { join_type: picker.value });
+    }
     (event.target as Answer).setCustomValidity('');
     clearPreview();
   });
@@ -237,6 +246,7 @@ const requests = Object.entries(JOIN_REQUESTS);
       }
     }
     if (!preparePreview()) return;
+    track('join_preview', { join_type: picker.value });
     body.focus({ preventScroll: true });
     preview.scrollIntoView({ block: 'start' });
   });
@@ -246,6 +256,7 @@ const requests = Object.entries(JOIN_REQUESTS);
 
   async function copyDraft(openEmail: boolean) {
     if (!refreshEvents()) return;
+    const type = picker.value;
     try {
       await navigator.clipboard.writeText(body.value);
     } catch {
@@ -256,11 +267,19 @@ const requests = Object.entries(JOIN_REQUESTS);
         : '请手动复制选中的正文，点上方收件人地址打开邮箱，再粘贴正文。邮件尚未发送。';
       return;
     }
+    track('join_copy', { join_type: type });
+    if (type !== picker.value || preview.hidden) return;
     status.textContent = english()
       ? 'Copied. Paste the body into your email and send it. If your email app did not open, use the address and subject above.'
       : '正文已复制。请在邮箱中粘贴并发送。如未打开邮箱，请手动填写上方收件人和主题。';
-    if (openEmail) location.href = recipient.href;
+    if (openEmail) {
+      track('join_email_open', { join_type: type, cta_id: 'join_open' });
+      location.href = recipient.href;
+    }
   }
+  recipient.addEventListener('click', () => {
+    track('join_email_open', { join_type: picker.value, cta_id: 'join_recipient' });
+  });
   document.querySelector('#join-open')!.addEventListener('click', () => copyDraft(true));
   document.querySelector('#join-copy')!.addEventListener('click', () => copyDraft(false));
 </script>

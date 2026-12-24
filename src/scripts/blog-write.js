@@ -3,6 +3,7 @@ import { loadPublished } from '../lib/community-api.js';
 import { prepareContribution } from '../lib/forum.js';
 import { contentFields, limits, validScene, validateContribution } from '../lib/contributions.js';
 import { translate as tr, nameOf, heading, scenesFor, resourceURL, renderArticle, errorMessage } from './blog.js';
+import { track } from './analytics.js';
 
 const $ = selector => document.querySelector(selector);
 const editor = $('#editor');
@@ -191,6 +192,7 @@ form.addEventListener('submit', event => {
   preview = contentFields(readFields());
   updatePreview();
   showReview(true);
+  track('blog_preview');
 });
 
 review.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => showReview(false)));
@@ -214,6 +216,7 @@ $('#export-md').addEventListener('click', () => {
   link.download = 'open-datalogger-' + preview.type + '.md';
   link.href = URL.createObjectURL(file);
   link.click();
+  track('blog_export');
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 });
 
@@ -243,6 +246,7 @@ share.addEventListener('click', () => {
   }
   const { url } = formatted();
   window.open(url, '_blank', 'noopener,noreferrer');
+  track('blog_share');
   status.textContent = $('#long-post').hidden
     ? tr('请在 GitHub 页面核对并确认发布。若未打开，请允许此站点打开新窗口。', 'Check and confirm on GitHub. If the page did not open, allow pop-ups for this site.')
     : tr('请将复制的正文粘贴到 GitHub 再确认发布。若未打开，请允许此站点打开新窗口。', 'Paste the copied body into GitHub before confirming. If the page did not open, allow pop-ups for this site.');

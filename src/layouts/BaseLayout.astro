@@ -48,31 +48,30 @@ const earlyLang = `(function(){var d=document.documentElement,r;try{var s=null;t
   <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href}>
   <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={playfairDisplay} as="font" type="font/woff2" crossorigin>
-  <script is:inline define:vars={{ contentGroup }}>
+  <script is:inline define:vars={{ contentGroup, siteHost: Astro.site.hostname }}>
     window.__odlContentGroup = contentGroup;
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-DS2CF25J1Y', { send_page_view: false });
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    const page = new URL(location.origin + location.pathname);
+    const campaign = new URLSearchParams(location.search);
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'gclid']) {
+      const value = campaign.get(key);
+      if (value && /^[\p{L}\p{N}._ +~-]{1,150}$/u.test(value)) page.searchParams.set(key, value);
+    }
+    const referrer = document.referrer.split(/[?#]/)[0];
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-DS2CF25J1Y', {
+      send_page_view: false,
+      page_location: page.href,
+      page_referrer: referrer,
+    });
 
-    (function () {
-      var loaded = false;
-      function loadGtag() {
-        if (loaded) return;
-        loaded = true;
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-DS2CF25J1Y';
-        document.head.appendChild(script);
-      }
-      function schedule() {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 2000 });
-        else setTimeout(loadGtag, 1200);
-      }
-      if (document.readyState === 'complete') schedule();
-      else window.addEventListener('load', schedule, { once: true });
-      setTimeout(loadGtag, 8000);
-    })();
+    if (location.hostname === siteHost) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-DS2CF25J1Y';
+      document.head.appendChild(script);
+    }
   </script>
 </head>
 <body class="min-h-screen flex flex-col bg-surface text-ink">

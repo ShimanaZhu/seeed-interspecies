@@ -1,3 +1,5 @@
+import { track } from './analytics.js';
+
 const archive = document.getElementById('feed');
 const get = selector => archive.querySelector(selector);
 const items = [...archive.querySelectorAll('[data-archive-item]')];
@@ -87,6 +89,7 @@ for (const button of document.querySelectorAll('[data-play], [data-show-recordin
       field.textContent = english() ? field.dataset.en : field.dataset.zh;
     }
     player.showModal();
+    track('recording_open', { content_id: card.id });
     // A browser may block playback. Keep the native controls and direct link available.
     body.querySelector('video')?.play().catch(() => {});
   });

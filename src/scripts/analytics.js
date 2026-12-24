@@ -1,162 +1,167 @@
-/**
- * Open Datalogger — GA4 event layer (measurement ID G-DS2CF25J1Y).
- *
- * Every component reports through window.odlTrack() so parameter names stay
- * consistent across the site. Parameter names that are registered as GA4
- * event-scoped custom dimensions are documented in DIMENSIONS.md — renaming a
- * parameter here requires registering/renaming the dimension in GA4 too.
- *
- * Events emitted:
- *   page_view        {content_group}
- *   scroll_depth     {percent}
- *   section_view     {section_id, section_index}
- *   nav_click        {section_id}                     in-page anchor navigation
- *   cta_click        {cta_id, link_domain}            tagged CTAs (data-odl-cta)
- *   outbound_click   {link_domain, link_url}          external links
- *   language_switch  {language}                       EN / 中文 toggle
- *   case_view        {case_id, case_name, case_status, case_source}
- *   case_filter      {filter_tag}
- */
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const group = window.__odlContentGroup || 'home';
+const pagePath = location.pathname.slice(base.length);
+const joinTypes = new Set(['early', 'sensor', 'project', 'contribute', 'node', 'access', 'application', 'event']);
+let language = window.__odlLang?.lang || document.documentElement.lang.split('-')[0];
 
-const SECTION_IDS = ['top','why','hardware','projects','news','design','family','sensing','scenes','link','progress','mission-pack','open-source','start','orgs','keynote','lead','feed','join','contact','network','applications','directory','calendar','pathways'];
-const SCROLL_STEPS = [25, 50, 75, 100];
-
-function track(name, params) {
+export function track(name, params = {}) {
   try {
-    if (typeof window.gtag !== 'function') return;
-    const group = window.__odlContentGroup || 'home';
-    window.gtag('event', name, Object.assign({ content_group: group }, params || {}));
-  } catch (err) {
-    /* analytics must never break the page */
-  }
+    window.gtag?.('event', name, {
+      content_group: group,
+      tracking_version: 'odl_v2',
+      ui_language: language,
+      ...params,
+    });
+  } catch {}
 }
 
 window.odlTrack = track;
 
-function hostOf(href) {
-  if (!href) return '';
-  if (href.startsWith('mailto:')) return 'email';
-  try {
-    return new URL(href, location.href).hostname.replace(/^www\./, '');
-  } catch (err) {
-    return '';
+function projectId(path) {
+  const match = path.match(/^\/projects\/([\w-]+)\/?$/);
+  return match && match[1] !== 'orgs' ? match[1] : '';
+}
+
+function pageView(contentGroup = group) {
+  const title = document.querySelector('title')?.dataset[language] || document.title;
+  track('page_view', { page_title: title, content_group: contentGroup });
+}
+
+pageView();
+document.addEventListener('odl:pageview', event => pageView(event.detail?.content_group));
+if (group === 'project_detail' && projectId(pagePath)) {
+  track('project_view', { case_id: projectId(pagePath) });
+}
+
+document.addEventListener('lang-change', event => {
+  const next = event.detail?.lang;
+  if (!next || next === language) return;
+  language = next;
+  track('language_switch');
+});
+
+const sections = Array.from(document.querySelectorAll(
+  'main section[id], section#join, #design, #tiers, #classify, #field-videos, #contribute, #guide, #pathways, #browse, #full-interview, [data-odl-section]'
+)).map((element, index) => ({ element, id: element.dataset.odlSection || element.id, index: index + 1 }));
+const seen = new Set();
+const steps = [25, 50, 75, 100];
+let scheduled = false;
+
+function measure() {
+  scheduled = false;
+  if (document.hidden) return;
+  for (const { element, id, index } of sections) {
+    if (seen.has(id)) continue;
+    const rect = element.getBoundingClientRect();
+    const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+    if (!rect.width || !rect.height || visible < Math.min(rect.height, innerHeight) * 0.35) continue;
+    seen.add(id);
+    track('section_view', { section_id: id, section_index: index });
+  }
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  if (distance <= 0) return;
+  while (steps.length && scrollY + 1 >= distance * steps[0] / 100) {
+    track('scroll_depth', { percent: String(steps.shift()) });
   }
 }
 
-/* ---------------------------------------------------------------- page view */
-
-function pageView(contentGroup) {
-  const group = contentGroup || window.__odlContentGroup || 'home';
-  track('page_view', {
-    page_title: document.title,
-    page_location: location.href,
-    page_path: location.pathname,
-    content_group: group,
-  });
+function scheduleMeasure() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(measure);
 }
 
-// Kept for compatibility with the previous implementation: any component can
-// re-trigger a page view by dispatching this event.
-document.addEventListener('odl:pageview', function (event) {
-  pageView(event.detail && event.detail.content_group);
+window.addEventListener('scroll', scheduleMeasure, { passive: true });
+window.addEventListener('load', scheduleMeasure);
+window.addEventListener('resize', scheduleMeasure);
+document.addEventListener('visibilitychange', scheduleMeasure);
+if ('ResizeObserver' in window) {
+  const resizes = new ResizeObserver(scheduleMeasure);
+  resizes.observe(document.body);
+  for (const { element } of sections) resizes.observe(element);
+}
+scheduleMeasure();
+
+function trackLink(link) {
+  const tagged = link.dataset.odlCta;
+  if (link.matches('#schedule a[download]')) {
+    track('calendar_download', { content_id: link.closest('[data-series]')?.id });
+    return;
+  }
+  if (link.id === 'join-recipient') return;
+  if (link.matches('[data-link]')) {
+    track('cta_click', { cta_id: 'community_resource' });
+    return;
+  }
+  if (link.protocol === 'mailto:') {
+    track('cta_click', { cta_id: tagged || 'email_click', link_domain: 'email' });
+    return;
+  }
+  if (!['https:', 'http:'].includes(link.protocol)) return;
+  const host = link.hostname.replace(/^www\./, '');
+  if (tagged) track('cta_click', { cta_id: tagged, link_domain: host });
+  if (link.origin !== location.origin) {
+    track('outbound_click', { link_domain: host });
+    return;
+  }
+
+  const path = link.pathname.slice(base.length);
+  const fragment = link.hash.slice(1);
+  if (path === pagePath && fragment && link.search === location.search && document.getElementById(fragment)) {
+    if (!tagged) track('nav_click', { section_id: fragment.slice(0, 100) });
+    return;
+  }
+  const project = projectId(path);
+  if (project && path !== pagePath) {
+    const source = link.closest('[data-project-map]') ? 'map_card' : link.closest('#finder') ? 'search' : 'list';
+    track('project_click', { case_id: project, case_source: source });
+  } else if (path === '/join/') {
+    const type = new URLSearchParams(link.search).get('type');
+    track('join_click', { join_type: joinTypes.has(type) ? type : 'general', cta_id: tagged || 'join_link' });
+  } else if (link.matches('.site-pin[data-site]')) {
+    track('source_map_click', { content_id: link.dataset.site });
+  } else if (!tagged && !link.closest('.leaflet-control')) {
+    const destination = link.dataset.tab || path || '/';
+    track('nav_click', { section_id: destination.slice(0, 100) });
+  }
+}
+
+document.addEventListener('click', event => {
+  if (!(event.target instanceof Element)) return;
+  const target = event.target.closest('a[href], button, [data-odl-cta]');
+  if (!target || target.matches(':disabled')) return;
+  if (target instanceof HTMLAnchorElement) {
+    trackLink(target);
+    return;
+  }
+  if (target.dataset.odlCta) track('cta_click', { cta_id: target.dataset.odlCta });
+  if (target.matches('[aria-pressed="true"]')) return;
+  if (target.matches('[data-sensor-type]')) track('sensor_filter', { filter_tag: target.dataset.sensorType });
+  if (target.matches('#browse [data-filter]')) track('note_filter', { filter_tag: target.dataset.filter || 'all' });
+  if (target.matches('#filters [data-kind]')) track('community_filter', { filter_tag: 'forum:' + target.dataset.kind });
+  if (target.matches('[data-gallery] [data-key]')) track('community_filter', { filter_tag: 'works:' + target.dataset.key });
+  if (target.matches('[data-events] [data-filter]')) track('event_filter', { filter_tag: 'community:' + target.dataset.filter });
+  if (target.matches('#feed [data-kind]')) {
+    track('event_filter', { filter_tag: target.closest('[data-group]').dataset.group + ':' + target.dataset.kind });
+  }
+}, true);
+
+document.addEventListener('change', event => {
+  const target = event.target;
+  if (target.matches('#directory select[data-filter]')) {
+    track('source_filter', { filter_tag: target.dataset.filter + ':' + (target.value || 'all') });
+  }
+  if (target.matches('#theme-filter select')) track('community_filter', { filter_tag: 'blog:' + (target.value || 'all') });
+  if (target.matches('#event-mode')) track('event_filter', { filter_tag: 'mode:' + (target.value || 'all') });
+  if (target.matches('#calendar [data-series] input')) {
+    track('event_filter', { filter_tag: (target.checked ? 'include:' : 'exclude:') + target.value });
+  }
 });
-pageView(window.__odlContentGroup || 'home');
 
-/* ------------------------------------------------------------ scroll depth */
-
-const reachedDepth = new Set();
-
-function measureDepth() {
-  const doc = document.documentElement;
-  const scrollable = doc.scrollHeight - window.innerHeight;
-  const percent = scrollable > 0 ? Math.min(100, Math.round((window.scrollY / scrollable) * 100)) : 100;
-  SCROLL_STEPS.forEach(function (step) {
-    if (percent >= step && !reachedDepth.has(step)) {
-      reachedDepth.add(step);
-      track('scroll_depth', { percent: String(step) });
-    }
-  });
-}
-
-let depthScheduled = false;
-window.addEventListener(
-  'scroll',
-  function () {
-    if (depthScheduled) return;
-    depthScheduled = true;
-    requestAnimationFrame(function () {
-      depthScheduled = false;
-      measureDepth();
-    });
-  },
-  { passive: true }
-);
-window.addEventListener('load', measureDepth);
-
-/* ------------------------------------------------------------ section view */
-
-if ('IntersectionObserver' in window) {
-  const seen = new Set();
-  const observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        const id = entry.target.id;
-        if (!entry.isIntersecting || seen.has(id)) return;
-        seen.add(id);
-        track('section_view', {
-          section_id: id,
-          section_index: String(SECTION_IDS.indexOf(id) + 1),
-        });
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.35 }
-  );
-  SECTION_IDS.forEach(function (id) {
-    const el = document.getElementById(id);
-    if (el) observer.observe(el);
-  });
-}
-
-/* ------------------------------------------------------------------ clicks */
-
-document.addEventListener(
-  'click',
-  function (event) {
-    const target = event.target instanceof Element ? event.target : null;
-    if (!target) return;
-
-    const tagged = target.closest('[data-odl-cta]');
-    if (tagged) {
-      const href = tagged.getAttribute('href') || '';
-      track('cta_click', {
-        cta_id: tagged.getAttribute('data-odl-cta') || '',
-        link_domain: hostOf(href),
-      });
-      return;
-    }
-
-    const link = target.closest('a');
-    if (link) {
-      const href = link.getAttribute('href') || '';
-      if (href.startsWith('#')) {
-        track('nav_click', { section_id: href.slice(1) || 'top' });
-      } else if (/^mailto:/i.test(href)) {
-        track('cta_click', { cta_id: 'email_click', link_domain: 'email' });
-      } else if (/^https?:/i.test(href)) {
-        const host = hostOf(href);
-        if (host && host !== location.hostname.replace(/^www\./, '')) {
-          track('outbound_click', { link_domain: host, link_url: href });
-        }
-      }
-      return;
-    }
-  },
-  true
-);
-
-/* ---------------------------------------------------------------- language */
-
-document.addEventListener('lang-change', function (event) {
-  track('language_switch', { language: (event.detail && event.detail.lang) || 'unknown' });
-});
+document.addEventListener('toggle', event => {
+  const note = event.target;
+  if (note.matches('[data-group] details[id]') && note.open) {
+    track('field_note_open', { content_id: note.id });
+  }
+}, true);
+window.addEventListener('odl:challenge-complete', () => track('challenge_complete'));

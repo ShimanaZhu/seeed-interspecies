@@ -5,6 +5,7 @@ const { theme, scene } = Astro.props;
 
 <script>
   import { FOLLOW_CHANGE, FOLLOWS_KEY, followKey, readFollows, toggleFollow } from '../../lib/follows.js';
+  import { track } from '../../scripts/analytics.js';
 
   // Published scenes create the same element after the initial page render.
   class FollowButton extends HTMLElement {
@@ -22,7 +23,10 @@ const { theme, scene } = Astro.props;
       this.replaceChildren(this.button, this.warning);
       this.button.onclick = () => {
         try {
-          toggleFollow(this.key);
+          const keys = toggleFollow(this.key);
+          const { theme, scene } = this.dataset;
+          const topic = scene?.startsWith('scene-') ? 'community_scene' : scene || theme;
+          track(keys.has(this.key) ? 'topic_follow' : 'topic_unfollow', { case_id: topic });
           this.warning.textContent = '';
           document.dispatchEvent(new Event(FOLLOW_CHANGE));
         } catch {

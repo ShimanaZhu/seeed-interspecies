@@ -249,6 +249,8 @@ const rowAttrs = (p) => ({
 </BaseLayout>
 
 <script>
+  import { track } from '../../scripts/analytics.js';
+
   const rows = Array.from(document.querySelectorAll('#projects .work-row'));
   const groups = document.querySelectorAll('#projects .works-group');
   const total = rows.length;
@@ -356,14 +358,24 @@ const rowAttrs = (p) => ({
     if (strip && tile && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, tile.offsetLeft - strip.offsetLeft - 20);
   }
 
-  techBtns.forEach(b => b.addEventListener('click', () => { state.tech = b.dataset.tech || 'all'; syncControls(); applyFilters(); }));
-  domainBtns.forEach(b => b.addEventListener('click', () => {
-    state.domain = b.dataset.domain === state.domain && b.dataset.domain !== 'all' ? 'all' : (b.dataset.domain || 'all');
+  function changeFilter(key, value) {
+    if (state[key] === value) return;
+    state[key] = value;
     syncControls();
     applyFilters();
+    track('project_filter', { filter_tag: paramName[key] + ':' + value });
+  }
+
+  techBtns.forEach(button => button.addEventListener('click', () => changeFilter('tech', button.dataset.tech || 'all')));
+  domainBtns.forEach(button => button.addEventListener('click', () => {
+    const domain = button.dataset.domain || 'all';
+    changeFilter('domain', state.domain === domain ? 'all' : domain);
   }));
-  Object.keys(selects).forEach(k => selects[k]?.addEventListener('change', () => { state[k] = selects[k].value; syncControls(); applyFilters(); }));
+  for (const [key, select] of Object.entries(selects)) {
+    select?.addEventListener('change', () => changeFilter(key, select.value));
+  }
   document.getElementById('reset-works-filters')?.addEventListener('click', () => {
+    if (Object.values(state).some(value => value !== 'all')) track('project_filter', { filter_tag: 'reset' });
     Object.keys(state).forEach(k => { state[k] = 'all'; });
     syncControls();
     applyFilters();

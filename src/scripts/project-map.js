@@ -11,6 +11,8 @@
  * announces itself with a `project-map-ready` event (detail: { id }).
  */
 // Connection pairs from the original single-page map (main: src/components/Cases.astro).
+import { track } from './analytics.js';
+
 const CONNECTIONS = [
   ['tnc', 'crayfish'], ['crayfish', 'bhutan'], ['bhutan', 'mothbox-panama'], ['mothbox-panama', 'buzzcam'],
   ['buzzcam', 'mothbox-peru'], ['mothbox-panama', 'mothbox-yellowstone'], ['mothbox-yellowstone', 'collarid'],
@@ -178,9 +180,14 @@ function mount(root) {
         // Hover devices and keyboard (Enter): the card is already open, so this goes to the project.
         // Touch devices: the first tap opens the card; tapping the card opens the project.
         const byKey = e?.originalEvent?.type?.startsWith('key');
-        if (canHover() || byKey) { window.location.href = `${base}/projects/${p.id}/`; return; }
+        if (canHover() || byKey) {
+          track('project_click', { case_id: p.id, case_source: 'map_pin' });
+          window.location.href = `${base}/projects/${p.id}/`;
+          return;
+        }
         if (active === marker) { hide(); return; }
         show(p, marker);
+        track('project_map_preview', { case_id: p.id, case_source: 'map_pin' });
       });
     });
 
