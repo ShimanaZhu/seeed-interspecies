@@ -136,7 +136,8 @@ const results = [
     .rail { margin-inline:-1rem; padding:.35rem .75rem; }
     .rail-link { padding:.4rem .64rem; }
     .rail-link :global(svg) { display:none; }
-    .community-heading { gap:.5rem; margin-bottom:1rem; }
+    .community-heading { gap:.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+    .community-heading h1 { flex:1 1 min-content; min-width:0; overflow-wrap:anywhere; font-size:clamp(1.45rem,7vw,2rem); }
     .community-heading .btn { padding-inline:.85rem; }
     .search-trigger { width:var(--tap); justify-content:center; padding:0; flex:none; }
 

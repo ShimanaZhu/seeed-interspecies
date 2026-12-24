@@ -1,0 +1,62 @@
+---
+import { Picture } from 'astro:assets';
+import { ASSETS } from '../data/images.js';
+import { LIBRARY, TOPICS } from '../data/literature.js';
+import { PAPERS } from '../data/papers.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const stats = {
+  zh: `${PAPERS.length} 篇论文 · ${TOPICS.length} 个研究方向`,
+  en: `${PAPERS.length} papers · ${TOPICS.length} research topics`,
+};
+const lead = {
+  zh: '鸟鸣怎么识别？鹿群的行为如何记录？按物种查找论文，对照研究方法、结果与局限。',
+  en: 'How do researchers identify bird calls or track deer behaviour? Find papers by species and compare methods, results and limitations.',
+};
+---
+<section id="research-library" aria-labelledby="library-title" class="max-w-7xl mx-auto px-5 sm:px-6 pt-7 sm:pt-10 text-white">
+  <a href={base + '/docs/literature/#library'} class="banner on-photo hover-card" data-odl-cta="docs_literature">
+    <div class="photo media-zoom">
+      <Picture src={ASSETS['card-4-acoustic']} alt="" widths={[480, 720, 960, 1440]}
+        sizes="(max-width: 680px) 100vw, (max-width: 1280px) 60vw, 750px"
+        formats={['webp']} quality={82} loading="eager" class="block size-full object-cover" />
+    </div>
+    <div class="copy">
+      <p class="flex items-center gap-2.5 text-sm font-semibold tabular-nums text-[#c7ea8a]">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>
+        </svg>
+        <span data-zh={stats.zh} data-en={stats.en}>{stats.zh}</span>
+      </p>
+      <h2 id="library-title" class="t-h2 mt-3" data-zh={LIBRARY.titleZh} data-en={LIBRARY.title}>{LIBRARY.titleZh}</h2>
+      <p class="mt-3 text-white/85 leading-relaxed text-pretty" data-zh={lead.zh} data-en={lead.en}>{lead.zh}</p>
+      <span class="btn btn--light go mt-6" data-zh="按物种查找论文" data-en="Find papers by species">按物种查找论文</span>
+    </div>
+  </a>
+</section>
+<style>
+  .banner {
+    --forest: #102e27;
+    display: grid;
+    grid-template-columns: 52% 1fr;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--forest);
+  }
+  .photo { position: relative; margin-right: -16%; }
+  .photo :global(picture) { position: absolute; inset: 0; }
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 50%, var(--forest) 98%);
+  }
+  .copy { position: relative; padding: clamp(2rem, 3.5vw, 3rem) clamp(2rem, 5vw, 5rem) clamp(2rem, 3.5vw, 3rem) 0; }
+  .copy h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.15; }
+  @media (max-width: 680px) {
+    .banner { grid-template-columns: 1fr; }
+    .photo { height: clamp(11rem, 50vw, 15rem); margin: 0 0 -2rem; }
+    .photo::after { background: linear-gradient(transparent 48%, var(--forest) 99%); }
+    .copy { padding: 0 1.5rem 1.75rem; }
+  }
+</style>

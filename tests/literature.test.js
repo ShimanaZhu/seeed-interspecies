@@ -5,7 +5,7 @@ import { DOC_CHAPTERS, LEARNING_PATH } from '../src/data/docs.js';
 import { TOPICS, SPOTLIGHTS } from '../src/data/community.js';
 import { COMMUNITY_EVENTS } from '../src/data/community-events.js';
 import { HIGHLIGHTS } from '../src/data/event-guide.js';
-import { LIBRARY_GROUPS, LIBRARY_SECTIONS, PAPER_SEARCH, READING_BASIS, paperPath } from '../src/data/literature.js';
+import { LIBRARY_GROUPS, LIBRARY_SECTIONS, PAPER_SEARCH, PAPER_SPECIES, READING_BASIS, paperPath } from '../src/data/literature.js';
 import { PAPERS } from '../src/data/papers.js';
 
 test('all eight primary destinations use the same sequence in the mobile menu', () => {
@@ -27,6 +27,33 @@ test('Docs links to literature and omits self-guided workshops', () => {
   assert.ok(!DOC_CHAPTERS.some(c => c.slug === 'workshop'));
   assert.ok(!LEARNING_PATH.some(s => s.link.includes('workshop')));
   assert.ok(LEARNING_PATH.some(s => s.link === '/docs/literature/'));
+});
+
+test('every paper uses known species filters searchable in both languages', () => {
+  assert.deepEqual(new Set(PAPERS.flatMap(p => p.species)), new Set(Object.keys(PAPER_SPECIES)));
+  for (const paper of PAPERS) {
+    assert.ok(paper.species.length, paper.slug);
+    assert.equal(new Set(paper.species).size, paper.species.length, paper.slug);
+    if (paper.species.includes('general')) assert.deepEqual(paper.species, ['general']);
+    const hit = PAPER_SEARCH.find(item => item.slug === 'literature/' + paper.slug);
+    for (const lang of ['zh', 'en']) {
+      for (const id of paper.species) assert.ok(hit.keywords.includes(PAPER_SPECIES[id][lang]), paper.slug);
+      if (paper.speciesExamples) assert.ok(hit.keywords.includes(paper.speciesExamples[lang]));
+    }
+  }
+});
+
+test('mixed studies appear in each relevant species group without duplicating papers', () => {
+  const papers = (species, topic) => PAPERS
+    .filter(p => p.species.includes(species) && (!topic || p.topic === topic))
+    .map(p => p.slug);
+  assert.deepEqual(papers('birds'), ['solar-bird-calls', 'animal-kingdom', 'ecological-inference']);
+  assert.deepEqual(papers('birds', 'datasets'), ['animal-kingdom']);
+  assert.deepEqual(papers('fish', 'datasets'), ['animal-kingdom']);
+  assert.deepEqual(papers('primates'), ['lote-animal']);
+  assert.deepEqual(papers('deer', 'acoustics'), []);
+  assert.ok(papers('deer').every(slug => papers('mammals').includes(slug)));
+  assert.ok(PAPER_SEARCH.some(item => item.keywords.includes('藏酋猴') && item.keywords.includes('Tibetan macaque')));
 });
 
 test('reading notes distinguish selected sections from abstracts and full texts in both languages', () => {

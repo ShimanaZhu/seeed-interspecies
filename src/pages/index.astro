@@ -3,6 +3,7 @@ import { themeForScene } from '../data/themes.js';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StageLinks from '../components/StageLinks.astro';
+import AudiencePaths from '../components/AudiencePaths.astro';
 import Spotlight from '../components/community/Spotlight.astro';
 import { TOPICS } from '../data/community.js';
 import { APPLICATIONS } from '../data/applications.js';
@@ -49,7 +50,7 @@ const moreNews = selectHomeNews(keynoteSource ? TECHSMITH_KEYNOTE.posterImgKey :
     }}
     actions={[
       { href: href('/join/?type=early'), en: 'Apply for hardware', zh: '申请硬件试用', primary: true, cta: 'home_early' },
-      { href: href('/docs/'), en: 'Start learning', zh: '快速上手', cta: 'home_docs' },
+      { href: '#audiences', en: 'Find your starting point', zh: '选择参与方式', cta: 'home_audiences' },
     ]}
   >
     <StageLinks slot="pathways" />
@@ -69,6 +70,8 @@ const moreNews = selectHomeNews(keynoteSource ? TECHSMITH_KEYNOTE.posterImgKey :
       </li>
     ))}
   </ul>
+
+  <AudiencePaths />
 
   <!-- 1. Why Now — the original artistic block (gradient band, tilted photo prints) -->
   <section id="why" class="bg-band-why py-20 overflow-hidden">

@@ -1,24 +1,29 @@
 const root = document.getElementById('library');
 const query = root.querySelector('#paper-query');
 const choices = [...root.querySelectorAll('[data-filter]')];
+const subjects = [...root.querySelectorAll('[data-paper-species]')];
+const clear = root.querySelector('[data-clear]');
 const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[‐‑–]/g, '-');
 const groups = [...root.querySelectorAll('[data-group]')].map(section => ({
   section, rows: [...section.querySelectorAll('[data-paper]')].map(row => ({
-    row, keywords: normalize(row.dataset.paper),
+    row, keywords: normalize(row.dataset.paper), speciesIds: row.dataset.species.split(' '),
   })),
 }));
 const params = new URLSearchParams(location.search);
 let topic = choices.find(c => c.dataset.filter === params.get('topic'))?.dataset.filter || '';
+let species = subjects.find(c => c.dataset.paperSpecies === params.get('species'))?.dataset.paperSpecies || '';
 query.value = (params.get('q') || '').slice(0, query.maxLength);
 
 function render() {
   const words = normalize(query.value).split(/\s+/).filter(Boolean);
   for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.filter === topic));
+  for (const subject of subjects) subject.setAttribute('aria-pressed', String(subject.dataset.paperSpecies === species));
+  clear.hidden = !topic && !species && !query.value;
   let count = 0;
   for (const {section, rows} of groups) {
     let matches = 0;
-    for (const {row, keywords} of rows) {
-      row.hidden = !words.every(word => keywords.includes(word));
+    for (const {row, keywords, speciesIds} of rows) {
+      row.hidden = (!!species && !speciesIds.includes(species)) || !words.every(word => keywords.includes(word));
       if (!row.hidden) matches++;
     }
     section.hidden = !matches || !!topic && topic !== section.dataset.group;
@@ -32,7 +37,7 @@ function render() {
 function change() {
   render();
   const url = new URL(location.href);
-  for (const [key, value] of [['topic', topic], ['q', query.value.trim()]]) {
+  for (const [key, value] of [['topic', topic], ['species', species], ['q', query.value.trim()]]) {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
@@ -44,8 +49,12 @@ for (const choice of choices) choice.addEventListener('click', () => {
   topic = choice.dataset.filter;
   change();
 });
-root.querySelector('[data-clear]').addEventListener('click', () => {
-  query.value = topic = '';
+for (const subject of subjects) subject.addEventListener('click', () => {
+  species = subject.dataset.paperSpecies;
+  change();
+});
+clear.addEventListener('click', () => {
+  query.value = topic = species = '';
   change();
   query.focus();
 });

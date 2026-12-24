@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import { PAPERS } from '../../../data/papers.js';
-import { LIBRARY, TOPICS, LIBRARY_SECTIONS, READING_BASIS, authorLine, paperPath } from '../../../data/literature.js';
+import { LIBRARY, TOPICS, PAPER_SPECIES, LIBRARY_SECTIONS, READING_BASIS, authorLine, paperPath } from '../../../data/literature.js';
 
 export function getStaticPaths() {
   return PAPERS.map((paper, index) => ({ params: { slug: paper.slug }, props: { paper, index } }));
@@ -53,6 +53,18 @@ const neighbours = [
           {paper.resource && (
             <a href={paper.resource.url} class="link-go go block mt-3 text-sm" target="_blank" rel="noopener"
               data-en={paper.resource.en} data-zh={paper.resource.zh}>{paper.resource.zh}</a>
+          )}
+          <h3 id="species-label" class="text-brand-deep text-sm font-semibold mt-5 mb-2" data-en="Browse by species" data-zh="按物种查阅">按物种查阅</h3>
+          <nav class="chip-group" aria-labelledby="species-label">
+            {paper.species.map(id => (
+              <a class="chip chip--sm" href={library + '?species=' + id + '#library'}
+                data-zh={PAPER_SPECIES[id].zh} data-en={PAPER_SPECIES[id].en}>{PAPER_SPECIES[id].zh}</a>
+            ))}
+          </nav>
+          {paper.speciesExamples && (
+            <p class="text-sm leading-relaxed text-muted mt-2">
+              <span data-zh="涉及物种举例" data-en="Examples">涉及物种举例</span> · <span data-zh={paper.speciesExamples.zh} data-en={paper.speciesExamples.en}>{paper.speciesExamples.zh}</span>
+            </p>
           )}
           <div class="mt-5">
             <button type="button" hidden id="copy-reference" data-odl-cta="docs_paper_cite" class="btn btn--secondary btn--sm" data-en="Copy citation" data-zh="复制引用">复制引用</button>

@@ -1,6 +1,7 @@
 ---
 import CommunityLayout from '../../layouts/CommunityLayout.astro';
 import Spotlight from '../../components/community/Spotlight.astro';
+import ExplorePortal from '../../components/community/ExplorePortal.astro';
 import ThemeStrip from '../../components/community/ThemeStrip.astro';
 import TopicStrip from '../../components/community/TopicStrip.astro';
 import WorkGallery from '../../components/community/WorkGallery.astro';
@@ -19,6 +20,7 @@ const bookmarks = mapBookmarks(base, SOURCES);
       location.replace(bookmarks.path + location.search + location.hash);
     }
   </script>
+  <ExplorePortal />
   <div class="discovery">
     <Spotlight />
     <div class="calendar" data-odl-section="calendar"><CommunityEvents compact /></div>

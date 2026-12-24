@@ -80,21 +80,21 @@
 
 | 页面 | 常用 `section_id` |
 | --- | --- |
-| 首页 | `top`、`pathways`、`why`、`hardware`、`projects`、`network`、`applications`、`news`、`join` |
+| 首页 | `top`、`pathways`、`audiences`、`why`、`hardware`、`projects`、`network`、`applications`、`news`、`join` |
 | 硬件与选型 | `design`、`family`、`tiers`、`sensing`、`field-tools`、`scenes`、`link`、`field-videos`、`open-source`、`progress`、`start`、`interfaces`、`verified` |
 | 项目与详情 | `projects`、`classify`、`orgs`、`contribute` |
-| 社区与数据 | `calendar`、`themes`、`questions`、`creators`、`works`、`resources`、`theme-directory`、`theme-following`、`public-posts`、`field-challenge`、`directory`、`review` |
+| 社区与数据 | `explore`、`calendar`、`themes`、`questions`、`creators`、`works`、`resources`、`theme-directory`、`theme-following`、`public-posts`、`field-challenge`、`directory`、`review` |
 | 创作者榜 | `teams`、`individuals`、`authors` |
 | 场景详情 | `brief`、`tools`、`evidence`、`entries`、`sharing`、`discussion` |
 | 应用与活动 | `field-notes`、`field`、`ideas`、`data-use`、`browse`、`calendar`、`feed`、`programs`、`full-interview` |
-| 文档、文献与参与 | `learning-path`、`guide`、`library`、`method`、`findings`、`limits`、`application`、`sec-goal`、`sec-prereqs`、`sec-steps`、`sec-expected`、`sec-pitfalls`、`sec-used-by`、`join`、`join-preview` |
+| 文档、文献与参与 | `research-library`、`learning-path`、`guide`、`library`、`method`、`findings`、`limits`、`application`、`sec-goal`、`sec-prereqs`、`sec-steps`、`sec-expected`、`sec-pitfalls`、`sec-used-by`、`join`、`join-preview` |
 
 在链接或按钮上设置 `data-odl-cta`，使用跨语言稳定的 ID。同一点击可能同时触发 `cta_click` 和 `join_click`、`project_click` 或 `outbound_click` 中的一项。按钮分析按 `cta_click`，去向分析按对应的事件，分别统计。
 
 | 位置 | `cta_id` |
 | --- | --- |
 | 导航与页脚 | `nav_join`、`nav_join_mobile`、`nav_github`、`footer_topics`、普通邮件入口 `email_click` |
-| 首页 | `home_early`、`home_docs`、`home_stat_hardware`、`home_stat_projects`、`home_stat_running`、`home_step_<栏目>`、`home_domain_<领域>`、`path_<阶段>`。领域 slug 中的连字符转为下划线 |
+| 首页 | `home_early`、`home_audiences`、`home_stat_hardware`、`home_stat_projects`、`home_stat_running`、`home_step_<栏目>`、`home_domain_<领域>`、`path_<阶段>`。领域 slug 中的连字符转为下划线 |
 | 硬件 | `hardware_early`、`hardware_quick_start`、`hardware_sensors`、`hardware_kit_<id>`、`hardware_start_quick`、`hardware_start_quick_visual`、`hardware_start_doc`、`hardware_start_github`、`sensors_guide`、`sensors_request` |
 | 项目与社区 | `projects_submit`、`project_contact`、`project_contribute`、`orgs_join`、`org_contact`、`community_write`、`network_map`、`network_register`、`source_access` |
 | 应用与文档 | `applications_ideas`、`application_city`、`application_shelter`、`application_sources`、`notes_topics`、`docs_quick_start`、`docs_chapter`、`docs_literature`、`docs_paper_source`、`docs_paper_cite` |

@@ -1,4 +1,5 @@
 import { PAPERS } from './papers.js';
+import { SPECIES } from './project-taxonomy.js';
 
 export const TOPICS = [
   { id: 'acoustics', zh: '野外声学', en: 'Field acoustics', photo: 'honeyguide-hero' },
@@ -8,10 +9,23 @@ export const TOPICS = [
   { id: 'models', zh: '基础模型与综述', en: 'Models and reviews', photo: 'case-mothbox-panama' },
 ];
 
+// Tag study subjects from the paper or dataset, not proposed applications.
+// Mixed wildlife covers broad surveys. General methods have no target species.
+export const PAPER_SPECIES = {
+  birds: SPECIES.birds,
+  mammals: SPECIES.mammals,
+  deer: { zh: '鹿类', en: 'Deer' },
+  primates: { zh: '灵长类', en: 'Primates' },
+  fish: { zh: '鱼类', en: 'Fish' },
+  insects: SPECIES.insects,
+  multispecies: { zh: '多物种综合', en: 'Mixed wildlife' },
+  general: { zh: '通用方法', en: 'General methods' },
+};
+
 export const LIBRARY = {
   slug: 'literature', title: 'Research library', titleZh: '学术文献',
-  summary: 'Explore ' + PAPERS.length + ' papers on field sensors, wildlife recognition and ecological methods.',
-  summaryZh: '从野外传感器到生态分析，按研究方向查阅 ' + PAPERS.length + ' 篇论文的方法、结果与局限。',
+  summary: 'Browse ' + PAPERS.length + ' papers by species and research topic, from field sensors to ecological analysis.',
+  summaryZh: '从野外传感器到生态分析，按物种和研究方向查阅 ' + PAPERS.length + ' 篇论文的方法、结果与局限。',
 };
 
 export const READING_BASIS = {
@@ -49,6 +63,8 @@ export const paperPath = paper => '/docs/literature/' + paper.slug + '/';
 export function paperKeywords(paper) {
   const topic = TOPICS.find(t => t.id === paper.topic);
   return [paper.title, ...paper.authors, paper.venue, paper.date, paper.url, topic.zh, topic.en,
+    ...paper.species.flatMap(id => [PAPER_SPECIES[id].zh, PAPER_SPECIES[id].en]),
+    paper.speciesExamples?.zh, paper.speciesExamples?.en,
     paper.name.zh, paper.name.en, paper.summary.zh, paper.summary.en].join(' ');
 }
 

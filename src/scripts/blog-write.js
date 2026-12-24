@@ -1,4 +1,5 @@
 import { THEMES } from '../data/themes.js';
+import { sceneProposal } from '../data/exploration.js';
 import { loadPublished } from '../lib/community-api.js';
 import { prepareContribution } from '../lib/forum.js';
 import { contentFields, limits, validScene, validateContribution } from '../lib/contributions.js';
@@ -131,7 +132,10 @@ function switchMode(type) {
   const fallback = defaultTheme?.id || theme.value;
   const belongs = validScene(fallback, sceneId) || publicScene(sceneId);
   mode = type;
-  populate(drafts[type] || { theme: fallback, scene: belongs ? sceneId : '' });
+  const title = type === 'scene'
+    ? sceneProposal(params.get('animal'), params.get('area'), document.documentElement.lang === 'en').title
+    : '';
+  populate(drafts[type] || { theme: fallback, scene: belongs ? sceneId : '', title });
   draftState();
 }
 

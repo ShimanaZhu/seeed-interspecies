@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from './PageHeader.astro';
 import DocsPath from './DocsPath.astro';
+import LiteratureBanner from './LiteratureBanner.astro';
 import { DOC_CHAPTERS } from '../data/docs.js';
 import { LIBRARY, PAPER_SEARCH } from '../data/literature.js';
 import { COUNTS } from '../data/derived.js';
@@ -68,7 +69,7 @@ const searchCatalog = [...catalog.map(c => ({
 
 <BaseLayout title={isIndex ? { en: 'Open Datalogger Wiki · Docs', zh: 'Open Datalogger Wiki · 使用文档' } : title} description={description} activeNav="docs" contentGroup="docs">
   <PageHeader
-    variant={isIndex ? 'tab' : 'detail'}
+    variant="detail"
     photo="case-collarid"
     crumbs={isIndex ? [] : [
       { href: href('/docs/'), en: 'Docs', zh: '文档' },
@@ -77,15 +78,16 @@ const searchCatalog = [...catalog.map(c => ({
     eyebrow={{ en: 'Docs', zh: '文档' }}
     title={{ en: 'Open Datalogger Wiki', zh: 'Open Datalogger Wiki' }}
     lead={isIndex ? {
-      en: `Follow ${COUNTS.docChapters} technical chapters from wiring to data export, or explore research on wildlife sensing and analysis.`,
-      zh: `查阅 ${COUNTS.docChapters} 章技术指南，学习接线、部署、模型训练和数据导出。也可以从学术文献入手，选择适合样地的研究方法。`,
+      en: `Explore ${COUNTS.docChapters} technical guides on field equipment and data collection, or browse research papers by species.`,
+      zh: `跟着 ${COUNTS.docChapters} 章技术指南搭建设备、采集数据，也可以按物种查阅学术文献。`,
     } : { en: currentChapter.summary, zh: currentChapter.summaryZh }}
     actions={isIndex ? [
-      { href: href('/docs/literature/'), en: 'Browse the research library', zh: '浏览学术文献', cta: 'docs_literature' },
+      { href: '#guide', en: 'Open technical guides', zh: '查看技术指南', cta: 'docs_quick_start' },
     ] : [
       { href: '#sec-goal', en: 'Read this chapter', zh: '阅读本章', cta: 'docs_chapter' },
     ]}
   />
+  {isIndex && <LiteratureBanner />}
   {isIndex && <DocsPath />}
   <div id="guide" class="bg-band-light min-h-[calc(100vh-64px)] py-6 px-4 sm:px-6">
     <div class="max-w-[1380px] mx-auto docs-shell">
