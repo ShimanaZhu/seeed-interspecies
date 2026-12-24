@@ -63,6 +63,7 @@ import Icon from './Icon.astro';
   import { loadPublished } from '../../lib/community-api.js';
   import { TOPICS, CATEGORIES } from '../../data/community.js';
   import { themeForScene } from '../../data/themes.js';
+  import { track } from '../../scripts/analytics.js';
 
   const modal = document.querySelector<HTMLDialogElement>('#composer')!;
   const form = modal.querySelector<HTMLFormElement>('#post-form')!;
@@ -259,6 +260,7 @@ import Icon from './Icon.astro';
     if (!post) return;
     try {
       await navigator.clipboard.writeText(post.body);
+      track('community_post_copy');
       marked.value = post.body;
       status.textContent = lang('已复制正文和首行标记。请在 GitHub Discussions 中粘贴并确认。', 'Copied the message and marker. Paste them into GitHub Discussions and confirm.');
     } catch {
@@ -289,6 +291,7 @@ import Icon from './Icon.astro';
     }
     next.opener = null;
     next.location.replace(post.url);
+    track('community_post_open');
     status.textContent = needsPaste
       ? lang('请粘贴完整正文，再在 GitHub Discussions 确认发布。', 'Paste the complete message, then confirm on GitHub Discussions.')
       : lang('请在 GitHub Discussions 核对并确认发布。若正文为空，请复制带标记的正文后粘贴。', 'Confirm on GitHub Discussions. If the message is missing, copy and paste the marked text.');

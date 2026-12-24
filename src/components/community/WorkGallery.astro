@@ -69,6 +69,7 @@ const filters = [
 </section>
 <script>
   import { projectBookmarks } from '../../lib/network.js';
+  import { track } from '../../scripts/analytics.js';
 
   const gallery = document.querySelector<HTMLElement>('[data-gallery]')!;
   const cards = [...gallery.querySelectorAll<HTMLElement>('[data-work]')];
@@ -92,6 +93,7 @@ const filters = [
   cards.forEach(card=>card.querySelector('button')!.addEventListener('click',()=>{
     const id=card.dataset.work!;
     if (saved.toggle(id)) {
+      track(saved.has(id) ? 'project_save' : 'project_unsave', { case_id: id });
       notice.textContent=saved.has(id)?lang('已加入我的收藏。','Bookmarked.'):lang('已取消收藏。','Bookmark removed.');
     } else { notice.textContent=lang('无法保存到浏览器，本次选择仅在当前页有效。','Storage unavailable. Selection lasts for this page only.'); }
     render();

@@ -60,7 +60,7 @@ const groups = [
                     </div>
                   </div>
                 ) : (
-                  <a href={`${base}${item.href}`} class="link-go go inline-block mt-5" data-en={item.action} data-zh={item.actionZh}>{item.actionZh}</a>
+                  <a href={`${base}${item.href}`} data-odl-cta={`application_${item.id}`} class="link-go go inline-block mt-5" data-en={item.action} data-zh={item.actionZh}>{item.actionZh}</a>
                 )}
               </div>
             </article>
@@ -70,11 +70,11 @@ const groups = [
     </section>
   ))}
 
-  <section class="bg-band-white">
+  <section class="bg-band-white" data-odl-section="data-use">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 py-14">
       <h2 class="t-h2" data-en="Using data in your own app" data-zh="把观测数据用在自己的应用里">把观测数据用在自己的应用里</h2>
       <p class="max-w-3xl mt-4 leading-relaxed" data-en="Choose a source and request permission for your use. Agree on delivery, units and time zones with the provider. Try a small authorised sample in your own tools and flag missing readings before drawing conclusions." data-zh="在目录里选择数据源，说明用途并申请授权。与提供方约定交付方式、单位和时区，再用少量获准的样本测试。比较记录前，先标出缺失值。">在目录里选择数据源，说明用途并申请授权。与提供方约定交付方式、单位和时区，再用少量获准的样本测试。比较记录前，先标出缺失值。</p>
-      <a class="link-go go inline-block mt-4" href={`${base}/network/data/#directory`} data-en="Browse data sources" data-zh="选择数据源">选择数据源</a>
+      <a class="link-go go inline-block mt-4" href={`${base}/network/data/#directory`} data-odl-cta="application_sources" data-en="Browse data sources" data-zh="选择数据源">选择数据源</a>
     </div>
   </section>
 </BaseLayout>
