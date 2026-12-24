@@ -38,10 +38,10 @@
 | 社区与数据网络 | `/network/`、`/network/topics/` 及主题和场景详情、`/network/data/`、讨论、写作、收藏、挑战等子页 | `network` |
 | 应用与野外手记 | `/applications/`、`/applications/field-notes/` | `applications` |
 | 活动、访谈与回顾 | `/news/`、`/news/interviews/<slug>/`、`/news/recaps/<id>/` | `news`、`interview_detail`、`recap_detail` |
-| 文档与工作坊 | `/docs/`、`/docs/<slug>/`、`/docs/workshop/` | `docs` |
+| 文档与学术文献 | `/docs/`、`/docs/<slug>/`、`/docs/literature/`、`/docs/literature/<slug>/` | `docs` |
 | 参与 | `/join/` | `join` |
 
-统计章节时，文档首页与 `/docs/quick-start/` 都呈现快速上手。社区活动 `/network/events/` 与全站活动 `/news/` 分属不同栏目。旧版地图书签会转到 `/network/data/`。旧路径 `/community/`、`/seeed-interspecies/` 和旧弹窗事件 `case_view`、`case_filter` 仅用于历史分析。新版项目热度按实际详情页到达统计。
+统计章节时，文档首页与 `/docs/quick-start/` 都呈现快速上手。学术文献按路径区分列表页与各篇导读。自学工作坊已下线，`/docs/workshop/` 与 `/network/topics/field/bird/` 分别跳转到 `/docs/` 和 `/network/topics/field/`，跳转页不发送事件；`workshop_export` 及 `docs_workshop`、`workshop_record`、`workshop_project`、`news_workshop` 仅用于历史分析。社区活动 `/network/events/` 与全站活动 `/news/` 分属不同栏目。旧版地图书签会转到 `/network/data/`。旧路径 `/community/`、`/seeed-interspecies/` 和旧弹窗事件 `case_view`、`case_filter` 仅用于历史分析。新版项目热度按实际详情页到达统计。
 
 ## 行为事件
 
@@ -68,10 +68,11 @@
 | `checklist_complete`、`challenge_complete` | 用户勾齐清单时记录场景 `content_id`，完成新一轮野外挑战时记录完赛 |
 | `community_post_copy`、`community_post_open` | 论坛正文复制成功、成功创建窗口并请求前往 GitHub Discussions |
 | `blog_preview`、`blog_export`、`blog_share` | 作品或新场景通过校验并预览、发起 Markdown 导出、同意分享并请求前往 GitHub。实际发布由作者在 GitHub 确认 |
+| `paper_filter` | 学术文献切换研究方向，`filter_tag` 为方向 ID，全部方向记 `all`。搜索框输入不发送事件 |
 | `note_filter`、`field_note_open` | 手记切换主题时记录 `filter_tag`，展开手记时记录 `content_id`，含打开直达链接 |
 | `event_filter` | 日历、资料归档或社区活动筛选，`filter_tag` 前缀为 `include:`、`exclude:`、`mode:`、`topic:`、`type:` 或 `community:` |
 | `calendar_download`、`recording_open` | 点击下载日历文件、打开回放弹窗，分别带活动或资料 `content_id`。播放进度需另行核实 |
-| `workshop_export` | 观鸟工作坊校验通过并发起 CSV 导出 |
+| `workshop_export` | 观鸟工作坊校验通过并发起 CSV 导出。工作坊已下线，仅用于历史分析 |
 
 ## 分区与按钮维护
 
@@ -86,7 +87,7 @@
 | 创作者榜 | `teams`、`individuals`、`authors` |
 | 场景详情 | `brief`、`tools`、`evidence`、`entries`、`sharing`、`discussion` |
 | 应用与活动 | `field-notes`、`field`、`ideas`、`data-use`、`browse`、`calendar`、`feed`、`programs`、`full-interview` |
-| 文档、工作坊与参与 | `learning-path`、`guide`、`sec-goal`、`sec-prereqs`、`sec-steps`、`sec-expected`、`sec-pitfalls`、`sec-used-by`、`record`、`join`、`join-preview` |
+| 文档、文献与参与 | `learning-path`、`guide`、`library`、`method`、`findings`、`limits`、`application`、`sec-goal`、`sec-prereqs`、`sec-steps`、`sec-expected`、`sec-pitfalls`、`sec-used-by`、`join`、`join-preview` |
 
 在链接或按钮上设置 `data-odl-cta`，使用跨语言稳定的 ID。同一点击可能同时触发 `cta_click` 和 `join_click`、`project_click` 或 `outbound_click` 中的一项。按钮分析按 `cta_click`，去向分析按对应的事件，分别统计。
 
@@ -96,8 +97,8 @@
 | 首页 | `home_early`、`home_docs`、`home_stat_hardware`、`home_stat_projects`、`home_stat_running`、`home_step_<栏目>`、`home_domain_<领域>`、`path_<阶段>`。领域 slug 中的连字符转为下划线 |
 | 硬件 | `hardware_early`、`hardware_quick_start`、`hardware_sensors`、`hardware_kit_<id>`、`hardware_start_quick`、`hardware_start_quick_visual`、`hardware_start_doc`、`hardware_start_github`、`sensors_guide`、`sensors_request` |
 | 项目与社区 | `projects_submit`、`project_contact`、`project_contribute`、`orgs_join`、`org_contact`、`community_write`、`network_map`、`network_register`、`source_access` |
-| 应用与文档 | `applications_ideas`、`application_city`、`application_shelter`、`application_sources`、`notes_topics`、`docs_workshop`、`docs_quick_start`、`docs_chapter`、`workshop_record`、`workshop_project` |
-| 活动 | `news_highlight`、`news_keynote`、`news_upcoming`、`news_host`、`news_event_form`、`news_register`、`news_workshop`、`news_project`、`news_node` |
+| 应用与文档 | `applications_ideas`、`application_city`、`application_shelter`、`application_sources`、`notes_topics`、`docs_quick_start`、`docs_chapter`、`docs_literature`、`docs_paper_source`、`docs_paper_cite` |
+| 活动 | `news_highlight`、`news_keynote`、`news_upcoming`、`news_host`、`news_event_form`、`news_register`、`news_project`、`news_node` |
 | 参与与下一步 | `join_quick_start`、`join_demo_blog`、`join_band_early`、`join_submit_project`、`join_band_docs`（后三项的精简版加 `_compact`）、`join_compact_email`、`join_band_replicate_github`、`join_follow_facebook`、`join_band_topics`、`next_projects`、`next_network`、`next_application`、`next_host` |
 
 ## GA4 配置与核验

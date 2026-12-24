@@ -31,7 +31,7 @@ const neighbours = [
       { href: library, en: LIBRARY.title, zh: LIBRARY.titleZh },
       { href: library + '?topic=' + topic.id + '#library', en: topic.en, zh: topic.zh },
     ]}
-    actions={[{ href: paper.url, external: true, en: 'Read original paper', zh: '阅读论文原文', cta: 'paper_source' }]}
+    actions={[{ href: paper.url, external: true, en: 'Read original paper', zh: '阅读论文原文', cta: 'docs_paper_source' }]}
   />
   <div class="bg-band-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
@@ -55,7 +55,7 @@ const neighbours = [
               data-en={paper.resource.en} data-zh={paper.resource.zh}>{paper.resource.zh}</a>
           )}
           <div class="mt-5">
-            <button type="button" hidden id="copy-reference" class="btn btn--secondary btn--sm" data-en="Copy citation" data-zh="复制引用">复制引用</button>
+            <button type="button" hidden id="copy-reference" data-odl-cta="docs_paper_cite" class="btn btn--secondary btn--sm" data-en="Copy citation" data-zh="复制引用">复制引用</button>
             <span class="ml-2 text-sm" id="copy-result" role="status"></span>
             <p id="reference" class="mt-3 text-sm select-all" hidden>{citation}</p>
           </div>

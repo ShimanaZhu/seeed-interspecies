@@ -84,3 +84,15 @@ test('project arrivals, organizations and contributed resources stay separate', 
   assert.equal(page('/projects/tnc/', 'project_detail').events('project_view')[0].case_id, 'tnc');
   assert.equal(page('/projects/orgs/', 'orgs').events('project_view').length, 0);
 });
+
+test('research library filters report the topic only, never the search text', () => {
+  const src = readFileSync('src/scripts/analytics.js', 'utf8');
+  assert.match(src, /#library \[data-filter\]'\)\) track\('paper_filter', \{ filter_tag: target\.dataset\.filter \|\| 'all' \}\)/);
+  const library = readFileSync('src/scripts/literature.js', 'utf8');
+  assert.ok(!/track\(|odlTrack|gtag/.test(library), 'literature search must not send events');
+  const detail = readFileSync('src/pages/docs/literature/[slug].astro', 'utf8');
+  assert.match(detail, /cta: 'docs_paper_source'/);
+  assert.match(detail, /data-odl-cta="docs_paper_cite"/);
+  const dims = readFileSync('DIMENSIONS.md', 'utf8');
+  for (const id of ['paper_filter', 'docs_literature', 'docs_paper_source', 'docs_paper_cite', '/docs/literature/']) assert.ok(dims.includes(id), id);
+});
