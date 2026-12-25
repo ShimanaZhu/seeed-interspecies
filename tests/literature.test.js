@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PRIMARY_LINKS, SITE_LINKS } from '../src/data/navigation.js';
-import { DOC_CHAPTERS, LEARNING_PATH } from '../src/data/docs.js';
+import { DOC_CHAPTERS, DOC_REDIRECTS, LEARNING_PATH } from '../src/data/docs.js';
+import { PROJECTS } from '../src/data/projects.js';
 import { TOPICS, SPOTLIGHTS } from '../src/data/community.js';
 import { COMMUNITY_EVENTS } from '../src/data/community-events.js';
 import { HIGHLIGHTS } from '../src/data/event-guide.js';
@@ -29,12 +30,29 @@ test('Docs links to literature and omits self-guided workshops', () => {
   assert.ok(LEARNING_PATH.some(s => s.link === '/docs/literature/'));
 });
 
+test('retired chapters redirect without appearing in the catalog or project references', () => {
+  const redirects = Object.fromEntries(DOC_REDIRECTS.map(item => [item.slug, item.redirect]));
+  assert.deepEqual(redirects, {
+    hardware: '/hardware/', sensors: '/hardware/sensors/', firmware: '/docs/', networking: '/docs/',
+    'train-model': '/docs/', 'data-platform': '/docs/', faq: '/docs/', changelog: '/docs/',
+  });
+  const published = new Set(DOC_CHAPTERS.map(chapter => chapter.slug));
+  assert.ok(published.has('quick-start'));
+  for (const chapter of DOC_CHAPTERS) {
+    assert.ok(!Object.hasOwn(redirects, chapter.slug));
+    assert.ok(chapter.steps?.length, chapter.slug);
+  }
+  for (const project of PROJECTS) {
+    for (const slug of project.docSlugs) assert.ok(published.has(slug), project.id + ' / ' + slug);
+  }
+});
+
 test('cats and dogs are the first named species filter in both languages', () => {
   const [first] = Object.keys(PAPER_SPECIES);
   assert.equal(first, 'cats-dogs');
   assert.deepEqual(PAPER_SPECIES[first], { zh: '猫狗', en: 'Cats and dogs' });
   const matches = PAPERS.filter(p => p.species.includes(first));
-  assert.ok(matches.some(p => p.slug === 'animal-kingdom'));
+  assert.deepEqual(matches.map(p => p.slug), ['animal-kingdom', 'deepfaune']);
   assert.ok(matches.every(p => p.species.includes('mammals')));
   assert.ok(!matches.some(p => p.slug === 'lote-animal'), 'panda names containing 猫 do not qualify');
 });
@@ -57,10 +75,13 @@ test('mixed studies appear in each relevant species group without duplicating pa
   const papers = (species, topic) => PAPERS
     .filter(p => p.species.includes(species) && (!topic || p.topic === topic))
     .map(p => p.slug);
-  assert.deepEqual(papers('birds'), ['solar-bird-calls', 'animal-kingdom', 'ecological-inference']);
+  assert.deepEqual(papers('birds'), ['solar-bird-calls', 'animal-kingdom', 'ecological-inference', 'deepfaune']);
   assert.deepEqual(papers('birds', 'datasets'), ['animal-kingdom']);
   assert.deepEqual(papers('fish', 'datasets'), ['animal-kingdom']);
-  assert.deepEqual(papers('primates'), ['lote-animal']);
+  assert.deepEqual(papers('primates'), ['animal-kingdom', 'lote-animal', 'ecological-inference']);
+  assert.deepEqual(papers('deer', 'vision'), ['zero-shot-behaviour']);
+  assert.deepEqual(papers('deer', 'datasets'), ['animal-kingdom', 'lote-animal', 'swift-maroon', 'infrared-wildlife']);
+  assert.deepEqual(papers('deer', 'validation'), ['deepfaune']);
   assert.deepEqual(papers('deer', 'acoustics'), []);
   assert.ok(papers('deer').every(slug => papers('mammals').includes(slug)));
   assert.ok(PAPER_SEARCH.some(item => item.keywords.includes('藏酋猴') && item.keywords.includes('Tibetan macaque')));
@@ -71,7 +92,7 @@ test('reading notes distinguish selected sections from abstracts and full texts 
     const labels = ['abstract', 'partial', 'full'].map(key => READING_BASIS[key][lang]);
     assert.equal(new Set(labels).size, 3);
   }
-  for (const slug of ['swift-maroon', 'wildclip', 'animal-kingdom', 'lote-animal', 'ecological-inference', 'megadetector', 'siglip']) {
+  for (const slug of ['swift-maroon', 'wildclip', 'animal-kingdom', 'lote-animal', 'ecological-inference', 'deepfaune', 'megadetector', 'siglip']) {
     assert.equal(PAPERS.find(p => p.slug === slug)?.basis, 'partial', slug);
   }
 });

@@ -26,14 +26,23 @@ function page(path, contentGroup = 'home', host = siteHost) {
     getElementById: id => id === 'main',
     addEventListener: (type, handle) => { listeners[type] = handle; },
   };
-  const context = { window, location, document, contentGroup, siteHost, URL, URLSearchParams, requestAnimationFrame() {} };
+  class Element {}
+  class HTMLAnchorElement extends Element {}
+  const context = { window, location, document, contentGroup, siteHost, URL, URLSearchParams, Element, HTMLAnchorElement, requestAnimationFrame() {} };
   runInNewContext('(() => {' + bootstrap + '})();\n' + analytics, context);
   const events = name => window.dataLayer.filter(row => row[0] === 'event' && row[1] === name).map(row => row[2]);
   const click = (href, selector) => {
     const link = Object.assign(new URL(href, location), { dataset: {}, closest: () => null, matches: value => selector === value });
     context.trackLink(link);
   };
-  return { scripts, events, click, listeners, queue: window.dataLayer };
+  function clickButton(selector, dataset, pressed = false) {
+    const target = Object.assign(new Element(), {
+      dataset, closest: () => target,
+      matches: value => value === selector || (pressed && value === '[aria-pressed="true"]'),
+    });
+    listeners.click({ target });
+  }
+  return { scripts, events, click, clickButton, listeners, queue: window.dataLayer };
 }
 
 test('Astro inline scope leaves one localized page view and only loads the production tag on site', () => {
@@ -85,14 +94,20 @@ test('project arrivals, organizations and contributed resources stay separate', 
   assert.equal(page('/projects/orgs/', 'orgs').events('project_view').length, 0);
 });
 
-test('research library filters report the topic only, never the search text', () => {
-  const src = readFileSync('src/scripts/analytics.js', 'utf8');
-  assert.match(src, /#library \[data-filter\]'\)\) track\('paper_filter', \{ filter_tag: target\.dataset\.filter \|\| 'all' \}\)/);
+test('research library reports distinct topic and species tags, never search text or repeated selections', () => {
+  const { clickButton, events, queue } = page('/docs/literature/?q=private', 'docs');
+  clickButton('#library [data-filter]', { filter: 'vision' });
+  clickButton('#library [data-paper-species]', { paperSpecies: 'cats-dogs' });
+  clickButton('#library [data-paper-species]', { paperSpecies: 'cats-dogs' }, true);
+  clickButton('#library [data-paper-species]', { paperSpecies: '' });
+  clickButton('#library [data-filter]', { filter: '' });
+  assert.deepEqual(Array.from(events('paper_filter'), e => e.filter_tag), ['vision', 'species:cats-dogs', 'species:all', 'all']);
+  assert.ok(!JSON.stringify(queue).includes('private'));
   const library = readFileSync('src/scripts/literature.js', 'utf8');
   assert.ok(!/track\(|odlTrack|gtag/.test(library), 'literature search must not send events');
   const detail = readFileSync('src/pages/docs/literature/[slug].astro', 'utf8');
   assert.match(detail, /cta: 'docs_paper_source'/);
   assert.match(detail, /data-odl-cta="docs_paper_cite"/);
   const dims = readFileSync('DIMENSIONS.md', 'utf8');
-  for (const id of ['paper_filter', 'docs_literature', 'docs_paper_source', 'docs_paper_cite', '/docs/literature/']) assert.ok(dims.includes(id), id);
+  for (const id of ['paper_filter', 'species:all', 'home_docs', 'home_quick_start', 'docs_literature', 'docs_paper_source', 'docs_paper_cite', '/docs/literature/']) assert.ok(dims.includes(id), id);
 });

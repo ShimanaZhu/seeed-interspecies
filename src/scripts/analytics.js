@@ -139,6 +139,7 @@ document.addEventListener('click', event => {
   if (target.matches('[data-sensor-type]')) track('sensor_filter', { filter_tag: target.dataset.sensorType });
   if (target.matches('#browse [data-filter]')) track('note_filter', { filter_tag: target.dataset.filter || 'all' });
   if (target.matches('#library [data-filter]')) track('paper_filter', { filter_tag: target.dataset.filter || 'all' });
+  if (target.matches('#library [data-paper-species]')) track('paper_filter', { filter_tag: 'species:' + (target.dataset.paperSpecies || 'all') });
   if (target.matches('#filters [data-kind]')) track('community_filter', { filter_tag: 'forum:' + target.dataset.kind });
   if (target.matches('[data-gallery] [data-key]')) track('community_filter', { filter_tag: 'works:' + target.dataset.key });
   if (target.matches('[data-events] [data-filter]')) track('event_filter', { filter_tag: 'community:' + target.dataset.filter });

@@ -21,7 +21,7 @@ const filters = [{ id: 'all', en: 'All', zh: '全部' }, ...SENSOR_TYPES.filter(
   description={{ en: 'Open Datalogger takes sensors through standard interfaces, and its firmware is open source, so you can add any sensor you need. Below are the available interfaces and the sensors already verified.', zh: 'Open Datalogger 用通用接口接传感器，固件开源，可以接入任何你需要的传感器。下面是可用的接口，以及已验证过的传感器。' }}
   activeNav="hardware"
   contentGroup="hardware"
-  next={{ href: href('/docs/sensors/'), en: 'Connect and test a sensor', zh: '接线、配置与读数验证', cta: 'sensors_guide' }}
+  next={{ href: href('/docs/quick-start/'), en: 'Quick start with your first sensor', zh: '快速上手，采集第一条数据', cta: 'sensors_guide' }}
 >
   <PageHeader
     variant="detail"
@@ -50,7 +50,7 @@ const filters = [{ id: 'all', en: 'All', zh: '全部' }, ...SENSOR_TYPES.filter(
         <h3 class="t-h3 m-0" data-en="Add your own" data-zh="自己接入">自己接入</h3>
         <p class="t-body text-ink/80 m-0 mt-2" data-en="The firmware is open source. For sensors not on the verified list, write a driver following the existing ones." data-zh="固件开源。验证列表以外的传感器，可以参照现有驱动编写自己的驱动接入。">固件开源。验证列表以外的传感器，可以参照现有驱动编写自己的驱动接入。</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
-          <a class="btn btn--primary go" href={href('/docs/hardware/')} data-en="Check interfaces" data-zh="核对接口">核对接口</a>
+          <a class="btn btn--primary go go--down" href="#verified" data-en="Compare verified sensors" data-zh="对照已验证的传感器">对照已验证的传感器</a>
           <a class="link-go go" href={href('/join/?type=early')} data-en="Apply for hardware" data-zh="申请试用或赞助">申请试用或赞助</a>
           <a class="link-go go" href={HARDWARE_REPO} target="_blank" rel="noopener" data-en="Firmware on GitHub" data-zh="GitHub 上的固件">GitHub 上的固件</a>
         </div>

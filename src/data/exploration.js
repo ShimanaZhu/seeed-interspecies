@@ -15,6 +15,12 @@ export const SUBJECTS = {
   multispecies: { ...SPECIES.multispecies, theme:'field' },
 };
 
+// Keep the order stable as visitors switch regions, including subjects open to new proposals.
+export function orderedSubjects(studies) {
+  const represented = new Set(studies.flatMap(study => study.species));
+  return Object.entries(SUBJECTS).sort(([a], [b]) => Number(represented.has(b)) - Number(represented.has(a)));
+}
+
 // Positions label regional groups on the existing Natural Earth map, not individual animals.
 export const AREAS = {
   asia: { ...REGIONS.asia, x:78, y:33 },

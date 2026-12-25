@@ -47,7 +47,6 @@ const coming = COMING_NEXT.map(item => {
 });
 
 const quickStart = DOC_BY_SLUG['quick-start'];
-const hardwareDoc = DOC_BY_SLUG['hardware'];
 const linkVideos = LINK_VIDEOS
   .map(lv => ({ ...lv, video: OUR_VIDEOS.find(v => v.id === lv.videoId) }))
   .filter(lv => lv.video)
@@ -56,7 +55,7 @@ const linkVideos = LINK_VIDEOS
 for (const lv of linkVideos) if (lv.posterKey) lv.poster = (await getImage({ src: ASSETS[lv.posterKey], width: 1280, format: 'webp', quality: 80 })).src;
 const startLinks = [
   { href: href(`/docs/${quickStart.slug}/`), title: { en: quickStart.title, zh: quickStart.titleZh }, line: { en: quickStart.summary, zh: quickStart.summaryZh }, cta: 'hardware_start_quick' },
-  { href: href(`/docs/${hardwareDoc.slug}/`), title: { en: hardwareDoc.title, zh: hardwareDoc.titleZh }, line: { en: hardwareDoc.summary, zh: hardwareDoc.summaryZh }, cta: 'hardware_start_doc' },
+  { href: href('/hardware/sensors/'), title: { en: 'Sensor library', zh: '传感器库' }, line: { en: 'Compare interfaces and find sensors tested in field projects.', zh: '对照接口，查找在项目中验证过的传感器。' }, cta: 'hardware_start_sensors' },
   { href: href('/join/?type=early'), title: { en: 'Apply for early access or hardware sponsorship', zh: '申请早期试用或硬件赞助' }, line: { en: 'Tell us what you want to observe, even if you have not picked a device yet.', zh: '还没选好设备也可以申请，先告诉我们想记录什么。' }, cta: 'hardware_early' },
   { href: GITHUB, title: { en: 'Browse Open Datalogger on GitHub', zh: '在 GitHub 浏览 Open Datalogger' }, line: { en: 'Join an active open-source challenge or contribute hardware and firmware improvements.', zh: '参与现有开源课题，或为硬件与固件提交改进。' }, cta: 'hardware_start_github', external: true },
 ];
@@ -299,10 +298,7 @@ const startLinks = [
   <!-- Working on now (photos of the hardware in use) / coming next (roadmap) -->
   <section id="progress" class="bg-band-green py-16 sm:py-20 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-2">
-        <h2 class="t-h2 text-ink m-0" data-en="Where the hardware stands" data-zh="当前进展与下一步">当前进展与下一步</h2>
-        <a href={href('/docs/changelog/')} class="link-go go text-base" data-en="Changelog" data-zh="更新记录">更新记录</a>
-      </div>
+      <h2 class="t-h2 text-ink m-0 mb-2" data-en="Where the hardware stands" data-zh="当前进展与下一步">当前进展与下一步</h2>
       <p class="max-w-3xl text-base text-ink/75 leading-relaxed m-0 mb-8" data-en="What is being built now, and what comes next." data-zh="正在做什么，接下来做什么。">正在做什么，接下来做什么。</p>
 
       <h3 class="t-h3 text-brand-deep m-0 mb-4" data-en="In progress" data-zh="进行中">进行中</h3>

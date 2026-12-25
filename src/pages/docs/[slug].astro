@@ -1,15 +1,19 @@
 ---
 import DocChapterView from '../../components/DocChapterView.astro';
-import { DOC_CHAPTERS } from '../../data/docs.js';
+import { DOC_CHAPTERS, DOC_REDIRECTS } from '../../data/docs.js';
 
 export function getStaticPaths() {
-  return DOC_CHAPTERS.map(chapter => ({
+  return [...DOC_CHAPTERS, ...DOC_REDIRECTS].map(chapter => ({
     params: { slug: chapter.slug },
     props: { chapter },
   }));
 }
 
 const { chapter } = Astro.props;
+if (chapter.redirect) {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  return Astro.redirect(base + chapter.redirect, 301);
+}
 ---
 
 <DocChapterView chapter={chapter} />

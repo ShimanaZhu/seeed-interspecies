@@ -1,7 +1,6 @@
 /**
  * 文档章节 (Documentation Chapters — Ordered from Quick Start to Advanced)
- * A title-only chapter keeps its route and sidebar entry. To publish it, fill in the fields
- * shown in quick-start, including the following five sections:
+ * Only publish complete chapters. Follow the quick-start example for the five sections:
  * 1. 这一章要做成什么 (Goal)
  * 2. 需要准备什么 (Prerequisites)
  * 3. 具体步骤 (Step-by-step)
@@ -67,51 +66,64 @@ export const DOC_CHAPTERS = [
       '设备时间不同步：野外多节点采集务必统一使用 UTC 时间戳，避免后续时间序列错位。'
     ],
   },
+];
+
+// Keep the original titles for future authors. Only these redirects are published.
+// Move a completed chapter back to DOC_CHAPTERS and remove its redirect.
+export const DOC_REDIRECTS = [
   {
     slug: 'hardware',
     num: '02',
+    redirect: '/hardware/',
     title: 'Hardware & Interfaces',
     titleZh: '硬件',
   },
   {
     slug: 'firmware',
     num: '03',
+    redirect: '/docs/',
     title: 'Firmware & Configuration',
     titleZh: '固件',
   },
   {
     slug: 'sensors',
     num: '04',
+    redirect: '/hardware/sensors/',
     title: 'Connecting Sensors',
     titleZh: '接传感器',
   },
   {
     slug: 'networking',
     num: '05',
+    redirect: '/docs/',
     title: 'Networking & Backhaul',
     titleZh: '组网',
   },
   {
     slug: 'train-model',
     num: '06',
+    redirect: '/docs/',
     title: 'Train Your Own Recognition Model',
     titleZh: '训练自己的识别模型',
   },
   {
     slug: 'data-platform',
     num: '07',
+    redirect: '/docs/',
     title: 'Data Platform & Export',
     titleZh: '数据平台',
   },
   {
     slug: 'faq',
     num: '08',
+    redirect: '/docs/',
     title: 'Frequently Asked Questions',
     titleZh: '常见问题',
   },
   {
     slug: 'changelog',
     num: '09',
+    redirect: '/docs/',
     title: 'Changelog',
     titleZh: '更新记录',
   },
