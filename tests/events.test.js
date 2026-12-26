@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { calendarCells, calendarRange, shiftPeriod, matchesPeriod, matchesMode } from '../src/lib/calendar.js';
 import { EVENT_TYPES, SESSIONS, HIGHLIGHTS } from '../src/data/event-guide.js';
 import { ARCHIVE_ITEMS, ARCHIVE_FORMATS, ARCHIVE_TOPICS, FIELD_CLIPS } from '../src/data/event-archive.js';
-import { OUR_VIDEOS, TECHSMITH_KEYNOTE, MAKER_FAIRE_SHENZHEN } from '../src/data/content.js';
+import { OUR_VIDEOS, TECHSMITH_KEYNOTE, MAKER_FAIRE_SHENZHEN, INTERVIEWS, EVENT_RECAPS, UPCOMING_EVENTS } from '../src/data/content.js';
 import { COMMUNITY_EVENTS } from '../src/data/community-events.js';
 import { JOIN_REQUESTS } from '../src/data/join.js';
 import { selectHomeNews } from '../src/data/home-news.js';
@@ -104,9 +104,19 @@ test('both calendars show both days of Maker Faire Shenzhen as a recorded event'
 
 test('removed events stay out of the banners, calendars, archive and registration form', () => {
   const options = JOIN_REQUESTS.event.fields.find(field => field.param === 'event').options;
-  for (const list of [HIGHLIGHTS, SESSIONS, COMMUNITY_EVENTS, ARCHIVE_ITEMS, options]) {
-    assert.ok(!list.some(item => ['fab26-interspecies-track', 'forest-hackathon-2027'].includes(item.id)));
+  const removed = ['fab26-interspecies-track', 'forest-hackathon-2027', 'field-workshop-shenzhen-2026', 'recap-deep-bay-deployment'];
+  for (const list of [HIGHLIGHTS, SESSIONS, COMMUNITY_EVENTS, ARCHIVE_ITEMS, options, UPCOMING_EVENTS, EVENT_RECAPS]) {
+    assert.ok(!list.some(item => removed.includes(item.id)));
   }
   assert.ok(!options.some(item => item.id === MAKER_FAIRE_SHENZHEN.id));
-  assert.ok(options.some(item => item.id === 'field-workshop-shenzhen-2026'));
+  assert.ok(options.some(item => item.id === 'host'));
+});
+
+test('the Deep Bay project and interview remain available without recap photographs', () => {
+  const interview = INTERVIEWS.find(item => item.slug === 'tnc-deep-bay-wetland');
+  assert.equal(interview.projectId, 'tnc');
+  assert.equal(interview.eventId, undefined);
+  assert.ok(!EVENT_RECAPS.some(item => item.linkedInterviewSlug === interview.slug));
+  assert.ok(ARCHIVE_ITEMS.some(item => item.path === '/projects/tnc/'));
+  assert.ok(ARCHIVE_ITEMS.some(item => item.path === '/news/interviews/tnc-deep-bay-wetland/'));
 });

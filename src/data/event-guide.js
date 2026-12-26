@@ -3,7 +3,6 @@ import { UPCOMING_EVENTS, EVENT_RECAPS, TECHSMITH_KEYNOTE, MAKER_FAIRE_SHENZHEN 
 import { videoSource } from '../lib/media.js';
 
 export const EVENT_TYPES = [
-  { id: 'workshop', zh: '田野工作坊', en: 'Field workshop' },
   { id: 'forum', zh: '国际论坛', en: 'Global forum' },
   { id: 'makerfaire', zh: '创客节', en: 'Maker Faire' },
 ];
@@ -11,12 +10,6 @@ export const EVENT_TYPES = [
 const guide = {
   [MAKER_FAIRE_SHENZHEN.id]: {
     type: 'makerfaire', mode: 'offline', zh: '深圳创客节', en: 'Maker Faire Shenzhen',
-  },
-  'field-workshop-shenzhen-2026': {
-    type: 'workshop', zh: '湿地部署工作坊', en: 'Wetland workshop',
-  },
-  'recap-deep-bay-deployment': {
-    type: 'workshop', zh: '后海湾湿地复盘', en: 'Deep Bay field review',
   },
   'recap-interspecies-symposium': {
     type: 'forum', zh: '开源硬件圆桌会', en: 'Hardware roundtable',

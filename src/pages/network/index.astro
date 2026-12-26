@@ -24,6 +24,13 @@ const bookmarks = mapBookmarks(base, SOURCES);
   <div class="discovery">
     <Spotlight />
     <div class="calendar" data-odl-section="calendar"><CommunityEvents compact /></div>
+    <section id="published-projects" data-compact hidden>
+      <div class="flex flex-wrap gap-3 items-center justify-between mb-4">
+        <h2 class="t-h3" data-zh="最新社区作品" data-en="New community projects">最新社区作品</h2>
+        <a class="link-go go" href={`${base}/network/blog/`} data-zh="全部社区作品" data-en="All community projects">全部社区作品</a>
+      </div>
+      <div data-feed></div>
+    </section>
     <div class="themes" data-odl-section="themes"><ThemeStrip /></div>
     <div class="questions" data-odl-section="questions"><TopicStrip /></div>
     <div class="leaders" data-odl-section="creators"><CreatorBoard compact /></div>
@@ -38,7 +45,17 @@ const bookmarks = mapBookmarks(base, SOURCES);
     </div>
   </div>
 </CommunityLayout>
+<script>
+  import { mountFeed } from '../../scripts/members/views.js';
+  import '../../styles/members.css';
+  mountFeed();
+</script>
 <style>
+  #published-projects { grid-column:1/-1; min-width:0; }
+  #published-projects :global(.member-banners) { grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1.1rem; margin:0; }
+  #published-projects :global(.member-banner) { aspect-ratio:2; min-height:11rem; max-height:17rem; }
+  #published-projects :global(.member-banner h3) { left:1.2rem; bottom:1.2rem; font-size:1.35rem; }
+  #published-projects :global(.member-banners article) { min-width:0; overflow-wrap:anywhere; }
   .discovery { display:grid; grid-template-columns:minmax(0,1fr) minmax(18rem,29%); gap:1.3rem; align-items:start; }
   .discovery > :global(.feature) { align-self:stretch; min-height:19rem; }
   .questions :global(.topics) { height:100%; }

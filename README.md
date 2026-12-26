@@ -48,6 +48,7 @@ MIT Media Lab · Interspecies Internet · Fab Lab Network · Dina Lab
 
 ## Links
 
+- [Community project API · 本地开发与审核说明](server/README.md)
 - [Seeed SDG](https://www.seeedstudio.com/blog/sdg/)
 - [Interspecies Internet](https://interspecies.io)
 - [Content docs](docs/)

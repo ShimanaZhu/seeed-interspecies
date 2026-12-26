@@ -246,7 +246,8 @@ const plain = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
 
       {(interview || recaps.length > 0) && (
         <div>
-          <h2 class="t-h3 detail-h2" data-en="Interview and event recap" data-zh="相关访谈与活动回顾">相关访谈与活动回顾</h2>
+          <h2 class="t-h3 detail-h2" data-en={recaps.length ? 'Interview and event recap' : 'Related interview'}
+            data-zh={recaps.length ? '相关访谈与活动回顾' : '相关访谈'}>{recaps.length ? '相关访谈与活动回顾' : '相关访谈'}</h2>
           <ul class="list-none p-0 m-0 border-t border-line">
             {interview && (
               <li class="py-4 border-b border-line">

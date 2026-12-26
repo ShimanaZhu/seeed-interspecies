@@ -20,7 +20,8 @@ test('month and arrow navigation stay within four-digit civil years', () => {
 
 const decode = event => decodeURIComponent(calendarFile(event).split(',')[1]);
 test('all-day calendars include every scheduled date and terminate with CRLF', () => {
-  for (const event of UPCOMING_EVENTS) {
+  const example = { id:'test', title:'Test', location:'Test', date:'2028-02-28 — 2028-03-01' };
+  for (const event of [example, ...UPCOMING_EVENTS]) {
     const [start, last = start] = event.date.split(' — ');
     const next = new Date(Date.parse(last) + 86400000).toISOString().slice(0, 10);
     const file = decode(event);

@@ -102,7 +102,7 @@
 | 导航与页脚 | `nav_join`、`nav_join_mobile`、`nav_github`、`footer_topics`、普通邮件入口 `email_click` |
 | 首页 | `home_early`、`home_quick_start`、`home_stat_hardware`、`home_stat_projects`、`home_stat_running`、`home_step_<栏目>`、`home_domain_<领域>`、`path_<阶段>`。领域 slug 中的连字符转为下划线 |
 | 硬件 | `hardware_early`、`hardware_quick_start`、`hardware_sensors`、`hardware_kit_<id>`、`hardware_start_quick`、`hardware_start_quick_visual`、`hardware_start_sensors`、`hardware_start_github`、`sensors_guide`、`sensors_request` |
-| 项目与社区 | `projects_submit`、`project_contact`、`project_contribute`、`orgs_join`、`org_contact`、`community_write`、`network_map`、`network_register`、`source_access` |
+| 项目与社区 | `projects_submit`、`project_contact`、`project_contribute`、`orgs_join`、`org_contact`、`community_write`（历史）、`community_submit`、`network_map`、`network_register`、`source_access` |
 | 应用与文档 | `applications_ideas`、`application_city`、`application_shelter`、`application_sources`、`notes_topics`、`docs_quick_start`、`docs_chapter`、`docs_literature`、`docs_paper_source`、`docs_paper_cite` |
 | 活动 | `news_highlight`、`news_keynote`、`news_upcoming`、`news_host`、`news_event_form`、`news_register`、`news_project`、`news_node` |
 | 参与与下一步 | `join_quick_start`、`join_demo_blog`、`join_band_early`、`join_submit_project`、`join_band_docs`（后三项的精简版加 `_compact`）、`join_compact_email`、`join_band_replicate_github`、`join_follow_facebook`、`join_band_topics`、`next_projects`、`next_network`、`next_application`、`next_host` |

@@ -20,7 +20,7 @@ export const AUDIENCES = [
     goal: { zh: '发起研究项目，寻找数据和合作伙伴', en: 'Start a study, find data and meet collaborators' },
     prompt: { zh: '谁也在研究同一片湿地？', en: 'Who else studies this wetland?' },
     intro: { zh: '对照已有团队的研究方法和数据来源，找到合作伙伴，或提出自己的研究计划。', en: 'Compare methods and data sources across teams, find collaborators or propose a study.' },
-    primary: { zh: '发起研究项目', en: 'Propose a study', path: '/join/?type=project' },
+    primary: { zh: '发起研究项目', en: 'Propose a study', path: '/network/submit/' },
     secondary: { zh: '寻找研究团队', en: 'Find research teams', path: '/projects/orgs/' },
   },
   {

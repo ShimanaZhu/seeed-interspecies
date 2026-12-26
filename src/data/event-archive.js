@@ -5,6 +5,8 @@ import { videoSource } from '../lib/media.js';
 
 export const ARCHIVE_TOPICS = [
   { id: 'all', zh: '全部主题', en: 'All topics' },
+  // Keep existing topic links for the field tutorials without listing a workshop.
+  { id: 'workshop', zh: '野外部署', en: 'Field deployment' },
   ...EVENT_TYPES,
   { id: 'forest', zh: '森林监测', en: 'Forest monitoring' },
 ];

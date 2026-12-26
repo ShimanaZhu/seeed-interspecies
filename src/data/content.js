@@ -31,27 +31,7 @@ export const TECHSMITH_KEYNOTE = {
   posterImgKey: 'maker-faire-danilo',
 };
 
-export const UPCOMING_EVENTS = [
-  {
-    id: 'field-workshop-shenzhen-2026',
-    featured: true,
-    category: 'Field Workshop',
-    categoryZh: '田野工作坊',
-    title: 'Open Datalogger Field Deployment Workshop & Live Demo',
-    titleZh: 'Open Datalogger 野外部署工作坊与现场演示',
-    date: '2026-12-18 — 2026-12-20',
-    dateZh: '2026年12月18日 – 12月20日',
-    location: 'Shenzhen & Deep Bay Wetland · Hybrid (In-Person + Livestream)',
-    locationZh: '深圳 · 后海湾湿地（线下实操 + 线上直播）',
-    mode: 'hybrid',
-    modeLabel: 'In-Person & Online',
-    modeLabelZh: '线下 + 线上',
-    imgKey: 'case-tnc',
-    summary: 'Hands-on 3-day build sprint: wire a SenseCAP + reCamera node, configure LoRa/4G telemetry, deploy at the wetland edge, and inspect live ecological streams together with conservation researchers.',
-    summaryZh: '三天沉浸式实操工作坊：从开箱接线 SenseCAP 与 reCamera、配置 LoRa/4G 无线回传，到湿地边缘实地布设，与一线生态保护研究者共同验证连续数据回传。',
-    registerUrl: 'mailto:sustainability@seeed.cc?subject=Register%3A%20Open%20Datalogger%20Field%20Workshop',
-  },
-];
+export const UPCOMING_EVENTS = [];
 
 export const INTERVIEWS = [
   {
@@ -108,7 +88,6 @@ export const INTERVIEWS = [
     slug: 'tnc-deep-bay-wetland',
     orgId: 'tnc-hong-kong',
     projectId: 'tnc',
-    eventId: 'recap-deep-bay-deployment',
     date: '2026-09-05',
     title: 'Turning Environmental Monitoring into Conservation Evidence in Deep Bay',
     titleZh: '在后海湾把连续环境监测转化为生态修复证据',
@@ -352,26 +331,6 @@ export const MAKER_FAIRE_SHENZHEN = {
 
 export const EVENT_RECAPS = [
   MAKER_FAIRE_SHENZHEN,
-  {
-    id: 'recap-deep-bay-deployment',
-    date: '2026-09-01',
-    dateZh: '2026年9月1日',
-    location: 'Deep Bay, Hong Kong',
-    locationZh: '中国香港 · 后海湾湿地',
-    title: 'Deep Bay Tidal Wetland Phase 1 Launch & Field Review',
-    titleZh: '香港后海湾潮汐湿地一期上线与实地复盘',
-    summary: 'Completed installation of SenseCAP 4G Data Loggers, S700-C weather stations, and saltwater-proof water-quality probes across gei wai ponds with TNC Hong Kong conservation scientists.',
-    summaryZh: '与 TNC 香港保护科学团队共同完成基围池塘的 SenseCAP 4G Data Logger、S700-C 气象站及抗腐蚀水质探头部署，并打通云端实时监测看板。',
-    photos: [
-      { imgKey: 'case-tnc', caption: 'Gei wai station installation', captionZh: '基围湿地监测站安装' },
-      { imgKey: 'card-6-habitat', caption: 'Tidal salinity calibration', captionZh: '潮汐盐度与溶解氧校准' },
-      { imgKey: 'case-crayfish', caption: 'Edge vision preview for Phase 2', captionZh: '二期边缘视觉鸟类监测预演' },
-    ],
-    videoDuration: '03:08',
-    videoTitle: 'Recap Film: Deep Bay Wetland Phase 1 Go-Live',
-    videoTitleZh: '活动回顾视频（03:08）：后海湾湿地一期上线实录',
-    linkedInterviewSlug: 'tnc-deep-bay-wetland',
-  },
   {
     id: 'recap-interspecies-symposium',
     date: '2026-07-25',

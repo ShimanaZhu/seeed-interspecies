@@ -1,0 +1,13 @@
+---
+const { theme, scene = '' } = Astro.props;
+---
+<div id="published-projects" data-theme={theme} data-scene={scene} hidden class="mt-6 scroll-mt-24">
+  {!scene && <h2 class="t-h3" data-zh="这个主题下的社区作品" data-en="Projects in this theme">这个主题下的社区作品</h2>}
+  <div data-feed></div>
+</div>
+<script>
+  import { mountFeed } from '../../scripts/members/views.js';
+  import '../../styles/members.css';
+  const { theme, scene } = document.getElementById('published-projects')!.dataset;
+  mountFeed({ theme, scene });
+</script>

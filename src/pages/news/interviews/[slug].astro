@@ -131,7 +131,8 @@ const SOON = { en: 'Video coming soon', zh: '视频即将上线' };
 
       {(project || sourceEvent) && (
         <div class="mt-14">
-          <h2 class="t-h3 detail-h2" data-en="Project and event" data-zh="相关项目与活动">相关项目与活动</h2>
+          <h2 class="t-h3 detail-h2" data-en={sourceEvent ? 'Project and event' : 'Related project'}
+            data-zh={sourceEvent ? '相关项目与活动' : '相关项目'}>{sourceEvent ? '相关项目与活动' : '相关项目'}</h2>
           <ul class="list-none p-0 m-0">
             {project && (
               <li class="py-4 border-b border-line">

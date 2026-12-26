@@ -5,8 +5,9 @@ import { PROJECTS } from '../data/projects.js';
 import { ORG_BY_ID } from '../data/organizations.js';
 import { THEMES, themeForScene } from '../data/themes.js';
 import { TOPICS } from '../data/community.js';
+import { destinationQuery } from '../lib/project-destination.js';
 
-const { tab } = Astro.props;
+const { tab, theme } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const tabs = [
   { id:'home', zh:'发现', en:'Discover' },
@@ -16,12 +17,16 @@ const tabs = [
   { id:'forum', zh:'讨论区', en:'Forum' },
   { id:'events', zh:'社区活动', en:'Events' },
   { id:'creators', zh:'创作者榜', en:'Creators' },
-  { id:'write', zh:'写作与投稿', en:'Contribute' },
+  { id:'account', zh:'我的主页', en:'My profile' },
+  { id:'submit', zh:'提交项目', en:'Submit project' },
+  { id:'write', zh:'博客与新场景', en:'Blogs & scenes' },
   { id:'following', zh:'我的关注', en:'Following' },
   { id:'challenge', zh:'野外挑战', en:'Challenge' },
   { id:'saved', zh:'我的收藏', en:'My collection' },
   { id:'data', zh:'数据网络', en:'Data network' },
 ].map(t=>({...t, path: `${base}/network/${t.id === 'home' ? '' : t.id === 'following' ? 'topics/#following' : t.id + '/'}`}));
+const submitTab = tabs.find(t=>t.id==='submit');
+submitTab.path += destinationQuery({theme});
 const heading = tab==='home' ? {zh:'跨物种社区',en:'Field community'} : tabs.find(t=>t.id===tab);
 const results = [
   ...tabs.slice(1),
@@ -37,7 +42,7 @@ const results = [
       <p class="micro" data-en="Community" data-zh="探索社区">探索社区</p>
       {tabs.map(item=>(
         <>
-          {item.id==='write' && <p class="micro divider" data-en="Personal" data-zh="我的空间">我的空间</p>}
+          {item.id==='account' && <p class="micro divider" data-en="Personal" data-zh="我的空间">我的空间</p>}
           {item.id==='data' && <p class="micro divider" data-en="Resources" data-zh="共享资源">共享资源</p>}
           <a href={item.path} class="rail-link" data-tab={item.id} aria-current={item.id===tab?'page':undefined}>
             <Icon name={item.id}/><span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
@@ -55,9 +60,9 @@ const results = [
           <button type="button" class="btn btn--primary shrink-0" data-compose>
             <Icon name="pen"/><span data-en="Post" data-zh="发帖">发帖</span>
           </button>
-        ) : tab!=='write' && (
-          <a href={`${base}/network/write/`} data-odl-cta="community_write" class="btn btn--primary shrink-0">
-            <Icon name="pen"/><span data-en="Write" data-zh="写博客">写博客</span>
+        ) : (
+          <a href={submitTab.path} data-odl-cta="community_submit" class="btn btn--primary shrink-0">
+            <Icon name="pen"/><span data-en="Submit project" data-zh="提交项目">提交项目</span>
           </a>
         )}
       </div>
@@ -68,11 +73,12 @@ const results = [
     <div class="flex items-center gap-3">
       <label class="field grow min-w-0"><Icon name="search"/>
         <span class="sr-only" id="find-label" data-en="Search community" data-zh="搜索社区">搜索社区</span>
-        <input type="search" autofocus autocomplete="off" class="min-w-0 w-full min-h-11" placeholder="搜作品、团队、讨论题" data-placeholder-zh="搜作品、团队、讨论题" data-placeholder-en="Find projects, teams or prompts"/>
+        <input type="search" autofocus autocomplete="off" maxlength="120" class="min-w-0 w-full min-h-11" placeholder="搜作品、团队、讨论题" data-placeholder-zh="搜作品、团队、讨论题" data-placeholder-en="Find projects, teams or prompts"/>
       </label>
       <form method="dialog"><button class="chip" aria-label="关闭" data-aria-label-en="Close" data-aria-label-zh="关闭"><Icon name="close" size={16}/></button></form>
     </div>
     <div class="nav-list mt-4">
+      <div data-community-matches></div>
       {results.map(item=>(
         <a href={item.path} data-match={[item.zh,item.en,item.tags].join(' ').toLowerCase()} class="hover-title block py-3 px-2 border-t border-line w-full text-sm">
           <span data-en={item.en} data-zh={item.zh}>{item.zh}</span>
@@ -84,13 +90,37 @@ const results = [
 </BaseLayout>
 
 <script>
+  import { api, page } from '../scripts/members/client.js';
   const modal = document.querySelector<HTMLDialogElement>('#finder')!;
   const query = modal.querySelector('input')!;
   const results = [...modal.querySelectorAll<HTMLElement>('[data-match]')];
+  const projects = modal.querySelector<HTMLElement>('[data-community-matches]')!;
+  const empty = modal.querySelector('p')!;
+  let searchTimer: number;
+  let generation = 0;
   document.querySelector('#find')!.addEventListener('click', () => { modal.showModal(); query.select(); });
   query.addEventListener('input', () => {
-    for (const link of results) link.hidden = !link.dataset.match!.includes(query.value.trim().toLowerCase());
-    modal.querySelector('p')!.hidden = results.some(link=>!link.hidden);
+    const term = query.value.trim();
+    const current = ++generation;
+    window.clearTimeout(searchTimer);
+    projects.replaceChildren();
+    for (const link of results) link.hidden = !link.dataset.match!.includes(term.toLowerCase());
+    empty.hidden = true;
+    if (!term) return;
+    searchTimer = window.setTimeout(async () => {
+      try {
+        const result = await api('/projects?' + new URLSearchParams({q:term,limit:'10'}));
+        if (generation !== current) return;
+        for (const item of result.projects) {
+          const link = document.createElement('a');
+          link.className = 'hover-title block py-3 px-2 border-t border-line w-full text-sm wrap-anywhere';
+          link.href = page('project','?id=' + encodeURIComponent(item.id));
+          link.textContent = item.title + ' · ' + item.author.name;
+          projects.append(link);
+        }
+      } catch { /* Static project and topic results remain available offline. */ }
+      if (generation === current) empty.hidden = !!projects.childElementCount || results.some(link=>!link.hidden);
+    },240);
   });
   modal.addEventListener('click', e=>{if ((e.target as Element).closest('a')) modal.close()});
   const topicLink = document.querySelector<HTMLAnchorElement>('.rail-link[data-tab=topics]')!;

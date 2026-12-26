@@ -21,6 +21,11 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
     <a href={FORUM_URL} class="link-go go text-sm" target="_blank" rel="noopener noreferrer" data-en="All GitHub Discussions" data-zh="查看全部 GitHub Discussions">查看全部 GitHub Discussions</a>
   </div>
 
+  <section id="published-projects" data-gallery hidden class="mb-9">
+    <h2 class="t-h2 mb-5" data-zh="社区项目" data-en="Community projects">社区项目</h2>
+    <div data-feed></div>
+  </section>
+  <h2 id="blog-heading" class="t-h2 mb-4" data-zh="GitHub 社区博客" data-en="GitHub community stories">GitHub 社区博客</h2>
   <div id="blog-state" class="rounded-2xl border border-line bg-white overflow-hidden">
     <Picture src={ASSETS['card-4-acoustic']} alt="" widths={[480, 880, 1280]} sizes="(min-width:1100px) 1000px, 100vw" formats={['webp']} quality={75}
       class="block w-full h-36 sm:h-52 object-cover" />
@@ -57,6 +62,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
 <script>
   import { THEMES } from '../../data/themes.js';
+  import { mountFeed } from '../../scripts/members/views.js';
+  import '../../styles/members.css';
   import { loadPublished } from '../../lib/community-api.js';
   import { base, translate as tr, nameOf, showDate, renderArticle, errorMessage } from '../../scripts/blog.js';
 
@@ -68,10 +75,16 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   const article = document.getElementById('blog-detail')!;
   const status = document.getElementById('blog-state')!;
   const template = document.querySelector<HTMLTemplateElement>('#blog-card')!;
+  document.getElementById('blog-heading')!.hidden = !!id;
   document.getElementById('theme-filter')!.hidden = !!id;
   document.getElementById('back-blog')!.hidden = !id;
   document.getElementById('editorial-reading')!.hidden = !!id;
   if (THEMES.some(t => t.id === params.get('theme'))) filter.value = params.get('theme')!;
+  function filterProjects() {
+    filter.classList.toggle('is-set',!!filter.value);
+    if (!id) mountFeed({theme:filter.value});
+  }
+  filterProjects();
   let published = [];
   let failure;
   let loading = false;
@@ -87,8 +100,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
     status.hidden = true;
     article.hidden = true;
     container.replaceChildren();
-    if (loading) return message(tr('正在加载社区作品…', 'Loading community work…'), '');
-    if (failure) return message(tr('暂时无法读取社区作品', 'Could not load community work'), errorMessage(failure));
+    if (loading) return message(tr('正在加载博客…', 'Loading stories…'), '');
+    if (failure) return message(tr('暂时无法读取 GitHub 博客', 'Could not load GitHub stories'), errorMessage(failure));
     const posts = published.filter(p => p.type === 'blog');
     if (id) {
       const post = posts.find(p => p.id === id);
@@ -100,8 +113,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
     const visible = posts.filter(p => !filter.value || p.theme === filter.value);
     if (!visible.length) {
       return message(
-        filter.value ? tr('这个主题还没有同步的作品', 'No community posts in this theme yet') : tr('还没有同步的社区作品', 'No community posts have synced yet'),
-        tr('记录你的试用过程和结果。这里展示最近同步的至多 100 条公开讨论中的作品。', 'Write about your test and results. This page shows contributions from up to 100 recently synced discussions.'),
+        filter.value ? tr('这个主题暂无博客', 'No stories in this theme yet') : tr('暂时没有来自 GitHub 的博客', 'No GitHub stories yet'),
+        tr('在 GitHub Discussions 分享的试用博客会在同步后显示在这里。', 'Demo stories from GitHub Discussions appear here after syncing.'),
       );
     }
     for (const post of visible.sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))) {
@@ -139,6 +152,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
     if (filter.value) url.searchParams.set('theme', filter.value);
     else url.searchParams.delete('theme');
     history.replaceState(history.state, '', url);
+    filterProjects();
     display();
   });
   retry.addEventListener('click', refresh);
