@@ -1,4 +1,5 @@
 ---
+import { community } from '../lib/community-mode.js';
 /**
  * Closing call-to-action at the end of every page (id="join", legacy anchor).
  * Holds the three ways to take part, topic and blog links and the SDG row.
@@ -36,12 +37,15 @@ const paths = [
     num: '02',
     icon: '<path d="M12 5v14"/><path d="M5 12h14"/>',
     title: { en: 'Submit a project', zh: '提交项目' },
-    body: {
-      en: "Have a research question that needs a hardware answer? Submit your proposal and we'll help find the right tools.",
-      zh: '有需要硬件方案的研究问题？提交你的提案，我们帮你找到合适的工具。',
+    body: community.enabled ? {
+      en: 'Share your fieldwork with photos and notes. Approved projects appear in the community and on your profile.',
+      zh: '用图片和文字记录观测过程。审核通过后，项目会展示在社区作品和你的个人主页。',
+    } : {
+      en: 'Send us your research question and project plan by email. We can help you find suitable hardware.',
+      zh: '通过邮件分享你的研究问题和项目计划，我们帮你寻找合适的硬件。',
     },
     links: [
-      { href: href('/join/?type=project'), en: 'Describe your project', zh: '填写项目信息', cta: 'join_submit_project' },
+      { href: href(community.projectPath), en: 'Describe your project', zh: '填写项目信息', cta: 'join_submit_project' },
     ],
   },
   {

@@ -4,6 +4,10 @@
   "version": "1.4.0",
   "private": true,
   "scripts": {
+    "api:dev": "node --env-file-if-exists=server/.env server/index.mjs",
+    "api:start": "node --env-file-if-exists=server/.env server/index.mjs --production",
+    "api:admin": "node --env-file-if-exists=server/.env server/admin.mjs",
+    "test:api": "node --test tests/projects-api.test.js tests/member-access.test.js tests/member-uploads.test.js tests/submission-limits.test.js",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

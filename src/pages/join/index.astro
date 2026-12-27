@@ -1,4 +1,5 @@
 ---
+import { community } from '../../lib/community-mode.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import JoinFields from '../../components/JoinFields.astro';
@@ -21,7 +22,10 @@ const requests = Object.entries(JOIN_REQUESTS);
     photoPosition="center 55%"
     eyebrow={{ en: 'Get started', zh: '参与 Open Datalogger' }}
     title={{ en: 'What would you like to observe?', zh: '你想观察什么？' }}
-    lead={{
+    lead={community.enabled ? {
+      en: 'Share a project in the community or contact the team about hardware, research and data.',
+      zh: '在社区提交图文项目，或联系团队咨询硬件、研究合作和数据来源。',
+    } : {
       en: 'Choose how to take part and draft an email about your question, project or data source.',
       zh: '选择参与方式，写信告诉我们你的研究问题、项目计划或数据来源。',
     }}
@@ -31,11 +35,21 @@ const requests = Object.entries(JOIN_REQUESTS);
   <section id="join" class="bg-band-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 py-10 sm:py-14 lg:py-16">
       <aside class="flex items-center justify-between flex-wrap gap-4 bg-brand-light rounded-2xl p-5 sm:p-6 mb-8">
-        <div>
-          <h2 class="t-h3" data-zh="已经收到 Demo 设备？" data-en="Already have a demo kit?">已经收到 Demo 设备？</h2>
-          <p class="text-sm mt-1" data-zh="写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。" data-en="Share your setup and results. Your blog will appear under its topic after editorial approval.">写下试用过程与发现。编辑审核通过后，文章会出现在对应主题里。</p>
+        {community.enabled ? (
+          <div>
+            <h2 class="t-h3" data-zh="分享你的项目" data-en="Share your project">分享你的项目</h2>
+            <p class="text-sm mt-1" data-zh="上传图片和文字，在「我的主页」查看审核进度。" data-en="Upload photos and notes, then track the review in My profile.">上传图片和文字，在「我的主页」查看审核进度。</p>
+          </div>
+        ) : (
+          <div>
+            <h2 class="t-h3" data-zh="已经收到 Demo 设备？" data-en="Already have a demo kit?">已经收到 Demo 设备？</h2>
+            <p class="text-sm mt-1" data-zh="写下试用过程与发现，在 GitHub Discussions 公开分享。" data-en="Write up your setup and findings to share publicly on GitHub Discussions.">写下试用过程与发现，在 GitHub Discussions 公开分享。</p>
+          </div>
+        )}
+        <div class="flex flex-wrap gap-4 items-center">
+          {community.enabled && <a href={base + community.projectPath} class="btn btn--primary go" data-odl-cta="join_submit_project" data-en="Submit a project" data-zh="提交项目">提交项目</a>}
+          <a href={`${base}/network/write/`} class={community.enabled ? 'link-go go' : 'btn btn--secondary go'} data-odl-cta="join_demo_blog" data-en="Write a demo blog on GitHub" data-zh="在 GitHub 写试用博客">在 GitHub 写试用博客</a>
         </div>
-        <a href={`${base}/network/write/`} class="btn btn--secondary go" data-odl-cta="join_demo_blog" data-en="Write a demo blog" data-zh="写试用博客">写试用博客</a>
       </aside>
       <div id="join-options" class="grid lg:grid-cols-12 gap-6 lg:gap-16" hidden>
         <aside class="lg:col-span-4">

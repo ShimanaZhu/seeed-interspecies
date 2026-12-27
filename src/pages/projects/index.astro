@@ -1,4 +1,5 @@
 ---
+import { community } from '../../lib/community-mode.js';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -61,7 +62,7 @@ const rowAttrs = (p) => ({
       en: `Explore ${COUNTS.projects} projects with ${COUNTS.orgs} organizations, including ${COUNTS.running} running in the field. Share a field note, propose a test or start a project of your own.`,
       zh: `${COUNTS.orgs} 家机构参与了 ${COUNTS.projects} 个研究项目，其中 ${COUNTS.running} 个已在野外部署运行。你可以分享观察记录、提出实验方案，或发起自己的项目。`,
     }}
-    actions={[{ href: href('/join/?type=project'), en: 'Submit a project', zh: '提交我的项目', primary: true, cta: 'projects_submit' }]}
+    actions={[{ href: href(community.projectPath), en: 'Submit a project', zh: '提交我的项目', primary: true, cta: 'projects_submit' }]}
     photo="case-bhutan"
   />
 
@@ -222,7 +223,7 @@ const rowAttrs = (p) => ({
 
       <div id="works-empty" class="hidden py-12 text-center">
         <p class="text-base text-muted mb-3" data-en="No projects match the current filters." data-zh="当前筛选条件下没有匹配的项目。">当前筛选条件下没有匹配的项目。</p>
-        <a href={href('/join/?type=project')} class="link-go go" data-en="Propose a project" data-zh="发起一个新项目">发起一个新项目</a>
+        <a href={href(community.projectPath)} class="link-go go" data-en="Propose a project" data-zh="发起一个新项目">发起一个新项目</a>
       </div>
     </div>
   </section>
