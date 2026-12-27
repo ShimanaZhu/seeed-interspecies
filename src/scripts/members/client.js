@@ -6,15 +6,24 @@ export const media = path => origin + path;
 export const language = () => document.documentElement.lang.startsWith('zh') ? 0 : 1;
 export const tr = (zh, en) => [zh,en][language()];
 let memberId;
-export async function api(path, method = 'GET', body) {
-  const file = body instanceof File;
+export function api(path, method = 'GET', body) {
+  return request(path,method,JSON.stringify(body),'application/json');
+}
+
+// A dropped or transferred File may belong to another window. Pass the
+// binary body explicitly so it is never serialized as a JSON object.
+export function uploadImage(purpose, file) {
+  return request('/images?purpose=' + encodeURIComponent(purpose),'POST',file,file.type);
+}
+
+async function request(path, method, body, contentType) {
   const headers = {};
-  if (body) headers['Content-Type'] = file ? body.type : 'application/json';
+  if (body) headers['Content-Type'] = contentType;
   if (memberId && method !== 'GET') headers['X-ODL-Member'] = memberId;
   const response = await fetch(origin + '/api' + path, {
     method, headers, credentials:'include', cache:'no-store',
-    body: file ? body : JSON.stringify(body),
-    signal: AbortSignal.timeout(path.endsWith('/submit') ? 135000 : file ? 90000 : 15000),
+    body,
+    signal: AbortSignal.timeout(path.endsWith('/submit') ? 135000 : contentType.startsWith('image/') ? 90000 : 15000),
   });
   if (!response.headers.get('content-type')?.includes('application/json')) throw Error('unavailable');
   const data = await response.json();

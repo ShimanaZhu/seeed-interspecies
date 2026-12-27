@@ -1,4 +1,4 @@
-import { api } from './client.js';
+import { api, uploadImage } from './client.js';
 import { button, el, image, message, notice, report, row } from './ui.js';
 
 // The same picker works for avatars, project covers and inline photos.
@@ -54,7 +54,7 @@ export function picker({ purpose = 'project', label, change, busy, dropTarget })
       if (!file.size) throw Error('invalid-image');
       if (file.size > 10 * 1024 * 1024) throw Error('too-large');
       if (!['image/png','image/jpeg','image/webp'].includes(file.type)) throw Error('unsupported-image');
-      use(await api('/images?purpose=' + purpose,'POST',file));
+      use(await uploadImage(purpose,file));
     } catch (err) { report(status,err); }
     finally { choose.disabled = saved.disabled = false; busy(false); }
   };
