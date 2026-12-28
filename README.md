@@ -48,6 +48,7 @@ MIT Media Lab · Interspecies Internet · Fab Lab Network · Dina Lab
 
 ## Links
 
+- [社区投稿与审核流程](docs/community-review.md) · [API 与内测部署](server/README.md) · GitHub Pages 默认采用静态模式，本机联调时用 `PUBLIC_COMMUNITY_ENABLED=true npm run dev -- --host 127.0.0.1 --port 4332` 开启会员入口。
 - [Seeed SDG](https://www.seeedstudio.com/blog/sdg/)
 - [Interspecies Internet](https://interspecies.io)
 - [Content docs](docs/)

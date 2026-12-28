@@ -1,3 +1,4 @@
+import { community } from '../lib/community-mode.js';
 import { UPCOMING_EVENTS } from './content.js';
 import { SOURCES } from './network.js';
 import { PROJECTS } from './projects.js';
@@ -68,7 +69,8 @@ export const JOIN_REQUESTS = {
     ],
   },
   project: {
-    zh: '提交新项目', en: 'Submit a project',
+    zh: community.enabled ? '咨询项目合作' : '提交新项目',
+    en: community.enabled ? 'Discuss a proposal' : 'Submit a project',
     lead: {
       zh: '可以从一个研究问题开始。已有实验记录的话，请写下方法、结果和没能解决的问题。',
       en: 'A research question is enough to start. If you have run an experiment, share your methods, results and limitations.',

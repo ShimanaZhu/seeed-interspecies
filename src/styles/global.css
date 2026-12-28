@@ -345,6 +345,20 @@ a.hover-card { text-decoration: none; color: inherit; }
   letter-spacing: 1px;
 }
 .site-nav .btn .nav-num { color: inherit; margin: 0; }
+.site-nav .account-link { padding-inline: .8rem; white-space: nowrap; }
+.site-nav .account-link.is-member { padding: 0; width: var(--ctl); height: var(--ctl); overflow: hidden; background: var(--color-brand-light); color: var(--sel-text); }
+.account-link img { width: 100%; height: 100%; object-fit: cover; }
+@media (pointer: coarse) {
+  .site-nav .account-link.is-member { height: var(--tap); width: var(--tap); }
+}
+@media (max-width: 420px) {
+  .site-nav > div:first-child { padding-inline: .85rem; }
+  .site-nav .btn--sm { padding-inline: .6rem; }
+  .site-nav .brand-text { font-size: .89rem; }
+}
+@media (max-width: 374px) {
+  .site-nav .brand-text span:last-child { position:absolute; clip-path:inset(50%); width:1px; height:1px; }
+}
 .mobile-menu-link .nav-num { min-width: 1.45rem; color: var(--color-brand-deep); }
 .site-nav-link {
   position: relative;
@@ -374,7 +388,7 @@ a.hover-card { text-decoration: none; color: inherit; }
   transition: background-color var(--dur-1) var(--ease);
 }
 .nav-menu-btn:hover { background: var(--color-surface-dim); }
-@media (min-width: 72rem) { .nav-menu-btn { display: none; } }
+@media (min-width: 80rem) { .nav-menu-btn { display: none; } }
 .nav-menu-btn .icon-close { display: none; }
 .nav-menu-btn[aria-expanded="true"] .icon-open { display: none; }
 .nav-menu-btn[aria-expanded="true"] .icon-close { display: block; }
@@ -455,8 +469,8 @@ a.hover-card { text-decoration: none; color: inherit; }
   .site-nav .btn--sm { padding-inline: .65rem; }
   .site-nav > div:first-child { padding-inline: .7rem; }
 }
-@media (min-width: 72rem) and (max-width: 82rem) {
-  :lang(en) .site-nav nav { gap: .42rem; }
+@media (min-width: 80rem) {
+  :lang(en) .site-nav nav { gap: .55rem; }
 }
 /* ===== Home hero: quiet numbers row at the foot of the photo ===== */
 .hero-stats { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.75rem; margin: 0 auto; padding: 0 1.25rem; list-style: none; display: flex; justify-content: center; gap: 2rem; color: #fff; }

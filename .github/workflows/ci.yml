@@ -1,0 +1,47 @@
+name: Community and site checks
+
+on:
+  pull_request:
+  push:
+    branches: [feat/community-api]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --replace-registry-host=always
+      - run: npm test
+      - name: Check the static site
+        run: |
+          npm run build
+          node tests/check-community-build.mjs static dist
+      - name: Check the member site on a subpath with a test origin
+        env:
+          PUBLIC_COMMUNITY_ENABLED: 'true'
+          PUBLIC_COMMUNITY_ORIGIN: https://api.example.test
+        run: |
+          npm run build -- --base /preview/
+          node tests/check-community-build.mjs members dist /preview
+      - name: Package and verify the API separately from Pages
+        run: bash scripts/package-community-api.sh "$RUNNER_TEMP/community-api.tar.gz"
+      - name: Save the tested service bundle for the server operator
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v6
+        with:
+          name: community-api-${{ github.sha }}
+          path: ${{ runner.temp }}/community-api.tar.gz
+          if-no-files-found: error
+          retention-days: 7
