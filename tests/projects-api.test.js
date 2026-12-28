@@ -115,7 +115,7 @@ test('browser OAuth returns to the trusted login page and HTTPS sessions require
     github:{ id:'test',secret:'test-only' }, redirectLogin:true,
     request: async url => Response.json(url.endsWith('/user') ? { id:42, login:'member' } : { access_token:'test' }),
   });
-  const headers = { Origin:'https://www.example.test' };
+  const headers = { Origin:'https://www.example.test', 'X-Real-IP':'192.0.2.12' };
   const flow = await call('/auth/github',302,{ headers });
   const dest = new URL(flow.headers.get('location'));
   assert.equal(dest.searchParams.get('redirect_uri'), 'https://api.example.test/api/auth/github/callback');
@@ -289,6 +289,59 @@ test('profiles, ownership, upload isolation, format checks and stripped metadata
   await call('/images/' + cover.id, 404, { method: 'DELETE', cookie: other });
   await call('/images/' + cover.id, 200, { method: 'DELETE', cookie });
   assert.equal((await call('/me/images', 200, { cookie })).data.images.length, 1);
+});
+
+test('disabling a member hides the profile, avatar and public attribution without withdrawing their work', async t => {
+  const { call, login, role, restart } = await fixture(t);
+  const cookie = await login('writer');
+  const admin = await login('editor');
+  role('grant', (await call('/me', 200, { cookie: admin })).data.id);
+  const upload = { cookie, method: 'POST', body: picture };
+  const avatar = (await call('/images?purpose=avatar', 201, upload)).data;
+  const cover = (await call('/images', 201, upload)).data;
+  const { data: owner } = await call('/me', 200, {
+    cookie, method: 'PATCH', body: { handle: 'lakewatch', name: 'ForestLab', avatarId: avatar.id },
+  });
+  const { data: draft } = await call('/projects', 201, { cookie, method: 'POST', body: {
+    title: 'Wetlands', summary: 'Field notes', coverId: cover.id, theme: 'general',
+    blocks: [{ type: 'text', text: 'Survey' }],
+  } });
+  const path = '/projects/' + draft.id;
+  await call(path + '/submit', 200, { cookie, method: 'POST', body: { version: 1 } });
+  await call('/admin' + path + '/review', 200, {
+    cookie: admin, method: 'POST', body: { version: 2, action: 'approve' },
+  });
+  const profile = '/users/' + owner.handle;
+  const photo = '/images/' + avatar.id;
+  const search = async q => (await call('/projects?q=' + q)).data.projects;
+  const before = (await call(profile)).data;
+  assert.equal(before.profile.avatarUrl, avatar.url);
+  await call(photo);
+  assert.equal((await search(owner.handle)).length, 1);
+
+  role('disable', owner.id);
+  for (const browser of [{}, { cookie }, { cookie: admin }]) {
+    assert.equal((await call(profile, 404, browser)).data.error, 'not-found');
+    await call(photo, 404, browser);
+  }
+  await restart();
+  await call(profile, 404);
+  await call(photo, 404);
+  for (const q of [owner.name, owner.handle]) assert.deepEqual(await search(q), []);
+  const [project] = await search('Wetlands');
+  assert.equal(project.id, draft.id);
+  assert.equal(project.author, null);
+  assert.equal((await call(path)).data.author, null);
+  await call('/images/' + cover.id);
+  const reviewerView = (await call(path, 200, { cookie: admin })).data;
+  assert.deepEqual(reviewerView.author, { handle: owner.handle, name: owner.name, avatarUrl: null, disabled: true });
+  await call(path + '/package', 200, { cookie: admin });
+
+  role('enable', owner.id);
+  await call('/me', 401, { cookie });
+  assert.deepEqual((await call(profile)).data, before);
+  assert.equal((await search(owner.name))[0].author.avatarUrl, avatar.url);
+  await call(photo);
 });
 
 test('only pending and published legacy projects default to the general gallery', t => {

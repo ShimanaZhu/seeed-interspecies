@@ -31,8 +31,15 @@ for (const {id,scenes} of THEMES) {
 }
 assert.equal(/<[^>]+ data-community-matches\b/.test(html('network')),enabled);
 assert.equal(html('network/blog').includes('id="published-projects"'),enabled);
-if (enabled) hasLink('','/network/login/');
-else {
+if (enabled) {
+  hasLink('','/network/login/');
+  const api = process.env.PUBLIC_COMMUNITY_ORIGIN?.trim();
+  if (api) {
+    const assets = join(dist, '_astro');
+    assert.ok(readdirSync(assets).some(name => name.endsWith('.js') &&
+      readFileSync(join(assets, name), 'utf8').includes(api)), 'Missing configured API origin in the member build');
+  }
+} else {
   for (const name of readdirSync(dist,{recursive:true}).filter(n=>n.endsWith('.html'))) {
     const content = readFileSync(join(dist,name),'utf8');
     assert.doesNotMatch(content, /<a\b[^>]+href="[^"]*\/network\/(login|account|member|project|review|submit)\//, name);

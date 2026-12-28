@@ -47,16 +47,20 @@ function validate(db, owner, data, submitting = false) {
   return { content, ids };
 }
 
-const select = (extra = '') => `SELECT p.*,u.handle,u.name,u.avatar_id${extra}
+const select = (extra = '') => `SELECT p.*,u.handle,u.name,u.avatar_id,u.disabled${extra}
   FROM projects p JOIN users u ON p.owner_id=u.id`;
 
 function summary(row, privateView) {
   const { title, summary, coverId, species, theme, scene } = JSON.parse(row.content);
   // Existing publications predate the selector and stay in the general gallery.
   const fallback = ['pending','published'].includes(row.status) ? GENERAL : '';
+  // Keep published work visible. Only reviewers need attribution for disabled accounts.
+  const author = row.disabled && !privateView ? null : {
+    handle: row.handle, name: row.name, avatarUrl: row.disabled ? null : imageUrl(row.avatar_id),
+    ...(row.disabled ? { disabled: true } : {}),
+  };
   return { id: row.id, title, summary, species, theme:theme ?? fallback, scene:scene ?? '',
-    coverUrl: imageUrl(coverId), publishedAt: row.published_at,
-    author: { handle: row.handle, name: row.name, avatarUrl: imageUrl(row.avatar_id) },
+    coverUrl: imageUrl(coverId), publishedAt: row.published_at, author,
     ...(privateView ? { version: row.version, status: row.status, updatedAt: row.updated_at } : {}),
     ...(privateView && row.feedback ? { feedback: row.feedback } : {}) };
 }
@@ -97,7 +101,7 @@ export function listProjects(db, query, { owner, scope = 'public' } = {}) {
     (scene ? " AND json_extract(p.content,'$.scene')=?" : '');
   const term = search ? ` AND instr(lower(json_extract(p.content,'$.title') || ' ' ||
     json_extract(p.content,'$.summary') || ' ' || json_extract(p.content,'$.species') || ' ' ||
-    u.name || ' ' || u.handle), lower(?)) > 0` : '';
+    CASE WHEN u.disabled=0 THEN u.name || ' ' || u.handle ELSE '' END), lower(?)) > 0` : '';
   const condition = ' WHERE ' + where + destination + term;
   if (theme) params.push(GENERAL,theme);
   if (scene) params.push(scene);

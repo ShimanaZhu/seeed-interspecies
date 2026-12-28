@@ -18,7 +18,7 @@ export function link(value, github = false) {
 }
 
 export function profile(user, privateView = false) {
-  check(user, 404, 'not-found');
+  check(user && !user.disabled, 404, 'not-found');
   const { handle, name, organization, bio, website, github } = user;
   return { handle, name, organization, bio, website, github, avatarUrl: imageUrl(user.avatar_id),
     ...(privateView ? { id: user.id, role: user.role, avatarId: user.avatar_id } : {}) };

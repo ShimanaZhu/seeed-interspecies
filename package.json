@@ -7,7 +7,8 @@
     "api:dev": "node --env-file-if-exists=server/.env server/index.mjs",
     "api:start": "node --env-file-if-exists=server/.env server/index.mjs --production",
     "api:admin": "node --env-file-if-exists=server/.env server/admin.mjs",
-    "test:api": "node --test tests/projects-api.test.js tests/member-access.test.js tests/member-uploads.test.js tests/submission-limits.test.js",
+    "test": "node --test tests/*.test.js",
+    "test:api": "node --test tests/projects-api.test.js tests/member-access.test.js tests/member-uploads.test.js tests/submission-limits.test.js tests/proxy.test.js tests/community-release.test.js",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

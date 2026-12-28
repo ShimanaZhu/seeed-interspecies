@@ -21,6 +21,7 @@ const api = createApi(store, {
 });
 api.listen(port, '127.0.0.1', () => {
   console.log('Community API  http://127.0.0.1:' + port + '/api/health');
+  if (production) console.log('Check ' + options.publicOrigin + '/api/health through the local proxy. It must overwrite X-Real-IP with one client address.');
   console.log('Private storage', store.dir);
   console.log(id ? 'GitHub sign-in enabled.' : 'GitHub sign-in unavailable. Set the OAuth credentials in server/.env.');
 });

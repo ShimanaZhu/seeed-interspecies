@@ -7,7 +7,7 @@ import { destinationFromQuery } from '../../lib/project-destination.js';
 
 export async function editor(root, id, user, githubReview) {
   const item = id ? await api('/projects/' + encodeURIComponent(id)) : {};
-  if (id && (!['draft','returned'].includes(item.status) || user.handle !== item.author.handle)) {
+  if (id && (!['draft','returned'].includes(item.status) || user.handle !== item.author?.handle)) {
     location.replace(projectPage(id));
     return;
   }

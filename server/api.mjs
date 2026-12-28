@@ -6,6 +6,7 @@ import { profile, updateProfile } from './profiles.mjs';
 import { profileHandle } from '../src/lib/profile-handle.js';
 import { deleteDraft, listProjects, pagination, project, review, saveDraft, submit } from './projects.mjs';
 import { ensureSpace, storagePolicy } from './policy.mjs';
+import { proxyClientIp } from './proxy.mjs';
 import { submissionFiles, streamPackage, createSubmissionLimits } from './submissions.mjs';
 
 function reply(res, status, data) {
@@ -54,11 +55,17 @@ export function createApi(store, options = {}) {
   let uploads = 0;
   const sending = new Set();
   const clients = new Map();
+  let nextProxyWarning = 0;
   const { publicOrigin, frontend, loginPath = '/network/login/' } = options;
   function throttle(req, authRoute) {
-    // Production runs behind a local proxy that overwrites X-Real-IP.
-    const key = publicOrigin ? req.headers['x-real-ip'] || 'proxy' : 'local';
+    const key = publicOrigin ? proxyClientIp(req) : 'local';
     const now = Date.now();
+    if (!key && now >= nextProxyWarning) {
+      nextProxyWarning = now + 60_000;
+      console.error('Community proxy misconfigured. The loopback proxy must overwrite X-Real-IP with one client address.');
+    }
+    check(key, 503, 'invalid-proxy');
+    if (req.method === 'GET' && !authRoute) return key;
     if (clients.size > 1000) {
       for (const [id, value] of clients) if (value.reset <= now) clients.delete(id);
       check(clients.size < 10000 || clients.has(key), 429, 'try-later');
@@ -92,12 +99,15 @@ export function createApi(store, options = {}) {
         'Access-Control-Allow-Headers': 'Content-Type, X-ODL-Member' });
       return res.end();
     }
-    const ip = throttle(req, path.startsWith('/api/auth/'));
+    const authRoute = path.startsWith('/api/auth/');
+    const ip = method !== 'GET' || authRoute || path === '/api/health' || path === '/api/session'
+      ? throttle(req, authRoute) : undefined;
     const route = method + ' ' + path;
     const callback = base + '/api/auth/github/callback';
     if (route === 'GET /api/health') {
       db.prepare('SELECT 1').get();
-      return reply(res, 200, { ok: true, github: Boolean(options.github) });
+      return reply(res, 200, { ok: true, github: Boolean(options.github),
+        ...(publicOrigin ? { proxy: 'validated', publicOrigin, frontend, loginPath } : {}) });
     }
     if (route === 'GET /api/session') {
       const member = auth.current(req);

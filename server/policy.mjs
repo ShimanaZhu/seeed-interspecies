@@ -33,22 +33,27 @@ export function ensureSpace(store, limits, incoming = 0) {
   check(used + needed <= limits.maxBytes, 507, 'storage-full');
 }
 
+// Use the same rules for the server and the Pages release check.
+export function checkOrigins(frontend, publicOrigin) {
+  for (const origin of [publicOrigin, frontend]) {
+    if (!origin?.startsWith('https://') || !URL.canParse(origin) || new URL(origin).origin !== origin) {
+      throw Error('Set HTTPS origins for ODL_PUBLIC_ORIGIN and ODL_FRONTEND');
+    }
+  }
+  const site = new URL(frontend).hostname;
+  const api = new URL(publicOrigin).hostname;
+  if (/(^|\.)github\.io\.?$/.test(site) || (api !== site && api !== 'api.' + site)) {
+    throw Error('Use a custom site domain with a same-host API or its api subdomain');
+  }
+}
+
 export function deployment(env, production) {
   const frontend = env.ODL_FRONTEND || 'http://127.0.0.1:4332';
   const publicOrigin = production ? env.ODL_PUBLIC_ORIGIN : undefined;
   const base = env.ODL_FRONTEND_BASE_PATH || '/';
   if (!/^\/(?:[a-z0-9_-]+\/)*$/i.test(base)) throw Error('Use a path such as / or /seeed-interspecies/ for ODL_FRONTEND_BASE_PATH');
   if (production) {
-    for (const origin of [publicOrigin, frontend]) {
-      if (!origin || !origin.startsWith('https://') || new URL(origin).origin !== origin) {
-        throw Error('Set HTTPS origins for ODL_PUBLIC_ORIGIN and ODL_FRONTEND');
-      }
-    }
-    const site = new URL(frontend).hostname;
-    const api = new URL(publicOrigin).hostname;
-    if (/(^|\.)github\.io\.?$/.test(site) || (api !== site && api !== 'api.' + site)) {
-      throw Error('Use a custom site domain with a same-host API or its api subdomain');
-    }
+    checkOrigins(frontend, publicOrigin);
     if (!env.ODL_DATA_DIR || env.ODL_DATA_DIR.includes('community-dev')) throw Error('Use a dedicated production ODL_DATA_DIR');
   } else if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(frontend) || new URL(frontend).origin !== frontend) {
     throw Error('ODL_FRONTEND must be a single local origin such as http://127.0.0.1:4332');

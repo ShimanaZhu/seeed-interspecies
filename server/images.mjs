@@ -51,7 +51,7 @@ export async function upload(store, user, purpose, mime, data, limits) {
 export function imagePath(store, user, id) {
   const row = store.db.prepare(`
     SELECT i.id FROM images i WHERE i.id=? AND (
-      i.owner_id=? OR EXISTS (SELECT 1 FROM users WHERE avatar_id=i.id)
+      i.owner_id=? OR EXISTS (SELECT 1 FROM users WHERE id=i.owner_id AND avatar_id=i.id AND disabled=0)
       OR EXISTS (SELECT 1 FROM project_images pi JOIN projects p ON pi.project_id=p.id
         WHERE pi.image_id=i.id AND (p.status='published' OR (?='admin' AND p.status='pending')))
     )`).get(id, user?.id || null, user?.role || null);

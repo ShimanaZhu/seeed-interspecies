@@ -5,9 +5,9 @@
 ## 构建与内测开关
 
 - 默认 `npm run build` 不启用会员服务，不请求社区 API。六个会员页提供邮件提案与 GitHub Discussions 链接。
-- 前端构建时设置 `PUBLIC_COMMUNITY_ORIGIN` 指向 API 来源，或在同源代理和本机联调时设置 `PUBLIC_COMMUNITY_ENABLED=true`。`PUBLIC_COMMUNITY_ENABLED=false` 可强制关闭。修改后重新构建。不要把后端密钥放进前端变量。
+- 手动构建时可设置 `PUBLIC_COMMUNITY_ORIGIN` 指向 API 来源，或在同源代理和本机联调时设置 `PUBLIC_COMMUNITY_ENABLED=true`。`PUBLIC_COMMUNITY_ENABLED=false` 可强制关闭。Pages 发布时必须同时配置地址和开关。修改后重新构建。不要把后端密钥放进前端变量。
 - 用 `node tests/check-community-build.mjs static dist` 检查默认构建。会员版将 static 改成 members。子路径构建还需在 dist 后追加对应路径，例如 `/seeed-interspecies`。
-- 正式环境和接入 GitHub 私有收稿的环境必须在服务端设置 `ODL_ALLOWED_GITHUB_LOGINS`，填入 1–20 个用英文逗号分隔的 GitHub 用户名，包括审核员。仅本机且未接私库时可以不设。邀请绑定首次验证的账号，登录名不区分大小写。移出名单后重启服务以撤销会话。改名时请先更新名单。禁用账号不会自动下架公开内容。
+- 正式环境和接入 GitHub 私有收稿的环境必须在服务端设置 `ODL_ALLOWED_GITHUB_LOGINS`，填入 1–20 个用英文逗号分隔的 GitHub 用户名，包括审核员。仅本机且未接私库时可以不设。邀请绑定首次验证的账号，登录名不区分大小写。移出名单后重启服务以撤销会话。改名时请先更新名单。移出名单仅收回访问权限，隐藏主页请用 `disable`。
 - 升级前备份数据目录。首次启动自动迁移旧库至 SQLite v4。API 和管理命令应指向同一数据目录。
 
 ## 容量与频率
@@ -98,7 +98,7 @@ npm run api:admin -- disable <用户UUID>
 npm run api:admin -- enable <用户UUID>
 ```
 
-使用时请将整个尖括号占位符替换成用户 ID。停用操作会清除会话，重新启用后需重新登录。
+使用时请将整个尖括号占位符替换成用户 ID。停用账号会清除会话，主页和头像直链返回 404。已发布项目保留，公开列表和详情的 `author` 为 `null`，按作者姓名或主页标识搜索也不会命中。审核员仍可查看作者身份和停用标记。正文及图片中的个人信息需要单独处理。重新启用后主页和署名恢复，旧会话仍失效。
 
 ## 其他接口
 
@@ -109,7 +109,7 @@ npm run api:admin -- enable <用户UUID>
 | POST /api/auth/logout | 注销当前会话 |
 | GET /api/me/projects | 我的项目，可加 status 筛选。退回意见见详情的 reviews |
 | GET /api/me/images | 我的图片及尺寸、大小和用途 |
-| GET /api/images/{id} | 读取图片。草稿仅作者可读，审核员可读待审图，已绑定头像公开 |
+| GET /api/images/{id} | 读取图片。草稿仅作者可读，审核员可读待审图，账号启用时已绑定头像公开 |
 | DELETE /api/projects/{id} | JSON 携带当前 version，仅可永久删除自己的未送审草稿。原图保留，可另行删除 |
 | DELETE /api/images/{id} | 删除自己未被引用的图片 |
 | GET /api/admin/users | 管理员查看会员列表 |
@@ -134,9 +134,39 @@ npm run api:admin -- enable <用户UUID>
 3. GitHub 返回 PR 编号后，站内稿件进入「内容审批中」。授权管理员可从详情打开 PR。写入失败时保留本站编辑内容并提示重试。如果请求中途中断，远端可能已留下分支、提交或 PR，先核对再重试。
 4. GitHub 评论和合并状态不会自动回写网站。审核员把修改意见填写到站内「审核意见」，最终在官网点击「确认发布」。本站的审核权限和私有仓库的协作者权限要分别分配。
 
-## 公开部署
+## 自动测试与部署包
 
-1. 为服务准备独立持久化目录、Node 24 和 HTTPS 反向代理。正式环境禁止 github.io 域名。API 需使用与前端相同的主机名或在其前面增加 api. 的自定义域名，例如前端为 `https://opendatalogger.tech`，API 为 `https://api.opendatalogger.tech`。服务在本机回环地址监听，通过代理转发 `/api/`。代理应以真实客户端地址覆盖 `X-Real-IP`，不能透传客户端自填值、保留 API Host，并允许至少 10 MiB 的请求体。限制来自不受信来源的请求，按需设置注册及存储配额。
-2. 在服务器私有环境设置 `ODL_PUBLIC_ORIGIN` 为 API 的 HTTPS 来源、`ODL_FRONTEND` 为网站的 HTTPS 来源，`ODL_DATA_DIR` 指向全新的生产数据目录。来源只含协议、域名和可选端口。执行 `npm run api:start`，通过进程管理器持续运行。会话使用 Secure Cookie。请勿把本地测试数据库迁移成生产账号库。
-3. 在网站构建环境提供 `PUBLIC_COMMUNITY_ORIGIN`，值与 `ODL_PUBLIC_ORIGIN` 一致。也可在站点同源代理 `/api/` 并改用 `PUBLIC_COMMUNITY_ENABLED=true`。GitHub Pages 的静态构建不会自动运行后端。请分开配置部署流程。任何 OAuth Secret 均只存于服务端。
-4. 前端如部署于子路径，请配置服务端 `ODL_FRONTEND_BASE_PATH=/seeed-interspecies/`，默认 `/`。此项控制登录后返回网页的路径。配置真实 GitHub OAuth App 时，回调为 API 来源加 `/api/auth/github/callback`。使用两个独立账号复测注册、图文上传、退回、再提交、审核发布、公开访问和下架，再开放邀请。定期备份数据库与图片并演练恢复。
+GitHub Actions 的 **Community and site checks** 在 PR、推送至 `feat/community-api`、手动运行和 Pages 发布前执行。使用 Node 24，依次运行 `npm test`、静态版与子路径会员版构建、入口检查、服务打包和本机健康检查。PR 测试只使用模拟身份和临时数据库，无需生产密钥。也可在源码仓库根目录运行以下命令。
+
+```sh
+npm ci --replace-registry-host=always
+npm test
+npm run build
+node tests/check-community-build.mjs static dist
+PUBLIC_COMMUNITY_ENABLED=true PUBLIC_COMMUNITY_ORIGIN=https://api.example.test npm run build -- --base /preview/
+node tests/check-community-build.mjs members dist /preview
+bash scripts/package-community-api.sh /tmp/community-api.tar.gz
+```
+
+通过检查的非 PR 运行提供 `community-api-<提交 SHA>` 制品，保留 7 天。下载并解压外层 ZIP 后得到 `community-api.tar.gz`。包内只含后端运行所需代码、锁文件、配置示例和说明。CI 不上传服务器密钥、数据库、用户图片或本机环境配置，也不直接登录服务器。Pages 单独构建并只上传网站的 `dist/`。
+
+## 部署后台
+
+1. 在服务器上将已审核版本的服务包解压到独立版本目录，使用 Node 24 执行 `npm ci --omit=dev --replace-registry-host=always`，保留可选依赖。将 `/opt/odl-community/current` 指向此版本。升级前先备份旧数据和图片，保留旧版本以便回退。
+2. 以 [环境变量示例](.env.example) 为基础准备服务器私有配置。设置 `ODL_FRONTEND` 为网站 HTTPS 来源，`ODL_PUBLIC_ORIGIN` 为同主机或其 `api.` 子域名的 HTTPS 来源。两者均不含路径和末尾斜杠。正式站使用自定义域名。用 `ODL_FRONTEND_BASE_PATH` 设置网站路径，默认为 `/`，子路径示例为 `/seeed-interspecies/`。为正式 GitHub OAuth App 配置回调地址，使用 API 来源加 `/api/auth/github/callback`。填好 OAuth 凭据、受邀名单和独立的 `ODL_DATA_DIR`。不要复制本地测试数据库。
+3. 在 Linux 上可使用 [systemd 示例](deploy/odl-community.service)。创建专用系统用户和组 `odl-community`，核对 Node 路径，将私有配置放在仅管理员可读的 `/etc/odl-community.env`，数据目录设为 `/var/lib/odl-community`。安装服务单元后运行 `systemctl daemon-reload` 和 `systemctl enable --now odl-community`。使用其他进程管理器时，在配置好同一组环境变量后运行 `npm run api:start`。管理命令也应使用相同的数据目录和服务用户。
+4. 在同机 HTTPS 反向代理上转发 `/api/`，参见 [Nginx 示例](deploy/nginx-api.conf)。服务仅监听 `127.0.0.1`。代理必须保留 API Host，使用连接的真实客户端地址**覆盖** `X-Real-IP`。若另有 CDN 或负载均衡器，请先在边缘代理配置可信来源，确认不同客户端不会共用代理地址。
+5. 从外部网络经 HTTPS 访问 `/api/health`。正常应返回 `ok: true`、`github: true`、`proxy: "validated"` 及匹配的站点来源和登录路径。代理头缺失、包含多个地址或格式异常时，健康检查、会话、登录和写请求返回 `503 invalid-proxy`，服务日志每分钟最多提示一次。直接请求生产进程的回环端口不会通过此检查。该检查只能验证地址格式和配置一致性，仍需核对真实转发行为及 GitHub 授权。
+
+## 开启或关闭 Pages 会员入口
+
+**默认关闭。** 在部署网站的仓库中进入 Settings → Secrets and variables → Actions → Variables。只有正式后台和受邀账号验收完成后，才设置以下两个仓库变量。OAuth 密钥与收稿令牌始终只放在服务器上。
+
+| 变量 | 设置 |
+| --- | --- |
+| `PUBLIC_COMMUNITY_ORIGIN` | 与 `ODL_PUBLIC_ORIGIN` 完全一致，例如 `https://api.opendatalogger.tech` |
+| `PUBLIC_COMMUNITY_ENABLED` | 填 `true` 开启。留空或填 `false` 时发布静态版，忽略 API 地址 |
+
+推送至 `main` 或手动运行 **Deploy to GitHub Pages** 后，工作流会读取 Pages 实际域名和路径。会员版会通过 HTTPS 检查服务状态、OAuth 配置、代理校验结果、跨域凭据和登录返回路径。健康检查请求会携带测试标记 `X-Real-IP: check-proxy-overwrite`，由代理覆盖为客户端地址。如果标记原样到达后台，检查会失败。任何检查失败都会阻止新版本发布。只更改变量不会更新已发布页面。
+
+上线前使用两个独立账号复测登录、上传、退回、重提、审核发布、公开访问和下架，安排至少两名审核员以避免自审。定期备份数据库与图片并演练恢复。需要回退时把开关改为 `false`，重新运行发布工作流。此操作关闭网站入口，后台及已公开的 API 数据仍需在服务端单独管理。

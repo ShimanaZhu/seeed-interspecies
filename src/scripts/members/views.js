@@ -14,6 +14,13 @@ function banner(item, own) {
   return card;
 }
 
+function byline(author, classes = '') {
+  if (!author.disabled) return link(author.name,profilePage(author.handle),'link-go ' + classes);
+  const label = el('span','member-hint ' + classes,author.name);
+  label.append(' · ',el('span','',['账号已停用','Account disabled']));
+  return label;
+}
+
 function submission(item, afterDelete) {
   const card = el('article','member-submission');
   const edit = ['draft','returned'].includes(item.status);
@@ -91,7 +98,7 @@ async function list(target, path, { own = false, admin = false, optional = false
         else if (own || !item.author) items.append(banner(item,own));
         else {
           const card = el('article');
-          card.append(banner(item,admin), link(item.author.name,profilePage(item.author.handle),'link-go mt-3'));
+          card.append(banner(item,admin), byline(item.author,'mt-3'));
           if (admin) card.append(destinationLine(item,{published:item.status === 'published'}));
           items.append(card);
         }
@@ -299,7 +306,7 @@ export function article(data) {
   if (data.coverUrl) node.append(image(data.coverUrl));
   node.append(el('h1','t-h1',data.title || ['未命名项目','Untitled project']));
   const meta = row();
-  if (data.author) meta.append(link(data.author.name,profilePage(data.author.handle)));
+  if (data.author) meta.append(byline(data.author));
   if (data.publishedAt) meta.append(el('time','member-hint',new Date(data.publishedAt).toLocaleDateString()));
   node.append(meta,el('p','member-summary member-body',data.summary));
   if (data.publishedAt) node.append(destinationLine(data,{published:true}));
@@ -371,7 +378,7 @@ function moderation(item) {
 
 export async function detail(root,id,user) {
   const item = await api('/projects/' + encodeURIComponent(id));
-  const own = user?.handle === item.author.handle;
+  const own = user && user.handle === item.author?.handle;
   const admin = user?.role === 'admin' && !own;
   if (admin) back(root,['审核列表','Review queue'],page('review'));
   else if (own) back(root,['我的主页','My profile'],page('account'));
