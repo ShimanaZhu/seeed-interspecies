@@ -1,7 +1,10 @@
+import { communityApiOrigin } from '../../lib/community-origin.js';
+
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 export const page = (name, query = '') => base + '/network/' + name + '/' + query;
 const local = ['127.0.0.1','localhost'].includes(location.hostname);
-const origin = import.meta.env.PUBLIC_COMMUNITY_ORIGIN?.trim().replace(/\/+$/, '') || (local ? 'http://127.0.0.1:4333' : location.origin);
+const origin = communityApiOrigin(import.meta.env.PUBLIC_COMMUNITY_ORIGIN, location.origin)
+  || (local ? 'http://127.0.0.1:4333' : location.origin);
 export const media = path => origin + path;
 export const language = () => document.documentElement.lang.startsWith('zh') ? 0 : 1;
 export const tr = (zh, en) => [zh,en][language()];

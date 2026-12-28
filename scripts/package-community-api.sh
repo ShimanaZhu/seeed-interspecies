@@ -8,7 +8,7 @@ COPYFILE_DISABLE=1 tar -czf "$bundle" \
   package.json package-lock.json server/{admin,api,auth,database,images,index,media,package-zip,policy,profiles,projects,proxy,submissions}.mjs \
   server/schema.sql server/.env.example server/README.md docs/community-review.md \
   server/deploy/{odl-community.service,nginx-api.conf} scripts/check-community-release.mjs \
-  src/lib/{profile-handle,project-destination}.js src/data/{themes,community}.js
+  src/lib/{community-origin,profile-handle,project-destination}.js src/data/{themes,community}.js
 
 # Check the actual archive, with the same locked dependencies as the CI job.
 work=$(mktemp -d)
@@ -27,7 +27,7 @@ import { checkRelease } from './scripts/check-community-release.mjs';
 
 const env = {
   ODL_FRONTEND: 'https://example.test',
-  ODL_PUBLIC_ORIGIN: 'https://api.example.test',
+  ODL_PUBLIC_ORIGIN: 'https://community-api.example.test',
   ODL_ALLOWED_GITHUB_LOGINS: 'test-editor',
   ODL_DATA_DIR: resolve('../test-data'),
 };

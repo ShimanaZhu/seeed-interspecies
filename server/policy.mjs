@@ -42,8 +42,8 @@ export function checkOrigins(frontend, publicOrigin) {
   }
   const site = new URL(frontend).hostname;
   const api = new URL(publicOrigin).hostname;
-  if (/(^|\.)github\.io\.?$/.test(site) || (api !== site && api !== 'api.' + site)) {
-    throw Error('Use a custom site domain with a same-host API or its api subdomain');
+  if (/(^|\.)github\.io\.?$/.test(site) || ![site, 'api.' + site, 'community-api.' + site].includes(api)) {
+    throw Error('Use a custom site domain with a same-host API or its api or community-api subdomain');
   }
 }
 

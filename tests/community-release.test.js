@@ -16,6 +16,8 @@ test('Pages is static unless explicitly enabled and never probes an untrusted or
   }
   for (const changes of [{ PUBLIC_COMMUNITY_ENABLED: 'yes' }, { PUBLIC_COMMUNITY_ORIGIN: '' },
     { PUBLIC_COMMUNITY_ORIGIN: 'http://example.test' }, { PUBLIC_COMMUNITY_ORIGIN: api + '/path' },
+    { PUBLIC_COMMUNITY_ORIGIN: 'https://community-api.example.test.evil.test' },
+    { PUBLIC_COMMUNITY_ORIGIN: 'https://other-community-api.example.test' },
     { PUBLIC_COMMUNITY_ORIGIN: 'https://other.test' }, { PAGES_ORIGIN: 'https://site.github.io', PUBLIC_COMMUNITY_ORIGIN: 'https://site.github.io' }]) {
     await assert.rejects(checkRelease({ ...env, ...changes }, offline), /PUBLIC_COMMUNITY|HTTPS origins|custom site domain/);
   }
@@ -30,10 +32,28 @@ test('Pages probes the configured production API and checks the actual OAuth ret
     assert.ok(init.signal instanceof AbortSignal);
     return response();
   }), 'members');
+  const communityApi = 'https://community-api.example.test';
+  assert.equal(await checkRelease({ ...env, PUBLIC_COMMUNITY_ORIGIN: communityApi }, async url => {
+    assert.equal(url, communityApi + '/api/health');
+    return response({ publicOrigin: communityApi });
+  }), 'members');
   const nested = { ...env, PAGES_BASE_PATH: '/preview', PUBLIC_COMMUNITY_ORIGIN: site };
   assert.equal(await checkRelease(nested, async () => response({
     publicOrigin: site, loginPath: '/preview/network/login/',
   })), 'members');
+});
+
+test('the official Pages release checks the new endpoint even with the old variable', async () => {
+  const frontend = 'https://opendatalogger.tech';
+  const publicOrigin = 'https://community-api.opendatalogger.tech';
+  for (const configured of ['', 'https://api.opendatalogger.tech', publicOrigin]) {
+    const settings = { ...env, PAGES_ORIGIN: frontend, PUBLIC_COMMUNITY_ORIGIN: configured };
+    assert.equal(await checkRelease(settings, async (url, init) => {
+      assert.equal(url, publicOrigin + '/api/health');
+      assert.equal(init.headers.Origin, frontend);
+      return response({ frontend, publicOrigin }, { 'Access-Control-Allow-Origin': frontend });
+    }), 'members');
+  }
 });
 
 test('a failed backend, unverified proxy, stale path, or wrong CORS stops a member release', async () => {

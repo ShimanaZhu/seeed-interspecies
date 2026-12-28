@@ -1,11 +1,13 @@
 import { checkOrigins } from '../server/policy.mjs';
+import { communityApiOrigin } from '../src/lib/community-origin.js';
 
 // Run only for the selected Pages release. PR checks never contact a real API.
 export async function checkRelease(env, request = fetch) {
-  const { PUBLIC_COMMUNITY_ENABLED: enabled, PUBLIC_COMMUNITY_ORIGIN: api,
+  const { PUBLIC_COMMUNITY_ENABLED: enabled, PUBLIC_COMMUNITY_ORIGIN: configured,
     PAGES_ORIGIN: site, PAGES_BASE_PATH: path = '' } = env;
   if (!enabled || enabled === 'false') return 'static';
   if (enabled !== 'true') throw Error('PUBLIC_COMMUNITY_ENABLED must be true or false');
+  const api = communityApiOrigin(configured, site);
   if (!api) throw Error('Set PUBLIC_COMMUNITY_ORIGIN before enabling community on Pages');
   checkOrigins(site, api);
   const health = await request(api + '/api/health', {

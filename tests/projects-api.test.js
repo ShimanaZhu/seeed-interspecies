@@ -653,7 +653,10 @@ test('production requires an invited pilot, same-site origins and a safe callbac
     ODL_DATA_DIR:'/var/lib/odl',ODL_ALLOWED_GITHUB_LOGINS:'test'};
   assert.equal(deployment({...env,ODL_FRONTEND_BASE_PATH:'/seeed-interspecies/'},true).loginPath,'/seeed-interspecies/network/login/');
   assert.equal(deployment({...env,ODL_PUBLIC_ORIGIN:env.ODL_FRONTEND},true).loginPath,'/network/login/');
+  const communityApi = 'https://community-api.opendatalogger.tech';
+  assert.equal(deployment({...env,ODL_PUBLIC_ORIGIN:communityApi},true).publicOrigin,communityApi);
   for(const changes of [{ODL_FRONTEND:'https://a.github.io',ODL_PUBLIC_ORIGIN:'https://a.github.io'},
+    {ODL_PUBLIC_ORIGIN:communityApi+'.evil.test'}, {ODL_PUBLIC_ORIGIN:'https://other-community-api.opendatalogger.tech'},
     {ODL_PUBLIC_ORIGIN:'https://different.test'}, {ODL_ALLOWED_GITHUB_LOGINS:''}, {ODL_DATA_DIR:''},
     {ODL_FRONTEND_BASE_PATH:'//example.org/'}, {ODL_FRONTEND_BASE_PATH:'/../'}, {ODL_STORAGE_LIMIT_MIB:'-1'},
     {ODL_PROJECTS_PER_USER:'0'}, {ODL_FREE_SPACE_MIB:'1.1'}]){

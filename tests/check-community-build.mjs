@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { THEMES } from '../src/data/themes.js';
+import { communityApiOrigin } from '../src/lib/community-origin.js';
 
 const [mode, dist = 'dist', prefix = ''] = process.argv.slice(2);
 assert.ok(['members', 'static'].includes(mode), 'Usage: node tests/check-community-build.mjs static|members [dist] [base path]');
@@ -33,7 +34,7 @@ assert.equal(/<[^>]+ data-community-matches\b/.test(html('network')),enabled);
 assert.equal(html('network/blog').includes('id="published-projects"'),enabled);
 if (enabled) {
   hasLink('','/network/login/');
-  const api = process.env.PUBLIC_COMMUNITY_ORIGIN?.trim();
+  const api = communityApiOrigin(process.env.PUBLIC_COMMUNITY_ORIGIN, process.env.PAGES_ORIGIN);
   if (api) {
     const assets = join(dist, '_astro');
     assert.ok(readdirSync(assets).some(name => name.endsWith('.js') &&

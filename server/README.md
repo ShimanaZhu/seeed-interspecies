@@ -153,7 +153,7 @@ bash scripts/package-community-api.sh /tmp/community-api.tar.gz
 ## 部署后台
 
 1. 在服务器上将已审核版本的服务包解压到独立版本目录，使用 Node 24 执行 `npm ci --omit=dev --replace-registry-host=always`，保留可选依赖。将 `/opt/odl-community/current` 指向此版本。升级前先备份旧数据和图片，保留旧版本以便回退。
-2. 以 [环境变量示例](.env.example) 为基础准备服务器私有配置。设置 `ODL_FRONTEND` 为网站 HTTPS 来源，`ODL_PUBLIC_ORIGIN` 为同主机或其 `api.` 子域名的 HTTPS 来源。两者均不含路径和末尾斜杠。正式站使用自定义域名。用 `ODL_FRONTEND_BASE_PATH` 设置网站路径，默认为 `/`，子路径示例为 `/seeed-interspecies/`。为正式 GitHub OAuth App 配置回调地址，使用 API 来源加 `/api/auth/github/callback`。填好 OAuth 凭据、受邀名单和独立的 `ODL_DATA_DIR`。不要复制本地测试数据库。
+2. 以 [环境变量示例](.env.example) 为基础准备服务器私有配置。设置 `ODL_FRONTEND` 为网站 HTTPS 来源，`ODL_PUBLIC_ORIGIN` 为同主机或其 `community-api.`、`api.` 子域名的 HTTPS 来源。两者均不含路径和末尾斜杠。正式站使用自定义域名。用 `ODL_FRONTEND_BASE_PATH` 设置网站路径，默认为 `/`，子路径示例为 `/seeed-interspecies/`。为正式 GitHub OAuth App 配置回调地址，使用 API 来源加 `/api/auth/github/callback`。填好 OAuth 凭据、受邀名单和独立的 `ODL_DATA_DIR`。不要复制本地测试数据库。
 3. 在 Linux 上可使用 [systemd 示例](deploy/odl-community.service)。创建专用系统用户和组 `odl-community`，核对 Node 路径，将私有配置放在仅管理员可读的 `/etc/odl-community.env`，数据目录设为 `/var/lib/odl-community`。安装服务单元后运行 `systemctl daemon-reload` 和 `systemctl enable --now odl-community`。使用其他进程管理器时，在配置好同一组环境变量后运行 `npm run api:start`。管理命令也应使用相同的数据目录和服务用户。
 4. 在同机 HTTPS 反向代理上转发 `/api/`，参见 [Nginx 示例](deploy/nginx-api.conf)。服务仅监听 `127.0.0.1`。代理必须保留 API Host，使用连接的真实客户端地址**覆盖** `X-Real-IP`。若另有 CDN 或负载均衡器，请先在边缘代理配置可信来源，确认不同客户端不会共用代理地址。
 5. 从外部网络经 HTTPS 访问 `/api/health`。正常应返回 `ok: true`、`github: true`、`proxy: "validated"` 及匹配的站点来源和登录路径。代理头缺失、包含多个地址或格式异常时，健康检查、会话、登录和写请求返回 `503 invalid-proxy`，服务日志每分钟最多提示一次。直接请求生产进程的回环端口不会通过此检查。该检查只能验证地址格式和配置一致性，仍需核对真实转发行为及 GitHub 授权。
@@ -164,7 +164,7 @@ bash scripts/package-community-api.sh /tmp/community-api.tar.gz
 
 | 变量 | 设置 |
 | --- | --- |
-| `PUBLIC_COMMUNITY_ORIGIN` | 与 `ODL_PUBLIC_ORIGIN` 完全一致，例如 `https://api.opendatalogger.tech` |
+| `PUBLIC_COMMUNITY_ORIGIN` | 与 `ODL_PUBLIC_ORIGIN` 完全一致，例如 `https://community-api.opendatalogger.tech` |
 | `PUBLIC_COMMUNITY_ENABLED` | 填 `true` 开启。留空或填 `false` 时发布静态版，忽略 API 地址 |
 
 推送至 `main` 或手动运行 **Deploy to GitHub Pages** 后，工作流会读取 Pages 实际域名和路径。会员版会通过 HTTPS 检查服务状态、OAuth 配置、代理校验结果、跨域凭据和登录返回路径。健康检查请求会携带测试标记 `X-Real-IP: check-proxy-overwrite`，由代理覆盖为客户端地址。如果标记原样到达后台，检查会失败。任何检查失败都会阻止新版本发布。只更改变量不会更新已发布页面。
